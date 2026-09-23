@@ -2,26 +2,228 @@
 
 21 ARIA states and properties that matter on mobile. Only 5 map exactly; 3 have no native equivalent at all. See `README.md` for the mechanism tags and fidelity scale.
 
-| ARIA | Appt technique | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Fidelity | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `aria-label` | [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label) | `accessibilityLabel` (state) | `.accessibilityLabel()` (state) | `contentDescription` (state) | `semantics { contentDescription }` (state) | `aria-label` / `accessibilityLabel` (state) | Exact | On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. |
-| `aria-labelledby` | [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label) | none; concatenate into `accessibilityLabel` (workaround) | `.accessibilityLabeledPair()` (ref) | `labelFor` / `setLabeledBy()` (ref) | none known (none) | `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref) | Weak | iOS has no label reference; you build the label string yourself. |
-| `aria-describedby` | [accessibility-hint](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-hint) | `accessibilityHint` (value) | `.accessibilityHint()` (value) | none; append to `contentDescription` (workaround) | none (workaround) | `accessibilityHint` (value) | Partial | A hint describes the outcome of activating, is read after a pause, and users can switch hints off. Error text has its own row. |
-| `aria-hidden` | [accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable) | `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree (state) | `.accessibilityHidden(true)` (state) | `importantForAccessibility = no` / `noHideDescendants` (state) | `semantics { invisibleToUser() }` or `clearAndSetSemantics {}` (state) | `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android (state) | Exact | The Compose modifier has been renamed between versions; see TODO. |
-| `aria-expanded` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `accessibilityValue = "Expanded"` / `"Collapsed"` (value) | `.accessibilityValue("Expanded")` (value) | `setStateDescription("Expanded")` + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action) | `semantics { expand {} collapse {} }` + `stateDescription` (action + value) | `aria-expanded` / `accessibilityState={{ expanded }}` (state) | Partial | No iOS trait exists. Android models it as actions the user can perform, not a state they are told. |
-| `aria-checked` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value) | `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively (state) | `isCheckable` + `isChecked` on the node (state) | `Modifier.toggleable()` or `semantics { toggleableState }` (state) | `aria-checked` / `accessibilityState={{ checked }}` (state) | Partial | `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN; iOS has no mixed state. |
-| `aria-selected` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `.selected` trait (state) | `.accessibilityAddTraits(.isSelected)` (state) | `isSelected` (state) | `Modifier.selectable()` or `semantics { selected }` (state) | `aria-selected` / `accessibilityState={{ selected }}` (state) | Exact | |
-| `aria-pressed` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` (state) | `.isToggle` trait + value (iOS 17+) (state) | `isChecked` on a checkable node, or `stateDescription` (state / value) | `Modifier.toggleable()`; role choice unverified (state) | `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` (state) | Partial | No native platform separates pressed from checked; both land on the toggle machinery. |
-| `aria-disabled` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `.notEnabled` trait; `isEnabled = false` on controls (state) | `.disabled(true)`, which also blocks input (state) | `isEnabled = false` (state) | `semantics { disabled() }` (state) | `aria-disabled` / `accessibilityState={{ disabled }}` (state) | Exact | Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed"). |
-| `aria-current` | [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state) | `.selected` trait for the current tab or page; otherwise value text (state / value) | `.isSelected` trait or value (state / value) | `isSelected` (state) | `semantics { selected }` (state) | `accessibilityState={{ selected }}` (state) | Partial | Loses the token (`page`, `step`, `date`, `location`); nothing native distinguishes them. |
-| `aria-busy` | | none; `.updatesFrequently` trait or an announcement (workaround) | none (workaround) | none (workaround) | none (workaround) | `aria-busy` / `accessibilityState={{ busy }}` (state); what it does per platform is unverified | Weak | |
-| `aria-invalid` + `aria-errormessage` | [input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors) | none; put the error in the label, value or hint (workaround) | none (workaround) | `setError()` + `setContentInvalid(true)` on the node; `TextInputLayout.error` (state) | `semantics { error("...") }` (state) | unverified; an error-message prop may exist on `TextInput` for Android (state?) | Partial | Android is the only platform with a first-class invalid state. |
-| `aria-live` (+ `aria-atomic`, `aria-relevant`) | [accessibility-live-region](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-live-region) | none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (workaround) | `AccessibilityNotification.Announcement("...").post()` (iOS 17+) (workaround) | `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state) | `semantics { liveRegion = LiveRegionMode.Polite }` (state) | `aria-live` / `accessibilityLiveRegion`, Android only (state) | Partial | Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. |
-| `aria-modal` | [accessibility-modal](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-modal) | `accessibilityViewIsModal = true` (state) | none known; presented sheets are modal by default (workaround) | none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround) | `Dialog` composable; otherwise hide the background (workaround) | `accessibilityViewIsModal`, iOS only (state) | Partial | |
-| `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | [accessibility-value](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-value) | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` (value + action) | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action) | `setRangeInfo(RangeInfoCompat)` (state) | `Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action (state + action) | `aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}` (state) | Partial | iOS carries only the current value as text; min and max are not announced. `valuetext` becomes the iOS value string or Android `stateDescription`. |
-| `aria-haspopup` | | none; say it in `accessibilityHint` (workaround) | none; hint (workaround) | none (workaround) | none (workaround) | none (workaround) | Weak | Put the outcome in the hint ("opens a menu"). |
-| `aria-level` (with `role="heading"`) | [screen-headers](https://github.com/appt-org/accessibility-code-examples/tree/main/screen-headers) | `.header` trait, no level (state) | `.accessibilityHeading(.h1)` (state) | `setAccessibilityHeading(true)`, no level (state) | `semantics { heading() }`, no level (state) | `accessibilityRole="header"`, no level (state) | Partial | Only SwiftUI carries a level. Android has no heading levels at all. |
-| `aria-posinset` / `aria-setsize` | | none (none) | none (none) | `setCollectionInfo()` + `setCollectionItemInfo()` (state) | `semantics { collectionInfo; collectionItemInfo }` (state) | none (none) | Weak | TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists. |
-| `aria-required` | | none; add to the label (workaround) | none (workaround) | none known (workaround) | none (workaround) | none (workaround) | None | |
-| `aria-roledescription` | | none (none) | none (none) | `setRoleDescription()` (state) | none known; `Role` is a closed set (none) | none; `accessibilityRole` is a closed set (none) | Weak | |
-| `aria-controls` / `aria-owns` / `aria-flowto` | [accessibility-order](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-order) | none; `accessibilityElements` sets reading order (workaround) | `.accessibilitySortPriority()` (workaround) | `accessibilityTraversalAfter` / `Before` (workaround) | `semantics { traversalIndex }` (workaround) | none (none) | None | Reading-order APIs are the nearest thing, and they are not relationships. |
+## `aria-label`
+
+**Fidelity: Exact** - On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web.
+
+- **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
+- **UIKit:** `accessibilityLabel` (state)
+- **SwiftUI:** `.accessibilityLabel()` (state)
+- **Android Views:** `contentDescription` (state)
+- **Jetpack Compose:** `semantics { contentDescription }` (state)
+- **React Native:** `aria-label` / `accessibilityLabel` (state)
+
+## `aria-labelledby`
+
+**Fidelity: Weak** - iOS has no label reference; you build the label string yourself.
+
+- **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
+- **UIKit:** none; concatenate into `accessibilityLabel` (workaround)
+- **SwiftUI:** `.accessibilityLabeledPair()` (ref)
+- **Android Views:** `labelFor` / `setLabeledBy()` (ref)
+- **Jetpack Compose:** none known (none)
+- **React Native:** `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref)
+
+## `aria-describedby`
+
+**Fidelity: Partial** - A hint describes the outcome of activating, is read after a pause, and users can switch hints off. Error text has its own entry.
+
+- **Appt:** [accessibility-hint](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-hint)
+- **UIKit:** `accessibilityHint` (value)
+- **SwiftUI:** `.accessibilityHint()` (value)
+- **Android Views:** none; append to `contentDescription` (workaround)
+- **Jetpack Compose:** none (workaround)
+- **React Native:** `accessibilityHint` (value)
+
+## `aria-hidden`
+
+**Fidelity: Exact** - The Compose modifier has been renamed between versions; see TODO.
+
+- **Appt:** [accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable)
+- **UIKit:** `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree (state)
+- **SwiftUI:** `.accessibilityHidden(true)` (state)
+- **Android Views:** `importantForAccessibility = no` / `noHideDescendants` (state)
+- **Jetpack Compose:** `semantics { invisibleToUser() }` or `clearAndSetSemantics {}` (state)
+- **React Native:** `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android (state)
+
+## `aria-expanded`
+
+**Fidelity: Partial** - No iOS trait exists. Android models it as actions the user can perform, not a state they are told.
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `accessibilityValue = "Expanded"` / `"Collapsed"` (value)
+- **SwiftUI:** `.accessibilityValue("Expanded")` (value)
+- **Android Views:** `setStateDescription("Expanded")` + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action)
+- **Jetpack Compose:** `semantics { expand {} collapse {} }` + `stateDescription` (action + value)
+- **React Native:** `aria-expanded` / `accessibilityState={{ expanded }}` (state)
+
+## `aria-checked`
+
+**Fidelity: Partial** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN; iOS has no mixed state.
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value)
+- **SwiftUI:** `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively (state)
+- **Android Views:** `isCheckable` + `isChecked` on the node (state)
+- **Jetpack Compose:** `Modifier.toggleable()` or `semantics { toggleableState }` (state)
+- **React Native:** `aria-checked` / `accessibilityState={{ checked }}` (state)
+
+## `aria-selected`
+
+**Fidelity: Exact**
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `.selected` trait (state)
+- **SwiftUI:** `.accessibilityAddTraits(.isSelected)` (state)
+- **Android Views:** `isSelected` (state)
+- **Jetpack Compose:** `Modifier.selectable()` or `semantics { selected }` (state)
+- **React Native:** `aria-selected` / `accessibilityState={{ selected }}` (state)
+
+## `aria-pressed`
+
+**Fidelity: Partial** - No native platform separates pressed from checked; both land on the toggle machinery.
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` (state)
+- **SwiftUI:** `.isToggle` trait + value (iOS 17+) (state)
+- **Android Views:** `isChecked` on a checkable node, or `stateDescription` (state / value)
+- **Jetpack Compose:** `Modifier.toggleable()`; role choice unverified (state)
+- **React Native:** `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` (state)
+
+## `aria-disabled`
+
+**Fidelity: Exact** - Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `.notEnabled` trait; `isEnabled = false` on controls (state)
+- **SwiftUI:** `.disabled(true)`, which also blocks input (state)
+- **Android Views:** `isEnabled = false` (state)
+- **Jetpack Compose:** `semantics { disabled() }` (state)
+- **React Native:** `aria-disabled` / `accessibilityState={{ disabled }}` (state)
+
+## `aria-current`
+
+**Fidelity: Partial** - Loses the token (`page`, `step`, `date`, `location`); nothing native distinguishes them.
+
+- **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **UIKit:** `.selected` trait for the current tab or page; otherwise value text (state / value)
+- **SwiftUI:** `.isSelected` trait or value (state / value)
+- **Android Views:** `isSelected` (state)
+- **Jetpack Compose:** `semantics { selected }` (state)
+- **React Native:** `accessibilityState={{ selected }}` (state)
+
+## `aria-busy`
+
+**Fidelity: Weak**
+
+- **UIKit:** none; `.updatesFrequently` trait or an announcement (workaround)
+- **SwiftUI:** none (workaround)
+- **Android Views:** none (workaround)
+- **Jetpack Compose:** none (workaround)
+- **React Native:** `aria-busy` / `accessibilityState={{ busy }}` (state); what it does per platform is unverified
+
+## `aria-invalid` + `aria-errormessage`
+
+**Fidelity: Partial** - Android is the only platform with a first-class invalid state.
+
+- **Appt:** [input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors)
+- **UIKit:** none; put the error in the label, value or hint (workaround)
+- **SwiftUI:** none (workaround)
+- **Android Views:** `setError()` + `setContentInvalid(true)` on the node; `TextInputLayout.error` (state)
+- **Jetpack Compose:** `semantics { error("...") }` (state)
+- **React Native:** unverified; an error-message prop may exist on `TextInput` for Android (state?)
+
+## `aria-live` (+ `aria-atomic`, `aria-relevant`)
+
+**Fidelity: Partial** - Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there.
+
+- **Appt:** [accessibility-live-region](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-live-region)
+- **UIKit:** none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (workaround)
+- **SwiftUI:** `AccessibilityNotification.Announcement("...").post()` (iOS 17+) (workaround)
+- **Android Views:** `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
+- **Jetpack Compose:** `semantics { liveRegion = LiveRegionMode.Polite }` (state)
+- **React Native:** `aria-live` / `accessibilityLiveRegion`, Android only (state)
+
+## `aria-modal`
+
+**Fidelity: Partial**
+
+- **Appt:** [accessibility-modal](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-modal)
+- **UIKit:** `accessibilityViewIsModal = true` (state)
+- **SwiftUI:** none known; presented sheets are modal by default (workaround)
+- **Android Views:** none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
+- **Jetpack Compose:** `Dialog` composable; otherwise hide the background (workaround)
+- **React Native:** `accessibilityViewIsModal`, iOS only (state)
+
+## `aria-valuenow` / `valuemin` / `valuemax` / `valuetext`
+
+**Fidelity: Partial** - iOS carries only the current value as text; min and max are not announced. `valuetext` becomes the iOS value string or Android `stateDescription`.
+
+- **Appt:** [accessibility-value](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-value)
+- **UIKit:** `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` (value + action)
+- **SwiftUI:** `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action)
+- **Android Views:** `setRangeInfo(RangeInfoCompat)` (state)
+- **Jetpack Compose:** `Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action (state + action)
+- **React Native:** `aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}` (state)
+
+## `aria-haspopup`
+
+**Fidelity: Weak** - Put the outcome in the hint ("opens a menu").
+
+- **UIKit:** none; say it in `accessibilityHint` (workaround)
+- **SwiftUI:** none; hint (workaround)
+- **Android Views:** none (workaround)
+- **Jetpack Compose:** none (workaround)
+- **React Native:** none (workaround)
+
+## `aria-level` (with `role="heading"`)
+
+**Fidelity: Partial** - Only SwiftUI carries a level. Android has no heading levels at all.
+
+- **Appt:** [screen-headers](https://github.com/appt-org/accessibility-code-examples/tree/main/screen-headers)
+- **UIKit:** `.header` trait, no level (state)
+- **SwiftUI:** `.accessibilityHeading(.h1)` (state)
+- **Android Views:** `setAccessibilityHeading(true)`, no level (state)
+- **Jetpack Compose:** `semantics { heading() }`, no level (state)
+- **React Native:** `accessibilityRole="header"`, no level (state)
+
+## `aria-posinset` / `aria-setsize`
+
+**Fidelity: Weak** - TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists.
+
+- **UIKit:** none (none)
+- **SwiftUI:** none (none)
+- **Android Views:** `setCollectionInfo()` + `setCollectionItemInfo()` (state)
+- **Jetpack Compose:** `semantics { collectionInfo; collectionItemInfo }` (state)
+- **React Native:** none (none)
+
+## `aria-required`
+
+**Fidelity: None**
+
+- **UIKit:** none; add to the label (workaround)
+- **SwiftUI:** none (workaround)
+- **Android Views:** none known (workaround)
+- **Jetpack Compose:** none (workaround)
+- **React Native:** none (workaround)
+
+## `aria-roledescription`
+
+**Fidelity: Weak**
+
+- **UIKit:** none (none)
+- **SwiftUI:** none (none)
+- **Android Views:** `setRoleDescription()` (state)
+- **Jetpack Compose:** none known; `Role` is a closed set (none)
+- **React Native:** none; `accessibilityRole` is a closed set (none)
+
+## `aria-controls` / `aria-owns` / `aria-flowto`
+
+**Fidelity: None** - Reading-order APIs are the nearest thing, and they are not relationships.
+
+- **Appt:** [accessibility-order](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-order)
+- **UIKit:** none; `accessibilityElements` sets reading order (workaround)
+- **SwiftUI:** `.accessibilitySortPriority()` (workaround)
+- **Android Views:** `accessibilityTraversalAfter` / `Before` (workaround)
+- **Jetpack Compose:** `semantics { traversalIndex }` (workaround)
+- **React Native:** none (none)

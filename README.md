@@ -7,16 +7,16 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 ## Files
 
 - `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.)
-- `roles.md` - ARIA roles, skeleton only, cells to fill
-- `TODO.md` - next steps and cells to verify
+- `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all
+- `TODO.md` - next steps and entries to verify
 
-## How to read the tables
+## How to read the entries
 
-Rows are ARIA attributes. Each row shows how the same intent is expressed on each native platform.
+Each entry is one ARIA attribute or role. It opens with a fidelity rating and a note, then lists how the same intent is expressed on each native platform. Entries were tables until 23 September 2026; nine-column tables were unreadable in an editor.
 
 **Appt technique** links to the folder in the Appt repo that covers the concept. Appt has UIKit, Android Views and React Native samples, and no SwiftUI or Jetpack Compose files at all. Its last commit was 7 May 2024.
 
-**Platform columns** give the API that carries the intent, followed by a mechanism tag:
+**Platform lines** give the API that carries the intent, followed by a mechanism tag:
 
 | Tag | Meaning |
 | --- | --- |
@@ -27,7 +27,7 @@ Rows are ARIA attributes. Each row shows how the same intent is expressed on eac
 | (workaround) | achievable without a dedicated API |
 | (none) | no equivalent |
 
-**Fidelity** is the row's worst case across the five platforms:
+**Fidelity** is the entry's worst case across the five platforms:
 
 | Rating | Meaning |
 | --- | --- |
@@ -38,7 +38,7 @@ Rows are ARIA attributes. Each row shows how the same intent is expressed on eac
 
 ## Caveat
 
-Platform API cells were drafted from memory, not checked against current Apple, Google or React Native docs. The ones least certain are listed in `TODO.md` under "Verify". Appt cells need checking rather than copying: its React Native state example passes a string where the prop takes an object.
+Platform API entries were drafted from memory, not checked against current Apple, Google or React Native docs. The ones least certain are listed in `TODO.md` under "Verify". Appt lines need checking rather than copying: its React Native state example passes a string where the prop takes an object.
 
 ## Sources opened
 
