@@ -84,7 +84,7 @@ entries:
       mechanism: value
     flutter:
       fidelity: Partial
-      api: '`Semantics(hint:)`; iOS `accessibilityHint`, Android folds it into the content description (unverified); `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android'
+      api: '`Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android'
       mechanism: value
 - name: '`aria-hidden`'
   notes: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
@@ -168,7 +168,7 @@ entries:
       mechanism: state
     flutter:
       fidelity: Partial
-      api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value string'
+      api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", and nothing for a radio'
       mechanism: state / value
 - name: '`aria-selected`'
   appt: accessibility-state
@@ -361,7 +361,7 @@ entries:
       mechanism: state / none
     flutter:
       fidelity: Weak
-      api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages'
+      api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android)'
       mechanism: state / workaround
 - name: '`aria-modal`'
   notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'

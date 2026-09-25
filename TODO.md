@@ -48,14 +48,15 @@ From the annotation kit (`annotation-kit/later-findings.md`):
 - [x] iOS: `AXCustomContent` is iOS 14
 - [ ] SwiftUI: whether `.accessibilityElement(children: .combine)` breaks text-field editing, as the kit warns (device test)
 
-Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the bridge reading is from source, not from a device):
+Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the bridge reading is from source, not from a device; six items answered from source the same day):
 
-- [ ] Android: whether the bridge folds `hint` into the content description, and in what order
-- [ ] iOS: what value strings the bridge speaks for `checked` and `toggled` nodes
-- [ ] iOS: whether a `textField` node with `inputType: search` gets the search field trait (believed not)
-- [ ] Both: whether `Semantics(container: true)` is the right non-merging group, or whether it changes nothing audible
-- [ ] Both: whether `SemanticsService.announce()` is still the current announcement API
-- [ ] Android: which Flutter release added the role configurators, since older engines will ignore `SemanticsRole` on Android too
+- [x] Android: the bridge joins value, label and hint with commas, in that order, into the content description; a text field gets label and hint as its hint text
+- [x] iOS: the bridge returns "1" / "0" as the value for checked and toggled nodes, nil for a radio; toggled nodes are superseded by the native switch proxy
+- [ ] iOS: what VoiceOver actually speaks for a button-trait element whose value is "1" (device test)
+- [x] iOS: no search field trait; the iOS bridge has no search handling at all
+- [x] Both: `container: true` only introduces a node in the semantics tree; per the widget docs it changes nothing audible on its own
+- [x] Both: `announce()` is deprecated after v3.35.0; `sendAnnouncement()` takes its place, and its assertiveness level only works on the web
+- [x] Android: role configurators landed in the engine on 16 June 2026 (PR 188037, a reland), after a progress-bar-only mapping on 23 March 2026 (PR 183897); a slider role was added on 23 September 2026 and reverted the next day. Stable release numbers not mapped
 
 ## Settled
 

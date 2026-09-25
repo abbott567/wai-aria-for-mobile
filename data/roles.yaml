@@ -9,7 +9,7 @@ intro: |
   - **Android Views** reads the role from the node's `className`. Set it to the class of the nearest framework widget (`Button::class.java.name`) or fall back to `setRoleDescription()` for free text. `setCollectionInfo()`, `setHeading()` and `setLiveRegion()` carry the structural roles.
   - **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`, `Carousel`. Nine in the current source; Appt lists the first eight and `Carousel` is the newest. Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
   - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets: `role` accepts the full WAI-ARIA role list, `accessibilityRole` a list of 39 platform-flavoured names. On iOS only button, link, image, header, search, adjustable, switch, tab bar, text, summary, keyboard key and progress bar produce a UIKit trait. RN speaks a further set of roles as value text on iOS (checkbox, radio, tab, tablist, menu, combobox, spinbutton, alert, toolbar and a few more), and every other role does nothing there. The trait table is keyed by the old names, so `role="slider"` and `role="searchbox"` get no iOS trait where `accessibilityRole="adjustable"` and `"search"` do. The `role` value is given first where the two differ.
-  - **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
+  - **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). That Android mapping is recent: a progress-bar mapping landed in the engine in March 2026 and the rest on 16 June 2026, so older engines ignore roles on Android too; a slider role was added and reverted in September 2026. Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
 entries:
 - name: '`button`'
   appt: accessibility-role
@@ -92,7 +92,7 @@ entries:
       mechanism: state / value
     flutter:
       fidelity: Partial
-      api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value string, no checkbox role'
+      api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", no checkbox role'
       mechanism: state / value
 - name: '`radio` / `radiogroup`'
   notes: iOS has no radio role or group container. Android and Compose have both.
@@ -176,7 +176,7 @@ entries:
       mechanism: state
     flutter:
       fidelity: Partial
-      api: '`Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web'
+      api: '`Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait'
       mechanism: state
 - name: '`combobox` / `listbox` / `option`'
   notes: Only RN names all three. Native platforms model the trigger as a pop-up button or spinner and the options as selected rows.
@@ -508,7 +508,7 @@ entries:
       mechanism: state / workaround
     flutter:
       fidelity: Weak
-      api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.announce()`'
+      api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()`'
       mechanism: workaround
 - name: '`tooltip`'
   notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
@@ -563,7 +563,7 @@ entries:
       mechanism: state
     flutter:
       fidelity: Partial
-      api: '`MergeSemantics` merges children; `Semantics(container: true)` groups without merging; `SemanticsRole.region` reaches only the web'
+      api: '`MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web'
       mechanism: state
 - name: '`banner` / `navigation` / `main` / `contentinfo`'
   notes: Mobile screen readers have no landmark rotor. Use headings for the same navigation benefit.

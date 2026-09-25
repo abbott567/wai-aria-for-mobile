@@ -36,7 +36,7 @@
 - **Android Views** (Weak): none; append to `contentDescription` (workaround)
 - **Jetpack Compose** (Weak): none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround)
 - **React Native** (Partial): `accessibilityHint` (value)
-- **Flutter** (Partial): `Semantics(hint:)`; iOS `accessibilityHint`, Android folds it into the content description (unverified); `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android (value)
+- **Flutter** (Partial): `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android (value)
 
 ## `aria-hidden`
 
@@ -72,7 +72,7 @@
 - **Android Views** (Exact): `isCheckable` + `isChecked` on the node (state)
 - **Jetpack Compose** (Exact): `Modifier.toggleable()` or `semantics { toggleableState }` (state)
 - **React Native** (Partial): `aria-checked` / `accessibilityState={{ checked }}` (state)
-- **Flutter** (Partial): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value string (state / value)
+- **Flutter** (Partial): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", and nothing for a radio (state / value)
 
 ## `aria-selected`
 
@@ -155,7 +155,7 @@
 - **Android Views** (Exact): `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
 - **Jetpack Compose** (Exact): `semantics { liveRegion = LiveRegionMode.Polite }` (state)
 - **React Native** (Weak): `aria-live` / `accessibilityLiveRegion`, Android only (state / none)
-- **Flutter** (Weak): `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages (state / workaround)
+- **Flutter** (Weak): `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android) (state / workaround)
 
 ## `aria-modal`
 

@@ -9,7 +9,7 @@ How each platform carries a role:
 - **Android Views** reads the role from the node's `className`. Set it to the class of the nearest framework widget (`Button::class.java.name`) or fall back to `setRoleDescription()` for free text. `setCollectionInfo()`, `setHeading()` and `setLiveRegion()` carry the structural roles.
 - **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`, `Carousel`. Nine in the current source; Appt lists the first eight and `Carousel` is the newest. Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
 - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets: `role` accepts the full WAI-ARIA role list, `accessibilityRole` a list of 39 platform-flavoured names. On iOS only button, link, image, header, search, adjustable, switch, tab bar, text, summary, keyboard key and progress bar produce a UIKit trait. RN speaks a further set of roles as value text on iOS (checkbox, radio, tab, tablist, menu, combobox, spinbutton, alert, toolbar and a few more), and every other role does nothing there. The trait table is keyed by the old names, so `role="slider"` and `role="searchbox"` get no iOS trait where `accessibilityRole="adjustable"` and `"search"` do. The `role` value is given first where the two differ.
-- **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
+- **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). That Android mapping is recent: a progress-bar mapping landed in the engine in March 2026 and the rest on 16 June 2026, so older engines ignore roles on Android too; a slider role was added and reverted in September 2026. Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
 
 ## `button`
 
@@ -45,7 +45,7 @@ How each platform carries a role:
 - **Android Views** (Exact): `className = CheckBox::class.java.name` + `isCheckable` + `isChecked` (state)
 - **Jetpack Compose** (Exact): `Modifier.toggleable(role = Role.Checkbox)` (state)
 - **React Native** (Partial): `role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text (state / value)
-- **Flutter** (Partial): `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value string, no checkbox role (state / value)
+- **Flutter** (Partial): `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", no checkbox role (state / value)
 
 ## `radio` / `radiogroup`
 
@@ -81,7 +81,7 @@ How each platform carries a role:
 - **Android Views** (Partial): `className = EditText::class.java.name`; `isEditable`; no search variant (state)
 - **Jetpack Compose** (Partial): `BasicTextField` / `TextField` set `editableText` semantics; no search variant (state)
 - **React Native** (Exact): `accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it (state)
-- **Flutter** (Partial): `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web (state)
+- **Flutter** (Partial): `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait (state)
 
 ## `combobox` / `listbox` / `option`
 
@@ -221,7 +221,7 @@ How each platform carries a role:
 - **Android Views** (Exact): `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state)
 - **Jetpack Compose** (Exact): `semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite` (state)
 - **React Native** (Weak): `role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()` (state / workaround)
-- **Flutter** (Weak): `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.announce()` (workaround)
+- **Flutter** (Weak): `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()` (workaround)
 
 ## `tooltip`
 
@@ -244,7 +244,7 @@ How each platform carries a role:
 - **Android Views** (Partial): `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region (state)
 - **Jetpack Compose** (Partial): `Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region (state)
 - **React Native** (Partial): `accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait (state)
-- **Flutter** (Partial): `MergeSemantics` merges children; `Semantics(container: true)` groups without merging; `SemanticsRole.region` reaches only the web (state)
+- **Flutter** (Partial): `MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web (state)
 
 ## `banner` / `navigation` / `main` / `contentinfo`
 
