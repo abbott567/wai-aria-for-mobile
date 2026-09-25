@@ -1,2 +1,3 @@
 devicetests/ios/build/
 devicetests/ios/*.xcodeproj/
+devicetests/android/out/

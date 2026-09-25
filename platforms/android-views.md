@@ -21,7 +21,7 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `aria-live` (+ `aria-atomic`, `aria-relevant`) | Exact | `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state) |
 | `aria-modal` | Weak | none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround) |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Exact | `setRangeInfo(RangeInfoCompat)` (state) |
-| `aria-haspopup` | Weak | `setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too (state / workaround) |
+| `aria-haspopup` | Weak | `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint (state / workaround) |
 | `aria-level` (with `role="heading"`) | Partial | `setAccessibilityHeading(true)` (API 28, a compat extra before), no level (state) |
 | `aria-posinset` / `aria-setsize` | Exact | `setCollectionInfo()` + `setCollectionItemInfo()` (state) |
 | `aria-required` | None | none known (workaround) |
@@ -38,7 +38,7 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `radio` / `radiogroup` | Exact | `className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group (state) |
 | `switch` | Exact | `className = Switch::class.java.name` + `isCheckable` + `isChecked` (state) |
 | `textbox` / `searchbox` | Partial | `className = EditText::class.java.name`; `isEditable`; no search variant (state) |
-| `combobox` / `listbox` / `option` | Partial | `className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list (state) |
+| `combobox` / `listbox` / `option` | Partial | `className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list (state) |
 | `slider` | Exact | `className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS` (state + action) |
 | `spinbutton` | Weak | none; `NumberPicker` widget, or `setRangeInfo()` + role description (workaround) |
 | `progressbar` | Exact | `className = ProgressBar::class.java.name` + `setRangeInfo()` (state) |
@@ -48,10 +48,10 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `table` / `grid` / `row` / `cell` | Partial | `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)` (state) |
 | `tablist` / `tab` / `tabpanel` | Partial | `className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected` (state) |
 | `menu` / `menuitem` | Weak | `PopupMenu` widget; no class for custom menus (workaround) |
-| `dialog` / `alertdialog` | Partial | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom (state) |
+| `dialog` / `alertdialog` | Partial | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026) (state) |
 | `alert` / `status` | Exact | `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state) |
 | `tooltip` | Weak | `TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically (workaround) |
-| `group` / `region` | Partial | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; no non-merging group is announced; `setPaneTitle()` for a region (state) |
+| `group` / `region` | Partial | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry (state) |
 | `banner` / `navigation` / `main` / `contentinfo` | Weak | none; `setPaneTitle()` is the nearest thing (workaround) |
 | `separator` | None | none; dividers are `importantForAccessibility = no` (none) |
 | `presentation` / `none` | Exact | `importantForAccessibility = no` (state) |

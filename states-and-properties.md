@@ -187,7 +187,7 @@
 
 - **UIKit** (Weak): none; say it in `accessibilityHint` (workaround)
 - **SwiftUI** (Weak): none; hint (workaround)
-- **Android Views** (Weak): `setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too (state / workaround)
+- **Android Views** (Weak): `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint (state / workaround)
 - **Jetpack Compose** (Weak): none (workaround)
 - **React Native** (Weak): none (workaround)
 - **Flutter** (Weak): none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS (workaround)

@@ -191,7 +191,7 @@ entries:
       mechanism: state
     android_views:
       fidelity: Partial
-      api: '`className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list'
+      api: '`className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list'
       mechanism: state
     jetpack_compose:
       fidelity: Partial
@@ -468,7 +468,7 @@ entries:
       mechanism: state
     android_views:
       fidelity: Partial
-      api: '`AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom'
+      api: '`AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026)'
       mechanism: state
     jetpack_compose:
       fidelity: Partial
@@ -538,7 +538,7 @@ entries:
       api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
       mechanism: value
 - name: '`group` / `region`'
-  notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android announces nothing for it. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).'
+  notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android Views announces nothing for it, confirmed with TalkBack 15 on 25 September 2026. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).'
   appt: accessibility-group
   platforms:
     uikit:
@@ -551,7 +551,7 @@ entries:
       mechanism: state
     android_views:
       fidelity: Partial
-      api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; no non-merging group is announced; `setPaneTitle()` for a region'
+      api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry'
       mechanism: state
     jetpack_compose:
       fidelity: Partial

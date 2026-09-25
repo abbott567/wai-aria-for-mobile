@@ -89,7 +89,7 @@ How each platform carries a role:
 
 - **UIKit** (Weak): none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint (workaround)
 - **SwiftUI** (Partial): `Picker` with `.menu` style announces "pop-up button" (state)
-- **Android Views** (Partial): `className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list (state)
+- **Android Views** (Partial): `className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list (state)
 - **Jetpack Compose** (Partial): `Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn` (state)
 - **React Native** (Partial): `role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not (state / value)
 - **Flutter** (Weak): `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing (state / none)
@@ -206,7 +206,7 @@ How each platform carries a role:
 - **Appt:** [accessibility-dialog](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-dialog)
 - **UIKit** (Partial): `UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification (state)
 - **SwiftUI** (Partial): `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view (state)
-- **Android Views** (Partial): `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom (state)
+- **Android Views** (Partial): `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026) (state)
 - **Jetpack Compose** (Partial): `AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom (state)
 - **React Native** (Partial): `role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS (state / value)
 - **Flutter** (Weak): `SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name (workaround)
@@ -236,12 +236,12 @@ How each platform carries a role:
 
 ## `group` / `region`
 
-**Fidelity: Partial** - Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group's name on entry; Android announces nothing for it. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).
+**Fidelity: Partial** - Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group's name on entry; Android Views announces nothing for it, confirmed with TalkBack 15 on 25 September 2026. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).
 
 - **Appt:** [accessibility-group](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-group)
 - **UIKit** (Partial): `accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren` (state)
 - **SwiftUI** (Partial): `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way (state)
-- **Android Views** (Partial): `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; no non-merging group is announced; `setPaneTitle()` for a region (state)
+- **Android Views** (Partial): `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry (state)
 - **Jetpack Compose** (Partial): `Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region (state)
 - **React Native** (Partial): `accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait (state)
 - **Flutter** (Partial): `MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web (state)

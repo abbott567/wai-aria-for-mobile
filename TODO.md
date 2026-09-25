@@ -37,13 +37,14 @@ Roles (`roles.md`):
 - [x] UIKit: `.tabBar` is documented for any element that represents an ordered list of tabs (iOS 10+); what VoiceOver says for a custom one is untested
 - [x] UIKit: no public switch trait; RN hard-codes a private raw value for `switch`. `UIProgressView` has no public trait either; RN uses `.updatesFrequently` for progress bars
 - [x] SwiftUI: `.isSearchField` is iOS 13+, `.isTabBar` is iOS 17+; both exist on iOS
-- [ ] Android Views: whether `setClassName(Spinner)` makes TalkBack say "drop-down list" for a custom trigger (device test)
-- [ ] Android Views: whether `setPaneTitle()` is announced on focus or only on window change (device test)
+- [x] Android Views: yes. TalkBack 15.0 on the Android 15 emulator spoke "SORT ORDER. Drop down list" for a `Button` whose node class name was set to `Spinner`, with the hint "Double-tap to change". Tested 25 Sep 2026 with `devicetests/android`
+- [x] Android Views: only on appearance. When a hidden pane became visible, the framework sent a pane-appeared event and TalkBack spoke "Dynamic pane" once. Moving focus onto a button inside either pane said nothing about the pane. A pane present at launch was not spoken either: TalkBack took the activity title as the window title instead. Tested 25 Sep 2026
 - [x] All: a merged native group is a fair equivalent only when the children are one unit of meaning; otherwise the non-merging container is the equivalent, and only iOS announces its name. Settled 25 Sep 2026; reasoning is in the `group` entry's note
 
 From the annotation kit (`annotation-kit/later-findings.md`):
 
-- [ ] Android Views: whether `setCanOpenPopup(true)` produces any TalkBack announcement (device test; the API is 19+)
+- [x] Android Views: nothing. A `Button` with `setCanOpenPopup(true)` was spoken as "FILTERS. Button" with the usual "Double-tap to activate" hint, identical to a plain button. Tested 25 Sep 2026
+- [x] Android Views: a `ViewGroup` with a `contentDescription` but not screen-reader-focusable announced nothing as focus moved through its child buttons; the group question's Android half is confirmed. Tested 25 Sep 2026
 - [x] Jetpack Compose: no role-description semantics property exists in `SemanticsProperties.kt`
 - [x] iOS: `AXCustomContent` is iOS 14
 - [x] SwiftUI: worse than the kit warned. On an iPhone 16e running iOS 26.0, `.combine` over a label and a `TextField` inside a `List` left VoiceOver reading only the label; the field could not be reached or edited. Tested 25 Sep 2026 with `devicetests/ios`. Untested outside a `List`

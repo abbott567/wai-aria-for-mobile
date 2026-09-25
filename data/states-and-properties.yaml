@@ -432,7 +432,7 @@ entries:
       mechanism: workaround
     android_views:
       fidelity: Weak
-      api: '`setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too'
+      api: '`setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint'
       mechanism: state / workaround
     jetpack_compose:
       fidelity: Weak
