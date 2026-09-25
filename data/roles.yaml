@@ -1,0 +1,535 @@
+title: Roles
+intro: |
+  23 entries covering the ARIA roles most likely to come up in a mobile annotation. Same layout and tags as `states-and-properties.md`; see `README.md` for the mechanism tags and fidelity scale. Appt's [accessibility-role](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-role) folder covers the concept generically (UIKit traits, Android `className` or role description, RN `accessibilityRole`) but does not list roles one by one.
+
+  How each platform carries a role:
+
+  - **UIKit** has `accessibilityTraits`, a small set of flags (`.button`, `.link`, `.header`, `.image`, `.adjustable`, `.searchField`, `.tabBar`, `.toggleButton`, and so on). Most ARIA roles have no trait; the role comes from using the matching system control, or is lost.
+  - **SwiftUI** uses the same traits through `.accessibilityAddTraits()`, plus a few role-shaped modifiers (`.accessibilityHeading()`, `.accessibilityRepresentation {}`). Its trait set also has `.isStaticText`, `.isSummaryElement`, `.isSearchField`, `.isTabBar`, `.isModal`, `.startsMediaSession`, `.allowsDirectInteraction` and `.causesPageTurn`; only the search field, tab bar and modal ones line up with anything in ARIA.
+  - **Android Views** reads the role from the node's `className`. Set it to the class of the nearest framework widget (`Button::class.java.name`) or fall back to `setRoleDescription()` for free text. `setCollectionInfo()`, `setHeading()` and `setLiveRegion()` carry the structural roles.
+  - **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`, `Carousel`. Nine in the current source; Appt lists the first eight and `Carousel` is the newest. Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
+  - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets: `role` accepts the full WAI-ARIA role list, `accessibilityRole` a list of 39 platform-flavoured names. On iOS only button, link, image, header, search, adjustable, switch, tab bar, text, summary, keyboard key and progress bar produce a UIKit trait. RN speaks a further set of roles as value text on iOS (checkbox, radio, tab, tablist, menu, combobox, spinbutton, alert, toolbar and a few more), and every other role does nothing there. The trait table is keyed by the old names, so `role="slider"` and `role="searchbox"` get no iOS trait where `accessibilityRole="adjustable"` and `"search"` do. The `role` value is given first where the two differ.
+  - **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
+entries:
+- name: '`button`'
+  fidelity: Exact
+  appt: accessibility-role
+  platforms:
+    uikit:
+      api: '`.button` trait; `UIButton` sets it'
+      mechanism: state
+    swiftui:
+      api: '`Button`; `.accessibilityAddTraits(.isButton)` on anything else'
+      mechanism: state
+    android_views:
+      api: '`className = Button::class.java.name` on the node; `Button` widget sets it'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }`'
+      mechanism: state
+    react_native:
+      api: '`role="button"` / `accessibilityRole="button"`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(button: true)`; iOS `.button`, Android `Button` class'
+      mechanism: state
+- name: '`link`'
+  fidelity: Partial
+  notes: Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
+  appt: accessibility-link
+  platforms:
+    uikit:
+      api: '`.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links'
+      mechanism: state
+    swiftui:
+      api: '`Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links'
+      mechanism: state
+    android_views:
+      api: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links
+      mechanism: value
+    jetpack_compose:
+      api: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+)
+      mechanism: workaround
+    react_native:
+      api: '`role="link"` / `accessibilityRole="link"`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set'
+      mechanism: state
+- name: '`checkbox`'
+  fidelity: Partial
+  notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: none as a trait; `.toggleButton` + value (iOS 17+), or `.button` + value `"checked"`
+      mechanism: state / value
+    swiftui:
+      api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
+      mechanism: state / value
+    android_views:
+      api: '`className = CheckBox::class.java.name` + `isCheckable` + `isChecked`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.toggleable(role = Role.Checkbox)`'
+      mechanism: state
+    react_native:
+      api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
+      mechanism: state / value
+    flutter:
+      api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value string, no checkbox role'
+      mechanism: state / value
+- name: '`radio` / `radiogroup`'
+  fidelity: Partial
+  notes: iOS has no radio role or group container. Android and Compose have both.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: none; `.button` + `.selected` trait, group via `accessibilityContainerType` or a label prefix
+      mechanism: workaround
+    swiftui:
+      api: '`Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS'
+      mechanism: workaround
+    android_views:
+      api: '`className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent'
+      mechanism: state
+    react_native:
+      api: '`role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS'
+      mechanism: state / value
+    flutter:
+      api: '`Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group'
+      mechanism: state
+- name: '`switch`'
+  fidelity: Partial
+  notes: Custom iOS switches are announced as toggle buttons ("On" / "Off"), not switches.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+)'
+      mechanism: state
+    swiftui:
+      api: '`Toggle`'
+      mechanism: state
+    android_views:
+      api: '`className = Switch::class.java.name` + `isCheckable` + `isChecked`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.toggleable(role = Role.Switch)`'
+      mechanism: state
+    react_native:
+      api: '`role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait'
+      mechanism: state
+    flutter:
+      api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch'
+      mechanism: state
+- name: '`textbox` / `searchbox`'
+  fidelity: Partial
+  notes: Only iOS and RN distinguish search from a plain text field.
+  appt: input-label
+  platforms:
+    uikit:
+      api: '`UITextField` / `UITextView` announce "text field"; `.searchField` trait for search'
+      mechanism: state
+    swiftui:
+      api: '`TextField`; `.searchable()` for search; `.isSearchField` trait'
+      mechanism: state
+    android_views:
+      api: '`className = EditText::class.java.name`; `isEditable`; no search variant'
+      mechanism: state
+    jetpack_compose:
+      api: '`BasicTextField` / `TextField` set `editableText` semantics; no search variant'
+      mechanism: state
+    react_native:
+      api: '`accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it'
+      mechanism: state
+    flutter:
+      api: '`Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web'
+      mechanism: state
+- name: '`combobox` / `listbox` / `option`'
+  fidelity: Partial
+  notes: Only RN names all three. Native platforms model the trigger as a pop-up button or spinner and the options as selected rows.
+  platforms:
+    uikit:
+      api: none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint
+      mechanism: workaround
+    swiftui:
+      api: '`Picker` with `.menu` style announces "pop-up button"'
+      mechanism: state
+    android_views:
+      api: '`className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list'
+      mechanism: state
+    jetpack_compose:
+      api: '`Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn`'
+      mechanism: state
+    react_native:
+      api: '`role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing'
+      mechanism: state / none
+- name: '`slider`'
+  fidelity: Exact
+  notes: Every platform has a swipe-to-adjust idiom. See the `aria-valuenow` entry for what the value string carries.
+  appt: accessibility-value
+  platforms:
+    uikit:
+      api: '`.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it'
+      mechanism: state + action
+    swiftui:
+      api: '`Slider`; `.accessibilityAdjustableAction {}` on anything else'
+      mechanism: state + action
+    android_views:
+      api: '`className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS`'
+      mechanism: state + action
+    jetpack_compose:
+      api: '`Slider`; `Modifier.progressSemantics(value, range)` + `semantics { setProgress {} }`'
+      mechanism: state + action
+    react_native:
+      api: '`accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement'
+      mechanism: state + action
+    flutter:
+      api: '`Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar`'
+      mechanism: state + action
+- name: '`spinbutton`'
+  fidelity: Partial
+  notes: Native platforms fold spinbutton into the same adjustable idiom as slider.
+  appt: accessibility-value
+  platforms:
+    uikit:
+      api: '`.adjustable` trait; `UIStepper`'
+      mechanism: state + action
+    swiftui:
+      api: '`Stepper`; `.accessibilityAdjustableAction {}`'
+      mechanism: state + action
+    android_views:
+      api: none; `NumberPicker` widget, or `setRangeInfo()` + role description
+      mechanism: workaround
+    jetpack_compose:
+      api: '`Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`'
+      mechanism: state + action
+    react_native:
+      api: '`role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery'
+      mechanism: workaround
+- name: '`progressbar`'
+  fidelity: Exact
+  notes: Indeterminate is expressible everywhere except UIKit, which has no flag for it.
+  appt: accessibility-value
+  platforms:
+    uikit:
+      api: '`UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom'
+      mechanism: state / value
+    swiftui:
+      api: '`ProgressView`'
+      mechanism: state
+    android_views:
+      api: '`className = ProgressBar::class.java.name` + `setRangeInfo()`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.progressSemantics(value)`; `progressSemantics()` with no value for indeterminate'
+      mechanism: state
+    react_native:
+      api: '`role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only'
+      mechanism: state / value
+- name: '`heading`'
+  fidelity: Exact
+  notes: Levels are covered in the `aria-level` entry; only SwiftUI has them.
+  appt: screen-headers
+  platforms:
+    uikit:
+      api: '`.header` trait'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`'
+      mechanism: state
+    android_views:
+      api: '`setAccessibilityHeading(true)`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { heading() }`'
+      mechanism: state
+    react_native:
+      api: '`role="heading"` / `accessibilityRole="header"`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()`'
+      mechanism: state
+- name: '`img`'
+  fidelity: Exact
+  notes: 'Decorative images: iOS `isAccessibilityElement = false`, Compose `contentDescription = null`, RN omit the role and label.'
+  appt: accessibility-role
+  platforms:
+    uikit:
+      api: '`.image` trait; `UIImageView` sets it'
+      mechanism: state
+    swiftui:
+      api: '`Image`; `.accessibilityAddTraits(.isImage)`'
+      mechanism: state
+    android_views:
+      api: '`className = ImageView::class.java.name`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Image(contentDescription = ...)` or `semantics { role = Role.Image }`'
+      mechanism: state
+    react_native:
+      api: '`role="img"` / `accessibilityRole="image"`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(image: true)`; iOS `.image`, Android `ImageView` class'
+      mechanism: state
+- name: '`list` / `listitem`'
+  fidelity: Partial
+  notes: 'TalkBack announces "list, 10 items" and "in list"; VoiceOver has no list announcement. Neither platform distinguishes ordered from unordered: sequence comes only from reading order and the item index.'
+  appt: element-position
+  platforms:
+    uikit:
+      api: none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list"
+      mechanism: workaround
+    swiftui:
+      api: '`List`'
+      mechanism: workaround
+    android_views:
+      api: '`className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows'
+      mechanism: state
+    jetpack_compose:
+      api: '`LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom'
+      mechanism: state
+    react_native:
+      api: '`role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS'
+      mechanism: state
+    flutter:
+      api: '`SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing'
+      mechanism: state / none
+- name: '`table` / `grid` / `row` / `cell`'
+  fidelity: Partial
+  notes: Only Android and Compose carry row and column position. No platform carries a cell-to-header association, so `scope` and `headers` are lost; a genuine WCAG 1.3.1 parity loss worth flagging in annotations. RN accepts the roles but does nothing with them on iOS.
+  platforms:
+    uikit:
+      api: none; `UICollectionView` container
+      mechanism: workaround
+    swiftui:
+      api: '`Table` on macOS only; `Grid` has no semantics'
+      mechanism: workaround
+    android_views:
+      api: '`className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)`'
+      mechanism: state
+    jetpack_compose:
+      api: '`LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells'
+      mechanism: state
+    react_native:
+      api: '`role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait'
+      mechanism: state
+    flutter:
+      api: '`SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them'
+      mechanism: none
+- name: '`tablist` / `tab` / `tabpanel`'
+  fidelity: Partial
+  notes: '`tabpanel` has no native equivalent anywhere.'
+  platforms:
+    uikit:
+      api: '`.tabBar` trait on any element that represents an ordered list of tabs (iOS 10+); `UITabBar` items announce "tab, 1 of 3" + `.selected`'
+      mechanism: state
+    swiftui:
+      api: '`TabView`; `.isTabBar` trait on custom containers (iOS 17+)'
+      mechanism: state
+    android_views:
+      api: '`className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row'
+      mechanism: state
+    react_native:
+      api: '`accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` + `accessibilityState={{ selected }}` are spoken as value text on iOS; `role="tabpanel"` is accepted and does nothing'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab'
+      mechanism: workaround
+- name: '`menu` / `menuitem`'
+  fidelity: Partial
+  notes: System menus are fine; custom menus lose the role on iOS and Android Views.
+  platforms:
+    uikit:
+      api: '`UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group'
+      mechanism: workaround
+    swiftui:
+      api: '`Menu`; no trait for custom'
+      mechanism: state
+    android_views:
+      api: '`PopupMenu` widget; no class for custom menus'
+      mechanism: workaround
+    jetpack_compose:
+      api: '`Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role'
+      mechanism: state
+    react_native:
+      api: '`role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing'
+      mechanism: state / none
+- name: '`dialog` / `alertdialog`'
+  fidelity: Partial
+  notes: Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment and for where focus lands after close, which is reliable on iOS and not in Compose.
+  appt: accessibility-dialog
+  platforms:
+    uikit:
+      api: '`UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification'
+      mechanism: state
+    swiftui:
+      api: '`.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view'
+      mechanism: state
+    android_views:
+      api: '`AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom'
+      mechanism: state
+    jetpack_compose:
+      api: '`AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom'
+      mechanism: state
+    react_native:
+      api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name'
+      mechanism: workaround
+- name: '`alert` / `status`'
+  fidelity: Partial
+  notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
+  appt: accessibility-announcement
+  platforms:
+    uikit:
+      api: 'none; `UIAccessibility.post(notification: .announcement)`'
+      mechanism: workaround
+    swiftui:
+      api: '`AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status'
+      mechanism: workaround
+    android_views:
+      api: '`setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`'
+      mechanism: state
+    react_native:
+      api: '`role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
+      mechanism: state / workaround
+    flutter:
+      api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.announce()`'
+      mechanism: workaround
+- name: '`tooltip`'
+  fidelity: Weak
+  notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
+  platforms:
+    uikit:
+      api: none; `UIToolTipInteraction` (iOS 15+, iPadOS pointer only); use `accessibilityHint`
+      mechanism: workaround
+    swiftui:
+      api: '`.help()`, macOS only; use `.accessibilityHint()`'
+      mechanism: workaround
+    android_views:
+      api: '`TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically'
+      mechanism: workaround
+    jetpack_compose:
+      api: '`TooltipBox` / `PlainTooltip`; no semantics role'
+      mechanism: workaround
+    react_native:
+      api: '`role="tooltip"` accepted, no iOS trait; `accessibilityHint`'
+      mechanism: workaround
+    flutter:
+      api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
+      mechanism: value
+- name: '`group` / `region`'
+  fidelity: Partial
+  notes: 'Native grouping merges children into one focus stop, which web `group` does not do. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` can break text-field editing; test before adopting.'
+  appt: accessibility-group
+  platforms:
+    uikit:
+      api: '`accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren`'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one; add `.accessibilityLabel()` either way'
+      mechanism: state
+    android_views:
+      api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region'
+      mechanism: state
+    react_native:
+      api: '`accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait'
+      mechanism: state
+    flutter:
+      api: '`MergeSemantics` merges children; `Semantics(container: true)` groups without merging; `SemanticsRole.region` reaches only the web'
+      mechanism: state
+- name: '`banner` / `navigation` / `main` / `contentinfo`'
+  fidelity: None
+  notes: Mobile screen readers have no landmark rotor. Use headings for the same navigation benefit.
+  appt: screen-skip
+  platforms:
+    uikit:
+      api: none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation
+      mechanism: none
+    swiftui:
+      api: none
+      mechanism: none
+    android_views:
+      api: none; `setPaneTitle()` is the nearest thing
+      mechanism: workaround
+    jetpack_compose:
+      api: none; `paneTitle`
+      mechanism: workaround
+    react_native:
+      api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS'
+      mechanism: state / value
+    flutter:
+      api: '`SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them'
+      mechanism: none
+- name: '`separator`'
+  fidelity: None
+  notes: A visual divider should stay hidden; no platform announces one.
+  platforms:
+    uikit:
+      api: none; VoiceOver skips `UIView` dividers with no label
+      mechanism: none
+    swiftui:
+      api: '`Divider` is hidden from VoiceOver'
+      mechanism: none
+    android_views:
+      api: none; dividers are `importantForAccessibility = no`
+      mechanism: none
+    jetpack_compose:
+      api: '`HorizontalDivider` has no semantics'
+      mechanism: none
+    react_native:
+      api: '`role="separator"` accepted, no `accessibilityRole` value'
+      mechanism: none
+    flutter:
+      api: none
+      mechanism: none
+- name: '`presentation` / `none`'
+  fidelity: Exact
+  notes: On the web `presentation` removes the role but keeps the content; native has no role-only removal, so children must be kept reachable another way.
+  appt: accessibility-focusable
+  platforms:
+    uikit:
+      api: '`isAccessibilityElement = false`'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)`'
+      mechanism: state
+    android_views:
+      api: '`importantForAccessibility = no`'
+      mechanism: state
+    jetpack_compose:
+      api: '`clearAndSetSemantics {}` on a container to drop its own semantics'
+      mechanism: state
+    react_native:
+      api: '`role="none"` / `accessibilityRole="none"`; `accessible={false}`'
+      mechanism: state
+    flutter:
+      api: '`ExcludeSemantics`; `BlockSemantics` for overlays'
+      mechanism: state

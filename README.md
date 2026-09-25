@@ -6,8 +6,10 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 
 ## Files
 
-- `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.)
-- `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all
+- `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth since 25 September 2026. One entry per ARIA attribute or role, one key per platform, each with an `api` string and a `mechanism` tag
+- `build.py` - regenerates the two markdown files from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`)
+- `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.); generated, do not edit by hand
+- `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all; generated, do not edit by hand
 - `TODO.md` - next steps and entries to verify
 - `annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
 

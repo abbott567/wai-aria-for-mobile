@@ -8,7 +8,8 @@
 - [x] Work through the verify list - done 25 Sep 2026 against platform docs and sources; four items remain that need a device or a judgement call
 - [x] Decide whether Flutter gets a line - yes, 25 Sep 2026. Appt has Flutter files for all 56 techniques, and Flutter's semantics vocabulary looks so ARIA-shaped that annotators will assume parity; the line's job is to say how little of it the mobile bridges pass on. Lines added to all 44 entries from the Flutter and engine sources
 - [ ] Fold Flutter into the fidelity rating once the open question below is settled
-- [ ] Decide whether the entries become a data file (JSON or YAML) for a build, once the content settles. Converted from tables to sections on 23 Sep 2026 for readability; YAML is the next step if a build is wanted
+- [x] Decide whether the entries become a data file - yes, 25 Sep 2026. Converted to `data/*.yaml` with `build.py` regenerating the markdown; the round trip reproduced both files byte for byte. YAML over JSON because the cells are prose with quotes and backticks. PyYAML is the one dependency
+- [ ] Decide what else the build should emit, if anything: an HTML page, a lookup by attribute, or a per-platform view (the YAML makes the per-platform view cheap)
 
 ## Verify
 
@@ -58,4 +59,4 @@ Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the br
 
 ## Open question
 
-- [ ] One fidelity rating per entry (worst case across platforms, as now) or one per platform? Flutter sharpens this: its Android bridge does far more than its iOS bridge, so a single Flutter rating would be the iOS one
+- [ ] One fidelity rating per entry (worst case across platforms, as now) or one per platform? Flutter sharpens this: its Android bridge does far more than its iOS bridge, so a single Flutter rating would be the iOS one. With the data file, a per-platform rating is one optional `fidelity` key under each platform, and the build can derive the entry rating as the worst case

@@ -193,7 +193,7 @@ How each platform carries a role:
 **Fidelity: Partial** - System menus are fine; custom menus lose the role on iOS and Android Views.
 
 - **UIKit:** `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group (workaround)
-- **SwiftUI:** `Menu` (state); no trait for custom
+- **SwiftUI:** `Menu`; no trait for custom (state)
 - **Android Views:** `PopupMenu` widget; no class for custom menus (workaround)
 - **Jetpack Compose:** `Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role (state)
 - **React Native:** `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS (state / value)

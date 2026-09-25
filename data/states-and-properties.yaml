@@ -1,0 +1,478 @@
+title: States and properties
+intro: |
+  21 ARIA states and properties that matter on mobile. Only 5 map exactly; 3 have no native equivalent at all. See `README.md` for the mechanism tags and fidelity scale.
+entries:
+- name: '`aria-label`'
+  fidelity: Exact
+  notes: On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
+  appt: accessibility-label
+  platforms:
+    uikit:
+      api: '`accessibilityLabel`'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityLabel()`'
+      mechanism: state
+    android_views:
+      api: '`contentDescription`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { contentDescription }`'
+      mechanism: state
+    react_native:
+      api: '`aria-label` / `accessibilityLabel`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription`'
+      mechanism: state
+- name: '`aria-labelledby`'
+  fidelity: Weak
+  notes: iOS has no label reference that names an element. The SwiftUI pair improves VoiceOver navigation only, so you still build the label string yourself.
+  appt: accessibility-label
+  platforms:
+    uikit:
+      api: none; concatenate into `accessibilityLabel`
+      mechanism: workaround
+    swiftui:
+      api: '`.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label'
+      mechanism: ref
+    android_views:
+      api: '`labelFor` / `setLabeledBy()`'
+      mechanism: ref
+    jetpack_compose:
+      api: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue
+      mechanism: none
+    react_native:
+      api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
+      mechanism: ref
+    flutter:
+      api: none; no element reference exists, `traversalParentIdentifier` is reading order
+      mechanism: none
+- name: '`aria-describedby`'
+  fidelity: Partial
+  notes: 'A hint describes the outcome of activating, is read after a pause, and users can switch hints off. On iOS, custom content is the closer semantic match: its importance level decides whether it is spoken or only reachable through the More Content rotor. Use high-importance custom content for help text. Error text has its own entry.'
+  appt: accessibility-hint
+  platforms:
+    uikit:
+      api: '`accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match'
+      mechanism: value
+    swiftui:
+      api: '`.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)`'
+      mechanism: value
+    android_views:
+      api: none; append to `contentDescription`
+      mechanism: workaround
+    jetpack_compose:
+      api: none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause
+      mechanism: workaround
+    react_native:
+      api: '`accessibilityHint`'
+      mechanism: value
+    flutter:
+      api: '`Semantics(hint:)`; iOS `accessibilityHint`, Android folds it into the content description (unverified); `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android'
+      mechanism: value
+- name: '`aria-hidden`'
+  fidelity: Exact
+  notes: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
+  appt: accessibility-focusable
+  platforms:
+    uikit:
+      api: '`isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityHidden(true)`'
+      mechanism: state
+    android_views:
+      api: '`importantForAccessibility = no` / `noHideDescendants`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`'
+      mechanism: state
+    react_native:
+      api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
+      mechanism: state
+    flutter:
+      api: '`ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag'
+      mechanism: state
+- name: '`aria-expanded`'
+  fidelity: Partial
+  notes: No iOS trait exists. Android models it as actions the user can perform, not a state they are told.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`accessibilityValue = "Expanded"` / `"Collapsed"`'
+      mechanism: value
+    swiftui:
+      api: '`.accessibilityValue("Expanded")`'
+      mechanism: value
+    android_views:
+      api: '`setStateDescription("Expanded")` (API 30, a compat extra before) + `ACTION_EXPAND` / `ACTION_COLLAPSE`'
+      mechanism: value + action
+    jetpack_compose:
+      api: '`semantics { expand {} collapse {} }` + `stateDescription`'
+      mechanism: action + value
+    react_native:
+      api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string'
+      mechanism: state / value
+    flutter:
+      api: '`Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it'
+      mechanism: action / none
+- name: '`aria-checked`'
+  fidelity: Partial
+  notes: '`mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle button trait covers a mixed status, per Apple''s docs; before that iOS has no mixed state. RN speaks "mixed" as value text on iOS.'
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"`'
+      mechanism: state / value
+    swiftui:
+      api: '`.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively'
+      mechanism: state
+    android_views:
+      api: '`isCheckable` + `isChecked` on the node'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.toggleable()` or `semantics { toggleableState }`'
+      mechanism: state
+    react_native:
+      api: '`aria-checked` / `accessibilityState={{ checked }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value string'
+      mechanism: state / value
+- name: '`aria-selected`'
+  fidelity: Exact
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`.selected` trait'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityAddTraits(.isSelected)`'
+      mechanism: state
+    android_views:
+      api: '`isSelected`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.selectable()` or `semantics { selected }`'
+      mechanism: state
+    react_native:
+      api: '`aria-selected` / `accessibilityState={{ selected }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()`'
+      mechanism: state
+- name: '`aria-pressed`'
+  fidelity: Partial
+  notes: No native platform separates pressed from checked; both land on the toggle machinery.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected`'
+      mechanism: state
+    swiftui:
+      api: '`.isToggle` trait + value (iOS 17+)'
+      mechanism: state
+    android_views:
+      api: '`isChecked` on a checkable node, or `stateDescription`'
+      mechanism: state / value
+    jetpack_compose:
+      api: '`Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3''s `IconToggleButton` uses'
+      mechanism: state
+    react_native:
+      api: '`accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy'
+      mechanism: state
+- name: '`aria-disabled`'
+  fidelity: Exact
+  notes: Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`.notEnabled` trait; `isEnabled = false` on controls'
+      mechanism: state
+    swiftui:
+      api: '`.disabled(true)`, which also blocks input; SwiftUI''s trait set has no not-enabled trait'
+      mechanism: state
+    android_views:
+      api: '`isEnabled = false`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { disabled() }`'
+      mechanism: state
+    react_native:
+      api: '`aria-disabled` / `accessibilityState={{ disabled }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)`'
+      mechanism: state
+- name: '`aria-current`'
+  fidelity: Partial
+  notes: Loses the token (`page`, `step`, `date`, `location`); nothing native distinguishes them.
+  appt: accessibility-state
+  platforms:
+    uikit:
+      api: '`.selected` trait for the current tab or page; otherwise value text'
+      mechanism: state / value
+    swiftui:
+      api: '`.isSelected` trait or value'
+      mechanism: state / value
+    android_views:
+      api: '`isSelected`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { selected }`'
+      mechanism: state
+    react_native:
+      api: '`accessibilityState={{ selected }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(selected:)`'
+      mechanism: state
+- name: '`aria-busy`'
+  fidelity: Weak
+  platforms:
+    uikit:
+      api: none; `.updatesFrequently` trait or an announcement
+      mechanism: workaround
+    swiftui:
+      api: none; `.updatesFrequently` trait or an announcement
+      mechanism: workaround
+    android_views:
+      api: none
+      mechanism: workaround
+    jetpack_compose:
+      api: none
+      mechanism: workaround
+    react_native:
+      api: '`aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string'
+      mechanism: state / value
+    flutter:
+      api: none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it
+      mechanism: workaround
+- name: '`aria-invalid` + `aria-errormessage`'
+  fidelity: Partial
+  notes: Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
+  appt: input-errors
+  platforms:
+    uikit:
+      api: none; put the error in the label, value or hint
+      mechanism: workaround
+    swiftui:
+      api: none; show a `Text` and post an announcement of the error
+      mechanism: workaround
+    android_views:
+      api: '`setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { error("...") }` + `TextField(isError = true)`'
+      mechanism: state
+    react_native:
+      api: none; no error-message prop exists in the current docs or types
+      mechanism: workaround
+    flutter:
+      api: '`validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it'
+      mechanism: workaround
+- name: '`aria-live` (+ `aria-atomic`, `aria-relevant`)'
+  fidelity: Partial
+  notes: 'Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt''s workaround sets `contentDescription` to the same string.'
+  appt: accessibility-live-region
+  platforms:
+    uikit:
+      api: 'none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite'
+      mechanism: workaround
+    swiftui:
+      api: '`.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that'
+      mechanism: workaround
+    android_views:
+      api: '`setAccessibilityLiveRegion(POLITE / ASSERTIVE)`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { liveRegion = LiveRegionMode.Polite }`'
+      mechanism: state
+    react_native:
+      api: '`aria-live` / `accessibilityLiveRegion`, Android only'
+      mechanism: state
+    flutter:
+      api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages'
+      mechanism: state
+- name: '`aria-modal`'
+  fidelity: Partial
+  notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'
+  appt: accessibility-modal
+  platforms:
+    uikit:
+      api: '`accessibilityViewIsModal = true`'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already'
+      mechanism: state
+    android_views:
+      api: none; hide the background with `noHideDescendants` or use a `Dialog` window
+      mechanism: workaround
+    jetpack_compose:
+      api: '`Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap'
+      mechanism: workaround
+    react_native:
+      api: '`accessibilityViewIsModal`, iOS only'
+      mechanism: state
+    flutter:
+      api: '`BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route'
+      mechanism: workaround
+- name: '`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`'
+  fidelity: Partial
+  notes: iOS carries only the current value as text; min and max are not announced. `valuetext` becomes the iOS value string or Android `stateDescription`.
+  appt: accessibility-value
+  platforms:
+    uikit:
+      api: '`.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`'
+      mechanism: value + action
+    swiftui:
+      api: '`.accessibilityValue()` + `.accessibilityAdjustableAction {}`'
+      mechanism: value + action
+    android_views:
+      api: '`setRangeInfo(RangeInfoCompat)`'
+      mechanism: state
+    jetpack_compose:
+      api: '`Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action'
+      mechanism: state + action
+    react_native:
+      api: '`aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}`'
+      mechanism: state
+    flutter:
+      api: '`Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info'
+      mechanism: value + action
+- name: '`aria-haspopup`'
+  fidelity: Weak
+  notes: Put the outcome in the hint ("opens a menu"). iOS announces "Pop Up Button" only for system `Menu` / `UIMenu`, through a private trait. Use `accessibilityValue` for expanded / collapsed only when the trigger stays reachable after the popup opens.
+  platforms:
+    uikit:
+      api: none; say it in `accessibilityHint`
+      mechanism: workaround
+    swiftui:
+      api: none; hint
+      mechanism: workaround
+    android_views:
+      api: '`setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too'
+      mechanism: state / workaround
+    jetpack_compose:
+      api: none
+      mechanism: workaround
+    react_native:
+      api: none
+      mechanism: workaround
+    flutter:
+      api: none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS
+      mechanism: workaround
+- name: '`aria-level` (with `role="heading"`)'
+  fidelity: Partial
+  notes: Only SwiftUI carries a level. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
+  appt: screen-headers
+  platforms:
+    uikit:
+      api: '`.header` trait, no level'
+      mechanism: state
+    swiftui:
+      api: '`.accessibilityHeading(.h1)` for a level, `.isHeader` trait for a plain heading'
+      mechanism: state
+    android_views:
+      api: '`setAccessibilityHeading(true)` (API 28, a compat extra before), no level'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { heading() }`, no level'
+      mechanism: state
+    react_native:
+      api: '`accessibilityRole="header"`, no level'
+      mechanism: state
+    flutter:
+      api: '`Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web'
+      mechanism: state
+- name: '`aria-posinset` / `aria-setsize`'
+  fidelity: Weak
+  notes: TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists.
+  platforms:
+    uikit:
+      api: none
+      mechanism: none
+    swiftui:
+      api: none
+      mechanism: none
+    android_views:
+      api: '`setCollectionInfo()` + `setCollectionItemInfo()`'
+      mechanism: state
+    jetpack_compose:
+      api: '`semantics { collectionInfo; collectionItemInfo }`'
+      mechanism: state
+    react_native:
+      api: none
+      mechanism: none
+    flutter:
+      api: none explicit; the Android bridge sets collection info on scrollables itself
+      mechanism: workaround
+- name: '`aria-required`'
+  fidelity: None
+  platforms:
+    uikit:
+      api: none; add to the label
+      mechanism: workaround
+    swiftui:
+      api: none
+      mechanism: workaround
+    android_views:
+      api: none known
+      mechanism: workaround
+    jetpack_compose:
+      api: none
+      mechanism: workaround
+    react_native:
+      api: none
+      mechanism: workaround
+    flutter:
+      api: '`Semantics(isRequired:)` exists but neither mobile bridge reads it'
+      mechanism: workaround
+- name: '`aria-roledescription`'
+  fidelity: Weak
+  platforms:
+    uikit:
+      api: none
+      mechanism: none
+    swiftui:
+      api: none
+      mechanism: none
+    android_views:
+      api: '`setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API'
+      mechanism: state
+    jetpack_compose:
+      api: none; there is no role-description semantics property and `Role` is a closed set
+      mechanism: none
+    react_native:
+      api: none; `role` and `accessibilityRole` are both closed sets
+      mechanism: none
+    flutter:
+      api: none
+      mechanism: none
+- name: '`aria-controls` / `aria-owns` / `aria-flowto`'
+  fidelity: None
+  notes: Reading-order APIs are the nearest thing, and they are not relationships.
+  appt: accessibility-order
+  platforms:
+    uikit:
+      api: none; `accessibilityElements` sets reading order
+      mechanism: workaround
+    swiftui:
+      api: '`.accessibilitySortPriority()`'
+      mechanism: workaround
+    android_views:
+      api: '`accessibilityTraversalAfter` / `Before`'
+      mechanism: workaround
+    jetpack_compose:
+      api: '`semantics { isTraversalGroup = true; traversalIndex }`'
+      mechanism: workaround
+    react_native:
+      api: none
+      mechanism: none
+    flutter:
+      api: '`controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order'
+      mechanism: workaround
