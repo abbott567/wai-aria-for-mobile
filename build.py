@@ -4,7 +4,8 @@
 Usage: python3 build.py          write the markdown files
        python3 build.py --check  exit 1 if the markdown files are out of date
 
-The YAML files are the source of truth. Needs PyYAML (pip3 install --user pyyaml).
+The YAML files are the source of truth. Each platform cell carries its own fidelity rating; the
+entry rating is derived as the worst case across the six platforms. Needs PyYAML (pip3 install --user pyyaml).
 """
 import re
 import sys
@@ -23,13 +24,19 @@ PLATFORMS = [
     ("flutter", "Flutter"),
 ]
 FILES = [("states-and-properties", "states-and-properties.md"), ("roles", "roles.md")]
+SCALE = ["Exact", "Partial", "Weak", "None"]  # best to worst
+
+
+def entry_fidelity(e):
+    """Worst case across the platforms."""
+    return max((p["fidelity"] for p in e["platforms"].values()), key=SCALE.index)
 
 
 def render(doc):
     out = [f"# {doc['title']}", "", doc["intro"].rstrip("\n")]
     for e in doc["entries"]:
         out += ["", f"## {e['name']}", ""]
-        line = f"**Fidelity: {e['fidelity']}**"
+        line = f"**Fidelity: {entry_fidelity(e)}**"
         if e.get("notes"):
             line += " - " + e["notes"]
         out += [line, ""]
@@ -37,7 +44,7 @@ def render(doc):
             out.append(f"- **Appt:** [{e['appt']}]({APPT}{e['appt']})")
         for key, label in PLATFORMS:
             p = e["platforms"][key]
-            out.append(f"- **{label}:** {p['api']} ({p['mechanism']})")
+            out.append(f"- **{label}** ({p['fidelity']}): {p['api']} ({p['mechanism']})")
     return "\n".join(out) + "\n"
 
 

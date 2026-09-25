@@ -30,16 +30,18 @@ Each entry is one ARIA attribute or role. It opens with a fidelity rating and a 
 | (workaround) | achievable without a dedicated API |
 | (none) | no equivalent |
 
-**Flutter lines** were added on 25 September 2026. Each gives the Dart semantics API, then what the iOS and Android bridges make of it. Flutter's vocabulary is the most ARIA-shaped here, with a 33-value `SemanticsRole` enum, but the iOS bridge ignores roles entirely and the Android bridge uses six of them; most of the vocabulary stops at the Flutter layer on mobile. Flutter is not yet counted in the fidelity rating, pending the open question in `TODO.md`.
+**Flutter lines** were added on 25 September 2026. Each gives the Dart semantics API, then what the iOS and Android bridges make of it. Flutter's vocabulary is the most ARIA-shaped here, with a 33-value `SemanticsRole` enum, but the iOS bridge ignores roles entirely and the Android bridge uses six of them; most of the vocabulary stops at the Flutter layer on mobile.
 
-**Fidelity** is the entry's worst case across the five native platforms, Flutter excluded for now:
+**Fidelity** is rated per platform, shown in brackets on each platform line. React Native and Flutter are each rated at the worse of their two operating systems. The entry rating at the top is derived by the build as the worst case across the six platforms:
 
 | Rating | Meaning |
 | --- | --- |
-| Exact | a dedicated API everywhere and the screen-reader experience matches the web |
-| Partial | expressible everywhere, but at least one platform uses a value string or an action, or drops information |
-| Weak | only some platforms can express it, or only by convention |
-| None | carry the intent in the label or visible text |
+| Exact | a dedicated API and the screen-reader experience matches the web |
+| Partial | expressible, but through a value string or an action, or dropping information |
+| Weak | achievable only through a workaround or by convention |
+| None | nothing carries it; put the intent in the label or visible text |
+
+Until 25 September 2026 there was one hand-set rating per entry, and its Weak meant "only some platforms can express it". Moving to per-platform ratings with a derived worst case is stricter: 18 entries dropped a level, 8 states and 10 roles. Two of those drops are Flutter's doing (`aria-expanded`, `tablist`); the rest are the derivation being honest about a platform the old rating had averaged over.
 
 ## Caveat
 

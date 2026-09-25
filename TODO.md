@@ -7,7 +7,7 @@
 - [x] Locate the annotation kit notes and check them against the SwiftUI and Compose lines - found 25 Sep 2026, now in `annotation-kit/`, merged; superseded parts listed in `annotation-kit/README.md`
 - [x] Work through the verify list - done 25 Sep 2026 against platform docs and sources; four items remain that need a device or a judgement call
 - [x] Decide whether Flutter gets a line - yes, 25 Sep 2026. Appt has Flutter files for all 56 techniques, and Flutter's semantics vocabulary looks so ARIA-shaped that annotators will assume parity; the line's job is to say how little of it the mobile bridges pass on. Lines added to all 44 entries from the Flutter and engine sources
-- [ ] Fold Flutter into the fidelity rating once the open question below is settled
+- [x] Fold Flutter into the fidelity rating - done 25 Sep 2026 with per-platform ratings; see the open question
 - [x] Decide whether the entries become a data file - yes, 25 Sep 2026. Converted to `data/*.yaml` with `build.py` regenerating the markdown; the round trip reproduced both files byte for byte. YAML over JSON because the cells are prose with quotes and backticks. PyYAML is the one dependency
 - [ ] Decide what else the build should emit, if anything: an HTML page, a lookup by attribute, or a per-platform view (the YAML makes the per-platform view cheap)
 
@@ -57,6 +57,7 @@ Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the br
 - [ ] Both: whether `SemanticsService.announce()` is still the current announcement API
 - [ ] Android: which Flutter release added the role configurators, since older engines will ignore `SemanticsRole` on Android too
 
-## Open question
+## Settled
 
-- [ ] One fidelity rating per entry (worst case across platforms, as now) or one per platform? Flutter sharpens this: its Android bridge does far more than its iOS bridge, so a single Flutter rating would be the iOS one. With the data file, a per-platform rating is one optional `fidelity` key under each platform, and the build can derive the entry rating as the worst case
+- [x] One fidelity rating per entry or one per platform? Per platform, decided 25 Sep 2026, with the entry rating derived by the build as the worst case. React Native and Flutter are rated at the worse of their two operating systems. 18 entries dropped a level on conversion; `README.md` explains why
+- [ ] Review the 264 per-platform ratings, which were drafted in one pass from the mechanism tags and the cell text
