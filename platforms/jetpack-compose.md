@@ -51,7 +51,7 @@ Every entry's Jetpack Compose line, generated from `data/`. See `README.md` for 
 | `dialog` / `alertdialog` | Partial | `AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom (state) |
 | `alert` / `status` | Exact | `semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite` (state) |
 | `tooltip` | Weak | `TooltipBox` / `PlainTooltip`; no semantics role (workaround) |
-| `group` / `region` | Partial | `Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region (state) |
+| `group` / `region` | Partial | `Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region (state) |
 | `banner` / `navigation` / `main` / `contentinfo` | Weak | none; `paneTitle` (workaround) |
 | `separator` | None | `HorizontalDivider` has no semantics (none) |
 | `presentation` / `none` | Exact | `clearAndSetSemantics {}` on a container to drop its own semantics (state) |

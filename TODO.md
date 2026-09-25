@@ -39,7 +39,7 @@ Roles (`roles.md`):
 - [x] SwiftUI: `.isSearchField` is iOS 13+, `.isTabBar` is iOS 17+; both exist on iOS
 - [ ] Android Views: whether `setClassName(Spinner)` makes TalkBack say "drop-down list" for a custom trigger (device test)
 - [ ] Android Views: whether `setPaneTitle()` is announced on focus or only on window change (device test)
-- [ ] All: whether a native `group` (merged children) is a fair equivalent for web `role="group"`, which does not merge (judgement call, see open question)
+- [x] All: a merged native group is a fair equivalent only when the children are one unit of meaning; otherwise the non-merging container is the equivalent, and only iOS announces its name. Settled 25 Sep 2026; reasoning is in the `group` entry's note
 
 From the annotation kit (`annotation-kit/later-findings.md`):
 

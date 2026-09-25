@@ -538,7 +538,7 @@ entries:
       api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
       mechanism: value
 - name: '`group` / `region`'
-  notes: 'Native grouping merges children into one focus stop, which web `group` does not do. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` can break text-field editing; test before adopting.'
+  notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android announces nothing for it. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` can break text-field editing; test before adopting.'
   appt: accessibility-group
   platforms:
     uikit:
@@ -551,11 +551,11 @@ entries:
       mechanism: state
     android_views:
       fidelity: Partial
-      api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region'
+      api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; no non-merging group is announced; `setPaneTitle()` for a region'
       mechanism: state
     jetpack_compose:
       fidelity: Partial
-      api: '`Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region'
+      api: '`Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region'
       mechanism: state
     react_native:
       fidelity: Partial

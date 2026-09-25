@@ -51,7 +51,7 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `dialog` / `alertdialog` | Partial | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom (state) |
 | `alert` / `status` | Exact | `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state) |
 | `tooltip` | Weak | `TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically (workaround) |
-| `group` / `region` | Partial | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region (state) |
+| `group` / `region` | Partial | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; no non-merging group is announced; `setPaneTitle()` for a region (state) |
 | `banner` / `navigation` / `main` / `contentinfo` | Weak | none; `setPaneTitle()` is the nearest thing (workaround) |
 | `separator` | None | none; dividers are `importantForAccessibility = no` (none) |
 | `presentation` / `none` | Exact | `importantForAccessibility = no` (state) |
