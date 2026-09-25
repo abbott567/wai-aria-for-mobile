@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate states-and-properties.md and roles.md from the YAML files in data/.
 
-Usage: python3 build.py          write the markdown files
+Usage: python3 build.py          write the markdown files and the per-platform views
        python3 build.py --check  exit 1 if the markdown files are out of date
 
 The YAML files are the source of truth. Each platform cell carries its own fidelity rating; the
@@ -48,11 +48,25 @@ def render(doc):
     return "\n".join(out) + "\n"
 
 
+def render_platform(key, label, docs):
+    out = [f"# {label}", "",
+           f"Every entry's {label} line, generated from `data/`. See `README.md` for the tags and the fidelity scale.", ""]
+    for doc in docs:
+        out += [f"## {doc['title']}", "", "| ARIA | Fidelity | {label} |".replace("{label}", label), "| --- | --- | --- |"]
+        for e in doc["entries"]:
+            p = e["platforms"][key]
+            out.append(f"| {e['name']} | {p['fidelity']} | {p['api']} ({p['mechanism']}) |")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
+    docs = []
     for stem, md in FILES:
         doc = yaml.safe_load((ROOT / "data" / f"{stem}.yaml").read_text())
+        docs.append(doc)
         text = render(doc)
         target = ROOT / md
         if check:
@@ -61,6 +75,17 @@ def main():
         else:
             target.write_text(text)
             print(f"wrote {md} ({len(doc['entries'])} entries)")
+    (ROOT / "platforms").mkdir(exist_ok=True)
+    for key, label in PLATFORMS:
+        text = render_platform(key, label, docs)
+        target = ROOT / "platforms" / f"{key.replace('_', '-')}.md"
+        if check:
+            if not target.exists() or target.read_text() != text:
+                stale.append(str(target.relative_to(ROOT)))
+        else:
+            target.write_text(text)
+    if not check:
+        print(f"wrote platforms/ ({len(PLATFORMS)} views)")
     if check:
         if stale:
             print("out of date: " + ", ".join(stale))

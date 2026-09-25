@@ -1,6 +1,6 @@
 # Roles
 
-23 entries covering the ARIA roles most likely to come up in a mobile annotation. 5 map exactly on every platform; 10 rate Weak, mostly because iOS has no role for them. Same layout and tags as `states-and-properties.md`; see `README.md` for the mechanism tags and fidelity scale. Appt's [accessibility-role](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-role) folder covers the concept generically (UIKit traits, Android `className` or role description, RN `accessibilityRole`) but does not list roles one by one.
+23 entries covering the ARIA roles most likely to come up in a mobile annotation. 5 map exactly on every platform; 11 rate Weak, mostly because iOS has no role for them. Same layout and tags as `states-and-properties.md`; see `README.md` for the mechanism tags and fidelity scale. Appt's [accessibility-role](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-role) folder covers the concept generically (UIKit traits, Android `className` or role description, RN `accessibilityRole`) but does not list roles one by one.
 
 How each platform carries a role:
 
@@ -25,13 +25,13 @@ How each platform carries a role:
 
 ## `link`
 
-**Fidelity: Partial** - Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
+**Fidelity: Weak** - Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
 
 - **Appt:** [accessibility-link](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-link)
 - **UIKit** (Exact): `.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links (state)
 - **SwiftUI** (Exact): `Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links (state)
 - **Android Views** (Partial): none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links (value)
-- **Jetpack Compose** (Partial): none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+) (workaround)
+- **Jetpack Compose** (Weak): none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+) (state / none)
 - **React Native** (Exact): `role="link"` / `accessibilityRole="link"` (state)
 - **Flutter** (Partial): `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set (state)
 
@@ -163,7 +163,7 @@ How each platform carries a role:
 - **SwiftUI** (Weak): `List` (workaround)
 - **Android Views** (Exact): `className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows (state)
 - **Jetpack Compose** (Exact): `LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom (state)
-- **React Native** (Weak): `role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS (state)
+- **React Native** (Weak): `role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS (state / none)
 - **Flutter** (Weak): `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing (state / none)
 
 ## `table` / `grid` / `row` / `cell`
@@ -174,7 +174,7 @@ How each platform carries a role:
 - **SwiftUI** (Weak): `Table` on macOS only; `Grid` has no semantics (workaround)
 - **Android Views** (Partial): `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)` (state)
 - **Jetpack Compose** (Partial): `LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells (state)
-- **React Native** (Weak): `role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait (state)
+- **React Native** (Weak): `role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait (state / none)
 - **Flutter** (Weak): `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them (none)
 
 ## `tablist` / `tab` / `tabpanel`
@@ -193,7 +193,7 @@ How each platform carries a role:
 **Fidelity: Weak** - System menus are fine; custom menus lose the role on iOS and Android Views.
 
 - **UIKit** (Weak): `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group (workaround)
-- **SwiftUI** (Weak): `Menu`; no trait for custom (state)
+- **SwiftUI** (Weak): `Menu`; no trait for custom (state / none)
 - **Android Views** (Weak): `PopupMenu` widget; no class for custom menus (workaround)
 - **Jetpack Compose** (Partial): `Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role (state)
 - **React Native** (Partial): `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS (state / value)
@@ -255,7 +255,7 @@ How each platform carries a role:
 - **SwiftUI** (None): none (none)
 - **Android Views** (Weak): none; `setPaneTitle()` is the nearest thing (workaround)
 - **Jetpack Compose** (Weak): none; `paneTitle` (workaround)
-- **React Native** (None): `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS (state / value)
+- **React Native** (None): `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS (state / none)
 - **Flutter** (None): `SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them (none)
 
 ## `separator`

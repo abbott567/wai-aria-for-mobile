@@ -53,7 +53,7 @@ entries:
     react_native:
       fidelity: None
       api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
-      mechanism: ref
+      mechanism: ref / none
     flutter:
       fidelity: None
       api: none; no element reference exists, `traversalParentIdentifier` is reading order
@@ -358,11 +358,11 @@ entries:
     react_native:
       fidelity: Weak
       api: '`aria-live` / `accessibilityLiveRegion`, Android only'
-      mechanism: state
+      mechanism: state / none
     flutter:
       fidelity: Weak
       api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages'
-      mechanism: state
+      mechanism: state / workaround
 - name: '`aria-modal`'
   notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'
   appt: accessibility-modal
@@ -386,7 +386,7 @@ entries:
     react_native:
       fidelity: Weak
       api: '`accessibilityViewIsModal`, iOS only'
-      mechanism: state
+      mechanism: state / none
     flutter:
       fidelity: Weak
       api: '`BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route'

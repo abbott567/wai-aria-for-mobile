@@ -1,6 +1,6 @@
 title: Roles
 intro: |
-  23 entries covering the ARIA roles most likely to come up in a mobile annotation. 5 map exactly on every platform; 10 rate Weak, mostly because iOS has no role for them. Same layout and tags as `states-and-properties.md`; see `README.md` for the mechanism tags and fidelity scale. Appt's [accessibility-role](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-role) folder covers the concept generically (UIKit traits, Android `className` or role description, RN `accessibilityRole`) but does not list roles one by one.
+  23 entries covering the ARIA roles most likely to come up in a mobile annotation. 5 map exactly on every platform; 11 rate Weak, mostly because iOS has no role for them. Same layout and tags as `states-and-properties.md`; see `README.md` for the mechanism tags and fidelity scale. Appt's [accessibility-role](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-role) folder covers the concept generically (UIKit traits, Android `className` or role description, RN `accessibilityRole`) but does not list roles one by one.
 
   How each platform carries a role:
 
@@ -55,9 +55,9 @@ entries:
       api: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links
       mechanism: value
     jetpack_compose:
-      fidelity: Partial
+      fidelity: Weak
       api: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+)
-      mechanism: workaround
+      mechanism: state / none
     react_native:
       fidelity: Exact
       api: '`role="link"` / `accessibilityRole="link"`'
@@ -368,7 +368,7 @@ entries:
     react_native:
       fidelity: Weak
       api: '`role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS'
-      mechanism: state
+      mechanism: state / none
     flutter:
       fidelity: Weak
       api: '`SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing'
@@ -395,7 +395,7 @@ entries:
     react_native:
       fidelity: Weak
       api: '`role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait'
-      mechanism: state
+      mechanism: state / none
     flutter:
       fidelity: Weak
       api: '`SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them'
@@ -437,7 +437,7 @@ entries:
     swiftui:
       fidelity: Weak
       api: '`Menu`; no trait for custom'
-      mechanism: state
+      mechanism: state / none
     android_views:
       fidelity: Weak
       api: '`PopupMenu` widget; no class for custom menus'
@@ -588,7 +588,7 @@ entries:
     react_native:
       fidelity: None
       api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS'
-      mechanism: state / value
+      mechanism: state / none
     flutter:
       fidelity: None
       api: '`SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them'

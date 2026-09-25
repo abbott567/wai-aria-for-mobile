@@ -7,7 +7,8 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 ## Files
 
 - `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth since 25 September 2026. One entry per ARIA attribute or role, one key per platform, each with an `api` string and a `mechanism` tag
-- `build.py` - regenerates the two markdown files from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`)
+- `platforms/` - one generated file per platform, each entry's line for that platform in a three-column table; for a developer on one stack
+- `build.py` - regenerates the two markdown files and the platform views from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`)
 - `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.); generated, do not edit by hand
 - `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all; generated, do not edit by hand
 - `TODO.md` - next steps and entries to verify

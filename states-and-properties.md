@@ -23,7 +23,7 @@
 - **SwiftUI** (Partial): `.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label (ref)
 - **Android Views** (Exact): `labelFor` / `setLabeledBy()` (ref)
 - **Jetpack Compose** (None): none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
-- **React Native** (None): `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref)
+- **React Native** (None): `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref / none)
 - **Flutter** (None): none; no element reference exists, `traversalParentIdentifier` is reading order (none)
 
 ## `aria-describedby`
@@ -154,8 +154,8 @@
 - **SwiftUI** (Weak): `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that (workaround)
 - **Android Views** (Exact): `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
 - **Jetpack Compose** (Exact): `semantics { liveRegion = LiveRegionMode.Polite }` (state)
-- **React Native** (Weak): `aria-live` / `accessibilityLiveRegion`, Android only (state)
-- **Flutter** (Weak): `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages (state)
+- **React Native** (Weak): `aria-live` / `accessibilityLiveRegion`, Android only (state / none)
+- **Flutter** (Weak): `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages (state / workaround)
 
 ## `aria-modal`
 
@@ -166,7 +166,7 @@
 - **SwiftUI** (Exact): `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state)
 - **Android Views** (Weak): none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
 - **Jetpack Compose** (Weak): `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap (workaround)
-- **React Native** (Weak): `accessibilityViewIsModal`, iOS only (state)
+- **React Native** (Weak): `accessibilityViewIsModal`, iOS only (state / none)
 - **Flutter** (Weak): `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route (workaround)
 
 ## `aria-valuenow` / `valuemin` / `valuemax` / `valuetext`

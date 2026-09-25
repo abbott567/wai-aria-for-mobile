@@ -9,7 +9,7 @@
 - [x] Decide whether Flutter gets a line - yes, 25 Sep 2026. Appt has Flutter files for all 56 techniques, and Flutter's semantics vocabulary looks so ARIA-shaped that annotators will assume parity; the line's job is to say how little of it the mobile bridges pass on. Lines added to all 44 entries from the Flutter and engine sources
 - [x] Fold Flutter into the fidelity rating - done 25 Sep 2026 with per-platform ratings; see the open question
 - [x] Decide whether the entries become a data file - yes, 25 Sep 2026. Converted to `data/*.yaml` with `build.py` regenerating the markdown; the round trip reproduced both files byte for byte. YAML over JSON because the cells are prose with quotes and backticks. PyYAML is the one dependency
-- [ ] Decide what else the build should emit, if anything: an HTML page, a lookup by attribute, or a per-platform view (the YAML makes the per-platform view cheap)
+- [x] Decide what else the build should emit - per-platform views, added 25 Sep 2026 as `platforms/<platform>.md`. An HTML page can wait until someone other than the author needs to read this
 
 ## Verify
 
@@ -60,4 +60,4 @@ Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the br
 ## Settled
 
 - [x] One fidelity rating per entry or one per platform? Per platform, decided 25 Sep 2026, with the entry rating derived by the build as the worst case. React Native and Flutter are rated at the worse of their two operating systems. 18 entries dropped a level on conversion; `README.md` explains why
-- [ ] Review the 264 per-platform ratings, which were drafted in one pass from the mechanism tags and the cell text
+- [ ] Review the 264 per-platform ratings, which were drafted in one pass from the mechanism tags and the cell text. An audit on 25 Sep 2026 found nine cells whose tag named one OS and whose rating reflected the other; their tags now say both, and Compose `link` dropped to Weak because a standalone element has no link role
