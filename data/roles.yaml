@@ -91,8 +91,8 @@ entries:
       api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
       mechanism: state / value
     flutter:
-      fidelity: Partial
-      api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", no checkbox role'
+      fidelity: Weak
+      api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role'
       mechanism: state / value
 - name: '`radio` / `radiogroup`'
   notes: iOS has no radio role or group container. Android and Compose have both.
@@ -538,7 +538,7 @@ entries:
       api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
       mechanism: value
 - name: '`group` / `region`'
-  notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android announces nothing for it. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` can break text-field editing; test before adopting.'
+  notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android announces nothing for it. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).'
   appt: accessibility-group
   platforms:
     uikit:
@@ -547,7 +547,7 @@ entries:
       mechanism: state
     swiftui:
       fidelity: Partial
-      api: '`.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one; add `.accessibilityLabel()` either way'
+      api: '`.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way'
       mechanism: state
     android_views:
       fidelity: Partial

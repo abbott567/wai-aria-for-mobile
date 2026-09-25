@@ -64,7 +64,7 @@
 
 ## `aria-checked`
 
-**Fidelity: Partial** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle button trait covers a mixed status, per Apple's docs; before that iOS has no mixed state. RN speaks "mixed" as value text on iOS.
+**Fidelity: Weak** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle button trait covers a mixed status, per Apple's docs; before that iOS has no mixed state. RN speaks "mixed" as value text on iOS.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **UIKit** (Partial): `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value)
@@ -72,7 +72,7 @@
 - **Android Views** (Exact): `isCheckable` + `isChecked` on the node (state)
 - **Jetpack Compose** (Exact): `Modifier.toggleable()` or `semantics { toggleableState }` (state)
 - **React Native** (Partial): `aria-checked` / `accessibilityState={{ checked }}` (state)
-- **Flutter** (Partial): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", and nothing for a radio (state / value)
+- **Flutter** (Weak): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio (state / value)
 
 ## `aria-selected`
 

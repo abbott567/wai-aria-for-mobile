@@ -11,7 +11,7 @@ Every entry's Flutter line, generated from `data/`. See `README.md` for the tags
 | `aria-describedby` | Partial | `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android (value) |
 | `aria-hidden` | Exact | `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag (state) |
 | `aria-expanded` | None | `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it (action / none) |
-| `aria-checked` | Partial | `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", and nothing for a radio (state / value) |
+| `aria-checked` | Weak | `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio (state / value) |
 | `aria-selected` | Exact | `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` (state) |
 | `aria-pressed` | Partial | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy (state) |
 | `aria-disabled` | Exact | `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` (state) |
@@ -34,7 +34,7 @@ Every entry's Flutter line, generated from `data/`. See `README.md` for the tags
 | --- | --- | --- |
 | `button` | Exact | `Semantics(button: true)`; iOS `.button`, Android `Button` class (state) |
 | `link` | Partial | `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set (state) |
-| `checkbox` | Partial | `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", no checkbox role (state / value) |
+| `checkbox` | Weak | `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role (state / value) |
 | `radio` / `radiogroup` | Partial | `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group (state) |
 | `switch` | Exact | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch (state) |
 | `textbox` / `searchbox` | Partial | `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait (state) |

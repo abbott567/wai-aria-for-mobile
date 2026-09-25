@@ -51,7 +51,7 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | `dialog` / `alertdialog` | Partial | `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view (state) |
 | `alert` / `status` | Weak | `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status (workaround) |
 | `tooltip` | Weak | `.help()`, macOS only; use `.accessibilityHint()` (workaround) |
-| `group` / `region` | Partial | `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one; add `.accessibilityLabel()` either way (state) |
+| `group` / `region` | Partial | `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way (state) |
 | `banner` / `navigation` / `main` / `contentinfo` | None | none (none) |
 | `separator` | None | `Divider` is hidden from VoiceOver (none) |
 | `presentation` / `none` | Exact | `.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)` (state) |

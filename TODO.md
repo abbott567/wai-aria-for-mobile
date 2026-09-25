@@ -46,13 +46,13 @@ From the annotation kit (`annotation-kit/later-findings.md`):
 - [ ] Android Views: whether `setCanOpenPopup(true)` produces any TalkBack announcement (device test; the API is 19+)
 - [x] Jetpack Compose: no role-description semantics property exists in `SemanticsProperties.kt`
 - [x] iOS: `AXCustomContent` is iOS 14
-- [ ] SwiftUI: whether `.accessibilityElement(children: .combine)` breaks text-field editing, as the kit warns (device test)
+- [x] SwiftUI: worse than the kit warned. On an iPhone 16e running iOS 26.0, `.combine` over a label and a `TextField` inside a `List` left VoiceOver reading only the label; the field could not be reached or edited. Tested 25 Sep 2026 with `devicetests/ios`. Untested outside a `List`
 
 Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the bridge reading is from source, not from a device; six items answered from source the same day):
 
 - [x] Android: the bridge joins value, label and hint with commas, in that order, into the content description; a text field gets label and hint as its hint text
 - [x] iOS: the bridge returns "1" / "0" as the value for checked and toggled nodes, nil for a radio; toggled nodes are superseded by the native switch proxy
-- [ ] iOS: what VoiceOver actually speaks for a button-trait element whose value is "1" (device test)
+- [x] iOS: VoiceOver reads the value literally: "Agree to terms, 1, button", and "Agree to terms, 0" after activation. Tested 25 Sep 2026 on a UIKit re-creation of the tree Flutter's bridge builds, not on a Flutter app, so a framework-supplied value string could still change it
 - [x] iOS: no search field trait; the iOS bridge has no search handling at all
 - [x] Both: `container: true` only introduces a node in the semantics tree; per the widget docs it changes nothing audible on its own
 - [x] Both: `announce()` is deprecated after v3.35.0; `sendAnnouncement()` takes its place, and its assertiveness level only works on the web

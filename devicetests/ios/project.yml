@@ -1,0 +1,19 @@
+name: A11yProbe
+options:
+  bundleIdPrefix: uk.co.craigabbott
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  A11yProbe:
+    type: application
+    platform: iOS
+    sources: [A11yProbe]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: Q48Y7VRZ99
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"

@@ -167,8 +167,8 @@ entries:
       api: '`aria-checked` / `accessibilityState={{ checked }}`'
       mechanism: state
     flutter:
-      fidelity: Partial
-      api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", and nothing for a radio'
+      fidelity: Weak
+      api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio'
       mechanism: state / value
 - name: '`aria-selected`'
   appt: accessibility-state
