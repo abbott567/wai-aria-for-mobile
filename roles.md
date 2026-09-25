@@ -5,9 +5,9 @@
 How each platform carries a role:
 
 - **UIKit** has `accessibilityTraits`, a small set of flags (`.button`, `.link`, `.header`, `.image`, `.adjustable`, `.searchField`, `.tabBar`, `.toggleButton`, and so on). Most ARIA roles have no trait; the role comes from using the matching system control, or is lost.
-- **SwiftUI** uses the same traits through `.accessibilityAddTraits()`, plus a few role-shaped modifiers (`.accessibilityHeading()`, `.accessibilityRepresentation {}`).
+- **SwiftUI** uses the same traits through `.accessibilityAddTraits()`, plus a few role-shaped modifiers (`.accessibilityHeading()`, `.accessibilityRepresentation {}`). Its trait set also has `.isStaticText`, `.isSummaryElement`, `.isSearchField`, `.isTabBar`, `.isModal`, `.startsMediaSession`, `.allowsDirectInteraction` and `.causesPageTurn`; only the search field, tab bar and modal ones line up with anything in ARIA.
 - **Android Views** reads the role from the node's `className`. Set it to the class of the nearest framework widget (`Button::class.java.name`) or fall back to `setRoleDescription()` for free text. `setCollectionInfo()`, `setHeading()` and `setLiveRegion()` carry the structural roles.
-- **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`, `Carousel` (the last three arrived later; see TODO). Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
+- **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`. Those eight are the ones Appt lists; `Carousel` is unverified (see TODO). Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
 - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets. The `role` value is given first where the two differ.
 
 ## `button`
@@ -27,9 +27,9 @@ How each platform carries a role:
 
 - **Appt:** [accessibility-link](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-link)
 - **UIKit:** `.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links (state)
-- **SwiftUI:** `Link`; `.accessibilityAddTraits(.isLink)` (state)
+- **SwiftUI:** `Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links (state)
 - **Android Views:** none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links (value)
-- **Jetpack Compose:** none in `Role`; `LinkAnnotation` in `AnnotatedString` for inline links (workaround)
+- **Jetpack Compose:** none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+) (workaround)
 - **React Native:** `role="link"` / `accessibilityRole="link"` (state)
 
 ## `checkbox`
@@ -83,7 +83,7 @@ How each platform carries a role:
 - **UIKit:** none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint (workaround)
 - **SwiftUI:** `Picker` with `.menu` style announces "pop-up button" (state)
 - **Android Views:** `className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list (state)
-- **Jetpack Compose:** `Role.DropdownList` on the trigger (unverified); `Modifier.selectable()` items in a `LazyColumn` (state)
+- **Jetpack Compose:** `Role.DropdownList` on the trigger; `Modifier.selectable()` items in a `LazyColumn` (state)
 - **React Native:** `role="combobox"` / `accessibilityRole="combobox"`; `role="list"`/`"listitem"` for the options (state)
 
 ## `slider`
@@ -105,7 +105,7 @@ How each platform carries a role:
 - **UIKit:** `.adjustable` trait; `UIStepper` (state + action)
 - **SwiftUI:** `Stepper`; `.accessibilityAdjustableAction {}` (state + action)
 - **Android Views:** none; `NumberPicker` widget, or `setRangeInfo()` + role description (workaround)
-- **Jetpack Compose:** `Role.ValuePicker` (unverified); `progressSemantics` + `setProgress` (state + action)
+- **Jetpack Compose:** `Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress` (state + action)
 - **React Native:** `role="spinbutton"` / `accessibilityRole="spinbutton"` (state)
 
 ## `progressbar`
@@ -143,7 +143,7 @@ How each platform carries a role:
 
 ## `list` / `listitem`
 
-**Fidelity: Partial** - TalkBack announces "list, 10 items" and "in list"; VoiceOver has no list announcement.
+**Fidelity: Partial** - TalkBack announces "list, 10 items" and "in list"; VoiceOver has no list announcement. Neither platform distinguishes ordered from unordered: sequence comes only from reading order and the item index.
 
 - **Appt:** [element-position](https://github.com/appt-org/accessibility-code-examples/tree/main/element-position)
 - **UIKit:** none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list" (workaround)
@@ -154,7 +154,7 @@ How each platform carries a role:
 
 ## `table` / `grid` / `row` / `cell`
 
-**Fidelity: Partial** - Only Android and Compose carry row and column position. RN accepts the roles but does nothing with them on iOS.
+**Fidelity: Partial** - Only Android and Compose carry row and column position. No platform carries a cell-to-header association, so `scope` and `headers` are lost; a genuine WCAG 1.3.1 parity loss worth flagging in annotations. RN accepts the roles but does nothing with them on iOS.
 
 - **UIKit:** none; `UICollectionView` container (workaround)
 - **SwiftUI:** `Table` on macOS only; `Grid` has no semantics (workaround)
@@ -179,16 +179,16 @@ How each platform carries a role:
 - **UIKit:** `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group (workaround)
 - **SwiftUI:** `Menu` (state); no trait for custom
 - **Android Views:** `PopupMenu` widget; no class for custom menus (workaround)
-- **Jetpack Compose:** `DropdownMenu` / `DropdownMenuItem`, which set `Role.DropdownList` (unverified) (state)
+- **Jetpack Compose:** `Role.DropdownList` on the trigger; whether `DropdownMenu` sets it is unverified (state)
 - **React Native:** `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too (state)
 
 ## `dialog` / `alertdialog`
 
-**Fidelity: Partial** - Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment.
+**Fidelity: Partial** - Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment and for where focus lands after close, which is reliable on iOS and not in Compose.
 
 - **Appt:** [accessibility-dialog](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-dialog)
 - **UIKit:** `UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification (state)
-- **SwiftUI:** `.alert()` / `.confirmationDialog()` / `.sheet()` (state)
+- **SwiftUI:** `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view (state)
 - **Android Views:** `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` on custom (state)
 - **Jetpack Compose:** `AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom (state)
 - **React Native:** `role="dialog"` / `accessibilityRole="alert"`; `Modal` component, `accessibilityViewIsModal` on iOS (state)
@@ -199,7 +199,7 @@ How each platform carries a role:
 
 - **Appt:** [accessibility-announcement](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-announcement)
 - **UIKit:** none; `UIAccessibility.post(notification: .announcement)` (workaround)
-- **SwiftUI:** `AccessibilityNotification.Announcement("...").post()` (iOS 17+) (workaround)
+- **SwiftUI:** `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status (workaround)
 - **Android Views:** `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state)
 - **Jetpack Compose:** `semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite` (state)
 - **React Native:** `role="alert"` / `accessibilityRole="alert"`; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()` (state / workaround)
@@ -216,11 +216,11 @@ How each platform carries a role:
 
 ## `group` / `region`
 
-**Fidelity: Partial** - Native grouping merges children into one focus stop, which web `group` does not do. `region` with a name is closest to `paneTitle` on Android.
+**Fidelity: Partial** - Native grouping merges children into one focus stop, which web `group` does not do. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` can break text-field editing; test before adopting.
 
 - **Appt:** [accessibility-group](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-group)
 - **UIKit:** `accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren` (state)
-- **SwiftUI:** `.accessibilityElement(children: .contain)` + `.accessibilityLabel()` (state)
+- **SwiftUI:** `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one; add `.accessibilityLabel()` either way (state)
 - **Android Views:** `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region (state)
 - **Jetpack Compose:** `Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region (state)
 - **React Native:** `accessible={true}` + `accessibilityLabel` to merge; `role="group"`? unverified (state)

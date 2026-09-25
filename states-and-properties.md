@@ -4,7 +4,7 @@
 
 ## `aria-label`
 
-**Fidelity: Exact** - On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web.
+**Fidelity: Exact** - On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
 - **UIKit:** `accessibilityLabel` (state)
@@ -19,31 +19,31 @@
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
 - **UIKit:** none; concatenate into `accessibilityLabel` (workaround)
-- **SwiftUI:** `.accessibilityLabeledPair()` (ref)
+- **SwiftUI:** `.accessibilityLabeledPair()`; `LabeledContent` for an input and its label (ref)
 - **Android Views:** `labelFor` / `setLabeledBy()` (ref)
-- **Jetpack Compose:** none known (none)
+- **Jetpack Compose:** none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
 - **React Native:** `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref)
 
 ## `aria-describedby`
 
-**Fidelity: Partial** - A hint describes the outcome of activating, is read after a pause, and users can switch hints off. Error text has its own entry.
+**Fidelity: Partial** - A hint describes the outcome of activating, is read after a pause, and users can switch hints off. On iOS, custom content is the closer semantic match: its importance level decides whether it is spoken or only reachable through the More Content rotor. Use high-importance custom content for help text. Error text has its own entry.
 
 - **Appt:** [accessibility-hint](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-hint)
-- **UIKit:** `accessibilityHint` (value)
-- **SwiftUI:** `.accessibilityHint()` (value)
+- **UIKit:** `accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match (value)
+- **SwiftUI:** `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` (value)
 - **Android Views:** none; append to `contentDescription` (workaround)
-- **Jetpack Compose:** none (workaround)
+- **Jetpack Compose:** none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround)
 - **React Native:** `accessibilityHint` (value)
 
 ## `aria-hidden`
 
-**Fidelity: Exact** - The Compose modifier has been renamed between versions; see TODO.
+**Fidelity: Exact** - Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
 
 - **Appt:** [accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable)
 - **UIKit:** `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree (state)
 - **SwiftUI:** `.accessibilityHidden(true)` (state)
 - **Android Views:** `importantForAccessibility = no` / `noHideDescendants` (state)
-- **Jetpack Compose:** `semantics { invisibleToUser() }` or `clearAndSetSemantics {}` (state)
+- **Jetpack Compose:** `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state)
 - **React Native:** `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android (state)
 
 ## `aria-expanded`
@@ -117,42 +117,42 @@
 **Fidelity: Weak**
 
 - **UIKit:** none; `.updatesFrequently` trait or an announcement (workaround)
-- **SwiftUI:** none (workaround)
+- **SwiftUI:** none; `.updatesFrequently` trait or an announcement (workaround)
 - **Android Views:** none (workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** `aria-busy` / `accessibilityState={{ busy }}` (state); what it does per platform is unverified
 
 ## `aria-invalid` + `aria-errormessage`
 
-**Fidelity: Partial** - Android is the only platform with a first-class invalid state.
+**Fidelity: Partial** - Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
 
 - **Appt:** [input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors)
 - **UIKit:** none; put the error in the label, value or hint (workaround)
-- **SwiftUI:** none (workaround)
+- **SwiftUI:** none; show a `Text` and post an announcement of the error (workaround)
 - **Android Views:** `setError()` + `setContentInvalid(true)` on the node; `TextInputLayout.error` (state)
-- **Jetpack Compose:** `semantics { error("...") }` (state)
+- **Jetpack Compose:** `semantics { error("...") }` + `TextField(isError = true)` (state)
 - **React Native:** unverified; an error-message prop may exist on `TextInput` for Android (state?)
 
 ## `aria-live` (+ `aria-atomic`, `aria-relevant`)
 
-**Fidelity: Partial** - Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there.
+**Fidelity: Partial** - Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt's workaround sets `contentDescription` to the same string.
 
 - **Appt:** [accessibility-live-region](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-live-region)
 - **UIKit:** none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (workaround)
-- **SwiftUI:** `AccessibilityNotification.Announcement("...").post()` (iOS 17+) (workaround)
+- **SwiftUI:** `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that (workaround)
 - **Android Views:** `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
 - **Jetpack Compose:** `semantics { liveRegion = LiveRegionMode.Polite }` (state)
 - **React Native:** `aria-live` / `accessibilityLiveRegion`, Android only (state)
 
 ## `aria-modal`
 
-**Fidelity: Partial**
+**Fidelity: Partial** - Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.
 
 - **Appt:** [accessibility-modal](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-modal)
 - **UIKit:** `accessibilityViewIsModal = true` (state)
-- **SwiftUI:** none known; presented sheets are modal by default (workaround)
+- **SwiftUI:** `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state)
 - **Android Views:** none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
-- **Jetpack Compose:** `Dialog` composable; otherwise hide the background (workaround)
+- **Jetpack Compose:** `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap (workaround)
 - **React Native:** `accessibilityViewIsModal`, iOS only (state)
 
 ## `aria-valuenow` / `valuemin` / `valuemax` / `valuetext`
@@ -168,21 +168,21 @@
 
 ## `aria-haspopup`
 
-**Fidelity: Weak** - Put the outcome in the hint ("opens a menu").
+**Fidelity: Weak** - Put the outcome in the hint ("opens a menu"). iOS announces "Pop Up Button" only for system `Menu` / `UIMenu`, through a private trait. Use `accessibilityValue` for expanded / collapsed only when the trigger stays reachable after the popup opens.
 
 - **UIKit:** none; say it in `accessibilityHint` (workaround)
 - **SwiftUI:** none; hint (workaround)
-- **Android Views:** none (workaround)
+- **Android Views:** `setCanOpenPopup(true)` exists but probably makes no TalkBack announcement, so hint too (state / workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** none (workaround)
 
 ## `aria-level` (with `role="heading"`)
 
-**Fidelity: Partial** - Only SwiftUI carries a level. Android has no heading levels at all.
+**Fidelity: Partial** - Only SwiftUI carries a level. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
 
 - **Appt:** [screen-headers](https://github.com/appt-org/accessibility-code-examples/tree/main/screen-headers)
 - **UIKit:** `.header` trait, no level (state)
-- **SwiftUI:** `.accessibilityHeading(.h1)` (state)
+- **SwiftUI:** `.accessibilityHeading(.h1)` for a level, `.isHeader` trait for a plain heading (state)
 - **Android Views:** `setAccessibilityHeading(true)`, no level (state)
 - **Jetpack Compose:** `semantics { heading() }`, no level (state)
 - **React Native:** `accessibilityRole="header"`, no level (state)
@@ -225,5 +225,5 @@
 - **UIKit:** none; `accessibilityElements` sets reading order (workaround)
 - **SwiftUI:** `.accessibilitySortPriority()` (workaround)
 - **Android Views:** `accessibilityTraversalAfter` / `Before` (workaround)
-- **Jetpack Compose:** `semantics { traversalIndex }` (workaround)
+- **Jetpack Compose:** `semantics { isTraversalGroup = true; traversalIndex }` (workaround)
 - **React Native:** none (none)

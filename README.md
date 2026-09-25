@@ -9,12 +9,13 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 - `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.)
 - `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all
 - `TODO.md` - next steps and entries to verify
+- `annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
 
 ## How to read the entries
 
 Each entry is one ARIA attribute or role. It opens with a fidelity rating and a note, then lists how the same intent is expressed on each native platform. Entries were tables until 23 September 2026; nine-column tables were unreadable in an editor.
 
-**Appt technique** links to the folder in the Appt repo that covers the concept. Appt has UIKit, Android Views and React Native samples, and no SwiftUI or Jetpack Compose files at all. Its last commit was 7 May 2024.
+**Appt technique** links to the folder in the Appt code-examples repo that covers the concept. That repo has UIKit, Android Views and React Native samples only, and its last commit was 7 May 2024. Appt's SwiftUI and Jetpack Compose samples live in a second repo, `appt-samples`, under the same technique names: `https://github.com/appt-org/appt-samples/tree/main/data/en/<technique>`.
 
 **Platform lines** give the API that carries the intent, followed by a mechanism tag:
 
@@ -38,9 +39,11 @@ Each entry is one ARIA attribute or role. It opens with a fidelity rating and a 
 
 ## Caveat
 
-Platform API entries were drafted from memory, not checked against current Apple, Google or React Native docs. The ones least certain are listed in `TODO.md` under "Verify". Appt lines need checking rather than copying: its React Native state example passes a string where the prop takes an object.
+Platform API entries were drafted from memory, not checked against current Apple, Google or React Native docs. The SwiftUI and Jetpack Compose lines were then checked against Appt's samples on 23 September 2026, which confirmed most of them and corrected the Compose hidden modifier, the SwiftUI modal trait and the Compose role list. On 25 September 2026 the annotation kit notes were merged in: iOS custom content for `aria-describedby`, `setCanOpenPopup` for `aria-haspopup`, announcement priority, focus after a modal closes, and the table and list parity losses. Those notes were never re-verified against platform docs either. The ones least certain are listed in `TODO.md` under "Verify". Appt lines need checking rather than copying: its React Native state example passes a string where the prop takes an object.
 
 ## Sources opened
 
 - [Appt accessibility code examples](https://github.com/appt-org/accessibility-code-examples) - cloned 23 Sep 2026; 56 technique folders, 18 API-level; files for UIKit, Android Views, React Native, Flutter, Xamarin and .NET MAUI
+- [Appt samples](https://github.com/appt-org/appt-samples) - the data behind appt.org's code samples; SwiftUI and Jetpack Compose files for every technique, last pushed 4 February 2026. Read 23 September 2026 for the SwiftUI and Compose lines.
+- `annotation-kit/` - notes rebuilt on 23 September 2026 from earlier conversations (May to September 2026); SwiftUI and Compose reference lists plus later findings. Merged 25 September 2026. Where they disagree with Appt's samples, Appt stands
 - [Spectrum Design Data: Accessibility adapters](https://opensource.adobe.com/spectrum-design-data/spec/accessibility-adapters/) - draft spec mapping a role and intent vocabulary to ARIA, UIAccessibility and AccessibilityNodeInfo; useful for shape, some iOS entries look wrong
