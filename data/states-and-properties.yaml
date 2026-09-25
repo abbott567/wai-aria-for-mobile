@@ -114,10 +114,14 @@ entries:
       fidelity: Exact
       api: '`isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped'
     swiftui:
       fidelity: Exact
       api: '`.accessibilityHidden(true)`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Featured item"; the star with `accessibilityHidden(true)` was skipped'
     android_views:
       fidelity: Exact
       api: '`importantForAccessibility = no` / `noHideDescendants`'
@@ -126,6 +130,8 @@ entries:
       fidelity: Exact
       api: '`semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Featured item"; the star with `hideFromAccessibility()` was skipped'
     react_native:
       fidelity: Exact
       api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
@@ -134,6 +140,8 @@ entries:
       fidelity: Exact
       api: '`ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Featured item"; the star was skipped'
 - name: '`aria-expanded`'
   notes: No iOS trait exists. Android models it as actions the user can perform, not a state they are told.
   appt: accessibility-state

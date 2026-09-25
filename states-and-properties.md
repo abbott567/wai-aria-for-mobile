@@ -53,10 +53,14 @@
 **Fidelity: Exact** - Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
 
 - **Appt:** [accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable)
+- **Web, heard:** Safari on macOS with VoiceOver, 25 Sep 2026: "Featured item"; the star was skipped
 - **UIKit** (Exact): `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped
 - **SwiftUI** (Exact): `.accessibilityHidden(true)` (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Featured item"; the star with `accessibilityHidden(true)` was skipped
 - **Android Views** (Exact): `importantForAccessibility = no` / `noHideDescendants` (state)
 - **Jetpack Compose** (Exact): `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Featured item"; the star with `hideFromAccessibility()` was skipped
 - **React Native** (Exact): `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android (state)
 - **Flutter** (Exact): `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag (state)
 
