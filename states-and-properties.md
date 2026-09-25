@@ -38,10 +38,13 @@
 **Fidelity: Weak** - A hint describes the outcome of activating, is read after a pause, and users can switch hints off. On iOS, custom content is the closer semantic match: its importance level decides whether it is spoken or only reachable through the More Content rotor. Use high-importance custom content for help text. Error text has its own entry.
 
 - **Appt:** [accessibility-hint](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-hint)
+- **Web, heard:** Safari on macOS with VoiceOver, 25 Sep 2026: "Open report, opens in a new window, button"
 - **UIKit** (Partial): `accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match (value)
 - **SwiftUI** (Partial): `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` (value)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Open report, hint, button, opens in a new window" with `accessibilityHint`, the hint after the role and a pause; "Open report, custom content, note, opens in a new window, button" with `accessibilityCustomContent("Note", ..., importance: .high)`, inline before the role. The words "hint" and "custom content" were part of the buttons' own labels
 - **Android Views** (Weak): none; append to `contentDescription` (workaround)
 - **Jetpack Compose** (Weak): none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Open report, opens in a new window, open report, button, double tap to activate" for a button with the hint appended to `contentDescription`; the description was spoken, then the child text again
 - **React Native** (Partial): `accessibilityHint` (value)
 - **Flutter** (Partial): `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android (value)
 
