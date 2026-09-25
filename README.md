@@ -1,6 +1,6 @@
 # ARIA to native mobile mapping
 
-Web ARIA attributes mapped to their nearest equivalents in UIKit, SwiftUI, Android Views, Jetpack Compose and React Native, with a note on how much is lost on the way.
+Web ARIA attributes mapped to their nearest equivalents in UIKit, SwiftUI, Android Views, Jetpack Compose, React Native and Flutter, with a note on how much is lost on the way.
 
 Started 23 September 2026. Built off the structure of the [Appt accessibility code examples](https://github.com/appt-org/accessibility-code-examples) repo, which is keyed by native technique rather than by ARIA attribute.
 
@@ -28,7 +28,9 @@ Each entry is one ARIA attribute or role. It opens with a fidelity rating and a 
 | (workaround) | achievable without a dedicated API |
 | (none) | no equivalent |
 
-**Fidelity** is the entry's worst case across the five platforms:
+**Flutter lines** were added on 25 September 2026. Each gives the Dart semantics API, then what the iOS and Android bridges make of it. Flutter's vocabulary is the most ARIA-shaped here, with a 33-value `SemanticsRole` enum, but the iOS bridge ignores roles entirely and the Android bridge uses six of them; most of the vocabulary stops at the Flutter layer on mobile. Flutter is not yet counted in the fidelity rating, pending the open question in `TODO.md`.
+
+**Fidelity** is the entry's worst case across the five native platforms, Flutter excluded for now:
 
 | Rating | Meaning |
 | --- | --- |
@@ -49,4 +51,5 @@ Platform API entries were drafted from memory, not checked against current Apple
 - Apple documentation JSON (`developer.apple.com/tutorials/data/documentation/...json`) - availability and abstracts for the UIKit and SwiftUI traits, `AXCustomContent` and `accessibilityLabeledPair`; read 25 September 2026
 - [androidx `SemanticsProperties.kt`](https://github.com/androidx/androidx/blob/androidx-main/compose/ui/ui/src/commonMain/kotlin/androidx/compose/ui/semantics/SemanticsProperties.kt), Material 3 `Tab.kt`, `Menu.kt`, `ExposedDropdownMenu.kt`, `IconButton.kt`, and core `AccessibilityNodeInfoCompat.java` - Compose roles, Material role usage and Android API levels; read 25 September 2026
 - [React Native accessibility docs](https://reactnative.dev/docs/accessibility) and source (`ViewAccessibility.js`, `RCTViewManager.m`, `RCTView.m`, `accessibilityPropsConversions.h`, `RCTViewComponentView.mm`) - role lists and the iOS role-to-trait tables; read 25 September 2026
+- Flutter source: `packages/flutter/lib/src/semantics/semantics.dart` and `engine/src/flutter/lib/ui/semantics.dart` for `SemanticsProperties` and `SemanticsRole`; `SemanticsObject.mm` (iOS) and `AccessibilityBridge.java` with the `*RoleConfigurator.java` files (Android) for what reaches each OS; read 25 September 2026
 - [Spectrum Design Data: Accessibility adapters](https://opensource.adobe.com/spectrum-design-data/spec/accessibility-adapters/) - draft spec mapping a role and intent vocabulary to ARIA, UIAccessibility and AccessibilityNodeInfo; useful for shape, some iOS entries look wrong

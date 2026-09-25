@@ -9,6 +9,7 @@ How each platform carries a role:
 - **Android Views** reads the role from the node's `className`. Set it to the class of the nearest framework widget (`Button::class.java.name`) or fall back to `setRoleDescription()` for free text. `setCollectionInfo()`, `setHeading()` and `setLiveRegion()` carry the structural roles.
 - **Jetpack Compose** has `Role`, a closed set: `Button`, `Checkbox`, `Switch`, `RadioButton`, `Tab`, `Image`, `DropdownList`, `ValuePicker`, `Carousel`. Nine in the current source; Appt lists the first eight and `Carousel` is the newest. Anything else is a semantics property (`heading()`, `collectionInfo`, `progressBarRangeInfo`, `paneTitle`) or nothing.
 - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets: `role` accepts the full WAI-ARIA role list, `accessibilityRole` a list of 39 platform-flavoured names. On iOS only button, link, image, header, search, adjustable, switch, tab bar, text, summary, keyboard key and progress bar produce a UIKit trait. RN speaks a further set of roles as value text on iOS (checkbox, radio, tab, tablist, menu, combobox, spinbutton, alert, toolbar and a few more), and every other role does nothing there. The trait table is keyed by the old names, so `role="slider"` and `role="searchbox"` get no iOS trait where `accessibilityRole="adjustable"` and `"search"` do. The `role` value is given first where the two differ.
+- **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
 
 ## `button`
 
@@ -20,6 +21,7 @@ How each platform carries a role:
 - **Android Views:** `className = Button::class.java.name` on the node; `Button` widget sets it (state)
 - **Jetpack Compose:** `Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }` (state)
 - **React Native:** `role="button"` / `accessibilityRole="button"` (state)
+- **Flutter:** `Semantics(button: true)`; iOS `.button`, Android `Button` class (state)
 
 ## `link`
 
@@ -31,6 +33,7 @@ How each platform carries a role:
 - **Android Views:** none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links (value)
 - **Jetpack Compose:** none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+) (workaround)
 - **React Native:** `role="link"` / `accessibilityRole="link"` (state)
+- **Flutter:** `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set (state)
 
 ## `checkbox`
 
@@ -42,6 +45,7 @@ How each platform carries a role:
 - **Android Views:** `className = CheckBox::class.java.name` + `isCheckable` + `isChecked` (state)
 - **Jetpack Compose:** `Modifier.toggleable(role = Role.Checkbox)` (state)
 - **React Native:** `role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text (state / value)
+- **Flutter:** `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value string, no checkbox role (state / value)
 
 ## `radio` / `radiogroup`
 
@@ -53,6 +57,7 @@ How each platform carries a role:
 - **Android Views:** `className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group (state)
 - **Jetpack Compose:** `Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent (state)
 - **React Native:** `role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS (state / value)
+- **Flutter:** `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group (state)
 
 ## `switch`
 
@@ -64,6 +69,7 @@ How each platform carries a role:
 - **Android Views:** `className = Switch::class.java.name` + `isCheckable` + `isChecked` (state)
 - **Jetpack Compose:** `Modifier.toggleable(role = Role.Switch)` (state)
 - **React Native:** `role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait (state)
+- **Flutter:** `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch (state)
 
 ## `textbox` / `searchbox`
 
@@ -75,6 +81,7 @@ How each platform carries a role:
 - **Android Views:** `className = EditText::class.java.name`; `isEditable`; no search variant (state)
 - **Jetpack Compose:** `BasicTextField` / `TextField` set `editableText` semantics; no search variant (state)
 - **React Native:** `accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it (state)
+- **Flutter:** `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web (state)
 
 ## `combobox` / `listbox` / `option`
 
@@ -85,6 +92,7 @@ How each platform carries a role:
 - **Android Views:** `className = Spinner::class.java.name` for the trigger; `ListView` + `isSelected` items for the list (state)
 - **Jetpack Compose:** `Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn` (state)
 - **React Native:** `role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not (state / value)
+- **Flutter:** `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing (state / none)
 
 ## `slider`
 
@@ -96,6 +104,7 @@ How each platform carries a role:
 - **Android Views:** `className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS` (state + action)
 - **Jetpack Compose:** `Slider`; `Modifier.progressSemantics(value, range)` + `semantics { setProgress {} }` (state + action)
 - **React Native:** `accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement (state + action)
+- **Flutter:** `Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar` (state + action)
 
 ## `spinbutton`
 
@@ -107,6 +116,7 @@ How each platform carries a role:
 - **Android Views:** none; `NumberPicker` widget, or `setRangeInfo()` + role description (workaround)
 - **Jetpack Compose:** `Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress` (state + action)
 - **React Native:** `role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait (state / value)
+- **Flutter:** `SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery (workaround)
 
 ## `progressbar`
 
@@ -118,6 +128,7 @@ How each platform carries a role:
 - **Android Views:** `className = ProgressBar::class.java.name` + `setRangeInfo()` (state)
 - **Jetpack Compose:** `Modifier.progressSemantics(value)`; `progressSemantics()` with no value for indeterminate (state)
 - **React Native:** `role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text (state / value)
+- **Flutter:** `SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only (state / value)
 
 ## `heading`
 
@@ -129,6 +140,7 @@ How each platform carries a role:
 - **Android Views:** `setAccessibilityHeading(true)` (state)
 - **Jetpack Compose:** `semantics { heading() }` (state)
 - **React Native:** `role="heading"` / `accessibilityRole="header"` (state)
+- **Flutter:** `Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()` (state)
 
 ## `img`
 
@@ -140,6 +152,7 @@ How each platform carries a role:
 - **Android Views:** `className = ImageView::class.java.name` (state)
 - **Jetpack Compose:** `Image(contentDescription = ...)` or `semantics { role = Role.Image }` (state)
 - **React Native:** `role="img"` / `accessibilityRole="image"` (state)
+- **Flutter:** `Semantics(image: true)`; iOS `.image`, Android `ImageView` class (state)
 
 ## `list` / `listitem`
 
@@ -151,6 +164,7 @@ How each platform carries a role:
 - **Android Views:** `className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows (state)
 - **Jetpack Compose:** `LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom (state)
 - **React Native:** `role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS (state)
+- **Flutter:** `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing (state / none)
 
 ## `table` / `grid` / `row` / `cell`
 
@@ -161,6 +175,7 @@ How each platform carries a role:
 - **Android Views:** `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)` (state)
 - **Jetpack Compose:** `LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells (state)
 - **React Native:** `role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait (state)
+- **Flutter:** `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them (none)
 
 ## `tablist` / `tab` / `tabpanel`
 
@@ -171,6 +186,7 @@ How each platform carries a role:
 - **Android Views:** `className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected` (state)
 - **Jetpack Compose:** `Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row (state)
 - **React Native:** `accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` + `accessibilityState={{ selected }}` are spoken as value text on iOS; `role="tabpanel"` is accepted and does nothing (state / value)
+- **Flutter:** `SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab (workaround)
 
 ## `menu` / `menuitem`
 
@@ -181,6 +197,7 @@ How each platform carries a role:
 - **Android Views:** `PopupMenu` widget; no class for custom menus (workaround)
 - **Jetpack Compose:** `Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role (state)
 - **React Native:** `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS (state / value)
+- **Flutter:** `SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing (state / none)
 
 ## `dialog` / `alertdialog`
 
@@ -192,6 +209,7 @@ How each platform carries a role:
 - **Android Views:** `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom (state)
 - **Jetpack Compose:** `AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom (state)
 - **React Native:** `role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS (state / value)
+- **Flutter:** `SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name (workaround)
 
 ## `alert` / `status`
 
@@ -203,6 +221,7 @@ How each platform carries a role:
 - **Android Views:** `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state)
 - **Jetpack Compose:** `semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite` (state)
 - **React Native:** `role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()` (state / workaround)
+- **Flutter:** `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.announce()` (workaround)
 
 ## `tooltip`
 
@@ -213,6 +232,7 @@ How each platform carries a role:
 - **Android Views:** `TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically (workaround)
 - **Jetpack Compose:** `TooltipBox` / `PlainTooltip`; no semantics role (workaround)
 - **React Native:** `role="tooltip"` accepted, no iOS trait; `accessibilityHint` (workaround)
+- **Flutter:** `Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+) (value)
 
 ## `group` / `region`
 
@@ -224,6 +244,7 @@ How each platform carries a role:
 - **Android Views:** `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup`, or `setPaneTitle()` for a region (state)
 - **Jetpack Compose:** `Modifier.semantics(mergeDescendants = true) {}` for a group; `paneTitle` for a region (state)
 - **React Native:** `accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait (state)
+- **Flutter:** `MergeSemantics` merges children; `Semantics(container: true)` groups without merging; `SemanticsRole.region` reaches only the web (state)
 
 ## `banner` / `navigation` / `main` / `contentinfo`
 
@@ -235,6 +256,7 @@ How each platform carries a role:
 - **Android Views:** none; `setPaneTitle()` is the nearest thing (workaround)
 - **Jetpack Compose:** none; `paneTitle` (workaround)
 - **React Native:** `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS (state / value)
+- **Flutter:** `SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them (none)
 
 ## `separator`
 
@@ -245,6 +267,7 @@ How each platform carries a role:
 - **Android Views:** none; dividers are `importantForAccessibility = no` (none)
 - **Jetpack Compose:** `HorizontalDivider` has no semantics (none)
 - **React Native:** `role="separator"` accepted, no `accessibilityRole` value (none)
+- **Flutter:** none (none)
 
 ## `presentation` / `none`
 
@@ -256,3 +279,4 @@ How each platform carries a role:
 - **Android Views:** `importantForAccessibility = no` (state)
 - **Jetpack Compose:** `clearAndSetSemantics {}` on a container to drop its own semantics (state)
 - **React Native:** `role="none"` / `accessibilityRole="none"`; `accessible={false}` (state)
+- **Flutter:** `ExcludeSemantics`; `BlockSemantics` for overlays (state)

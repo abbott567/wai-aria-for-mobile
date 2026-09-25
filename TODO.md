@@ -6,7 +6,8 @@
 - [x] Fill the SwiftUI and Compose lines - done 23 Sep 2026 from Appt's own SwiftUI and Compose samples (the `appt-samples` repo, which the code-examples repo lacks). The annotation kit notes were not found on disk
 - [x] Locate the annotation kit notes and check them against the SwiftUI and Compose lines - found 25 Sep 2026, now in `annotation-kit/`, merged; superseded parts listed in `annotation-kit/README.md`
 - [x] Work through the verify list - done 25 Sep 2026 against platform docs and sources; four items remain that need a device or a judgement call
-- [ ] Decide whether Flutter gets a line
+- [x] Decide whether Flutter gets a line - yes, 25 Sep 2026. Appt has Flutter files for all 56 techniques, and Flutter's semantics vocabulary looks so ARIA-shaped that annotators will assume parity; the line's job is to say how little of it the mobile bridges pass on. Lines added to all 44 entries from the Flutter and engine sources
+- [ ] Fold Flutter into the fidelity rating once the open question below is settled
 - [ ] Decide whether the entries become a data file (JSON or YAML) for a build, once the content settles. Converted from tables to sections on 23 Sep 2026 for readability; YAML is the next step if a build is wanted
 
 ## Verify
@@ -46,6 +47,15 @@ From the annotation kit (`annotation-kit/later-findings.md`):
 - [x] iOS: `AXCustomContent` is iOS 14
 - [ ] SwiftUI: whether `.accessibilityElement(children: .combine)` breaks text-field editing, as the kit warns (device test)
 
+Flutter lines (drafted 25 Sep 2026 from the framework and engine sources; the bridge reading is from source, not from a device):
+
+- [ ] Android: whether the bridge folds `hint` into the content description, and in what order
+- [ ] iOS: what value strings the bridge speaks for `checked` and `toggled` nodes
+- [ ] iOS: whether a `textField` node with `inputType: search` gets the search field trait (believed not)
+- [ ] Both: whether `Semantics(container: true)` is the right non-merging group, or whether it changes nothing audible
+- [ ] Both: whether `SemanticsService.announce()` is still the current announcement API
+- [ ] Android: which Flutter release added the role configurators, since older engines will ignore `SemanticsRole` on Android too
+
 ## Open question
 
-- [ ] One fidelity rating per entry (worst case across platforms, as now) or one per platform?
+- [ ] One fidelity rating per entry (worst case across platforms, as now) or one per platform? Flutter sharpens this: its Android bridge does far more than its iOS bridge, so a single Flutter rating would be the iOS one

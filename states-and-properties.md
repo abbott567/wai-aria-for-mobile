@@ -12,6 +12,7 @@
 - **Android Views:** `contentDescription` (state)
 - **Jetpack Compose:** `semantics { contentDescription }` (state)
 - **React Native:** `aria-label` / `accessibilityLabel` (state)
+- **Flutter:** `Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription` (state)
 
 ## `aria-labelledby`
 
@@ -23,6 +24,7 @@
 - **Android Views:** `labelFor` / `setLabeledBy()` (ref)
 - **Jetpack Compose:** none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
 - **React Native:** `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref)
+- **Flutter:** none; no element reference exists, `traversalParentIdentifier` is reading order (none)
 
 ## `aria-describedby`
 
@@ -34,6 +36,7 @@
 - **Android Views:** none; append to `contentDescription` (workaround)
 - **Jetpack Compose:** none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround)
 - **React Native:** `accessibilityHint` (value)
+- **Flutter:** `Semantics(hint:)`; iOS `accessibilityHint`, Android folds it into the content description (unverified); `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android (value)
 
 ## `aria-hidden`
 
@@ -45,6 +48,7 @@
 - **Android Views:** `importantForAccessibility = no` / `noHideDescendants` (state)
 - **Jetpack Compose:** `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state)
 - **React Native:** `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android (state)
+- **Flutter:** `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag (state)
 
 ## `aria-expanded`
 
@@ -56,6 +60,7 @@
 - **Android Views:** `setStateDescription("Expanded")` (API 30, a compat extra before) + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action)
 - **Jetpack Compose:** `semantics { expand {} collapse {} }` + `stateDescription` (action + value)
 - **React Native:** `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string (state / value)
+- **Flutter:** `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it (action / none)
 
 ## `aria-checked`
 
@@ -67,6 +72,7 @@
 - **Android Views:** `isCheckable` + `isChecked` on the node (state)
 - **Jetpack Compose:** `Modifier.toggleable()` or `semantics { toggleableState }` (state)
 - **React Native:** `aria-checked` / `accessibilityState={{ checked }}` (state)
+- **Flutter:** `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value string (state / value)
 
 ## `aria-selected`
 
@@ -78,6 +84,7 @@
 - **Android Views:** `isSelected` (state)
 - **Jetpack Compose:** `Modifier.selectable()` or `semantics { selected }` (state)
 - **React Native:** `aria-selected` / `accessibilityState={{ selected }}` (state)
+- **Flutter:** `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` (state)
 
 ## `aria-pressed`
 
@@ -89,6 +96,7 @@
 - **Android Views:** `isChecked` on a checkable node, or `stateDescription` (state / value)
 - **Jetpack Compose:** `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses (state)
 - **React Native:** `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` (state)
+- **Flutter:** `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy (state)
 
 ## `aria-disabled`
 
@@ -100,6 +108,7 @@
 - **Android Views:** `isEnabled = false` (state)
 - **Jetpack Compose:** `semantics { disabled() }` (state)
 - **React Native:** `aria-disabled` / `accessibilityState={{ disabled }}` (state)
+- **Flutter:** `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` (state)
 
 ## `aria-current`
 
@@ -111,6 +120,7 @@
 - **Android Views:** `isSelected` (state)
 - **Jetpack Compose:** `semantics { selected }` (state)
 - **React Native:** `accessibilityState={{ selected }}` (state)
+- **Flutter:** `Semantics(selected:)` (state)
 
 ## `aria-busy`
 
@@ -121,6 +131,7 @@
 - **Android Views:** none (workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** `aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string (state / value)
+- **Flutter:** none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it (workaround)
 
 ## `aria-invalid` + `aria-errormessage`
 
@@ -132,6 +143,7 @@
 - **Android Views:** `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` (state)
 - **Jetpack Compose:** `semantics { error("...") }` + `TextField(isError = true)` (state)
 - **React Native:** none; no error-message prop exists in the current docs or types (workaround)
+- **Flutter:** `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it (workaround)
 
 ## `aria-live` (+ `aria-atomic`, `aria-relevant`)
 
@@ -143,6 +155,7 @@
 - **Android Views:** `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
 - **Jetpack Compose:** `semantics { liveRegion = LiveRegionMode.Polite }` (state)
 - **React Native:** `aria-live` / `accessibilityLiveRegion`, Android only (state)
+- **Flutter:** `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.announce()` for one-off messages (state)
 
 ## `aria-modal`
 
@@ -154,6 +167,7 @@
 - **Android Views:** none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
 - **Jetpack Compose:** `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap (workaround)
 - **React Native:** `accessibilityViewIsModal`, iOS only (state)
+- **Flutter:** `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route (workaround)
 
 ## `aria-valuenow` / `valuemin` / `valuemax` / `valuetext`
 
@@ -165,6 +179,7 @@
 - **Android Views:** `setRangeInfo(RangeInfoCompat)` (state)
 - **Jetpack Compose:** `Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action (state + action)
 - **React Native:** `aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}` (state)
+- **Flutter:** `Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info (value + action)
 
 ## `aria-haspopup`
 
@@ -175,6 +190,7 @@
 - **Android Views:** `setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too (state / workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** none (workaround)
+- **Flutter:** none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS (workaround)
 
 ## `aria-level` (with `role="heading"`)
 
@@ -186,6 +202,7 @@
 - **Android Views:** `setAccessibilityHeading(true)` (API 28, a compat extra before), no level (state)
 - **Jetpack Compose:** `semantics { heading() }`, no level (state)
 - **React Native:** `accessibilityRole="header"`, no level (state)
+- **Flutter:** `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web (state)
 
 ## `aria-posinset` / `aria-setsize`
 
@@ -196,6 +213,7 @@
 - **Android Views:** `setCollectionInfo()` + `setCollectionItemInfo()` (state)
 - **Jetpack Compose:** `semantics { collectionInfo; collectionItemInfo }` (state)
 - **React Native:** none (none)
+- **Flutter:** none explicit; the Android bridge sets collection info on scrollables itself (workaround)
 
 ## `aria-required`
 
@@ -206,6 +224,7 @@
 - **Android Views:** none known (workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** none (workaround)
+- **Flutter:** `Semantics(isRequired:)` exists but neither mobile bridge reads it (workaround)
 
 ## `aria-roledescription`
 
@@ -216,6 +235,7 @@
 - **Android Views:** `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API (state)
 - **Jetpack Compose:** none; there is no role-description semantics property and `Role` is a closed set (none)
 - **React Native:** none; `role` and `accessibilityRole` are both closed sets (none)
+- **Flutter:** none (none)
 
 ## `aria-controls` / `aria-owns` / `aria-flowto`
 
@@ -227,3 +247,4 @@
 - **Android Views:** `accessibilityTraversalAfter` / `Before` (workaround)
 - **Jetpack Compose:** `semantics { isTraversalGroup = true; traversalIndex }` (workaround)
 - **React Native:** none (none)
+- **Flutter:** `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order (workaround)
