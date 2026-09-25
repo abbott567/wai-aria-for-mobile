@@ -15,11 +15,11 @@
 
 ## `aria-labelledby`
 
-**Fidelity: Weak** - iOS has no label reference; you build the label string yourself.
+**Fidelity: Weak** - iOS has no label reference that names an element. The SwiftUI pair improves VoiceOver navigation only, so you still build the label string yourself.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
 - **UIKit:** none; concatenate into `accessibilityLabel` (workaround)
-- **SwiftUI:** `.accessibilityLabeledPair()`; `LabeledContent` for an input and its label (ref)
+- **SwiftUI:** `.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label (ref)
 - **Android Views:** `labelFor` / `setLabeledBy()` (ref)
 - **Jetpack Compose:** none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
 - **React Native:** `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref)
@@ -53,13 +53,13 @@
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **UIKit:** `accessibilityValue = "Expanded"` / `"Collapsed"` (value)
 - **SwiftUI:** `.accessibilityValue("Expanded")` (value)
-- **Android Views:** `setStateDescription("Expanded")` + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action)
+- **Android Views:** `setStateDescription("Expanded")` (API 30, a compat extra before) + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action)
 - **Jetpack Compose:** `semantics { expand {} collapse {} }` + `stateDescription` (action + value)
-- **React Native:** `aria-expanded` / `accessibilityState={{ expanded }}` (state)
+- **React Native:** `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string (state / value)
 
 ## `aria-checked`
 
-**Fidelity: Partial** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN; iOS has no mixed state.
+**Fidelity: Partial** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle button trait covers a mixed status, per Apple's docs; before that iOS has no mixed state. RN speaks "mixed" as value text on iOS.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **UIKit:** `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value)
@@ -87,7 +87,7 @@
 - **UIKit:** `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` (state)
 - **SwiftUI:** `.isToggle` trait + value (iOS 17+) (state)
 - **Android Views:** `isChecked` on a checkable node, or `stateDescription` (state / value)
-- **Jetpack Compose:** `Modifier.toggleable()`; role choice unverified (state)
+- **Jetpack Compose:** `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses (state)
 - **React Native:** `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` (state)
 
 ## `aria-disabled`
@@ -96,7 +96,7 @@
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **UIKit:** `.notEnabled` trait; `isEnabled = false` on controls (state)
-- **SwiftUI:** `.disabled(true)`, which also blocks input (state)
+- **SwiftUI:** `.disabled(true)`, which also blocks input; SwiftUI's trait set has no not-enabled trait (state)
 - **Android Views:** `isEnabled = false` (state)
 - **Jetpack Compose:** `semantics { disabled() }` (state)
 - **React Native:** `aria-disabled` / `accessibilityState={{ disabled }}` (state)
@@ -120,7 +120,7 @@
 - **SwiftUI:** none; `.updatesFrequently` trait or an announcement (workaround)
 - **Android Views:** none (workaround)
 - **Jetpack Compose:** none (workaround)
-- **React Native:** `aria-busy` / `accessibilityState={{ busy }}` (state); what it does per platform is unverified
+- **React Native:** `aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string (state / value)
 
 ## `aria-invalid` + `aria-errormessage`
 
@@ -129,9 +129,9 @@
 - **Appt:** [input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors)
 - **UIKit:** none; put the error in the label, value or hint (workaround)
 - **SwiftUI:** none; show a `Text` and post an announcement of the error (workaround)
-- **Android Views:** `setError()` + `setContentInvalid(true)` on the node; `TextInputLayout.error` (state)
+- **Android Views:** `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` (state)
 - **Jetpack Compose:** `semantics { error("...") }` + `TextField(isError = true)` (state)
-- **React Native:** unverified; an error-message prop may exist on `TextInput` for Android (state?)
+- **React Native:** none; no error-message prop exists in the current docs or types (workaround)
 
 ## `aria-live` (+ `aria-atomic`, `aria-relevant`)
 
@@ -172,7 +172,7 @@
 
 - **UIKit:** none; say it in `accessibilityHint` (workaround)
 - **SwiftUI:** none; hint (workaround)
-- **Android Views:** `setCanOpenPopup(true)` exists but probably makes no TalkBack announcement, so hint too (state / workaround)
+- **Android Views:** `setCanOpenPopup(true)` (API 19) exists but probably makes no TalkBack announcement, so hint too (state / workaround)
 - **Jetpack Compose:** none (workaround)
 - **React Native:** none (workaround)
 
@@ -183,7 +183,7 @@
 - **Appt:** [screen-headers](https://github.com/appt-org/accessibility-code-examples/tree/main/screen-headers)
 - **UIKit:** `.header` trait, no level (state)
 - **SwiftUI:** `.accessibilityHeading(.h1)` for a level, `.isHeader` trait for a plain heading (state)
-- **Android Views:** `setAccessibilityHeading(true)`, no level (state)
+- **Android Views:** `setAccessibilityHeading(true)` (API 28, a compat extra before), no level (state)
 - **Jetpack Compose:** `semantics { heading() }`, no level (state)
 - **React Native:** `accessibilityRole="header"`, no level (state)
 
@@ -213,9 +213,9 @@
 
 - **UIKit:** none (none)
 - **SwiftUI:** none (none)
-- **Android Views:** `setRoleDescription()` (state)
-- **Jetpack Compose:** none known; `Role` is a closed set (none)
-- **React Native:** none; `accessibilityRole` is a closed set (none)
+- **Android Views:** `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API (state)
+- **Jetpack Compose:** none; there is no role-description semantics property and `Role` is a closed set (none)
+- **React Native:** none; `role` and `accessibilityRole` are both closed sets (none)
 
 ## `aria-controls` / `aria-owns` / `aria-flowto`
 

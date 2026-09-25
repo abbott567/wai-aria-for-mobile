@@ -5,46 +5,46 @@
 - [x] Roles table: fill `roles.md` (`role` values to UIKit traits, SwiftUI traits, Android roles and `Role` in Compose, RN `accessibilityRole`) - done 23 Sep 2026, drafted from memory
 - [x] Fill the SwiftUI and Compose lines - done 23 Sep 2026 from Appt's own SwiftUI and Compose samples (the `appt-samples` repo, which the code-examples repo lacks). The annotation kit notes were not found on disk
 - [x] Locate the annotation kit notes and check them against the SwiftUI and Compose lines - found 25 Sep 2026, now in `annotation-kit/`, merged; superseded parts listed in `annotation-kit/README.md`
-- [ ] Work through the verify list below
+- [x] Work through the verify list - done 25 Sep 2026 against platform docs and sources; four items remain that need a device or a judgement call
 - [ ] Decide whether Flutter gets a line
 - [ ] Decide whether the entries become a data file (JSON or YAML) for a build, once the content settles. Converted from tables to sections on 23 Sep 2026 for readability; YAML is the next step if a build is wanted
 
 ## Verify
 
-Entries drafted from memory. Check against current platform docs before trusting.
+Entries were drafted from memory. On 25 September 2026 the list below was checked against Apple's documentation JSON, the Compose, Material 3 and AndroidX sources on GitHub, and React Native's docs and iOS source. Ticked items record the answer; open items need a device test rather than a document.
 
-- [ ] React Native: how `accessibilityState.expanded` and `busy` are surfaced on iOS, given UIKit has no trait for either
-- [ ] React Native: whether an error-message prop exists on `TextInput`, and on which platforms
-- [x] Jetpack Compose: `invisibleToUser()` is replaced by `hideFromAccessibility()`; Appt's current sample uses the new name
+- [x] React Native: `expanded`, `busy` and `mixed` are appended to the iOS `accessibilityValue` string, in both architectures
+- [x] React Native: no error-message prop on `TextInput` in current docs or the accessibility types
+- [x] Jetpack Compose: `invisibleToUser()` is deprecated in favour of `hideFromAccessibility()`; Appt's current sample uses the new name
 - [x] Jetpack Compose: no labelled-by relationship exists; Appt's input-label sample says so and links an open Google issue. Described-by still unchecked
-- [ ] Jetpack Compose: which `Role` a toggle button should use with `Modifier.toggleable()`
-- [ ] SwiftUI: whether there is an accessibility-only disabled trait, separate from `.disabled()`
-- [x] SwiftUI: the `.isModal` trait exists; Appt's modal sample uses it
-- [ ] SwiftUI: whether `.accessibilityLabeledPair()` is a fair equivalent for `aria-labelledby` or only groups a label with its content
-- [ ] Android Views: minimum API levels for `setRoleDescription()`, `setError()` and `setContentInvalid()`
-- [ ] iOS: `.toggleButton` (UIKit) and `.isToggle` (SwiftUI) both arrived in iOS 17; confirm
-- [ ] Appt: its React Native state example passes a string where the prop takes an object, so Appt lines need checking rather than copying
+- [x] Jetpack Compose: Material 3's `IconToggleButton` uses `Role.Checkbox` with `toggleable`, so that is the toggle-button precedent
+- [x] SwiftUI: no not-enabled trait; `AccessibilityTraits` has no such member, `.disabled()` is the only route
+- [x] SwiftUI: the `.isModal` trait exists (iOS 13+); Appt's modal sample uses it
+- [x] SwiftUI: `.accessibilityLabeledPair()` pairs a label element with its content to improve navigation; it does not set the content's name, so it is not a full `aria-labelledby`
+- [x] Android Views: `setRoleDescription()` is a compat extra with no framework API; `setError()` API 21; `setContentInvalid()` API 19; `setCanOpenPopup()` API 19; `setPaneTitle()` and `setHeading()` API 28; `setStateDescription()` API 30; compat falls back to extras for the last three
+- [x] iOS: `.toggleButton` (UIKit) and `.isToggle` (SwiftUI) are both iOS 17. Apple's docs say the toggle button trait covers on, off and mixed
+- [x] Appt: its React Native state example does pass a string where the prop takes an object; the README caveat stands
 
 Roles (`roles.md`):
 
-- [ ] Jetpack Compose: Appt lists eight `Role` values including `DropdownList` and `ValuePicker`; check whether `Carousel` exists and which release added each
-- [ ] Jetpack Compose: whether `DropdownMenu` / `DropdownMenuItem` set any role, and whether `Tab` sets `Role.Tab`
-- [ ] React Native: full value lists for `role` and `accessibilityRole`; which of `listitem`, `tabpanel`, `separator`, `row`, `cell`, `group` each accepts
-- [ ] React Native: what `role="grid"`, `"row"`, `"cell"` and the landmark roles do on iOS (believed nothing)
-- [ ] React Native: whether `accessibilityRole="alert"` is the right pair for `role="dialog"`, or whether `"dialog"` exists too
-- [ ] UIKit: whether `.tabBar` trait is usable on custom containers and what VoiceOver says for it
-- [ ] UIKit: whether `UIProgressView` and `UISwitch` expose any public trait a custom view can copy
-- [ ] SwiftUI: whether `.isTabBar` and `.isSearchField` traits exist on iOS or only macOS (the annotation kit lists both without a platform note)
-- [ ] Android Views: whether `setClassName(Spinner)` makes TalkBack say "drop-down list" for a custom trigger
-- [ ] Android Views: whether `setPaneTitle()` is announced on focus or only on window change, since it is offered as the `region` and `dialog` fallback
-- [ ] All: whether a native `group` (merged children) is a fair equivalent for web `role="group"`, which does not merge
+- [x] Jetpack Compose: nine `Role` values in the current source, `Carousel` (index 8) being the newest. Release versions for each not looked up
+- [x] Jetpack Compose: Material 3 `Tab` sets `Role.Tab`; `ExposedDropdownMenuBox` anchor sets `Role.DropdownList`; `DropdownMenuItem` sets `Role.Button` and its checkbox and radio variants the matching roles; `DropdownMenu` sets none
+- [x] React Native: `role` accepts the full WAI-ARIA list (65 values, including `listitem`, `tabpanel`, `separator`, `row`, `cell`, `group`, `dialog`, `status`, `tooltip`); `accessibilityRole` has 39 values, including `list`, `tabbar`, `dropdownlist` and `none`, but none of the ones just listed
+- [x] React Native: on iOS `grid`, `row`, `cell`, `table` and all landmark roles map to no trait; `grid` adds in/out announcements on Android only
+- [x] React Native: `role="dialog"` and `"alertdialog"` exist and map to no iOS trait; `accessibilityRole` has only `"alert"`, which iOS speaks as value text
+- [x] UIKit: `.tabBar` is documented for any element that represents an ordered list of tabs (iOS 10+); what VoiceOver says for a custom one is untested
+- [x] UIKit: no public switch trait; RN hard-codes a private raw value for `switch`. `UIProgressView` has no public trait either; RN uses `.updatesFrequently` for progress bars
+- [x] SwiftUI: `.isSearchField` is iOS 13+, `.isTabBar` is iOS 17+; both exist on iOS
+- [ ] Android Views: whether `setClassName(Spinner)` makes TalkBack say "drop-down list" for a custom trigger (device test)
+- [ ] Android Views: whether `setPaneTitle()` is announced on focus or only on window change (device test)
+- [ ] All: whether a native `group` (merged children) is a fair equivalent for web `role="group"`, which does not merge (judgement call, see open question)
 
 From the annotation kit (`annotation-kit/later-findings.md`):
 
-- [ ] Android Views: whether `setCanOpenPopup(true)` produces any TalkBack announcement
-- [ ] Jetpack Compose: whether a `roleDescription` semantic exists (flagged uncertain in Sept 2026)
-- [ ] iOS: exact version that introduced `AXCustomContent` / `.accessibilityCustomContent()`
-- [ ] SwiftUI: whether `.accessibilityElement(children: .combine)` breaks text-field editing, as the kit warns
+- [ ] Android Views: whether `setCanOpenPopup(true)` produces any TalkBack announcement (device test; the API is 19+)
+- [x] Jetpack Compose: no role-description semantics property exists in `SemanticsProperties.kt`
+- [x] iOS: `AXCustomContent` is iOS 14
+- [ ] SwiftUI: whether `.accessibilityElement(children: .combine)` breaks text-field editing, as the kit warns (device test)
 
 ## Open question
 
