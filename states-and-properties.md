@@ -16,11 +16,11 @@
 
 ## `aria-labelledby`
 
-**Fidelity: None** - iOS has no label reference that names an element. The SwiftUI pair improves VoiceOver navigation only, so you still build the label string yourself.
+**Fidelity: None** - UIKit has no label reference, so you build the label string yourself. SwiftUI's labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views' `labelFor` and the web.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
 - **UIKit** (Weak): none; concatenate into `accessibilityLabel` (workaround)
-- **SwiftUI** (Partial): `.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label (ref)
+- **SwiftUI** (Exact): `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label (ref)
 - **Android Views** (Exact): `labelFor` / `setLabeledBy()` (ref)
 - **Jetpack Compose** (None): none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
 - **React Native** (None): `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref / none)

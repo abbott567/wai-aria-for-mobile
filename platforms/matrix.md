@@ -7,7 +7,7 @@ Every per-platform fidelity rating on one page, generated from `data/`. The last
 | ARIA | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Entry |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `aria-label` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
-| `aria-labelledby` | Weak | Partial | Exact | None | None | None | **None** |
+| `aria-labelledby` | Weak | Exact | Exact | None | None | None | **None** |
 | `aria-describedby` | Partial | Partial | Weak | Weak | Partial | Partial | **Weak** |
 | `aria-hidden` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
 | `aria-expanded` | Partial | Partial | Partial | Partial | Partial | None | **None** |

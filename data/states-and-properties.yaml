@@ -31,7 +31,7 @@ entries:
       api: '`Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription`'
       mechanism: state
 - name: '`aria-labelledby`'
-  notes: iOS has no label reference that names an element. The SwiftUI pair improves VoiceOver navigation only, so you still build the label string yourself.
+  notes: 'UIKit has no label reference, so you build the label string yourself. SwiftUI''s labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views'' `labelFor` and the web.'
   appt: accessibility-label
   platforms:
     uikit:
@@ -39,8 +39,8 @@ entries:
       api: none; concatenate into `accessibilityLabel`
       mechanism: workaround
     swiftui:
-      fidelity: Partial
-      api: '`.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label'
+      fidelity: Exact
+      api: '`.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label'
       mechanism: ref
     android_views:
       fidelity: Exact

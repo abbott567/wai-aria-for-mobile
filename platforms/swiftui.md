@@ -7,7 +7,7 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | ARIA | Fidelity | SwiftUI |
 | --- | --- | --- |
 | `aria-label` | Exact | `.accessibilityLabel()` (state) |
-| `aria-labelledby` | Partial | `.accessibilityLabeledPair()` pairs a label element with its content for navigation but does not name the content (iOS 14+); `LabeledContent` for an input and its label (ref) |
+| `aria-labelledby` | Exact | `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label (ref) |
 | `aria-describedby` | Partial | `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` (value) |
 | `aria-hidden` | Exact | `.accessibilityHidden(true)` (state) |
 | `aria-expanded` | Partial | `.accessibilityValue("Expanded")` (value) |

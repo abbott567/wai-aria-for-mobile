@@ -22,7 +22,7 @@ Entries were drafted from memory. On 25 September 2026 the list below was checke
 - [x] Jetpack Compose: Material 3's `IconToggleButton` uses `Role.Checkbox` with `toggleable`, so that is the toggle-button precedent
 - [x] SwiftUI: no not-enabled trait; `AccessibilityTraits` has no such member, `.disabled()` is the only route
 - [x] SwiftUI: the `.isModal` trait exists (iOS 13+); Appt's modal sample uses it
-- [x] SwiftUI: `.accessibilityLabeledPair()` pairs a label element with its content to improve navigation; it does not set the content's name, so it is not a full `aria-labelledby`
+- [x] SwiftUI: `.accessibilityLabeledPair()` does name the content, despite Apple's doc describing it only as a navigation aid: heard as "Postcode, text field" on iOS 26, 25 Sep 2026. It is a full `aria-labelledby` on SwiftUI
 - [x] Android Views: `setRoleDescription()` is a compat extra with no framework API; `setError()` API 21; `setContentInvalid()` API 19; `setCanOpenPopup()` API 19; `setPaneTitle()` and `setHeading()` API 28; `setStateDescription()` API 30; compat falls back to extras for the last three
 - [x] iOS: `.toggleButton` (UIKit) and `.isToggle` (SwiftUI) are both iOS 17. Apple's docs say the toggle button trait covers on, off and mixed
 - [x] Appt: its React Native state example does pass a string where the prop takes an object; the README caveat stands
