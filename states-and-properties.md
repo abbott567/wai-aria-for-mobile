@@ -7,10 +7,13 @@
 **Fidelity: Exact** - On Android Views a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. In Compose it does not: a merged node speaks the description and then the children's text (heard on a Pixel 9a with TalkBack 17, 25 Sep 2026), so use `clearAndSetSemantics` for an override. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
+- **Web, heard:** Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"
 - **UIKit** (Exact): `accessibilityLabel` (state)
 - **SwiftUI** (Exact): `.accessibilityLabel()` (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
 - **Android Views** (Exact): `contentDescription` (state)
 - **Jetpack Compose** (Exact): `clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children's text (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`
 - **React Native** (Exact): `aria-label` / `accessibilityLabel` (state)
 - **Flutter** (Exact): `Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription` (state)
 
@@ -19,9 +22,13 @@
 **Fidelity: None** - UIKit has no label reference, so you build the label string yourself. SwiftUI's labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views' `labelFor` and the web.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
+- **Web, heard:** Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"
 - **UIKit** (Weak): none; concatenate into `accessibilityLabel` (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`
 - **SwiftUI** (Exact): `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label (ref)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"
 - **Android Views** (Exact): `labelFor` / `setLabeledBy()` (ref)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`
 - **Jetpack Compose** (None): none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none)
 - **React Native** (None): `aria-labelledby` / `accessibilityLabelledBy`, Android only (ref / none)
 - **Flutter** (None): none; no element reference exists, `traversalParentIdentifier` is reading order (none)
@@ -73,6 +80,7 @@
 - **Jetpack Compose** (Exact): `Modifier.toggleable()` or `semantics { toggleableState }` (state)
 - **React Native** (Partial): `aria-checked` / `accessibilityState={{ checked }}` (state)
 - **Flutter** (Weak): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio (state / value)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
 
 ## `aria-selected`
 
@@ -188,6 +196,7 @@
 - **UIKit** (Weak): none; say it in `accessibilityHint` (workaround)
 - **SwiftUI** (Weak): none; hint (workaround)
 - **Android Views** (Weak): `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint (state / workaround)
+  - Heard: Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button
 - **Jetpack Compose** (Weak): none (workaround)
 - **React Native** (Weak): none (workaround)
 - **Flutter** (Weak): none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS (workaround)

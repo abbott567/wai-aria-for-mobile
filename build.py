@@ -42,9 +42,13 @@ def render(doc):
         out += [line, ""]
         if e.get("appt"):
             out.append(f"- **Appt:** [{e['appt']}]({APPT}{e['appt']})")
+        for h in e.get("web_heard", []):
+            out.append(f"- **Web, heard:** {h}")
         for key, label in PLATFORMS:
             p = e["platforms"][key]
             out.append(f"- **{label}** ({p['fidelity']}): {p['api']} ({p['mechanism']})")
+            for h in p.get("heard", []):
+                out.append(f"  - Heard: {h}")
     return "\n".join(out) + "\n"
 
 
@@ -57,6 +61,23 @@ def render_platform(key, label, docs):
             p = e["platforms"][key]
             out.append(f"| {e['name']} | {p['fidelity']} | {p['api']} ({p['mechanism']}) |")
         out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def render_heard(docs):
+    out = ["# Heard on devices", "",
+           "Every screen-reader announcement logged against an entry, generated from the `heard` and `web_heard` fields in `data/`. Quotes are as transcribed at the time; the device, OS, screen reader and date are given with each.", ""]
+    for doc in docs:
+        out += [f"## {doc['title']}", ""]
+        for e in doc["entries"]:
+            rows = [("Web", h) for h in e.get("web_heard", [])]
+            for key, label in PLATFORMS:
+                rows += [(label, h) for h in e["platforms"][key].get("heard", [])]
+            if not rows:
+                continue
+            out += [f"### {e['name']}", ""]
+            out += [f"- **{label}:** {h}" for label, h in rows]
+            out.append("")
     return "\n".join(out).rstrip("\n") + "\n"
 
 
@@ -97,13 +118,14 @@ def main():
                 stale.append(str(target.relative_to(ROOT)))
         else:
             target.write_text(text)
-    text = render_matrix(docs)
-    target = ROOT / "platforms" / "matrix.md"
-    if check:
-        if not target.exists() or target.read_text() != text:
-            stale.append("platforms/matrix.md")
-    else:
-        target.write_text(text)
+    for name, fn in [("matrix.md", render_matrix), ("heard.md", render_heard)]:
+        text = fn(docs)
+        target = ROOT / "platforms" / name
+        if check:
+            if not target.exists() or target.read_text() != text:
+                stale.append(f"platforms/{name}")
+        else:
+            target.write_text(text)
     if not check:
         print(f"wrote platforms/ ({len(PLATFORMS)} views and matrix.md)")
     if check:

@@ -14,6 +14,8 @@ entries:
       fidelity: Exact
       api: '`.accessibilityLabel()`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"'
     android_views:
       fidelity: Exact
       api: '`contentDescription`'
@@ -22,6 +24,8 @@ entries:
       fidelity: Exact
       api: '`clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children''s text'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`'
     react_native:
       fidelity: Exact
       api: '`aria-label` / `accessibilityLabel`'
@@ -30,6 +34,8 @@ entries:
       fidelity: Exact
       api: '`Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription`'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"'
 - name: '`aria-labelledby`'
   notes: 'UIKit has no label reference, so you build the label string yourself. SwiftUI''s labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views'' `labelFor` and the web.'
   appt: accessibility-label
@@ -38,14 +44,20 @@ entries:
       fidelity: Weak
       api: none; concatenate into `accessibilityLabel`
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`'
     swiftui:
       fidelity: Exact
       api: '`.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label'
       mechanism: ref
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"'
     android_views:
       fidelity: Exact
       api: '`labelFor` / `setLabeledBy()`'
       mechanism: ref
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`'
     jetpack_compose:
       fidelity: None
       api: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue
@@ -58,6 +70,8 @@ entries:
       fidelity: None
       api: none; no element reference exists, `traversalParentIdentifier` is reading order
       mechanism: none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"'
 - name: '`aria-describedby`'
   notes: 'A hint describes the outcome of activating, is read after a pause, and users can switch hints off. On iOS, custom content is the closer semantic match: its importance level decides whether it is spoken or only reachable through the More Content rotor. Use high-importance custom content for help text. Error text has its own entry.'
   appt: accessibility-hint
@@ -170,6 +184,8 @@ entries:
       fidelity: Weak
       api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio'
       mechanism: state / value
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter''s bridge builds'
 - name: '`aria-selected`'
   appt: accessibility-state
   platforms:
@@ -434,6 +450,8 @@ entries:
       fidelity: Weak
       api: '`setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint'
       mechanism: state / workaround
+      heard:
+      - 'Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button'
     jetpack_compose:
       fidelity: Weak
       api: none

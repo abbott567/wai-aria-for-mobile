@@ -11,7 +11,7 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 - `devicetests/android/` - the first Android probe, a Java Views app built by `build.sh` with the SDK build tools alone; run on the emulator with TalkBack's log level set to verbose so its spoken text appears in logcat
 - `devicetests/android-compose/` - the Android example app for reviewing the ratings: Jetpack Compose with the Android Views cases embedded, one numbered section per entry, built with Gradle (`gradle assembleDebug`)
 - `devicetests/web/` - the web reference page, one numbered section per entry in plain HTML and ARIA; also published as an artifact so it opens on a phone
-- `platforms/` - one generated file per platform, each entry's line for that platform in a three-column table; for a developer on one stack. `platforms/matrix.md` is every rating on one page, for review
+- `platforms/` - one generated file per platform, each entry's line for that platform in a three-column table; for a developer on one stack. `platforms/matrix.md` is every rating on one page, for review, and `platforms/heard.md` is every screen-reader announcement logged against an entry
 - `build.py` - regenerates the two markdown files and the platform views from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`)
 - `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.); generated, do not edit by hand
 - `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all; generated, do not edit by hand
@@ -36,6 +36,8 @@ Each entry is one ARIA attribute or role. It opens with a fidelity rating and a 
 | (none) | no equivalent |
 
 **Flutter lines** were added on 25 September 2026. Each gives the Dart semantics API, then what the iOS and Android bridges make of it. Flutter's vocabulary is the most ARIA-shaped here, with a 33-value `SemanticsRole` enum, but the iOS bridge ignores roles entirely and the Android bridge uses six of them; most of the vocabulary stops at the Flutter layer on mobile.
+
+**Heard** lines under a platform, and **Web, heard** lines on an entry, are screen-reader announcements transcribed on a named device and date. They live in the data as `heard` and `web_heard` and are the evidence behind a rating.
 
 **Fidelity** is rated per platform, shown in brackets on each platform line. React Native and Flutter are each rated at the worse of their two operating systems. The entry rating at the top is derived by the build as the worst case across the six platforms:
 
