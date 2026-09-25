@@ -60,6 +60,19 @@ def render_platform(key, label, docs):
     return "\n".join(out).rstrip("\n") + "\n"
 
 
+def render_matrix(docs):
+    out = ["# Ratings matrix", "",
+           "Every per-platform fidelity rating on one page, generated from `data/`. The last column is the derived entry rating. For review: a cell that looks wrong is edited in the YAML under that platform's `fidelity` key, then `python3 build.py`.", ""]
+    for doc in docs:
+        out += [f"## {doc['title']}", "", "| ARIA | " + " | ".join(l for _, l in PLATFORMS) + " | Entry |",
+                "| --- |" + " --- |" * (len(PLATFORMS) + 1)]
+        for e in doc["entries"]:
+            cells = [e["platforms"][k]["fidelity"] for k, _ in PLATFORMS]
+            out.append(f"| {e['name']} | " + " | ".join(cells) + f" | **{entry_fidelity(e)}** |")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def main():
     check = "--check" in sys.argv
     stale = []
@@ -84,8 +97,15 @@ def main():
                 stale.append(str(target.relative_to(ROOT)))
         else:
             target.write_text(text)
+    text = render_matrix(docs)
+    target = ROOT / "platforms" / "matrix.md"
+    if check:
+        if not target.exists() or target.read_text() != text:
+            stale.append("platforms/matrix.md")
+    else:
+        target.write_text(text)
     if not check:
-        print(f"wrote platforms/ ({len(PLATFORMS)} views)")
+        print(f"wrote platforms/ ({len(PLATFORMS)} views and matrix.md)")
     if check:
         if stale:
             print("out of date: " + ", ".join(stale))

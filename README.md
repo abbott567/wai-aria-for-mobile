@@ -8,8 +8,10 @@ Started 23 September 2026. Built off the structure of the [Appt accessibility co
 
 - `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth since 25 September 2026. One entry per ARIA attribute or role, one key per platform, each with an `api` string and a `mechanism` tag
 - `devicetests/ios/` - a small SwiftUI probe app, generated with xcodegen from `project.yml`, that re-creates trees the mapping makes claims about; results are recorded in `TODO.md` and the entries
-- `devicetests/android/` - the Android counterpart, a Java app built by `build.sh` with the SDK build tools alone; run on the emulator with TalkBack's log level set to verbose so its spoken text appears in logcat
-- `platforms/` - one generated file per platform, each entry's line for that platform in a three-column table; for a developer on one stack
+- `devicetests/android/` - the first Android probe, a Java Views app built by `build.sh` with the SDK build tools alone; run on the emulator with TalkBack's log level set to verbose so its spoken text appears in logcat
+- `devicetests/android-compose/` - the Android example app for reviewing the ratings: Jetpack Compose with the Android Views cases embedded, one numbered section per entry, built with Gradle (`gradle assembleDebug`)
+- `devicetests/web/` - the web reference page, one numbered section per entry in plain HTML and ARIA; also published as an artifact so it opens on a phone
+- `platforms/` - one generated file per platform, each entry's line for that platform in a three-column table; for a developer on one stack. `platforms/matrix.md` is every rating on one page, for review
 - `build.py` - regenerates the two markdown files and the platform views from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`)
 - `states-and-properties.md` - 21 ARIA states and properties (aria-expanded, aria-live, etc.); generated, do not edit by hand
 - `roles.md` - 23 ARIA roles (button, checkbox, dialog, etc.), with a note on how each platform carries a role at all; generated, do not edit by hand
@@ -45,6 +47,10 @@ Each entry is one ARIA attribute or role. It opens with a fidelity rating and a 
 | None | nothing carries it; put the intent in the label or visible text |
 
 Until 25 September 2026 there was one hand-set rating per entry, and its Weak meant "only some platforms can express it". Moving to per-platform ratings with a derived worst case is stricter: 18 entries dropped a level, 8 states and 10 roles. Two of those drops are Flutter's doing (`aria-expanded`, `tablist`); the rest are the derivation being honest about a platform the old rating had averaged over.
+
+## Reviewing the ratings by ear
+
+The three example apps carry the same 44 numbered sections as `platforms/matrix.md`. Open the web page in a browser with a screen reader for the reference sound, then the iOS app with VoiceOver and the Android app with TalkBack, and compare section by section. Where the native version sounds better or worse than its rating says, change that platform's `fidelity` key in `data/` and run `python3 build.py`.
 
 ## Caveat
 

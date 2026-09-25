@@ -3,7 +3,7 @@ intro: |
   21 ARIA states and properties that matter on mobile. Only 4 map exactly on every platform; 6 rate None because at least one platform has nothing. Each platform line carries its own rating and the entry rating is the worst of them. See `README.md` for the mechanism tags and fidelity scale.
 entries:
 - name: '`aria-label`'
-  notes: On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
+  notes: 'On Android Views a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. In Compose it does not: a merged node speaks the description and then the children''s text (heard on a Pixel 9a with TalkBack 17, 25 Sep 2026), so use `clearAndSetSemantics` for an override. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.'
   appt: accessibility-label
   platforms:
     uikit:
@@ -20,7 +20,7 @@ entries:
       mechanism: state
     jetpack_compose:
       fidelity: Exact
-      api: '`semantics { contentDescription }`'
+      api: '`clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children''s text'
       mechanism: state
     react_native:
       fidelity: Exact

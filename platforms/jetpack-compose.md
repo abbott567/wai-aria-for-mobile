@@ -6,7 +6,7 @@ Every entry's Jetpack Compose line, generated from `data/`. See `README.md` for 
 
 | ARIA | Fidelity | Jetpack Compose |
 | --- | --- | --- |
-| `aria-label` | Exact | `semantics { contentDescription }` (state) |
+| `aria-label` | Exact | `clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children's text (state) |
 | `aria-labelledby` | None | none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none) |
 | `aria-describedby` | Weak | none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround) |
 | `aria-hidden` | Exact | `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state) |

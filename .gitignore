@@ -1,3 +1,8 @@
 devicetests/ios/build/
 devicetests/ios/*.xcodeproj/
 devicetests/android/out/
+devicetests/android-compose/.gradle/
+devicetests/android-compose/app/build/
+devicetests/android-compose/build/
+devicetests/android-compose/local.properties
+.kotlin/

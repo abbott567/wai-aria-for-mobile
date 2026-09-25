@@ -4,13 +4,13 @@
 
 ## `aria-label`
 
-**Fidelity: Exact** - On Android a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
+**Fidelity: Exact** - On Android Views a `contentDescription` on a text element replaces its text, as `aria-label` does on the web. In Compose it does not: a merged node speaks the description and then the children's text (heard on a Pixel 9a with TalkBack 17, 25 Sep 2026), so use `clearAndSetSemantics` for an override. Native has no visually-hidden-text pattern; the label is the override, so annotate a single name override rather than a hide-and-reveal composition.
 
 - **Appt:** [accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label)
 - **UIKit** (Exact): `accessibilityLabel` (state)
 - **SwiftUI** (Exact): `.accessibilityLabel()` (state)
 - **Android Views** (Exact): `contentDescription` (state)
-- **Jetpack Compose** (Exact): `semantics { contentDescription }` (state)
+- **Jetpack Compose** (Exact): `clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children's text (state)
 - **React Native** (Exact): `aria-label` / `accessibilityLabel` (state)
 - **Flutter** (Exact): `Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription` (state)
 
