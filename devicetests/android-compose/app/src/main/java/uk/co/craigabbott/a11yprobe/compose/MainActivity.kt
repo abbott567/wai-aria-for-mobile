@@ -15,7 +15,8 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -79,10 +80,10 @@ fun View.nodeInfo(block: (AccessibilityNodeInfoCompat) -> Unit) {
 
 @Composable
 fun Probe() {
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        item { Text("A11y probe (Compose)", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() }) }
-        item { StatesSections() }
-        item { RolesSections() }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        Text("A11y probe (Compose)", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+        StatesSections()
+        RolesSections()
     }
 }
 

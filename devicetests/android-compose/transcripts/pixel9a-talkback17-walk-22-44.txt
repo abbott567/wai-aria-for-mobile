@@ -1,0 +1,259 @@
+EVENT_SPEAK_HINT:  ttsOutput= Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Home screen 2 of 2. Home
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK walk start from=22 to=44
+MARK section 1
+MARK section 2
+MARK section 3
+MARK section 4
+MARK section 5
+MARK section 6
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Agree to terms (Views, custom checkable)
+MARK section 7
+MARK section 8
+MARK section 9
+MARK section 10
+MARK section 11
+MARK section 12
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
+MARK section 13
+MARK section 14
+MARK section 15
+MARK section 16
+MARK section 17
+MARK section 18
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. 1 of 3. In list. 3 items
+MARK section 19
+MARK section 20
+MARK section 21
+MARK section 22
+MARK focus "22. button" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 22. button. Heading. Out of list
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Save. Button
+MARK focus "Save (Box with Role.Button)" class=android.widget.Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Save (Box with Role.Button). Button
+MARK section 23
+MARK focus "23. link" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 23. link. Heading
+MARK focus "Compose: LinkAnnotation inline only. Views: URLSpan inline only" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: LinkAnnotation inline only. Views: URLSpan inline only
+MARK focus "Read the delivery policy." class=android.widget.TextView
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to open link. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Read the delivery policy.
+MARK focus "Read the delivery policy (Views)." class=android.widget.TextView
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to open link. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Read the delivery policy (Views).
+MARK section 24
+MARK focus "24. checkbox" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 24. checkbox. Heading
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Send me updates. Tick box
+MARK focus "Send me updates (Views)" class=android.widget.CheckBox
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Send me updates (Views). Tick box
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Standard. Radio button. 1 of 2. In list. 2 items
+MARK focus "Standard (Views)" class=android.widget.RadioButton
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. Standard (Views). Radio button. Out of list
+MARK focus "Express (Views)" class=android.widget.RadioButton
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= not selected. Express (Views). Radio button
+MARK section 26
+MARK focus "26. switch" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 26. switch. Heading
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= On.  Notifications. Switch
+MARK focus "Notifications (Views)" class=android.widget.Switch
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ON. Notifications (Views). Switch
+MARK section 27
+MARK focus "27. textbox / searchbox" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 27. textbox / searchbox. Heading
+MARK focus "" class=android.widget.EditText
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit box. Town
+MARK focus "Town (Views)" class=android.widget.EditText
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Town (Views). Edit box
+MARK section 28
+MARK focus "28. combobox / listbox / option" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 28. combobox / listbox / option. Heading
+MARK focus "Compose: ExposedDropdownMenuBox, Role.DropdownList. Views: Spinner class name" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: ExposedDropdownMenuBox, Role.DropdownList. Views: Spinner class name
+MARK focus "United Kingdom" class=android.widget.EditText
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= United Kingdom. Edit box. Country. Drop-down menu
+MARK focus "COUNTRY (VIEWS, SPINNER CLASS)" class=android.widget.Spinner
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to change.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= COUNTRY (VIEWS, SPINNER CLASS). Drop-down menu
+MARK section 29
+MARK focus "29. slider" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 29. slider. Heading
+MARK focus "Brightness" class=android.widget.SeekBar
+EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 60 per cent.. Brightness. Slider
+MARK focus "Brightness (Views)" class=android.widget.SeekBar
+EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 60%. Brightness (Views). Slider
+MARK section 30
+MARK focus "30. spinbutton" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 30. spinbutton. Heading
+MARK focus "Compose: Role.ValuePicker + setProgress" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: Role.ValuePicker + setProgress
+MARK focus "" class=android.widget.SeekBar
+EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 2. Slider
+MARK focus "Quantity" class=android.view.View
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Quantity
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 31. progressbar. Heading
+MARK section 31
+MARK focus "31. progressbar" class=android.widget.TextView
+MARK focus "Upload" class=android.widget.ProgressBar
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 70 per cent.. Upload. Progress bar
+MARK focus "Working" class=android.widget.ProgressBar
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= In progress. Working. Progress bar
+MARK focus "Upload (Views)" class=android.widget.ProgressBar
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 70%. Upload (Views). Progress bar
+MARK section 32
+MARK focus "32. heading" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 32. heading. Heading
+MARK focus "Your basket" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Your basket. Heading
+MARK section 33
+MARK focus "33. img" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 33. img. Heading
+MARK focus "🚲" class=android.widget.ImageView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= A red bicycle leaning on a wall. Image
+MARK focus "Decorative dot before this text" class=android.widget.TextView
+MARK section 34
+MARK focus "34. list / listitem" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 34. list / listitem. Heading
+MARK focus "Compose: collectionInfo. Views: ListView class name + collection info" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: collectionInfo. Views: ListView class name + collection info
+MARK focus "Apples" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. 1 of 3. In list. 3 items
+MARK focus "Pears" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Pears. 2 of 3
+MARK focus "Plums" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Plums. 3 of 3
+MARK section 35
+MARK focus "35. table / grid / row / cell" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 35. table / grid / row / cell. Heading. Out of list
+MARK focus "collectionInfo rows and columns, collectionItemInfo per cell" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collectionInfo rows and columns, collectionItemInfo per cell
+MARK focus "Item" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Item. Row 1. Column 1. In grid Prices. 3 rows. 2 columns
+MARK focus "Price" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Price. Column 2
+MARK focus "Apples" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. Row 2. Column 1
+MARK focus "£1.20" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= £1.20. Column 2
+MARK focus "Pears" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Pears. Row 3. Column 1
+MARK focus "£1.50" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= £1.50. Column 2
+MARK section 36
+MARK focus "36. tablist / tab / tabpanel" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 36. tablist / tab / tabpanel. Heading. Out of grid Prices
+MARK focus "" class=android.view.View
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. Summary. Tab. 1 of 2. In list. 2 items
+MARK focus "Summary" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Summary
+MARK focus "Two items, £2.70" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Two items, £2.70. Out of list
+MARK section 37
+MARK focus "37. menu / menuitem" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 37. menu / menuitem. Heading
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit. Button
+MARK section 38
+MARK focus "38. dialog / alertdialog" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 38. dialog / alertdialog. Heading
+MARK focus "Compose: AlertDialog; custom Dialog with paneTitle" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: AlertDialog; custom Dialog with paneTitle
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Delivery options
+MARK section 39
+MARK focus "39. alert / status" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 39. alert / status. Heading
+MARK focus "liveRegion Polite for status, Assertive for alert" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= liveRegion Polite for status, Assertive for alert
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Save draft. Button
+MARK section 40
+MARK focus "40. tooltip" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 40. tooltip. Heading
+MARK focus "Compose: TooltipBox. Views: tooltipText" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: TooltipBox. Views: tooltipText
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap and hold to show tooltip.
+MARK focus "INFO (VIEWS)" class=android.widget.Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= INFO (VIEWS). Button. Prices include VAT
+MARK section 41
+MARK focus "41. group / region" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 41. group / region. Heading
+MARK focus "Compose: isTraversalGroup keeps children; mergeDescendants merges; paneTitle for a region. Views: ViewGroup contentDescription" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: isTraversalGroup keeps children; mergeDescendants merges; paneTitle for a region. Views: ViewGroup contentDescription
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Standard. Button
+MARK focus "Two items," class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Two items,
+MARK focus "£2.70" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= £2.70
+MARK focus "Region with paneTitle" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Region with paneTitle
+MARK focus "STANDARD" class=android.widget.Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= STANDARD. Button
+MARK focus "EXPRESS" class=android.widget.Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= EXPRESS. Button
+MARK section 42
+MARK focus "42. banner / navigation / main / contentinfo" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 42. banner / navigation / main / contentinfo. Heading
+MARK focus "No landmarks; paneTitle is the nearest thing" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= No landmarks; paneTitle is the nearest thing
+MARK focus "Landmarks have no equivalent." class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Landmarks have no equivalent.
+MARK section 43
+MARK focus "43. separator" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 43. separator. Heading
+MARK focus "Before the rule" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Before the rule
+MARK focus "After the rule" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= After the rule
+MARK section 44
+MARK focus "44. presentation / none" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 44. presentation / none. Heading
+MARK focus "clearAndSetSemantics {} drops a node's own semantics" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= clearAndSetSemantics {} drops a node's own semantics
+MARK focus "" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Save draft. Button
+MARK section 40
+MARK section 41
+MARK section 42
+MARK section 43
+MARK section 44
+MARK focus "Text after a presentational image" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Text after a presentational image
+MARK walk end
+EVENT_SPEAK_HINT:  ttsOutput= Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Home screen 2 of 2. Home
