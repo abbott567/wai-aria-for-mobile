@@ -31,25 +31,237 @@ def entry_fidelity(e):
     """Worst case across the platforms."""
     return max((p["fidelity"] for p in e["platforms"].values()), key=SCALE.index)
 
+# ---- verbatim screen-reader transcripts, read from devicetests/*/transcripts ----------------------
+import re as _re
+TR = ROOT / "devicetests"
+# activation targets -> entry slug, per platform
+WEB_TARGETS = {"Show details": "aria-expanded", "Agree to terms": "aria-checked", "Bold": "aria-pressed", "Add item": "aria-live",
+    "Delete item": "aria-modal", "Send me updates": "checkbox", "Notifications": "switch", "Items": "tablist", "Open dialog": "dialog",
+    "Open alert dialog": "dialog", "Save draft": "alert", "Break connection": "alert", "Toggle filters": "aria-controls"}
+IOS_TARGETS = dict(WEB_TARGETS, **{"Announce (UIKit)": "aria-live", "Send me updates (Toggle)": "checkbox", "Edit": "menu",
+    "Options (system Menu)": "aria-haspopup", "Summary": "tablist"})
+AND_TARGETS = dict(WEB_TARGETS, **{"Send me updates (Views)": "checkbox", "Edit": "menu", "B": "aria-pressed"})
+SOURCES = {"web": "Safari on macOS, VoiceOver, 11 Oct 2026", "ios": "iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026",
+    "android": "Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026"}
+
+
+def _slugfile(t):
+    return _re.sub(r"-+", "-", _re.sub(r"[^A-Za-z0-9\n]", "-", t)).strip("-")
+
+
+def _dedupe(lines):
+    out = []
+    for l in lines:
+        if l and (not out or out[-1] != l):
+            out.append(l)
+    return out
+
+
+def _split_sections(lines, is_heading):
+    """lines -> {section_number: [lines]} using a predicate that returns the number for a heading line."""
+    sections, cur = {}, None
+    for l in lines:
+        n = is_heading(l)
+        if n is not None:
+            cur = n
+            sections.setdefault(cur, [])
+        if cur is not None:
+            sections[cur].append(l)
+    return sections
+
+
+def load_web():
+    d = TR / "web" / "transcripts"
+    walk = {}
+    f = d / "safari-macos-voiceover-walk.txt"
+    if f.exists():
+        def head(l):
+            m = _re.match(r"heading level 2 (\d+)\. ", l)
+            return int(m.group(1)) if m else None
+        walk = {k: _dedupe(v) for k, v in _split_sections(f.read_text().splitlines(), head).items()}
+        for k, v in walk.items():   # the next section's "N. ... region" line precedes its heading; drop it from this block
+            if v and _re.match(r"\d+\. .* region$", v[-1]) and not v[-1].startswith(f"{k}. "):
+                v.pop()
+    acts = {}
+    for t, slug in WEB_TARGETS.items():
+        g = d / f"safari-macos-voiceover-activate-{_slugfile(t)}.txt"
+        if not g.exists():
+            continue
+        lines = []
+        for l in g.read_text().splitlines():
+            m = _re.match(r"(focused|after press \d+|refocus): ?(.*)", l)
+            if m:
+                tag = {"focused": "[focused]", "refocus": "[moved away and back]"}.get(m.group(1), "[activated]")
+                lines.append(f"{tag} {m.group(2)}".rstrip())
+        if lines:
+            acts.setdefault(slug, []).append((t, lines))
+    return walk, acts
+
+
+def load_ios():
+    d = TR / "ios" / "transcripts"
+    walk = {}
+    f = d / "iphone16e-ios26-voiceover-walk.txt"
+    if f.exists():
+        raw = []
+        for l in f.read_text().splitlines():
+            if l.startswith("MARK section "):
+                raw.append(l)
+            elif l.startswith("    VoiceOver: "):
+                raw.append(l[len("    VoiceOver: "):])
+        def head(l):
+            return int(l[len("MARK section "):]) if l.startswith("MARK section ") else None
+        walk = {k: _dedupe([x for x in v if not x.startswith("MARK ")]) for k, v in _split_sections(raw, head).items()}
+    acts = {}
+    for t, slug in IOS_TARGETS.items():
+        g = d / f"iphone16e-ios26-voiceover-activate-{_slugfile(t)}.txt"
+        if not g.exists():
+            continue
+        lines, pending = [], "[focused]"
+        for l in g.read_text().splitlines():
+            if l.startswith("    VoiceOver: "):
+                lines.append(f"{pending} {l[len('    VoiceOver: '):]}".rstrip()); pending = None
+            elif l.startswith("MARK press"):
+                pending = "[activated]"
+            elif l.startswith("MARK refocus"):
+                pending = "[moved away and back]"
+            elif l.startswith("MARK activate end, not found"):
+                lines.append("[target not found]")
+        if lines and lines != ["[target not found]"]:
+            acts.setdefault(slug, []).append((t, lines))
+    return walk, acts
+
+
+def _android_text(l):
+    m = _re.match(r"(TYPE_[A-Z_]+|EVENT_SPEAK_HINT):  ttsOutput= (.*)", l)
+    if not m:
+        return None
+    text = m.group(2).strip()
+    return f"(hint) {text}" if m.group(1) == "EVENT_SPEAK_HINT" else text
+
+
+def load_android():
+    d = TR / "android-compose" / "transcripts"
+    walk = {}
+    for name in ["pixel9a-talkback17-walk-04-21.txt", "pixel9a-talkback17-walk-22-44.txt"]:
+        f = d / name
+        if not f.exists():
+            continue
+        raw = []
+        for l in f.read_text().splitlines():
+            if l.startswith("MARK section "):
+                raw.append(l)
+            else:
+                t = _android_text(l)
+                if t:
+                    raw.append(t)
+        def head(l):
+            return int(l[len("MARK section "):]) if l.startswith("MARK section ") else None
+        lo = 4 if "04-21" in name else 22
+        for k, v in sorted(_split_sections(raw, head).items()):
+            if k >= lo and k not in walk:
+                walk[k] = _dedupe([x for x in v if not x.startswith("MARK ")])
+    # TalkBack re-announces the focused item when the page scrolls, so a line can recur under a later section; keep its first home.
+    seen = set()
+    for k in sorted(walk):
+        kept = []
+        for x in walk[k]:
+            if x.startswith("(hint)") or x not in seen:
+                kept.append(x)
+            else:
+                while kept and kept[-1].startswith("(hint)"):   # the dropped line's own hints precede it
+                    kept.pop()
+            seen.add(x)
+        walk[k] = kept
+    acts = {}
+    for t, slug in AND_TARGETS.items():
+        g = d / f"pixel9a-talkback17-click-{_slugfile(t)}.txt"
+        if not g.exists():
+            continue
+        src = g.read_text().splitlines()
+        idx = next((i for i, l in enumerate(src) if l.startswith("MARK click \"")), None)
+        if idx is None:
+            continue
+        before = [_android_text(l) for l in src[:idx]]
+        before = [x for x in before if x and not x.startswith("(hint)")]
+        lines = [f"[focused] {before[-1]}"] if before else []
+        pending = "[activated]"
+        for l in src[idx + 1:]:
+            if l.startswith("MARK refocus elsewhere"):
+                pending = "[moved away]"
+            elif l.startswith("MARK refocus target"):
+                pending = "[back]"
+            elif l.startswith("MARK click end"):
+                break
+            else:
+                x = _android_text(l)
+                if x:
+                    lines.append(f"{pending} {x}" if pending else x); pending = None
+        acts.setdefault(slug, []).append((t, _dedupe(lines)))
+    return walk, acts
+
+
+_TRANSCRIPTS = None
+
+
+def transcripts():
+    global _TRANSCRIPTS
+    if _TRANSCRIPTS is None:
+        _TRANSCRIPTS = {"web": load_web(), "ios": load_ios(), "android": load_android()}
+    return _TRANSCRIPTS
+
+
+def render_readouts(e, number):
+    out = ["## Screen reader output", "",
+           "Verbatim from the saved runs, section " + str(number) + " of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible, and iOS activations were made by the app rather than by a double tap, so a control that did not change shows it.", ""]
+    labels = {"web": "Web reference", "ios": "iOS (SwiftUI and UIKit)", "android": "Android (Compose and Views)"}
+    any_ = False
+    for key in ["web", "ios", "android"]:
+        walk, acts = transcripts()[key]
+        lines = list(walk.get(number, []))
+        for target, al in acts.get(e["slug"], []):
+            lines += [f"[activation run on \"{target}\"]"] + al
+        if not lines:
+            continue
+        any_ = True
+        out += [f"**{labels[key]}** ({SOURCES[key]})", "", "```"] + lines + ["```", ""]
+    return out if any_ else []
+
 
 def render(doc):
-    out = [f"# {doc['title']}", "", doc["intro"].rstrip("\n")]
+    """The index page for a data file: one line per entry, linking to its page under entries/."""
+    out = [f"# {doc['title']}", "", doc["intro"].rstrip("\n"), "",
+           "| Entry | Fidelity | In short |", "| --- | --- | --- |"]
     for e in doc["entries"]:
-        out += ["", f"## {e['name']}", ""]
-        line = f"**Fidelity: {entry_fidelity(e)}**"
-        if e.get("notes"):
-            line += " - " + e["notes"]
-        out += [line, ""]
-        if e.get("appt"):
-            out.append(f"- **Appt:** [{e['appt']}]({APPT}{e['appt']})")
-        for h in e.get("web_heard", []):
-            out.append(f"- **Web, heard:** {h}")
-        for key, label in PLATFORMS:
-            p = e["platforms"][key]
-            out.append(f"- **{label}** ({p['fidelity']}): {p['api']} ({p['mechanism']})")
-            for h in p.get("heard", []):
-                out.append(f"  - Heard: {h}")
+        out.append(f"| [{e['name']}](entries/{e['slug']}.md) | {entry_fidelity(e)} | {e.get('summary', '')} |")
     return "\n".join(out) + "\n"
+
+
+def render_entry(e, doc):
+    """One page per entry: summary, ratings, findings, then a section per platform."""
+    out = [f"# {e['name']}", ""]
+    if e.get("summary"):
+        out += [e["summary"], ""]
+    out += ["| " + " | ".join(l for _, l in PLATFORMS) + " | Overall |", "|" + " --- |" * (len(PLATFORMS) + 1)]
+    out.append("| " + " | ".join(e["platforms"][k]["fidelity"] for k, _ in PLATFORMS) + f" | **{entry_fidelity(e)}** |")
+    out.append("")
+    if e.get("findings"):
+        out += ["## What the tests show", "", e["findings"].rstrip("\n"), ""]
+    elif e.get("notes"):
+        out += ["## Notes", "", e["notes"], ""]
+    out += render_readouts(e, e["number"])
+    for key, label in PLATFORMS:
+        p = e["platforms"][key]
+        out += [f"## {label}", "", f"**Rating: {p['fidelity']}.** " + (p.get("recommend") or "").rstrip("\n"), "",
+                f"API: {p['api']} ({p['mechanism']})", ""]
+        if p.get("heard"):
+            out += ["Notes from listening:", ""] + [f"- {h}" for h in p["heard"]] + [""]
+    if e.get("web_heard"):
+        out += ["## Web reference", ""] + [f"- {h}" for h in e["web_heard"]] + [""]
+    src = [f"[Appt {e['appt']}]({APPT}{e['appt']})"] if e.get("appt") else []
+    src.append(f"[{doc['title']}](../{doc['file']})")
+    out += ["---", "", "Sources and index: " + ", ".join(src), ""]
+    return "\n".join(out)
 
 
 def render_platform(key, label, docs):
@@ -98,8 +310,10 @@ def main():
     check = "--check" in sys.argv
     stale = []
     docs = []
+    next_number = [1]
     for stem, md in FILES:
         doc = yaml.safe_load((ROOT / "data" / f"{stem}.yaml").read_text())
+        doc["file"] = md
         docs.append(doc)
         text = render(doc)
         target = ROOT / md
@@ -109,6 +323,16 @@ def main():
         else:
             target.write_text(text)
             print(f"wrote {md} ({len(doc['entries'])} entries)")
+        (ROOT / "entries").mkdir(exist_ok=True)
+        for e in doc["entries"]:
+            e["number"] = next_number[0]; next_number[0] += 1
+            page = ROOT / "entries" / f"{e['slug']}.md"
+            text = render_entry(e, doc)
+            if check:
+                if not page.exists() or page.read_text() != text:
+                    stale.append(f"entries/{e['slug']}.md")
+            else:
+                page.write_text(text)
     (ROOT / "platforms").mkdir(exist_ok=True)
     for key, label in PLATFORMS:
         text = render_platform(key, label, docs)
