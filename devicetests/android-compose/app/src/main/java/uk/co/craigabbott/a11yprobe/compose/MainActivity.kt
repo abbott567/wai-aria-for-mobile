@@ -39,6 +39,9 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.lifecycleScope
+import androidx.compose.foundation.gestures.scrollBy
+import kotlinx.coroutines.launch
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -51,10 +54,24 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCom
 // Each section shows the Jetpack Compose line's API, and the Android Views line's API where it differs.
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        /** Set by Probe(); the test walker scrolls the page through it so nothing is skipped at a page boundary. */
+        var scrollState: androidx.compose.foundation.ScrollState? = null
+        const val ACTION_SCROLL = "uk.co.craigabbott.a11yprobe.SCROLL"
+    }
+    private val scrollReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+            val dy = intent?.getIntExtra("dy", 0) ?: 0
+            val st = scrollState ?: return
+            lifecycleScope.launch { st.scrollBy(dy.toFloat()) }
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        androidx.core.content.ContextCompat.registerReceiver(this, scrollReceiver, android.content.IntentFilter(ACTION_SCROLL), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
         setContent { MaterialTheme { Surface { Probe() } } }
     }
+    override fun onDestroy() { unregisterReceiver(scrollReceiver); super.onDestroy() }
 }
 
 @Composable
@@ -80,7 +97,9 @@ fun View.nodeInfo(block: (AccessibilityNodeInfoCompat) -> Unit) {
 
 @Composable
 fun Probe() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+    val scroll = rememberScrollState()
+    MainActivity.scrollState = scroll
+    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp)) {
         Text("A11y probe (Compose)", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
         StatesSections()
         RolesSections()
@@ -324,7 +343,7 @@ fun RolesSections() {
         } })
     }
     Section("26. switch") {
-        Row(Modifier.toggleable(value = notify, role = Role.Switch, onValueChange = { notify = it }), verticalAlignment = Alignment.CenterVertically) { Switch(checked = notify, onCheckedChange = null); Text(" Notifications") }
+        Row(Modifier.toggleable(value = notify, role = Role.Switch, onValueChange = { notify = it }), verticalAlignment = Alignment.CenterVertically) { Switch(checked = notify, onCheckedChange = null); Text("Notifications") }
         AndroidView(factory = { ctx -> Switch(ctx).apply { text = "Notifications (Views)"; isChecked = true } })
     }
     Section("27. textbox / searchbox") {

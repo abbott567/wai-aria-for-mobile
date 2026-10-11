@@ -1,0 +1,8 @@
+MARK activate start Add item
+MARK focus Add item
+    VoiceOver: Add item, Button
+MARK press 1
+    VoiceOver: 1 items in basket
+MARK refocus
+    VoiceOver: 1 items in basket
+MARK activate end

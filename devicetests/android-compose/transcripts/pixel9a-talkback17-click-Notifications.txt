@@ -1,0 +1,35 @@
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK click start target="notifications" clicks=1
+MARK pass 1: 23 nodes, first="1. aria-label" last="Agree to terms"
+MARK scrollable=true scrolled=true
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Agree to terms (Views, custom checkable)
+MARK pass 2: 25 nodes, first="Agree to terms (Views, custom checkable)" last="Compose: TextField isError + semantics { error() }. Views: setError + setContentInvalid"
+MARK scrollable=true scrolled=true
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
+MARK pass 3: 24 nodes, first="craig@" last="Compose: collectionInfo + collectionItemInfo. Views: setCollectionInfo + setCollectionItemInfo"
+MARK scrollable=true scrolled=true
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. 1 of 3. In list. 3 items
+MARK pass 4: 26 nodes, first="Apples" last="Send me updates (Views)"
+MARK scrollable=true scrolled=true
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Standard. Radio button. 1 of 2. In list. 2 items
+MARK pass 5: 24 nodes, first="Standard" last=""
+MARK hit bounds=Rect(42, 587 - 437, 708) visible=true
+MARK focus "Notifications" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= On. Notifications. Switch. Out of list
+MARK click "Notifications"
+TYPE_WINDOW_CONTENT_CHANGED:  ttsOutput= Off=5
+MARK refocus elsewhere
+MARK focus "Standard" class=android.view.View
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Standard. Radio button. 1 of 2. In list. 2 items
+MARK refocus target
+MARK focus "Notifications" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Off. Notifications. Switch. Out of list
+MARK click end
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester

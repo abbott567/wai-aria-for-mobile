@@ -22,6 +22,8 @@ entries:
       fidelity: Exact
       api: '`Button`; `.accessibilityAddTraits(.isButton)` on anything else'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Save, Button"'
     android_views:
       fidelity: Exact
       api: '`className = Button::class.java.name` on the node; `Button` widget sets it'
@@ -30,6 +32,8 @@ entries:
       fidelity: Exact
       api: '`Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Save, button" for `Button`, and the same for a `Box` with `clickable(role = Role.Button)`'
     react_native:
       fidelity: Exact
       api: '`role="button"` / `accessibilityRole="button"`'
@@ -38,6 +42,8 @@ entries:
       fidelity: Exact
       api: '`Semantics(button: true)`; iOS `.button`, Android `Button` class'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Save button"'
 - name: '`link`'
   notes: Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
   appt: accessibility-link
@@ -50,14 +56,20 @@ entries:
       fidelity: Exact
       api: '`Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery policy, Button, Link" for a `Link` view, both traits spoken; "Read the, delivery policy, Link, ." for a markdown link in `Text`, the link being its own element'
     android_views:
       fidelity: Partial
       api: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links
       mechanism: value
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`'
     jetpack_compose:
       fidelity: Weak
       api: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+)
       mechanism: state / none
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Read the delivery policy." with the hint "Double-tap to open link" for a `LinkAnnotation.Url`; no link role is spoken, the hint carries it'
     react_native:
       fidelity: Exact
       api: '`role="link"` / `accessibilityRole="link"`'
@@ -66,6 +78,8 @@ entries:
       fidelity: Partial
       api: '`Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Read the", "link delivery policy", "."'
 - name: '`checkbox`'
   notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
   appt: accessibility-state
@@ -78,14 +92,20 @@ entries:
       fidelity: Partial
       api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
       mechanism: state / value
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Send me updates (Toggle), Switch button, on, Double-tap to toggle setting." for `Toggle`; "Send me updates, Switch button, checked, Double-tap to toggle setting." for `.isToggle` + value'
     android_views:
       fidelity: Exact
       api: '`className = CheckBox::class.java.name` + `isCheckable` + `isChecked`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ticked, Send me updates (Views), tick box" for a `CheckBox` widget; a click was followed at once by "not ticked"; on return "not ticked, Send me updates (Views), tick box"'
     jetpack_compose:
-      fidelity: Exact
-      api: '`Modifier.toggleable(role = Role.Checkbox)`'
+      fidelity: Partial
+      api: '`Modifier.toggleable(role = Role.Checkbox)`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, where the Views `CheckBox` says "not ticked"'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ticked, Send me updates, tick box" for `toggleable(role = Checkbox)`; a click said nothing; on return "Send me updates, tick box" with no state'
     react_native:
       fidelity: Partial
       api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
@@ -94,6 +114,9 @@ entries:
       fidelity: Weak
       api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role'
       mechanism: state / value
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Send me updates ticked tickbox"'
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Send me updates ticked tickbox"; after activation "unticked Send me updates tickbox" at once'
 - name: '`radio` / `radiogroup`'
   notes: iOS has no radio role or group container. Android and Compose have both.
   appt: accessibility-state
@@ -106,14 +129,20 @@ entries:
       fidelity: Weak
       api: '`Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS'
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery speed, selected, Standard, Button" on entering the `.contain` group, then "Express, Button"; the group name is spoken once on entry'
     android_views:
       fidelity: Exact
       api: '`className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button" for a `RadioGroup`'
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Selected, Standard, radio button, 1 of 2, in list, 2 items" and "Not selected, Express, radio button, 2 of 2" for `selectable(role = RadioButton)` in a `selectableGroup()`'
     react_native:
       fidelity: Partial
       api: '`role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS'
@@ -122,6 +151,8 @@ entries:
       fidelity: Partial
       api: '`Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Delivery speed group", "Standard selected radio button, 1 of 2", "Express radio button, 2 of 2", "end of Delivery speed group"'
 - name: '`switch`'
   notes: Custom iOS switches are announced as toggle buttons ("On" / "Off"), not switches.
   appt: accessibility-state
@@ -130,6 +161,8 @@ entries:
       fidelity: Partial
       api: '`UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+)'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting." for a `UISwitch`'
     swiftui:
       fidelity: Exact
       api: '`Toggle`'
@@ -138,10 +171,14 @@ entries:
       fidelity: Exact
       api: '`className = Switch::class.java.name` + `isCheckable` + `isChecked`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ON, Notifications (Views), switch" for a `Switch` widget'
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.toggleable(role = Role.Switch)`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "On, Notifications, switch" for `toggleable(role = Switch)`; a click was followed at once by "Off"; on return "Off, Notifications, switch"'
     react_native:
       fidelity: Exact
       api: '`role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait'
@@ -150,6 +187,9 @@ entries:
       fidelity: Exact
       api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Notifications on switch"'
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Notifications on switch"; after activation "off Notifications switch" at once'
 - name: '`textbox` / `searchbox`'
   notes: Only iOS and RN distinguish search from a plain text field.
   appt: input-label
@@ -158,18 +198,26 @@ entries:
       fidelity: Exact
       api: '`UITextField` / `UITextView` announce "text field"; `.searchField` trait for search'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Search (UIKit), Search field, Double-tap to edit." for a `UISearchBar`'
     swiftui:
       fidelity: Exact
       api: '`TextField`; `.searchable()` for search; `.isSearchField` trait'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Town, Text field, Double-tap to edit."; "Search, Search field, Double-tap to edit." for the `.isSearchField` trait'
     android_views:
       fidelity: Partial
       api: '`className = EditText::class.java.name`; `isEditable`; no search variant'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Town (Views), edit box"'
     jetpack_compose:
       fidelity: Partial
       api: '`BasicTextField` / `TextField` set `editableText` semantics; no search variant'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Edit box, Town" and "Edit box, Search"; nothing marks the search field'
     react_native:
       fidelity: Exact
       api: '`accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it'
@@ -178,6 +226,8 @@ entries:
       fidelity: Partial
       api: '`Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Town edit text"; "search text field blank"'
 - name: '`combobox` / `listbox` / `option`'
   notes: Only RN names all three. Native platforms model the trigger as a pop-up button or spinner and the options as selected rows.
   platforms:
@@ -189,16 +239,21 @@ entries:
       fidelity: Partial
       api: '`Picker` with `.menu` style announces "pop-up button"'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Country, United Kingdom, Button, Pop-up button, Double-tap to activate the picker" for a `Picker` with `.menu` style'
     android_views:
       fidelity: Partial
       api: '`className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list'
       mechanism: state
       heard:
       - 'Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Sort order, drop down list" then "Double-tap to change" for a button whose node class name was set to `android.widget.Spinner`'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Country (Views, Spinner class), drop-down menu" with the hint "Double-tap to change"; TalkBack 17 says drop-down menu where 15 said drop down list'
     jetpack_compose:
       fidelity: Partial
       api: '`Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "United Kingdom, edit box, Country, drop-down menu" for an `ExposedDropdownMenuBox`'
     react_native:
       fidelity: Partial
       api: '`role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not'
@@ -207,6 +262,8 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing'
       mechanism: state / none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "United Kingdom Country pop-up button"'
 - name: '`slider`'
   notes: Every platform has a swipe-to-adjust idiom. See the `aria-valuenow` entry for what the value string carries.
   appt: accessibility-value
@@ -215,18 +272,26 @@ entries:
       fidelity: Exact
       api: '`.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it'
       mechanism: state + action
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Brightness (UIKit), 60%, adjustable, Swipe up or down with one finger to adjust the value." for a `UISlider`'
     swiftui:
       fidelity: Exact
       api: '`Slider`; `.accessibilityAdjustableAction {}` on anything else'
       mechanism: state + action
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Brightness, 60 per cent, adjustable, Swipe up or down with one finger to adjust the value."'
     android_views:
       fidelity: Exact
       api: '`className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS`'
       mechanism: state + action
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "60%, Brightness (Views), slider"'
     jetpack_compose:
       fidelity: Exact
       api: '`Slider`; `Modifier.progressSemantics(value, range)` + `semantics { setProgress {} }`'
       mechanism: state + action
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "60 per cent, Brightness, slider" with "Swipe up or swipe down to adjust"'
     react_native:
       fidelity: Exact
       api: '`accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement'
@@ -235,6 +300,8 @@ entries:
       fidelity: Exact
       api: '`Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar`'
       mechanism: state + action
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "60 Brightness slider"'
 - name: '`spinbutton`'
   notes: Native platforms fold spinbutton into the same adjustable idiom as slider.
   appt: accessibility-value
@@ -245,8 +312,10 @@ entries:
       mechanism: state + action
     swiftui:
       fidelity: Partial
-      api: '`Stepper`; `.accessibilityAdjustableAction {}`'
+      api: '`Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable'
       mechanism: state + action
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Quantity: 2, Decrement 2, Button" and "Quantity: 2, Increment 2, Button" for a `Stepper`; VoiceOver exposes it as two buttons, not an adjustable'
     android_views:
       fidelity: Weak
       api: none; `NumberPicker` widget, or `setRangeInfo()` + role description
@@ -255,6 +324,8 @@ entries:
       fidelity: Partial
       api: '`Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`'
       mechanism: state + action
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "2, slider" for a row with `Role.ValuePicker`, then its parts "Quantity", "Dash, button", "2", "+, button"; the value picker role is spoken as slider'
     react_native:
       fidelity: Partial
       api: '`role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait'
@@ -263,6 +334,8 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery'
       mechanism: workaround
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "2 Insertion at beginning of text. Quantity incrementable number field"'
 - name: '`progressbar`'
   notes: Indeterminate is expressible everywhere except UIKit, which has no flag for it.
   appt: accessibility-value
@@ -271,18 +344,26 @@ entries:
       fidelity: Partial
       api: '`UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom'
       mechanism: state / value
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Upload (UIKit), 70%" for a `UIProgressView`, no role word'
     swiftui:
-      fidelity: Exact
-      api: '`ProgressView`'
+      fidelity: Partial
+      api: '`ProgressView`, spoken as label and value with no role word'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Upload, 70 per cent" and, indeterminate, "Working."; no role word at all'
     android_views:
       fidelity: Exact
       api: '`className = ProgressBar::class.java.name` + `setRangeInfo()`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "70%, Upload (Views), progress bar"'
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.progressSemantics(value)`; `progressSemantics()` with no value for indeterminate'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "70 per cent, Upload, progress bar"; indeterminate "In progress, Working, progress bar"'
     react_native:
       fidelity: Partial
       api: '`role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text'
@@ -291,6 +372,8 @@ entries:
       fidelity: Partial
       api: '`SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only'
       mechanism: state / value
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Upload 70% progress indicator"; "Working indeterminate progress indicator"'
 - name: '`heading`'
   notes: Levels are covered in the `aria-level` entry; only SwiftUI has them.
   appt: screen-headers
@@ -303,6 +386,8 @@ entries:
       fidelity: Exact
       api: '`.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Your basket, Heading."'
     android_views:
       fidelity: Exact
       api: '`setAccessibilityHeading(true)`'
@@ -311,6 +396,8 @@ entries:
       fidelity: Exact
       api: '`semantics { heading() }`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Your basket, heading"'
     react_native:
       fidelity: Exact
       api: '`role="heading"` / `accessibilityRole="header"`'
@@ -319,6 +406,8 @@ entries:
       fidelity: Exact
       api: '`Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()`'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "heading level 3 Your basket"'
 - name: '`img`'
   notes: 'Decorative images: iOS `isAccessibilityElement = false`, Compose `contentDescription = null`, RN omit the role and label.'
   appt: accessibility-role
@@ -331,6 +420,8 @@ entries:
       fidelity: Exact
       api: '`Image`; `.accessibilityAddTraits(.isImage)`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "A red bicycle leaning on a wall, , Image"; the decorative dot was silent'
     android_views:
       fidelity: Exact
       api: '`className = ImageView::class.java.name`'
@@ -339,6 +430,8 @@ entries:
       fidelity: Exact
       api: '`Image(contentDescription = ...)` or `semantics { role = Role.Image }`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "A red bicycle leaning on a wall, image" for `Role.Image`'
     react_native:
       fidelity: Exact
       api: '`role="img"` / `accessibilityRole="image"`'
@@ -347,6 +440,8 @@ entries:
       fidelity: Exact
       api: '`Semantics(image: true)`; iOS `.image`, Android `ImageView` class'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "A red bicycle leaning on a wall image"; the decorative image was silent'
 - name: '`list` / `listitem`'
   notes: 'TalkBack announces "list, 10 items" and "in list"; VoiceOver has no list announcement. Neither platform distinguishes ordered from unordered: sequence comes only from reading order and the item index.'
   appt: element-position
@@ -359,6 +454,8 @@ entries:
       fidelity: Weak
       api: '`List`'
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", nothing about a list'
     android_views:
       fidelity: Exact
       api: '`className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows'
@@ -367,6 +464,8 @@ entries:
       fidelity: Exact
       api: '`LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3"'
     react_native:
       fidelity: Weak
       api: '`role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS'
@@ -375,6 +474,8 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing'
       mechanism: state / none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "list 3 items", "Apples 1 of 3" ... "end of list"; the ordered list as "list 2 items", "1. Boil water 1 of 2", "2. Add tea 2 of 2"'
 - name: '`table` / `grid` / `row` / `cell`'
   notes: Only Android and Compose carry row and column position. No platform carries a cell-to-header association, so `scope` and `headers` are lost; a genuine WCAG 1.3.1 parity loss worth flagging in annotations. RN accepts the roles but does nothing with them on iOS.
   platforms:
@@ -386,6 +487,8 @@ entries:
       fidelity: Weak
       api: '`Table` on macOS only; `Grid` has no semantics'
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Prices, Item" on entering the `.contain` grid, then "Price", "Apples", "£1.20", "Pears", "£1.50" with no row, column or header'
     android_views:
       fidelity: Partial
       api: '`className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)`'
@@ -394,6 +497,8 @@ entries:
       fidelity: Partial
       api: '`LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns", "Price, column 2", "Apples, row 2, column 1", "£1.20, column 2"; position yes, header association no'
     react_native:
       fidelity: Weak
       api: '`role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait'
@@ -402,6 +507,8 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them'
       mechanism: none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Prices table 2 columns, 3 rows", "Item column 1 of 2", "row 2 of 3 Item Apples column 1 of 2", "Price £1.20 column 2 of 2"; the header is read with each cell'
 - name: '`tablist` / `tab` / `tabpanel`'
   notes: '`tabpanel` has no native equivalent anywhere.'
   platforms:
@@ -411,8 +518,11 @@ entries:
       mechanism: state
     swiftui:
       fidelity: Partial
-      api: '`TabView`; `.isTabBar` trait on custom containers (iOS 17+)'
+      api: '`TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Order, selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons inside a `.contain` container with the `.isTabBar` trait; the panel text was "Two items, £2.70" with no role'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the Items tab announced nothing at once; on return it read "selected, Items, Tab, 2 of 2"'
     android_views:
       fidelity: Partial
       api: '`className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected`'
@@ -421,6 +531,8 @@ entries:
       fidelity: Partial
       api: '`Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "selected, Summary, tab, 1 of 2, in list, 2 items", "Items, tab, 2 of 2" for a `TabRow`; clicking Items was followed by "Items" then "selected"; the panel text was "Two items, £2.70, out of list" with no panel role'
     react_native:
       fidelity: Partial
       api: '`accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` + `accessibilityState={{ selected }}` are spoken as value text on iOS; `role="tabpanel"` is accepted and does nothing'
@@ -429,6 +541,9 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab'
       mechanism: workaround
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Order tab group", "Summary selected tab, 1 of 2", "Items tab, 2 of 2", "Summary tab panel", "Two items, £2.70", "end of Summary tab panel"'
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Items tab, 2 of 2"; after activation "Items selected tab, 2 of 2" at once'
 - name: '`menu` / `menuitem`'
   notes: System menus are fine; custom menus lose the role on iOS and Android Views.
   platforms:
@@ -440,6 +555,10 @@ entries:
       fidelity: Weak
       api: '`Menu`; no trait for custom'
       mechanism: state / none
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Edit, Button, Pop-up button, Double-tap to activate the picker" for a `Menu`'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the `Menu` was followed by "Rename, Button", VoiceOver''s cursor landing on the first item, which is spoken as a plain button'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the Edit `Menu` was followed by "Cut, Button"'
     android_views:
       fidelity: Weak
       api: '`PopupMenu` widget; no class for custom menus'
@@ -448,6 +567,8 @@ entries:
       fidelity: Partial
       api: '`Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Edit, button" for the trigger; clicking it was followed by "Cut", the first `DropdownMenuItem`, spoken with no menu or item role'
     react_native:
       fidelity: Partial
       api: '`role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS'
@@ -456,6 +577,8 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing'
       mechanism: state / none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "menu bar Edit", "Cut menu item (1 of 3)", "Copy menu item (2 of 3)", "Paste menu item (3 of 3)"'
 - name: '`dialog` / `alertdialog`'
   notes: Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment and for where focus lands after close, which is reliable on iOS and not in Compose.
   appt: accessibility-dialog
@@ -468,6 +591,8 @@ entries:
       fidelity: Partial
       api: '`.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Open dialog was followed by "Edit name, Heading", the sheet''s heading; Open alert dialog by "Discard changes?", the alert title; nothing said dialog or alert'
     android_views:
       fidelity: Partial
       api: '`AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026)'
@@ -478,6 +603,8 @@ entries:
       fidelity: Partial
       api: '`AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: clicking Open alert dialog was followed by "Discard changes?", the `AlertDialog` title; clicking Open dialog, a plain `Dialog` whose content had `paneTitle = "Edit name"`, was followed only by "Done, button", the pane title unspoken'
     react_native:
       fidelity: Partial
       api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
@@ -486,6 +613,9 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name'
       mechanism: workaround
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Open dialog button", "Open alert dialog button"'
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after Open dialog, "Name edit text", focus moved into the dialog; after Open alert dialog, "Keep button"'
 - name: '`alert` / `status`'
   notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
   appt: accessibility-announcement
@@ -498,6 +628,8 @@ entries:
       fidelity: Weak
       api: '`AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status'
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Save draft was followed at once by "Saved" (low priority) and Break connection by "Connection lost" (high priority)'
     android_views:
       fidelity: Exact
       api: '`setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()`'
@@ -506,6 +638,8 @@ entries:
       fidelity: Exact
       api: '`semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: clicking Save draft was followed at once by "Saved at 13728" from the Polite region, and Break connection by "Connection lost" from the Assertive one'
     react_native:
       fidelity: Weak
       api: '`role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
@@ -514,6 +648,9 @@ entries:
       fidelity: Weak
       api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()`'
       mechanism: workaround
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Save draft button", "Break connection button"'
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after Save draft, "Saved at 17:53:03" at once from the status role; after Break connection, "Connection lost" from the alert role'
 - name: '`tooltip`'
   notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
   platforms:
@@ -525,10 +662,14 @@ entries:
       fidelity: Weak
       api: '`.help()`, macOS only; use `.accessibilityHint()`'
       mechanism: workaround
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Info, Button, Prices include VAT" for a hint'
     android_views:
-      fidelity: Weak
-      api: '`TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically'
-      mechanism: workaround
+      fidelity: Partial
+      api: '`tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint'
+      mechanism: value
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Info (Views), button, Prices include VAT" with the hint "Double-tap and hold to show tooltip" for `tooltipText`; the tooltip text is spoken after the role'
     jetpack_compose:
       fidelity: Weak
       api: '`TooltipBox` / `PlainTooltip`; no semantics role'
@@ -541,6 +682,8 @@ entries:
       fidelity: Partial
       api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
       mechanism: value
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Info Prices include VAT button", then "Prices include VAT" as its own item'
 - name: '`group` / `region`'
   notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android Views announces nothing for it, confirmed with TalkBack 15 on 25 September 2026. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).'
   appt: accessibility-group
@@ -549,12 +692,15 @@ entries:
       fidelity: Partial
       api: '`accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery options, Standard, Button" then "Express, Button" for `accessibilityContainerType = .semanticGroup` with a label'
     swiftui:
       fidelity: Partial
       api: '`.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way'
       mechanism: state
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Combined name" and nothing more for a label and `TextField` under `.accessibilityElement(children: .combine)` in a `List`; the field could not be reached'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery options, Standard, Button" then "Express, Button" for `.contain` plus a label, the group name spoken once on entry; "Basket summary" alone for `.combine` with a label, the children''s text replaced'
     android_views:
       fidelity: Partial
       api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry'
@@ -565,6 +711,8 @@ entries:
       fidelity: Partial
       api: '`Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Standard, button", "Express, button" inside a row with `isTraversalGroup` and a `contentDescription`, the group name never spoken; "Two items, . £2.70" as one element for `mergeDescendants`; "Region with paneTitle" with the title unspoken on focus'
     react_native:
       fidelity: Partial
       api: '`accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait'
@@ -573,6 +721,8 @@ entries:
       fidelity: Partial
       api: '`MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Delivery options group", "Standard button", "Express button", "end of Delivery options group"; the region''s text "Two items, £2.70"'
 - name: '`banner` / `navigation` / `main` / `contentinfo`'
   notes: Mobile screen readers have no landmark rotor. Use headings for the same navigation benefit.
   appt: screen-skip
@@ -601,6 +751,8 @@ entries:
       fidelity: None
       api: '`SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them'
       mechanism: none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "end of main", "content information" at the foot of the page; the landmarks are reachable by the rotor'
 - name: '`separator`'
   notes: A visual divider should stay hidden; no platform announces one.
   platforms:
@@ -612,6 +764,8 @@ entries:
       fidelity: None
       api: '`Divider` is hidden from VoiceOver'
       mechanism: none
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Before the rule" then "After the rule"; the `Divider` was silent'
     android_views:
       fidelity: None
       api: none; dividers are `importantForAccessibility = no`
@@ -620,6 +774,8 @@ entries:
       fidelity: None
       api: '`HorizontalDivider` has no semantics'
       mechanism: none
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Before the rule" then "After the rule"; the `HorizontalDivider` was silent'
     react_native:
       fidelity: None
       api: '`role="separator"` accepted, no `accessibilityRole` value'
@@ -628,6 +784,8 @@ entries:
       fidelity: None
       api: none
       mechanism: none
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Before the rule", "horizontal separator", "After the rule"'
 - name: '`presentation` / `none`'
   notes: On the web `presentation` removes the role but keeps the content; native has no role-only removal, so children must be kept reachable another way.
   appt: accessibility-focusable
@@ -640,6 +798,8 @@ entries:
       fidelity: Exact
       api: '`.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)`'
       mechanism: state
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Text after a presentational image"; the hidden image was silent'
     android_views:
       fidelity: Exact
       api: '`importantForAccessibility = no`'
@@ -648,6 +808,8 @@ entries:
       fidelity: Exact
       api: '`clearAndSetSemantics {}` on a container to drop its own semantics'
       mechanism: state
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Text after a presentational image"; the glyph under `clearAndSetSemantics {}` was silent'
     react_native:
       fidelity: Exact
       api: '`role="none"` / `accessibilityRole="none"`; `accessible={false}`'
@@ -656,3 +818,5 @@ entries:
       fidelity: Exact
       api: '`ExcludeSemantics`; `BlockSemantics` for overlays'
       mechanism: state
+  web_heard:
+  - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Not announced as a list", "Text after a presentational image"'

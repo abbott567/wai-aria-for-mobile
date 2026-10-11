@@ -1,0 +1,8 @@
+MARK activate start Notifications
+MARK focus Notifications
+    VoiceOver: Notifications, Switch button, on, Double-tap to toggle setting.
+MARK press 1
+    VoiceOver: Notifications, Switch button, on,, Double-tap to toggle setting.
+MARK refocus
+    VoiceOver: Notifications, Switch button, on, , Double-tap to toggle setting.
+MARK activate end

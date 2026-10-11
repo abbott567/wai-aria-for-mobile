@@ -1,0 +1,8 @@
+MARK activate start Bold
+MARK focus Bold
+    VoiceOver: Bold, Switch button, On, Double-tap to toggle setting.
+MARK press 1
+    VoiceOver: Bold, Switch button, On,, Double-tap to toggle setting.
+MARK refocus
+    VoiceOver: Bold, Switch button, On,, Double-tap to toggle setting.
+MARK activate end

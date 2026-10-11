@@ -22,7 +22,7 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | `aria-modal` | Exact | `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state) |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action) |
 | `aria-haspopup` | Weak | none; hint (workaround) |
-| `aria-level` (with `role="heading"`) | Exact | `.accessibilityHeading(.h1)` for a level, `.isHeader` trait for a plain heading (state) |
+| `aria-level` (with `role="heading"`) | Partial | `.accessibilityHeading(.h1)` sets a level for the rotor but on iOS 26 did not make VoiceOver say heading; add the `.isHeader` trait as well, and no level is spoken (state) |
 | `aria-posinset` / `aria-setsize` | None | none (none) |
 | `aria-required` | None | none (workaround) |
 | `aria-roledescription` | None | none (none) |
@@ -40,13 +40,13 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | `textbox` / `searchbox` | Exact | `TextField`; `.searchable()` for search; `.isSearchField` trait (state) |
 | `combobox` / `listbox` / `option` | Partial | `Picker` with `.menu` style announces "pop-up button" (state) |
 | `slider` | Exact | `Slider`; `.accessibilityAdjustableAction {}` on anything else (state + action) |
-| `spinbutton` | Partial | `Stepper`; `.accessibilityAdjustableAction {}` (state + action) |
-| `progressbar` | Exact | `ProgressView` (state) |
+| `spinbutton` | Partial | `Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable (state + action) |
+| `progressbar` | Partial | `ProgressView`, spoken as label and value with no role word (state) |
 | `heading` | Exact | `.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)` (state) |
 | `img` | Exact | `Image`; `.accessibilityAddTraits(.isImage)` (state) |
 | `list` / `listitem` | Weak | `List` (workaround) |
 | `table` / `grid` / `row` / `cell` | Weak | `Table` on macOS only; `Grid` has no semantics (workaround) |
-| `tablist` / `tab` / `tabpanel` | Partial | `TabView`; `.isTabBar` trait on custom containers (iOS 17+) (state) |
+| `tablist` / `tab` / `tabpanel` | Partial | `TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children (state) |
 | `menu` / `menuitem` | Weak | `Menu`; no trait for custom (state / none) |
 | `dialog` / `alertdialog` | Partial | `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view (state) |
 | `alert` / `status` | Weak | `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status (workaround) |

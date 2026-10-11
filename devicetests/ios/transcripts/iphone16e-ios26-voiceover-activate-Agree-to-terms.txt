@@ -1,0 +1,8 @@
+MARK activate start Agree to terms
+MARK focus Agree to terms
+    VoiceOver: Agree to terms, Switch button, checked, Double-tap to toggle setting.
+MARK press 1
+    VoiceOver: Agree to terms, Switch button, checked,,Double-tap to toggle setting.
+MARK refocus
+    VoiceOver: Agree to terms, Switch button, checked, , Double-tap to toggle setting.
+MARK activate end

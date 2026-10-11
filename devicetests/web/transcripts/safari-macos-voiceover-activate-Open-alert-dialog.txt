@@ -1,0 +1,3 @@
+focused: Open alert dialog button
+after press 1: Keep button
+refocus: end of main

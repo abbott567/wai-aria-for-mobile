@@ -1,0 +1,8 @@
+MARK activate start Break connection
+MARK focus Break connection
+    VoiceOver: Break connection, Button
+MARK press 1
+    VoiceOver: Connection lost
+MARK refocus
+    VoiceOver: Connection lost
+MARK activate end

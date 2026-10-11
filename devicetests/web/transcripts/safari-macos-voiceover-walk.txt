@@ -1,0 +1,287 @@
+Sections navigation
+link States
+ · 
+link Roles
+end of Sections navigation
+end of banner
+main
+heading level 1 ARIA reference examples
+Web reference for the ARIA to native mapping. One numbered section per entry, in the same order as the ratings matrix. Listen to each with a screen reader, then compare with the native app of the same number.
+heading level 2 States and properties
+1. aria-label region
+heading level 2 1. aria-label
+A button whose only content is an icon, named by aria-label.
+Search button
+end of 1. aria-label region
+2. aria-labelledby region
+heading level 2 2. aria-labelledby
+A text field named by a separate visible text node.
+Postcode
+Postcode edit text
+end of 2. aria-labelledby region
+3. aria-describedby region
+heading level 2 3. aria-describedby
+A button with a description read after its name.
+Open report Opens in a new window button
+Opens in a new window
+end of 3. aria-describedby region
+4. aria-hidden region
+heading level 2 4. aria-hidden
+A decorative star that screen readers should skip, then visible text.
+ Featured item
+end of 4. aria-hidden region
+5. aria-expanded region
+heading level 2 5. aria-expanded
+A disclosure button that reports expanded or collapsed.
+Show details collapsed button
+end of 5. aria-expanded region
+6. aria-checked region
+heading level 2 6. aria-checked
+A custom checkbox that is checked, and one that is mixed.
+Agree to terms ticked tickbox
+Select all mixed tickbox
+end of 6. aria-checked region
+7. aria-selected region
+heading level 2 7. aria-selected
+Two tabs, the first selected.
+Inbox selected tab, 1 of 2
+Sent tab, 2 of 2
+end of 7. aria-selected region
+8. aria-pressed region
+heading level 2 8. aria-pressed
+A toggle button that is pressed.
+Bold selected toggle button
+end of 8. aria-pressed region
+9. aria-disabled region
+heading level 2 9. aria-disabled
+A button that is disabled but still focusable.
+Submit dimmed button
+end of 9. aria-disabled region
+10. aria-current region
+heading level 2 10. aria-current
+Navigation where Home is the current page.
+Site navigation
+current page link Home
+link Orders
+link Account
+end of Site navigation
+end of 10. aria-current region
+11. aria-busy region
+heading level 2 11. aria-busy
+A region marked busy while it loads.
+Results website region busy region
+Loading results website region busy
+end of Results website region busy region
+end of 11. aria-busy region
+12. aria-invalid and aria-errormessage region
+heading level 2 12. aria-invalid and aria-errormessage
+An email field that is invalid, with its error message linked.
+Email
+craig@ Insertion at beginning of text. Email invalid data email field
+Enter an email address in the correct format
+end of 12. aria-invalid and aria-errormessage region
+13. aria-live region
+heading level 2 13. aria-live
+A button that updates a polite live region.
+Add item button
+0 items in basket
+end of 13. aria-live region
+14. aria-modal region
+heading level 2 14. aria-modal
+A button that opens a modal dialog.
+Delete item button
+end of 14. aria-modal region
+15. aria-valuenow, valuemin, valuemax, valuetext region
+heading level 2 15. aria-valuenow, valuemin, valuemax, valuetext
+A custom slider for volume at 40 of 100.
+40 percent Volume slider
+end of 15. aria-valuenow, valuemin, valuemax, valuetext region
+16. aria-haspopup region
+heading level 2 16. aria-haspopup
+A button that opens a menu.
+Options menu pop-up button
+end of 16. aria-haspopup region
+17. aria-level region
+heading level 2 17. aria-level
+A heading at level 2 made from a div.
+heading level 2 Delivery
+end of 17. aria-level region
+18. aria-posinset and aria-setsize region
+heading level 2 18. aria-posinset and aria-setsize
+A list where each item reports its position out of three.
+list 3 items
+•  Apples 1 of 3
+•  Pears 2 of 3
+•  Plums
+end of list
+end of 18. aria-posinset and aria-setsize region
+19. aria-required region
+heading level 2 19. aria-required
+A required name field.
+Name
+Name required edit text
+end of 19. aria-required region
+20. aria-roledescription region
+heading level 2 20. aria-roledescription
+A region described as a slide.
+Welcome slide
+Welcome to the tour
+end of Welcome slide
+end of 20. aria-roledescription region
+21. aria-controls, aria-owns, aria-flowto region
+heading level 2 21. aria-controls, aria-owns, aria-flowto
+A button that controls a panel elsewhere on the page.
+Toggle filters button
+end of 21. aria-controls, aria-owns, aria-flowto region
+heading level 2 Roles
+22. button region
+heading level 2 22. button
+Save button
+end of 22. button region
+23. link region
+heading level 2 23. link
+Read the 
+link delivery policy
+.
+end of 23. link region
+24. checkbox region
+heading level 2 24. checkbox
+Send me updates ticked tickbox
+ Send me updates
+end of 24. checkbox region
+25. radio and radiogroup region
+heading level 2 25. radio and radiogroup
+Delivery speed group
+Delivery speed
+Standard selected radio button, 1 of 2
+ Standard
+Express radio button, 2 of 2
+ Express
+end of Delivery speed group
+end of 25. radio and radiogroup region
+26. switch region
+heading level 2 26. switch
+Notifications on switch
+end of 26. switch region
+27. textbox and searchbox region
+heading level 2 27. textbox and searchbox
+Town
+Town edit text
+Search
+search text field blank
+end of 27. textbox and searchbox region
+28. combobox, listbox, option region
+heading level 2 28. combobox, listbox, option
+Country
+United Kingdom Country pop-up button
+end of 28. combobox, listbox, option region
+29. slider region
+heading level 2 29. slider
+Brightness
+60 Brightness slider
+end of 29. slider region
+30. spinbutton region
+heading level 2 30. spinbutton
+Quantity
+2 Insertion at beginning of text. Quantity incrementable number field
+end of 30. spinbutton region
+31. progressbar region
+heading level 2 31. progressbar
+Upload
+Upload 70% progress indicator
+Working
+Working indeterminate progress indicator
+end of 31. progressbar region
+32. heading region
+heading level 2 32. heading
+heading level 3 Your basket
+end of 32. heading region
+33. img region
+heading level 2 33. img
+A red bicycle leaning on a wall image
+ Decorative dot before this text
+end of 33. img region
+34. list and listitem region
+heading level 2 34. list and listitem
+list 3 items
+•  Apples 1 of 3
+•  Pears 2 of 3
+•  Plums 3 of 3
+end of list
+list 2 items
+1.  Boil water 1 of 2
+2.  Add tea 2 of 2
+end of list
+end of 34. list and listitem region
+35. table, grid, row, cell region
+heading level 2 35. table, grid, row, cell
+Prices table 2 columns, 3 rows
+Item column 1 of 2
+Price column 2 of 2
+row 2 of 3 Item Apples column 1 of 2
+Price £1.20 column 2 of 2
+row 3 of 3 Item Pears column 1 of 2
+Price £1.50 column 2 of 2
+end of table
+end of 35. table, grid, row, cell region
+36. tablist, tab, tabpanel region
+heading level 2 36. tablist, tab, tabpanel
+Order tab group
+Summary selected tab, 1 of 2
+Items tab, 2 of 2
+end of Order tab group
+Summary tab panel
+Two items, £2.70
+end of Summary tab panel
+end of 36. tablist, tab, tabpanel region
+37. menu and menuitem region
+heading level 2 37. menu and menuitem
+menu bar Edit
+Cut menu item (1 of 3)
+Copy menu item (2 of 3)
+Paste menu item (3 of 3)
+end of menu bar
+end of 37. menu and menuitem region
+38. dialog and alertdialog region
+heading level 2 38. dialog and alertdialog
+Open dialog button
+Open alert dialog button
+end of 38. dialog and alertdialog region
+39. alert and status region
+heading level 2 39. alert and status
+Save draft button
+Break connection button
+end of 39. alert and status region
+40. tooltip region
+heading level 2 40. tooltip
+Info Prices include VAT button
+Prices include VAT
+end of 40. tooltip region
+41. group and region region
+heading level 2 41. group and region
+Delivery options group
+Standard button
+Express button
+end of Delivery options group
+Basket summary region
+Two items, £2.70
+end of Basket summary region
+end of 41. group and region region
+42. banner, navigation, main, contentinfo region
+heading level 2 42. banner, navigation, main, contentinfo
+Landmarks. This page has a header, nav, main and footer around it; use the rotor or landmark navigation.
+end of 42. banner, navigation, main, contentinfo region
+43. separator region
+heading level 2 43. separator
+Before the rule
+horizontal separator
+After the rule
+end of 43. separator region
+44. presentation and none region
+heading level 2 44. presentation and none
+Not announced as a list
+ Text after a presentational image
+end of 44. presentation and none region
+end of main
+content information
+End of reference page.

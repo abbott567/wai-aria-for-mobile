@@ -6,6 +6,7 @@ import UIKit
 
 @main
 struct A11yProbeApp: App {
+    init() { Driver.startIfRequested() }
     var body: some Scene { WindowGroup { ContentView() } }
 }
 

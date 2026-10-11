@@ -1,0 +1,30 @@
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK click start target="add item" clicks=1
+MARK pass 1: 23 nodes, first="1. aria-label" last="Agree to terms"
+MARK scrollable=true scrolled=true
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Agree to terms (Views, custom checkable)
+MARK pass 2: 25 nodes, first="Agree to terms (Views, custom checkable)" last="Compose: TextField isError + semantics { error() }. Views: setError + setContentInvalid"
+MARK scrollable=true scrolled=true
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
+MARK pass 3: 24 nodes, first="craig@" last="Compose: collectionInfo + collectionItemInfo. Views: setCollectionInfo + setCollectionItemInfo"
+MARK hit bounds=Rect(42, 588 - 315, 714) visible=true
+MARK focus "Add item" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Add item. Button
+MARK click "Add item"
+TYPE_WINDOW_CONTENT_CHANGED:  ttsOutput= 1 items in basket=5
+MARK refocus elsewhere
+MARK focus "craig@" class=android.widget.EditText
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
+MARK refocus target
+MARK focus "Add item" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Add item. Button
+MARK click end
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester

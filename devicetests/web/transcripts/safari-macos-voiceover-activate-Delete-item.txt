@@ -1,0 +1,3 @@
+focused: Delete item button
+after press 1: Delete this item? web dialogue with 4 items Cancel button
+refocus: Cancel button

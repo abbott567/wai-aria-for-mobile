@@ -28,8 +28,20 @@ class TalkBackWalker {
         InstrumentationRegistry.getInstrumentation().getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
 
     private fun mark(s: String) = Log.i(tag, "MARK $s")
-    private fun label(n: AccessibilityNodeInfo): String =
-        (n.text?.toString()?.takeIf { it.isNotBlank() } ?: n.contentDescription?.toString() ?: "").trim()
+    /** The node's own text or description, else the text of its descendants joined, as a merged Compose node exposes it. */
+    private fun label(n: AccessibilityNodeInfo): String {
+        val own = (n.text?.toString()?.takeIf { it.isNotBlank() } ?: n.contentDescription?.toString() ?: "").trim()
+        if (own.isNotEmpty()) return own
+        val parts = ArrayList<String>()
+        fun gather(x: AccessibilityNodeInfo?, depth: Int) {
+            if (x == null || depth > 6) return
+            val t = (x.text?.toString()?.takeIf { it.isNotBlank() } ?: x.contentDescription?.toString() ?: "").trim()
+            if (t.isNotEmpty()) parts.add(t)
+            for (i in 0 until x.childCount) gather(x.getChild(i), depth + 1)
+        }
+        for (i in 0 until n.childCount) gather(n.getChild(i), 1)
+        return parts.joinToString(" ").trim()
+    }
     private fun sectionNumber(s: String): Int? = Regex("^(\\d+)\\. ").find(s)?.groupValues?.get(1)?.toInt()
 
     /** Nodes TalkBack would stop on: visible, and either actionable or carrying their own text. */
@@ -43,6 +55,25 @@ class TalkBackWalker {
         if (n == null) return
         if (speakable(n)) { out.add(n); if (n.isClickable || n.isCheckable || n.isEditable) return }
         for (i in 0 until n.childCount) collect(n.getChild(i), out)
+    }
+
+    private val screenBottom = 2300  // below this a node is only partly on screen on the Pixel 9a
+
+    private fun fullyVisible(n: AccessibilityNodeInfo): Boolean {
+        val r = Rect(); n.getBoundsInScreen(r); return n.isVisibleToUser && r.top >= 0 && r.bottom <= screenBottom
+    }
+
+    private var lastVisibleKeys: Set<String> = emptySet()
+
+    /** Asks the app to scroll by half a screen; false once the visible nodes stop changing (bottom reached). */
+    private fun advance(root: AccessibilityNodeInfo, nodes: List<AccessibilityNodeInfo>): Boolean {
+        val keys = nodes.filter { fullyVisible(it) }.map { label(it) + "|" + it.className }.toSet()
+        if (keys == lastVisibleKeys && keys.isNotEmpty()) return false
+        lastVisibleKeys = keys
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        ctx.sendBroadcast(android.content.Intent(MainActivity.ACTION_SCROLL).setPackage(ctx.packageName).putExtra("dy", 1000))
+        Thread.sleep(1500)
+        return true
     }
 
     private fun scrollable(n: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
@@ -77,20 +108,17 @@ class TalkBackWalker {
         while (guard++ < 60) {
             val root = automation.rootInActiveWindow ?: break
             val nodes = ArrayList<AccessibilityNodeInfo>(); collect(root, nodes)
-            var progressed = false
             for (n in nodes) {
-                sectionNumber(label(n))?.let { if (it != section) { section = it; mark("section $it") } }
+                if (!fullyVisible(n)) continue
+                sectionNumber(label(n))?.let { if (it > section) { section = it; mark("section $it") } }
                 // Keyed without position, so a node seen again after a scroll is not announced twice.
                 val key = "$section|${label(n)}|${n.className}"
                 if (!seen.add(key)) continue
-                progressed = true
                 if (section < from) continue
                 if (section > to) { mark("walk end"); return }
                 focus(n)
             }
-            val s = scrollable(root)
-            if (s == null || !s.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) break
-            Thread.sleep(1500)
+            if (!advance(root, nodes)) break
         }
         mark("walk end")
     }
@@ -103,10 +131,9 @@ class TalkBackWalker {
         while (guard++ < 60) {
             val root = automation.rootInActiveWindow ?: break
             val nodes = ArrayList<AccessibilityNodeInfo>(); collect(root, nodes)
-            val hit = nodes.firstOrNull { label(it).lowercase().startsWith(target) && it.isVisibleToUser }
+            val hit = nodes.firstOrNull { label(it).lowercase().startsWith(target) }
             if (hit != null) {
-                val r = Rect(); hit.getBoundsInScreen(r)
-                if (r.bottom <= 2300 && r.top >= 0) {
+                if (fullyVisible(hit)) {
                     focus(hit)
                     repeat(clicks) {
                         mark("click \"${label(hit)}\"")
@@ -120,9 +147,7 @@ class TalkBackWalker {
                     mark("click end"); return
                 }
             }
-            val s = scrollable(root)
-            if (s == null || !s.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) break
-            Thread.sleep(1500)
+            if (!advance(root, nodes)) break
         }
         mark("click end, target not found")
     }

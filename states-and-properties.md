@@ -70,6 +70,7 @@
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **Web, heard:** Safari on macOS with VoiceOver, 1 Oct 2026: "Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Show details collapsed button"; after activation "Show details expanded button" at once
 - **UIKit** (Partial): `accessibilityValue = "Expanded"` / `"Collapsed"` (value)
 - **SwiftUI** (Partial): `.accessibilityValue("Expanded")` (value)
   - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"
@@ -88,6 +89,7 @@
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
 - **Web, heard:** Safari on macOS with VoiceOver, 1 Oct 2026: "ticked, tickbox, agree to terms, ticked, tickbox"; "white rectangle, select all, mixed, tickbox" where the rectangle was an unhidden glyph in the probe; neither responded to Space or Enter because the probe lacked a key handler, fixed afterwards, after which Space gave "unticked"
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"
 - **UIKit** (Partial): `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value)
   - Heard: iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for the `.toggleButton` trait + value; activation said "Checked" and the value never changed because the probe had no handler, fixed afterwards, after which activation said "Unchecked"
 - **SwiftUI** (Partial): `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively (state)
@@ -95,7 +97,7 @@
 - **Android Views** (Exact): `isCheckable` + `isChecked` on the node (state)
   - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, views, custom checkable, double tap to toggle" for a `TextView` whose node was made checkable and checked through a delegate; a double tap gave only a beep because the probe's click event carried no checked flag, fixed afterwards
   - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Agree to terms views custom checkable, double tap to toggle" with no state, and only a beep on double tap. A node dump showed the node checkable and unchecked at that moment, so the taps had worked; TalkBack 17 simply says nothing for an unchecked custom checkable node, on focus or on change, while saying "Ticked" when it is checked
-- **Jetpack Compose** (Exact): `Modifier.toggleable()` or `semantics { toggleableState }` (state)
+- **Jetpack Compose** (Partial): `Modifier.toggleable()` or `semantics { toggleableState }`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, unlike a native `CheckBox` (state)
   - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, tickbox, double tap to toggle" for `toggleable(role = Checkbox)`; on toggle only a muted beep; on return "Agree to terms, tickbox, double tap to toggle" with no unticked state spoken. Mixed: "Partially ticked, select all mixed, tickbox, double tap to toggle" for `triStateToggleable(Indeterminate)`, unchanged on activation by design
 - **React Native** (Partial): `aria-checked` / `accessibilityState={{ checked }}` (state)
 - **Flutter** (Weak): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio (state / value)
@@ -122,10 +124,15 @@
 **Fidelity: Partial** - No native platform separates pressed from checked; both land on the toggle machinery.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Bold selected toggle button"
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Bold selected toggle button"; after activation "Bold toggle button"
 - **UIKit** (Partial): `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` (state)
 - **SwiftUI** (Partial): `.isToggle` trait + value (iOS 17+) (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Bold, Switch button, On, Double-tap to toggle setting." for `.isToggle` + value
 - **Android Views** (Partial): `isChecked` on a checkable node, or `stateDescription` (state / value)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Bold on, switch" for a `ToggleButton` widget
 - **Jetpack Compose** (Partial): `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ticked, capital B, tick box" for Material 3's `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"
 - **React Native** (Partial): `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` (state)
 - **Flutter** (Partial): `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy (state)
 
@@ -134,10 +141,15 @@
 **Fidelity: Exact** - Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Submit dimmed button"
 - **UIKit** (Exact): `.notEnabled` trait; `isEnabled = false` on controls (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, Button" for a `UIButton` with `isEnabled = false` inside a SwiftUI wrapper, with no "dimmed"; whether the wrapper dropped the trait is untested
 - **SwiftUI** (Exact): `.disabled(true)`, which also blocks input; SwiftUI's trait set has no not-enabled trait (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, dimmed, Button" for `.disabled(true)`
 - **Android Views** (Exact): `isEnabled = false` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit (Views), button, disabled"
 - **Jetpack Compose** (Exact): `semantics { disabled() }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit, button, disabled" for `enabled = false`; "Submit (semantics disabled), disabled" for a text with `semantics { disabled() }`
 - **React Native** (Exact): `aria-disabled` / `accessibilityState={{ disabled }}` (state)
 - **Flutter** (Exact): `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` (state)
 
@@ -146,10 +158,13 @@
 **Fidelity: Partial** - Loses the token (`page`, `step`, `date`, `location`); nothing native distinguishes them.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "current page link Home", then "link Orders", "link Account", inside "Site navigation"
 - **UIKit** (Partial): `.selected` trait for the current tab or page; otherwise value text (state / value)
 - **SwiftUI** (Partial): `.isSelected` trait or value (state / value)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "selected, Home, Link", then "Orders, Link", "Account, Link"
 - **Android Views** (Partial): `isSelected` (state)
 - **Jetpack Compose** (Partial): `semantics { selected }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Home, button", "Not selected, Orders, button" for `semantics { role = Role.Button; selected }`; a selected button is told apart from the others, but nothing says page
 - **React Native** (Partial): `accessibilityState={{ selected }}` (state)
 - **Flutter** (Partial): `Semantics(selected:)` (state)
 
@@ -157,10 +172,13 @@
 
 **Fidelity: Weak**
 
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Loading results website region busy"
 - **UIKit** (Weak): none; `.updatesFrequently` trait or an announcement (workaround)
 - **SwiftUI** (Weak): none; `.updatesFrequently` trait or an announcement (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Loading results"; the `.updatesFrequently` trait added nothing audible
 - **Android Views** (Weak): none (workaround)
 - **Jetpack Compose** (Weak): none (workaround)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Loading results", nothing more
 - **React Native** (Partial): `aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string (state / value)
 - **Flutter** (Weak): none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it (workaround)
 
@@ -169,10 +187,13 @@
 **Fidelity: Weak** - Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
 
 - **Appt:** [input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item
 - **UIKit** (Weak): none; put the error in the label, value or hint (workaround)
 - **SwiftUI** (Weak): none; show a `Text` and post an announcement of the error (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`
 - **Android Views** (Exact): `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` (state)
 - **Jetpack Compose** (Exact): `semantics { error("...") }` + `TextField(isError = true)` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first
 - **React Native** (Weak): none; no error-message prop exists in the current docs or types (workaround)
 - **Flutter** (Weak): `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it (workaround)
 
@@ -181,10 +202,14 @@
 **Fidelity: Weak** - Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt's workaround sets `contentDescription` to the same string.
 
 - **Appt:** [accessibility-live-region](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-live-region)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Add item button", then "0 items in basket" on the region itself
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Add item, "1 items in basket" at once
 - **UIKit** (Weak): none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (workaround)
 - **SwiftUI** (Weak): `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority
 - **Android Views** (Exact): `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` (state)
 - **Jetpack Compose** (Exact): `semantics { liveRegion = LiveRegionMode.Polite }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround
 - **React Native** (Weak): `aria-live` / `accessibilityLiveRegion`, Android only (state / none)
 - **Flutter** (Weak): `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android) (state / workaround)
 
@@ -193,10 +218,14 @@
 **Fidelity: Weak** - Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.
 
 - **Appt:** [accessibility-modal](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-modal)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Delete item button"
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Delete item, "Delete this item? web dialogue with 4 items Cancel button"
 - **UIKit** (Exact): `accessibilityViewIsModal = true` (state)
 - **SwiftUI** (Exact): `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet's heading
 - **Android Views** (Weak): none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
 - **Jetpack Compose** (Weak): `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap (workaround)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Delete item was followed by "Delete this item?", the `AlertDialog` title, with focus moved into the dialog
 - **React Native** (Weak): `accessibilityViewIsModal`, iOS only (state / none)
 - **Flutter** (Weak): `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route (workaround)
 
@@ -205,10 +234,15 @@
 **Fidelity: Partial** - iOS carries only the current value as text; min and max are not announced. `valuetext` becomes the iOS value string or Android `stateDescription`.
 
 - **Appt:** [accessibility-value](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-value)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "40 percent Volume slider"
 - **UIKit** (Partial): `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` (value + action)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value." for the `.adjustable` trait with increment and decrement
 - **SwiftUI** (Partial): `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value."
 - **Android Views** (Exact): `setRangeInfo(RangeInfoCompat)` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "40.0 per cent, Volume, progress bar" for a `TextView` given only `setRangeInfo()`; range info alone makes TalkBack call it a progress bar
 - **Jetpack Compose** (Exact): `Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action (state + action)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "40 percent, Volume, slider" with the hint "Swipe up or swipe down to adjust" for `progressSemantics` + `setProgress`
 - **React Native** (Partial): `aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}` (state)
 - **Flutter** (Partial): `Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info (value + action)
 
@@ -216,23 +250,31 @@
 
 **Fidelity: Weak** - Put the outcome in the hint ("opens a menu"). iOS announces "Pop Up Button" only for system `Menu` / `UIMenu`, through a private trait. Use `accessibilityValue` for expanded / collapsed only when the trigger stays reachable after the popup opens.
 
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Options menu pop-up button"
 - **UIKit** (Weak): none; say it in `accessibilityHint` (workaround)
 - **SwiftUI** (Weak): none; hint (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Options (system Menu), Button, Pop-up button, Double-tap to activate the picker" for a `Menu`; "Options (custom, hint), Button, Opens a menu" for a button with a hint
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the system `Menu` moved the cursor to "Rename, Button"
 - **Android Views** (Weak): `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint (state / workaround)
   - Heard: Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button
 - **Jetpack Compose** (Weak): none (workaround)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Options, button" for the trigger of a `DropdownMenu`
 - **React Native** (Weak): none (workaround)
 - **Flutter** (Weak): none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS (workaround)
 
 ## `aria-level` (with `role="heading"`)
 
-**Fidelity: Partial** - Only SwiftUI carries a level. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
+**Fidelity: Partial** - Only SwiftUI carries a level, for the rotor; VoiceOver speaks no level anywhere, and on iOS 26 `.accessibilityHeading()` alone was not even announced as a heading. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
 
 - **Appt:** [screen-headers](https://github.com/appt-org/accessibility-code-examples/tree/main/screen-headers)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "heading level 2 Delivery"
 - **UIKit** (Partial): `.header` trait, no level (state)
-- **SwiftUI** (Exact): `.accessibilityHeading(.h1)` for a level, `.isHeader` trait for a plain heading (state)
+- **SwiftUI** (Partial): `.accessibilityHeading(.h1)` sets a level for the rotor but on iOS 26 did not make VoiceOver say heading; add the `.isHeader` trait as well, and no level is spoken (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery" with no heading word at all for `.accessibilityHeading(.h2)` on its own; "Returns, Heading." for `.isHeader`
 - **Android Views** (Partial): `setAccessibilityHeading(true)` (API 28, a compat extra before), no level (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Returns (Views heading), heading"
 - **Jetpack Compose** (Partial): `semantics { heading() }`, no level (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Delivery, heading"
 - **React Native** (Partial): `accessibilityRole="header"`, no level (state)
 - **Flutter** (Partial): `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web (state)
 
@@ -240,10 +282,14 @@
 
 **Fidelity: None** - TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists.
 
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "list 3 items", "Apples 1 of 3", "Pears 2 of 3", "Plums", "end of list"
 - **UIKit** (None): none (none)
 - **SwiftUI** (None): none (none)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", no position
 - **Android Views** (Exact): `setCollectionInfo()` + `setCollectionItemInfo()` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples (Views), 1 of 3, in list, 3 items" for `setCollectionInfo()` + `setCollectionItemInfo()`
 - **Jetpack Compose** (Exact): `semantics { collectionInfo; collectionItemInfo }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`
 - **React Native** (None): none (none)
 - **Flutter** (Weak): none explicit; the Android bridge sets collection info on scrollables itself (workaround)
 
@@ -251,10 +297,13 @@
 
 **Fidelity: None**
 
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Name required edit text"
 - **UIKit** (None): none; add to the label (workaround)
 - **SwiftUI** (None): none (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Name (required), Text field, Double-tap to edit."
 - **Android Views** (None): none known (workaround)
 - **Jetpack Compose** (None): none (workaround)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Edit box, Name (required)"; the word comes only from the label
 - **React Native** (None): none (workaround)
 - **Flutter** (None): `Semantics(isRequired:)` exists but neither mobile bridge reads it (workaround)
 
@@ -262,9 +311,12 @@
 
 **Fidelity: None**
 
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"
 - **UIKit** (None): none (none)
 - **SwiftUI** (None): none (none)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Welcome, slide", the word coming from the label
 - **Android Views** (Exact): `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Welcome to the tour (Views), Slide" for `setRoleDescription("Slide")`
 - **Jetpack Compose** (None): none; there is no role-description semantics property and `Role` is a closed set (none)
 - **React Native** (None): none; `role` and `accessibilityRole` are both closed sets (none)
 - **Flutter** (None): none (none)
@@ -274,8 +326,11 @@
 **Fidelity: None** - Reading-order APIs are the nearest thing, and they are not relationships.
 
 - **Appt:** [accessibility-order](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-order)
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden
+- **Web, heard:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently
 - **UIKit** (Weak): none; `accessibilityElements` sets reading order (workaround)
 - **SwiftUI** (Weak): `.accessibilitySortPriority()` (workaround)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder
 - **Android Views** (Weak): `accessibilityTraversalAfter` / `Before` (workaround)
 - **Jetpack Compose** (Weak): `semantics { isTraversalGroup = true; traversalIndex }` (workaround)
 - **React Native** (None): none (none)

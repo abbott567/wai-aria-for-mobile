@@ -1,0 +1,482 @@
+
+## 9
+  9. aria-disabled, Header
+  disabled(true)
+  Submit, Button, Not Enabled
+  UIKit: isEnabled = false
+  Submit, Button
+
+## 10
+  10. aria-current, Header
+  isSelected trait on the current page link
+  Home, Link, Selected
+  Orders, Link
+  Account, Link
+
+## 11
+  11. aria-busy, Header
+  No API; updatesFrequently trait as the nearest thing
+  Loading results, Updates Frequently
+
+## 12
+  12. aria-invalid + aria-errormessage, Header
+  No API; error in the value, announced on appearance
+  craig@, invalid, enter an email address in the correct format
+  Enter an email address in the correct format
+
+## 13
+  13. aria-live, Header
+  AccessibilityNotification.Announcement on change, polite priority
+  Add item, Button
+  0 items in basket
+  UIKit: UIAccessibility.post(.announcement)
+  Announce (UIKit), Button
+
+## 14
+  14. aria-modal, Header
+  A sheet is modal already; custom overlays use the isModal trait
+  Delete item, Button
+
+## 15
+  15. aria-valuenow / valuemin / valuemax / valuetext, Header
+  SwiftUI: accessibilityValue + accessibilityAdjustableAction
+  Volume, 40 percent, Adjustable
+  UIKit: adjustable trait + accessibilityIncrement / Decrement
+  Volume, 40 percent, Adjustable
+
+## 16
+  16. aria-haspopup, Header
+  No API; system Menu says pop-up button, custom uses a hint
+  Options (system Menu), Button
+  Options (custom, hint), Button, Opens a menu
+
+## 17
+  17. aria-level, Header
+  accessibilityHeading(.h2), then the plain isHeader trait
+  Delivery
+  Returns, Header
+
+## 18
+  18. aria-posinset / aria-setsize, Header
+  No API; three plain rows
+  Apples
+  Pears
+  Plums
+
+## 19
+  19. aria-required, Header
+  No API; required in the label
+  Name (required)
+
+## 20
+  20. aria-roledescription, Header
+  No API; the word slide put in the label
+  Welcome, slide
+
+## 21
+  21. aria-controls / aria-owns / aria-flowto, Header
+  No relationship; accessibilitySortPriority orders reading
+  Toggle filters, Button
+
+## 22
+  22. button, Header
+  Save, Button
+
+## 23
+  23. link, Header
+  Delivery policy, Button, Link
+  Read the delivery policy.
+
+## 24
+  24. checkbox, Header
+  No checkbox role; Toggle, then isToggle trait
+  Send me updates (Toggle), 1, Button, Toggle
+  Send me updates, checked, Button, Toggle
+
+## 25
+  25. radio / radiogroup, Header
+  No radio role; isSelected on the chosen one, group by contain + label
+  Standard, Button, Selected
+  Express, Button
+
+## 26
+  26. switch, Header
+  Notifications, 1, Button, Toggle
+  UIKit: UISwitch
+  Notifications (UIKit), 1, Button, Toggle
+
+## 27
+  27. textbox / searchbox, Header
+  Town
+  Search
+  UIKit: UISearchBar
+  Search (UIKit), Search Field
+
+## 28
+  28. combobox / listbox / option, Header
+  Picker with menu style
+  Country, United Kingdom, Button
+
+## 29
+  29. slider, Header
+  Brightness, 60%, Adjustable
+  UIKit: UISlider
+  Brightness (UIKit), 60%, Adjustable
+
+## 30
+  30. spinbutton, Header
+  Quantity: 2, Decrement, 2, Button
+  Quantity: 2, Increment, 2, Button
+
+## 31
+  31. progressbar, Header
+  Upload, 70%, Updates Frequently
+  Working, 1, Updates Frequently
+  UIKit: UIProgressView
+  Upload (UIKit), 70%, Updates Frequently
+
+## 32
+  32. heading, Header
+  Your basket, Header
+
+## 33
+  33. img, Header
+  A red bicycle leaning on a wall, Image
+  Decorative dot before this text
+
+## 34
+  34. list / listitem, Header
+  VoiceOver has no list announcement; three rows
+  Apples
+  Pears
+  Plums
+
+## 35
+  35. table / grid / row / cell, Header
+  No table role; grid grouped with contain + label
+  Item
+  Price
+  Apples
+  £1.20
+  Pears
+  £1.50
+
+## 36
+  36. tablist / tab / tabpanel, Header
+  isTabBar on the container (iOS 17), isSelected on the tab
+  Summary, Button, Selected
+  Items, Button
+  Two items, £2.70
+
+## 37
+  37. menu / menuitem, Header
+  Edit, Button
+
+## 38
+  38. dialog / alertdialog, Header
+  Open dialog, Button
+  Open alert dialog, Button
+
+## 39
+  39. alert / status, Header
+  No roles; announcements with high and low priority
+  Save draft, Button
+  Break connection, Button
+
+## 40
+  40. tooltip, Header
+  No tooltip; the text goes in the hint
+  Info, Button, Prices include VAT
+
+## 41
+  41. group / region, Header
+  contain keeps children; combine merges them
+  Standard, Button
+  Express, Button
+  Basket summary
+  UIKit: accessibilityContainerType = .semanticGroup
+  Standard, Button
+  Express, Button
+
+## 42
+  42. banner / navigation / main / contentinfo, Header
+  No landmarks on iOS; nothing to hear here
+  Landmarks have no equivalent.
+
+## 43
+  43. separator, Header
+  Before the rule
+  
+  After the rule
+
+## 44
+  44. presentation / none, Header
+  accessibilityHidden, and children: .ignore
+  Text after a presentational image
+  A11y probe, Header
+
+## 1
+  1. aria-label, Header
+  Icon button named with accessibilityLabel
+  Search, Button
+
+## 2
+  2. aria-labelledby, Header
+  SwiftUI: accessibilityLabeledPair, and LabeledContent
+  Postcode
+  
+  Postcode (LabeledContent)
+  UIKit: label concatenated into accessibilityLabel
+  Postcode
+
+## 3
+  3. aria-describedby, Header
+  SwiftUI: accessibilityHint, then accessibilityCustomContent
+  Open report (hint), Button, Opens in a new window
+  Open report (custom content), Button
+
+## 4
+  4. aria-hidden, Header
+  Decorative star hidden, then visible text
+  Featured item
+  UIKit: isAccessibilityElement = false
+
+## 5
+  5. aria-expanded, Header
+  SwiftUI: accessibilityValue Expanded / Collapsed
+  Show details, Collapsed, Button
+
+## 6
+  6. aria-checked, Header
+  SwiftUI: isToggle trait + value (iOS 17)
+  Agree to terms, checked, Button, Toggle
+  UIKit: toggleButton trait + value (iOS 17)
+  Agree to terms, checked, Toggle
+  Mixed: no iOS state, value text only
+  Select all, mixed, Button, Toggle
+
+## 7
+  7. aria-selected, Header
+  isSelected trait on the first of two
+  Inbox, Button, Selected
+  Sent, Button
+
+## 8
+  8. aria-pressed, Header
+  isToggle trait + value On / Off (iOS 17)
+  Bold, On, Button, Toggle
+
+## 9
+  9. aria-disabled, Header
+  disabled(true)
+  Submit, Button, Not Enabled
+  UIKit: isEnabled = false
+  Submit, Button
+
+## 10
+  10. aria-current, Header
+  isSelected trait on the current page link
+  Home, Link, Selected
+  Orders, Link
+  Account, Link
+
+## 11
+  11. aria-busy, Header
+  No API; updatesFrequently trait as the nearest thing
+  Loading results, Updates Frequently
+
+## 12
+  12. aria-invalid + aria-errormessage, Header
+  No API; error in the value, announced on appearance
+  craig@, invalid, enter an email address in the correct format
+  Enter an email address in the correct format
+
+## 13
+  13. aria-live, Header
+  AccessibilityNotification.Announcement on change, polite priority
+  Add item, Button
+  0 items in basket
+  UIKit: UIAccessibility.post(.announcement)
+  Announce (UIKit), Button
+
+## 14
+  14. aria-modal, Header
+  A sheet is modal already; custom overlays use the isModal trait
+  Delete item, Button
+
+## 15
+  15. aria-valuenow / valuemin / valuemax / valuetext, Header
+  SwiftUI: accessibilityValue + accessibilityAdjustableAction
+  Volume, 40 percent, Adjustable
+  UIKit: adjustable trait + accessibilityIncrement / Decrement
+  Volume, 40 percent, Adjustable
+
+## 16
+  16. aria-haspopup, Header
+  No API; system Menu says pop-up button, custom uses a hint
+  Options (system Menu), Button
+  Options (custom, hint), Button, Opens a menu
+
+## 17
+  17. aria-level, Header
+  accessibilityHeading(.h2), then the plain isHeader trait
+  Delivery
+  Returns, Header
+
+## 18
+  18. aria-posinset / aria-setsize, Header
+  No API; three plain rows
+  Apples
+  Pears
+  Plums
+
+## 19
+  19. aria-required, Header
+  No API; required in the label
+  Name (required)
+
+## 20
+  20. aria-roledescription, Header
+  No API; the word slide put in the label
+  Welcome, slide
+
+## 21
+  21. aria-controls / aria-owns / aria-flowto, Header
+  No relationship; accessibilitySortPriority orders reading
+  Toggle filters, Button
+
+## 22
+  22. button, Header
+  Save, Button
+
+## 23
+  23. link, Header
+  Delivery policy, Button, Link
+  Read the delivery policy.
+
+## 24
+  24. checkbox, Header
+  No checkbox role; Toggle, then isToggle trait
+  Send me updates (Toggle), 1, Button, Toggle
+  Send me updates, checked, Button, Toggle
+
+## 25
+  25. radio / radiogroup, Header
+  No radio role; isSelected on the chosen one, group by contain + label
+  Standard, Button, Selected
+  Express, Button
+
+## 26
+  26. switch, Header
+  Notifications, 1, Button, Toggle
+  UIKit: UISwitch
+  Notifications (UIKit), 1, Button, Toggle
+
+## 27
+  27. textbox / searchbox, Header
+  Town
+  Search
+  UIKit: UISearchBar
+  Search (UIKit), Search Field
+
+## 28
+  28. combobox / listbox / option, Header
+  Picker with menu style
+  Country, United Kingdom, Button
+
+## 29
+  29. slider, Header
+  Brightness, 60%, Adjustable
+  UIKit: UISlider
+  Brightness (UIKit), 60%, Adjustable
+
+## 30
+  30. spinbutton, Header
+  Quantity: 2, Decrement, 2, Button
+  Quantity: 2, Increment, 2, Button
+
+## 31
+  31. progressbar, Header
+  Upload, 70%, Updates Frequently
+  Working, 1, Updates Frequently
+  UIKit: UIProgressView
+  Upload (UIKit), 70%, Updates Frequently
+
+## 32
+  32. heading, Header
+  Your basket, Header
+
+## 33
+  33. img, Header
+  A red bicycle leaning on a wall, Image
+  Decorative dot before this text
+
+## 34
+  34. list / listitem, Header
+  VoiceOver has no list announcement; three rows
+  Apples
+  Pears
+  Plums
+
+## 35
+  35. table / grid / row / cell, Header
+  No table role; grid grouped with contain + label
+  Item
+  Price
+  Apples
+  £1.20
+  Pears
+  £1.50
+
+## 36
+  36. tablist / tab / tabpanel, Header
+  isTabBar on the container (iOS 17), isSelected on the tab
+  Summary, Button, Selected
+  Items, Button
+  Two items, £2.70
+
+## 37
+  37. menu / menuitem, Header
+  Edit, Button
+
+## 38
+  38. dialog / alertdialog, Header
+  Open dialog, Button
+  Open alert dialog, Button
+
+## 39
+  39. alert / status, Header
+  No roles; announcements with high and low priority
+  Save draft, Button
+  Break connection, Button
+
+## 40
+  40. tooltip, Header
+  No tooltip; the text goes in the hint
+  Info, Button, Prices include VAT
+
+## 41
+  41. group / region, Header
+  contain keeps children; combine merges them
+  Standard, Button
+  Express, Button
+  Basket summary
+  UIKit: accessibilityContainerType = .semanticGroup
+  Standard, Button
+  Express, Button
+
+## 42
+  42. banner / navigation / main / contentinfo, Header
+  No landmarks on iOS; nothing to hear here
+  Landmarks have no equivalent.
+
+## 43
+  43. separator, Header
+  Before the rule
+  
+  After the rule
+
+## 44
+  44. presentation / none, Header
+  accessibilityHidden, and children: .ignore
+  Text after a presentational image

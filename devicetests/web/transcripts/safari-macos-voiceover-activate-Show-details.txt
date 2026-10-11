@@ -1,0 +1,3 @@
+focused: Show details collapsed button
+after press 1: Show details expanded button
+refocus: Show details expanded button

@@ -1,0 +1,3 @@
+focused: Add item button
+after press 1: 1 items in basket
+refocus: Add item button

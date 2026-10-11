@@ -1,0 +1,3 @@
+focused: Toggle filters button
+after press 1: 
+refocus: Toggle filters button

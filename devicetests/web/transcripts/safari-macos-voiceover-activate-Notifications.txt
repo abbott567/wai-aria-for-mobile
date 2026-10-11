@@ -1,0 +1,3 @@
+focused: Notifications on switch
+after press 1: off Notifications switch
+refocus: Notifications off switch

@@ -1,0 +1,8 @@
+MARK activate start Delete item
+MARK focus Delete item
+    VoiceOver: Delete item, Button
+MARK press 1
+    VoiceOver: Delete this item?, Heading
+MARK refocus
+    VoiceOver: Delete item, Button
+MARK activate end

@@ -50,7 +50,7 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `menu` / `menuitem` | Weak | `PopupMenu` widget; no class for custom menus (workaround) |
 | `dialog` / `alertdialog` | Partial | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026) (state) |
 | `alert` / `status` | Exact | `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` (state) |
-| `tooltip` | Weak | `TooltipCompat.setTooltipText()` on long press; TalkBack does not read it automatically (workaround) |
+| `tooltip` | Partial | `tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint (value) |
 | `group` / `region` | Partial | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry (state) |
 | `banner` / `navigation` / `main` / `contentinfo` | Weak | none; `setPaneTitle()` is the nearest thing (workaround) |
 | `separator` | None | none; dividers are `importantForAccessibility = no` (none) |
