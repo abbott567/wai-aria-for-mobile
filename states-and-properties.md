@@ -66,25 +66,37 @@
 
 ## `aria-expanded`
 
-**Fidelity: None** - No iOS trait exists. Android models it as actions the user can perform, not a state they are told.
+**Fidelity: None** - No iOS trait exists, but the value string sounds the same as the web. On Android 17 with TalkBack 17 the expand and collapse actions alone are announced as a collapsed or expanded state on focus, but a change is not announced at all, only a beep. Adding `stateDescription` announces the change immediately, at the cost of the state being spoken twice on focus ("Collapsed, collapsed"). Neither form gives both, which is why Android stays Partial. Older TalkBack versions unverified.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 1 Oct 2026: "Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"
 - **UIKit** (Partial): `accessibilityValue = "Expanded"` / `"Collapsed"` (value)
 - **SwiftUI** (Partial): `.accessibilityValue("Expanded")` (value)
-- **Android Views** (Partial): `setStateDescription("Expanded")` (API 30, a compat extra before) + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action)
-- **Jetpack Compose** (Partial): `semantics { expand {} collapse {} }` + `stateDescription` (action + value)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"
+- **Android Views** (Partial): `ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus (action + value)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details views, button, double tap to activate, actions available..." for a button with `ACTION_EXPAND` added and `setStateDescription("Collapsed")`. Double tap did nothing and the expand action said "action not supported" because the probe had not implemented either; fixed afterwards
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Collapsed, show details views actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep until focus left and returned, then "Expanded, show details views actions only, button..."
+- **Jetpack Compose** (Partial): `semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus (action + value)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details, button, double tap to activate, actions available, swipe up or swipe down and double tap to activate" with both the expand action and `stateDescription = "Collapsed"`; after activation "Expanded, expanded, show details, button..."; then "Delivery takes 3 to 5 days". The state was spoken once by TalkBack from the action and once from the description
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, second pass: actions only, "Collapsed, show details, actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep, no announcement, until focus left and returned, then "Expanded, show details, actions only, button...". Actions plus stateDescription, "Collapsed, collapsed, show details, actions plus state description, button..."; on activation "Expanded" at once; on return "Expanded, expanded, ..."
 - **React Native** (Partial): `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string (state / value)
 - **Flutter** (None): `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it (action / none)
 
 ## `aria-checked`
 
-**Fidelity: Weak** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle button trait covers a mixed status, per Apple's docs; before that iOS has no mixed state. RN speaks "mixed" as value text on iOS.
+**Fidelity: Weak** - `mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle trait is announced as "switch button", so a checkbox never sounds like a checkbox, and a value of "mixed" is spoken as given; before iOS 17 there is no mixed state. RN speaks "mixed" as value text on iOS. On Android 17 with TalkBack 17 a checkable node whose class is not a real `CheckBox`, whether Compose `toggleable` or a Views node made checkable through a delegate, is announced as "Ticked" when checked and with no state at all when unchecked, and a toggle produces only a beep. Compare the native `CheckBox` in the checkbox role entry before trusting that.
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 1 Oct 2026: "ticked, tickbox, agree to terms, ticked, tickbox"; "white rectangle, select all, mixed, tickbox" where the rectangle was an unhidden glyph in the probe; neither responded to Space or Enter because the probe lacked a key handler, fixed afterwards, after which Space gave "unticked"
 - **UIKit** (Partial): `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` (state / value)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for the `.toggleButton` trait + value; activation said "Checked" and the value never changed because the probe had no handler, fixed afterwards, after which activation said "Unchecked"
 - **SwiftUI** (Partial): `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for `.isToggle` + value; on toggle "Unchecked"; on return "Agree to terms, switch button, unchecked, double tap to toggle setting". Mixed: "Select all, switch button, mixed, double tap to toggle setting" and "Mixed" on activation, the value being the probe's own string
 - **Android Views** (Exact): `isCheckable` + `isChecked` on the node (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, views, custom checkable, double tap to toggle" for a `TextView` whose node was made checkable and checked through a delegate; a double tap gave only a beep because the probe's click event carried no checked flag, fixed afterwards
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Agree to terms views custom checkable, double tap to toggle" with no state, and only a beep on double tap. A node dump showed the node checkable and unchecked at that moment, so the taps had worked; TalkBack 17 simply says nothing for an unchecked custom checkable node, on focus or on change, while saying "Ticked" when it is checked
 - **Jetpack Compose** (Exact): `Modifier.toggleable()` or `semantics { toggleableState }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, tickbox, double tap to toggle" for `toggleable(role = Checkbox)`; on toggle only a muted beep; on return "Agree to terms, tickbox, double tap to toggle" with no unticked state spoken. Mixed: "Partially ticked, select all mixed, tickbox, double tap to toggle" for `triStateToggleable(Indeterminate)`, unchanged on activation by design
 - **React Native** (Partial): `aria-checked` / `accessibilityState={{ checked }}` (state)
 - **Flutter** (Weak): `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio (state / value)
   - Heard: iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
@@ -94,10 +106,14 @@
 **Fidelity: Exact**
 
 - **Appt:** [accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state)
+- **Web, heard:** Safari on macOS with VoiceOver, 1 Oct 2026: "Inbox, selected, tab, 1 of 2" and "Sent, tab, 2 of 2"; selection is static in the probe
 - **UIKit** (Exact): `.selected` trait (state)
 - **SwiftUI** (Exact): `.accessibilityAddTraits(.isSelected)` (state)
+  - Heard: iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Selected, inbox, button" and "Sent, button" for `.isSelected` on the first of two buttons; static in the probe
 - **Android Views** (Exact): `isSelected` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox views, button, out of list, double tap to activate" for a `Button` with `isSelected = true`; "out of list" marked leaving the Compose group above it; static in the probe
 - **Jetpack Compose** (Exact): `Modifier.selectable()` or `semantics { selected }` (state)
+  - Heard: Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox, tab 1 of 2" and "Sent, tab 2 of 2, double tap to activate" for `selectable(role = Tab)` inside `selectableGroup()`; static in the probe
 - **React Native** (Exact): `aria-selected` / `accessibilityState={{ selected }}` (state)
 - **Flutter** (Exact): `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` (state)
 

@@ -125,17 +125,35 @@ fun StatesSections() {
         AndroidView(factory = { ctx -> TextView(ctx).apply { text = "★ (Views, hidden star)"; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO } })
     }
     Section("5. aria-expanded") {
-        Caption("Compose: expand / collapse actions + stateDescription. Views: stateDescription + ACTION_EXPAND")
+        Caption("Compose: expand / collapse actions alone, then with stateDescription. Views: actions handled in performAccessibilityAction")
+        Button(onClick = { expanded = !expanded }, modifier = Modifier.semantics {
+            if (expanded) collapse { expanded = false; true } else expand { expanded = true; true }
+        }) { Text("Show details (actions only)") }
         Button(onClick = { expanded = !expanded }, modifier = Modifier.semantics {
             stateDescription = if (expanded) "Expanded" else "Collapsed"
             if (expanded) collapse { expanded = false; true } else expand { expanded = true; true }
-        }) { Text("Show details") }
+        }) { Text("Show details (actions + stateDescription)") }
         if (expanded) Text("Delivery takes 3 to 5 days.")
-        AndroidView(factory = { ctx -> Button(ctx).apply {
-            text = "Show details (Views)"
-            ViewCompat.setStateDescription(this, "Collapsed")
-            nodeInfo { it.addAction(AccessibilityActionCompat.ACTION_EXPAND) }
-        } })
+        AndroidView(factory = { ctx ->
+            LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                val panel = TextView(ctx).apply { text = "Delivery takes 3 to 5 days (Views)."; visibility = View.GONE }
+                val button = Button(ctx).apply { text = "Show details (Views, actions only)" }
+                fun toggle() { panel.visibility = if (panel.visibility == View.GONE) View.VISIBLE else View.GONE }
+                button.setOnClickListener { toggle() }
+                ViewCompat.setAccessibilityDelegate(button, object : AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        info.addAction(if (panel.visibility == View.GONE) AccessibilityActionCompat.ACTION_EXPAND else AccessibilityActionCompat.ACTION_COLLAPSE)
+                    }
+                    override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                        if (action == AccessibilityActionCompat.ACTION_EXPAND.id || action == AccessibilityActionCompat.ACTION_COLLAPSE.id) { toggle(); return true }
+                        return super.performAccessibilityAction(host, action, args)
+                    }
+                })
+                addView(button); addView(panel)
+            }
+        })
     }
     Section("6. aria-checked") {
         Caption("Compose: toggleable(role = Checkbox); triStateToggleable for mixed. Views: isCheckable + isChecked")
@@ -146,8 +164,13 @@ fun StatesSections() {
             TriStateCheckbox(state = ToggleableState.Indeterminate, onClick = null); Text("Select all (mixed)")
         }
         AndroidView(factory = { ctx -> TextView(ctx).apply {
-            text = "Agree to terms (Views, custom checkable)"; isClickable = true
-            nodeInfo { it.isCheckable = true; it.isChecked = true }
+            var checked = true
+            text = "Agree to terms (Views, custom checkable)"; isClickable = true; isFocusable = true; textSize = 18f
+            ViewCompat.setAccessibilityDelegate(this, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) { super.onInitializeAccessibilityNodeInfo(host, info); info.isCheckable = true; info.isChecked = checked }
+                override fun onInitializeAccessibilityEvent(host: View, event: android.view.accessibility.AccessibilityEvent) { super.onInitializeAccessibilityEvent(host, event); event.isChecked = checked }
+            })
+            setOnClickListener { checked = !checked; sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_CLICKED) }
         } })
     }
     Section("7. aria-selected") {

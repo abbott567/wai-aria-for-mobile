@@ -122,7 +122,7 @@ struct StatesSections: View {
             Button { agreed.toggle() } label: { Label("Agree to terms", systemImage: agreed ? "checkmark.square" : "square") }
                 .accessibilityAddTraits(.isToggle).accessibilityValue(agreed ? "checked" : "unchecked")
             Caption("UIKit: toggleButton trait + value (iOS 17)")
-            UIKitView { let b = uiButton("Agree to terms"); b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "checked"; return b }
+            UIKitView { let b = uiButton("Agree to terms"); b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "checked"; b.addAction(UIAction { _ in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }, for: .touchUpInside); return b }
             Caption("Mixed: no iOS state, value text only")
             Button { } label: { Label("Select all", systemImage: "minus.square") }.accessibilityAddTraits(.isToggle).accessibilityValue("mixed")
         }

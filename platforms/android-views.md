@@ -10,7 +10,7 @@ Every entry's Android Views line, generated from `data/`. See `README.md` for th
 | `aria-labelledby` | Exact | `labelFor` / `setLabeledBy()` (ref) |
 | `aria-describedby` | Weak | none; append to `contentDescription` (workaround) |
 | `aria-hidden` | Exact | `importantForAccessibility = no` / `noHideDescendants` (state) |
-| `aria-expanded` | Partial | `setStateDescription("Expanded")` (API 30, a compat extra before) + `ACTION_EXPAND` / `ACTION_COLLAPSE` (value + action) |
+| `aria-expanded` | Partial | `ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus (action + value) |
 | `aria-checked` | Exact | `isCheckable` + `isChecked` on the node (state) |
 | `aria-selected` | Exact | `isSelected` (state) |
 | `aria-pressed` | Partial | `isChecked` on a checkable node, or `stateDescription` (state / value) |

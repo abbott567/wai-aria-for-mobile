@@ -10,7 +10,7 @@ Every entry's Jetpack Compose line, generated from `data/`. See `README.md` for 
 | `aria-labelledby` | None | none; Appt confirms there is no way to link a label to another composable and points to an open Google issue (none) |
 | `aria-describedby` | Weak | none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround) |
 | `aria-hidden` | Exact | `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state) |
-| `aria-expanded` | Partial | `semantics { expand {} collapse {} }` + `stateDescription` (action + value) |
+| `aria-expanded` | Partial | `semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus (action + value) |
 | `aria-checked` | Exact | `Modifier.toggleable()` or `semantics { toggleableState }` (state) |
 | `aria-selected` | Exact | `Modifier.selectable()` or `semantics { selected }` (state) |
 | `aria-pressed` | Partial | `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses (state) |
