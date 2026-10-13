@@ -52,7 +52,7 @@ Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox
 
 **Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Checkbox role plus a state description.** Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and add `stateDescription = if (checked) "ticked" else "not ticked"`, because TalkBack 17 says nothing for the unchecked state of this role and only beeps on toggle.
+**Checkbox role plus a state description.** Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and add `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack 17 says nothing for the unchecked state of the checkbox role and only beeps on toggle, so the state description is what makes "not ticked" audible.
 
 Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 

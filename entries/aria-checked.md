@@ -20,9 +20,9 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 Docs: [UIAccessibilityTraits.toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
 
-**Before iOS 17.** Use the `.button` trait with the same value strings; the toggle wording is lost but the state is still read.
+**Before iOS 17.** On iOS 16 and earlier there is no toggle trait. Give the control the `.button` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", updating it on change. VoiceOver reads "Agree to terms, checked, button" and announces the new value on toggle; the user is not told it is a toggle, but the state is read.
 
-Docs: [UIAccessibilityTraits.button](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button)
+Docs: [UIAccessibilityTraits.button](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
 
 #### SwiftUI
 

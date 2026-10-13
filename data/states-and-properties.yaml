@@ -43,7 +43,7 @@ entries:
       - name: Replace the name
         text: Use `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on this composable so TalkBack reads only the name and role. Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
       - name: Icon with a description
-        text: If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child, which gives the same result without clearing semantics.
+        text: If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child. TalkBack then reads only the description and the role, "Search, button", with nothing to clear.
     react_native:
       fidelity: Exact
       api: '`aria-label` / `accessibilityLabel`'
@@ -372,7 +372,7 @@ entries:
       - name: Toggle button trait with a value
         text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", updating it on change. VoiceOver reads "Agree to terms, switch button, checked" and announces the new value on toggle. It will say "switch button", never "checkbox".
       - name: Before iOS 17
-        text: Use the `.button` trait with the same value strings; the toggle wording is lost but the state is still read.
+        text: On iOS 16 and earlier there is no toggle trait. Give the control the `.button` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", updating it on change. VoiceOver reads "Agree to terms, checked, button" and announces the new value on toggle; the user is not told it is a toggle, but the state is read.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively'

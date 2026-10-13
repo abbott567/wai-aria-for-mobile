@@ -195,7 +195,7 @@ entries:
       recommend: Use `toggleable(role = Role.Checkbox)`, and add a `stateDescription` for the unchecked state, since TalkBack 17 is silent for it. Or embed a Views `CheckBox` where the state matters.
       options:
       - name: Checkbox role plus a state description
-        text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and add `stateDescription = if (checked) "ticked" else "not ticked"`, because TalkBack 17 says nothing for the unchecked state of this role and only beeps on toggle.
+        text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and add `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack 17 says nothing for the unchecked state of the checkbox role and only beeps on toggle, so the state description is what makes "not ticked" audible.
       - name: Embed a Views CheckBox
         text: Where the state matters most, wrap a `CheckBox` in `AndroidView` to get the native announcements.
     react_native:
@@ -869,7 +869,7 @@ entries:
       recommend: Use `List`; same limits as UIKit.
       options:
       - name: Use List, and accept no announcement
-        text: Use `List`. Same limits as UIKit.
+        text: Use `List` for the container. VoiceOver never says list, position or count on iOS, so if the number of items matters put it in a heading above the list, for example "3 items".
     android_views:
       fidelity: Exact
       api: '`className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows'

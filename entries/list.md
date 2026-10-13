@@ -24,7 +24,7 @@ Docs: [UITableView](https://developer.apple.com/documentation/uikit/uitableview)
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Use List, and accept no announcement.** Use `List`. Same limits as UIKit.
+**Use List, and accept no announcement.** Use `List` for the container. VoiceOver never says list, position or count on iOS, so if the number of items matters put it in a heading above the list, for example "3 items".
 
 Docs: [List](https://developer.apple.com/documentation/swiftui/list)
 

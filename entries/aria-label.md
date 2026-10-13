@@ -48,7 +48,7 @@ Docs: [View.setContentDescription](https://developer.android.com/reference/andro
 
 Docs: [clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
-**Icon with a description.** If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child, which gives the same result without clearing semantics.
+**Icon with a description.** If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child. TalkBack then reads only the description and the role, "Search, button", with nothing to clear.
 
 Docs: [Icon](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
