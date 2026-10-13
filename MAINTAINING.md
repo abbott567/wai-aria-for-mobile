@@ -60,7 +60,38 @@ A tag with a slash, such as (state / none), means the two operating systems a fr
 
 ## Reviewing a rating
 
-Read the entry page: the verdict, the findings, and the heard lines under the platform in question. If the evidence contradicts the rating, change that platform's `fidelity` key in `data/`, adjust the recommendation if it changes, and run `python3 build.py`. For new evidence, rerun the scripts under `devicetests/`: each records the screen reader's own words without anyone listening, on a connected Pixel, a connected iPhone with VoiceOver and its Caption Panel on, or this Mac's VoiceOver in Safari.
+Read the entry page: the verdict, the findings, and the heard lines under the platform in question. If the evidence contradicts the rating, change that platform's `fidelity` key in `data/`, adjust the recommendation if it changes, and run `python3 build.py`. For new evidence, rerun the scripts under `devicetests/`: each records the screen reader's own words without anyone listening, on a connected Pixel, a connected iPhone with VoiceOver and its Caption Panel on, or this Mac's VoiceOver in Safari. For evidence a finger has to produce, such as pressing a UIKit control, follow `REVIEW.md`: it lists the cells still to hear, the order to take them in and the report format that maps onto the `heard` and `fidelity` fields.
+
+## Rebuilding and reinstalling the probe apps
+
+Both phones must be plugged in and unlocked. The identifiers below are Craig's Pixel 9a and iPhone 16e; `adb devices` and `xcrun devicectl list devices` show the current ones.
+
+Android, from `devicetests/android-compose/`:
+
+```
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+iOS, from `devicetests/ios/`:
+
+```
+xcodegen
+xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbe -destination 'id=00008140-000535A40203801C' -derivedDataPath build build
+xcrun devicectl device install app --device B672D7B9-BC06-58A4-994D-00837D5FA865 build/Build/Products/Debug-iphoneos/A11yProbe.app
+```
+
+Recording again, each from the repo root:
+
+```
+devicetests/android-compose/talkback-run.sh walk [from] [to]          # TalkBack focus walk over sections from..to
+devicetests/android-compose/talkback-run.sh click "Label" [presses]   # activate one control and log what follows
+~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native  # keep running; it prints the RSD host and port
+python3 devicetests/ios/voiceover-transcript.py HOST PORT walk         # or: activate "Label prefix" presses
+devicetests/web/voiceover-mac-transcript.sh walk [max]                # or: activate "Label prefix" [presses]
+```
+
+The scripts write into each app's `transcripts/` folder, and `python3 build.py` folds the new transcripts into the entry pages. Quieten the phones first: the scripts cannot set the accessibility volume below its floor. The by-ear review that follows the recordings is `REVIEW.md`.
 
 ## Provenance
 

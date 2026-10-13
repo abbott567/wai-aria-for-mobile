@@ -86,7 +86,7 @@ How well each platform carries the web behaviour, rated from the recordings belo
 
 Verbatim from the saved runs, section 44 of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible, and iOS activations were made by the app rather than by a double tap, so a control that did not change shows it.
 
-**Web reference** (Safari on macOS, VoiceOver, 11 Oct 2026)
+**Web reference** (Safari on macOS, VoiceOver, 13 Oct 2026)
 
 ```
 heading level 2 44. presentation and none
@@ -98,13 +98,13 @@ content information
 End of reference page.
 ```
 
-**iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
+**iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026)
 
 ```
 none, Heading 44. presentation slash
 ```
 
-**Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
+**Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026)
 
 ```
 44. presentation / none. Heading

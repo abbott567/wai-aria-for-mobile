@@ -46,8 +46,8 @@ AND_TARGETS = dict(WEB_TARGETS, **{"Show details (announces the change)": "aria-
     "Agree to terms (Views, custom)": "aria-checked", "Validate": "aria-invalid", "Add item (Views)": "aria-live", "Delete item (Views)": "aria-modal", "Options (Views)": "aria-haspopup",
     "Send me updates (Views)": "checkbox", "Edit": "menu", "Edit (Views)": "menu", "Open dialog (Views)": "dialog", "Save draft (Views)": "alert", "Break connection (Views)": "alert",
     "Inbox (Views)": "aria-selected", "B": "aria-pressed"})
-SOURCES = {"web": "Safari on macOS, VoiceOver, 11 Oct 2026", "ios": "iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026",
-    "android": "Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026"}
+SOURCES = {"web": "Safari on macOS, VoiceOver, 13 Oct 2026", "ios": "iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026",
+    "android": "Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026"}
 
 
 def _slugfile(t):
