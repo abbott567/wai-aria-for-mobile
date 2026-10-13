@@ -8,27 +8,71 @@ A web screen reader said: "Postcode edit text"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Write the label text into the field's `accessibilityLabel` yourself. There is no reference to another element. API: none; concatenate into `accessibilityLabel`.
-- **SwiftUI: Yes, and it sounds the same.** Pair the label and the field with `.accessibilityLabeledPair(role:id:in:)`; VoiceOver then names the field from the label. `LabeledContent` does the same for a label and input in a form. API: `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Write the label into the field.** There is no reference between elements in UIKit, so set the field's `accessibilityLabel` to the text of the visible label, for example "Postcode". VoiceOver then reads "Postcode, text field". Keep the two in sync if the label text can change.
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Pair the label with the field.** Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. VoiceOver names the field from the label, "Postcode, text field".
+
+Docs: [accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
+
+**Use LabeledContent.** In a form, `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work.
+
+Docs: [LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent), [TextField](https://developer.apple.com/documentation/swiftui/textfield)
 
 What the user hears with VoiceOver: "Postcode, Text field"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `labelFor` on the label view, or `setLabeledBy()` on the node. TalkBack names the field "Edit box for Postcode". API: `labelFor` / `setLabeledBy()`.
-- **Jetpack Compose: No.** Put the label text in the field itself: `TextField(label = ...)`, or a `contentDescription`. Nothing links two composables. API: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set labelFor.** On the label `TextView`, set `labelFor` to the id of the field (or call `setLabeledBy()` on the field's node). TalkBack reads the field as "Postcode, edit box for Postcode".
+
+Docs: [TextView](https://developer.android.com/reference/android/widget/TextView), [View.setLabelFor](https://developer.android.com/reference/android/view/View#setLabelFor(int)), [AccessibilityNodeInfoCompat.setLabeledBy](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setLabeledBy(android.view.View))
+
+#### Jetpack Compose
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the label in the field.** Compose has no way to link two composables, so pass the visible label text as the field's own `label` parameter, `TextField(label = { Text("Postcode") })`, or set `contentDescription` on the field. TalkBack reads "Edit box, Postcode".
+
+Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Edit box for Postcode"
 
 ### React Native
 
-- **React Native: No.** Use `aria-labelledby` with a `nativeID` for Android, and give the field an `accessibilityLabel` as well so iOS is covered. API: `aria-labelledby` / `accessibilityLabelledBy`, Android only.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Label by id on Android, label text on iOS.** Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too.
+
+Docs: [nativeID](https://reactnative.dev/docs/view#nativeid), [aria-labelledby](https://reactnative.dev/docs/accessibility#aria-labelledby-android), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-- **Flutter: No.** Give the field its own `label:`. There is no element reference; `traversalParentIdentifier` is reading order, not naming. API: none; no element reference exists, `traversalParentIdentifier` is reading order.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the label in the field.** Give the field its own `Semantics(label:)` with the visible label's text. There is no element reference in Flutter's mobile bridges.
+
+Docs: [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web, Android Views and SwiftUI all produced a field named by a separate labe
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

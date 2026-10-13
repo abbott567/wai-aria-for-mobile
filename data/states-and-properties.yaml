@@ -11,6 +11,9 @@ entries:
       api: '`accessibilityLabel`'
       mechanism: state
       recommend: Set `accessibilityLabel`. It replaces whatever the element would otherwise be called.
+      options:
+      - name: Set the label
+        text: Give this element an `accessibilityLabel` that names it, for example "Search" for an icon-only button. VoiceOver will read the label and the role, "Search, button", and nothing else.
     swiftui:
       fidelity: Exact
       api: '`.accessibilityLabel()`'
@@ -18,11 +21,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"'
       recommend: Use `.accessibilityLabel()`. It replaces the derived name, as on the web.
+      options:
+      - name: Set the label
+        text: Add `.accessibilityLabel("Search")` to this view. VoiceOver reads the label and the role, "Search, button", in place of whatever the view would otherwise be called.
     android_views:
       fidelity: Exact
       api: '`contentDescription`'
       mechanism: state
       recommend: Set `contentDescription`. On a text view it replaces the text, which is the web behaviour.
+      options:
+      - name: Set the content description
+        text: Set `contentDescription` on this view to the name, for example "Search". On a text view it replaces the text, which is what aria-label does on the web; TalkBack reads "Search, button".
     jetpack_compose:
       fidelity: Exact
       api: '`clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children''s text'
@@ -30,16 +39,27 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`'
       recommend: Use `clearAndSetSemantics { contentDescription = ... }` when the name must replace the content, or `Image`/`Icon` with a `contentDescription` and no text child. Plain `semantics { contentDescription }` on a node with text children is spoken in addition to that text.
+      options:
+      - name: Replace the name
+        text: Use `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on this composable so TalkBack reads only the name and role. Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
+      - name: Icon with a description
+        text: If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child, which gives the same result without clearing semantics.
     react_native:
       fidelity: Exact
       api: '`aria-label` / `accessibilityLabel`'
       mechanism: state
       recommend: Use `aria-label` or `accessibilityLabel`; both reach the native label on each platform.
+      options:
+      - name: Set the label
+        text: Add `aria-label="Search"` (or `accessibilityLabel`) to the element. It becomes the iOS label and the Android content description.
     flutter:
       fidelity: Exact
       api: '`Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription`'
       mechanism: state
       recommend: Pass `label:` to `Semantics`; it becomes the iOS label and the Android content description.
+      options:
+      - name: Set the label
+        text: 'Wrap the widget in `Semantics(label: "Search")`. It becomes the iOS label and the Android content description.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"'
   slug: aria-label
@@ -61,6 +81,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`'
       recommend: Write the label text into the field's `accessibilityLabel` yourself. There is no reference to another element.
+      options:
+      - name: Write the label into the field
+        text: There is no reference between elements in UIKit, so set the field's `accessibilityLabel` to the text of the visible label, for example "Postcode". VoiceOver then reads "Postcode, text field". Keep the two in sync if the label text can change.
     swiftui:
       fidelity: Exact
       api: '`.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label'
@@ -68,6 +91,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"'
       recommend: Pair the label and the field with `.accessibilityLabeledPair(role:id:in:)`; VoiceOver then names the field from the label. `LabeledContent` does the same for a label and input in a form.
+      options:
+      - name: Pair the label with the field
+        text: 'Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. VoiceOver names the field from the label, "Postcode, text field".'
+      - name: Use LabeledContent
+        text: In a form, `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work.
     android_views:
       fidelity: Exact
       api: '`labelFor` / `setLabeledBy()`'
@@ -75,21 +103,33 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`'
       recommend: Set `labelFor` on the label view, or `setLabeledBy()` on the node. TalkBack names the field "Edit box for Postcode".
+      options:
+      - name: Set labelFor
+        text: On the label `TextView`, set `labelFor` to the id of the field (or call `setLabeledBy()` on the field's node). TalkBack reads the field as "Postcode, edit box for Postcode".
     jetpack_compose:
       fidelity: None
       api: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue
       mechanism: none
       recommend: 'Put the label text in the field itself: `TextField(label = ...)`, or a `contentDescription`. Nothing links two composables.'
+      options:
+      - name: Put the label in the field
+        text: Compose has no way to link two composables, so pass the visible label text as the field's own `label` parameter, `TextField(label = { Text("Postcode") })`, or set `contentDescription` on the field. TalkBack reads "Edit box, Postcode".
     react_native:
       fidelity: None
       api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
       mechanism: ref / none
       recommend: Use `aria-labelledby` with a `nativeID` for Android, and give the field an `accessibilityLabel` as well so iOS is covered.
+      options:
+      - name: Label by id on Android, label text on iOS
+        text: Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too.
     flutter:
       fidelity: None
       api: none; no element reference exists, `traversalParentIdentifier` is reading order
       mechanism: none
       recommend: Give the field its own `label:`. There is no element reference; `traversalParentIdentifier` is reading order, not naming.
+      options:
+      - name: Put the label in the field
+        text: Give the field its own `Semantics(label:)` with the visible label's text. There is no element reference in Flutter's mobile bridges.
   web_heard:
   - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"'
   slug: aria-labelledby
@@ -109,6 +149,11 @@ entries:
       api: '`accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match'
       mechanism: value
       recommend: Use `accessibilityHint` for help that describes the outcome of activating. For a description that must always be heard, implement `UIAccessibilityCustomContentProvider` with high importance.
+      options:
+      - name: Hint for action help
+        text: 'Set `accessibilityHint` to the description, for example "Opens in a new window". VoiceOver reads it after the name and role and a short pause: "Open report, button, opens in a new window". Users can switch hints off, so do not put essential information here.'
+      - name: Custom content for text that must be heard
+        text: Implement `UIAccessibilityCustomContentProvider` on the element and return an `AXCustomContent` with the description and `importance = .high`. VoiceOver reads it inline before the role, "Open report, note, opens in a new window, button", and it cannot be switched off.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)`'
@@ -116,11 +161,19 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Open report, hint, button, opens in a new window" with `accessibilityHint`, the hint after the role and a pause; "Open report, custom content, note, opens in a new window, button" with `accessibilityCustomContent("Note", ..., importance: .high)`, inline before the role. The words "hint" and "custom content" were part of the buttons'' own labels'
       recommend: 'Use `.accessibilityHint()` for action help, or `.accessibilityCustomContent(_:_:importance: .high)` for text that must be spoken inline.'
+      options:
+      - name: Hint for action help
+        text: Add `.accessibilityHint("Opens in a new window")`. VoiceOver reads it after the role and a pause; users can switch hints off.
+      - name: Custom content for text that must be heard
+        text: 'Add `.accessibilityCustomContent("Note", "Opens in a new window", importance: .high)`. VoiceOver reads the label and text inline before the role and the user cannot switch it off. The label you give it ("Note") is spoken too, so choose it carefully.'
     android_views:
       fidelity: Weak
       api: none; append to `contentDescription`
       mechanism: workaround
       recommend: Fold the description into the content description, or for a text field put it in the hint text. There is no described-by relationship.
+      options:
+      - name: Put the description in the content description
+        text: There is no described-by relationship in Android Views. Append the description to the element's `contentDescription` after the name, for example "Open report, opens in a new window", or for a text field put it in the hint text. TalkBack reads it as part of the name.
     jetpack_compose:
       fidelity: Weak
       api: none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause
@@ -128,16 +181,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Open report, opens in a new window, open report, button, double tap to activate" for a button with the hint appended to `contentDescription`; the description was spoken, then the child text again'
       recommend: Put the description in the `TextField` label or a visible `Text` with `mergeDescendants` so it reads as one element. Appending it to `contentDescription` on a button duplicates the button's own text.
+      options:
+      - name: Put the description where it reads once
+        text: 'Compose has no described-by relationship. For a text field, put the description in the `label` or supporting text; for other elements, show the description as visible `Text` and merge it with the control using `Modifier.semantics(mergeDescendants = true)` so it reads as one element. Do not append it to a button''s `contentDescription`: TalkBack then reads the description and the button''s own text again.'
     react_native:
       fidelity: Partial
       api: '`accessibilityHint`'
       mechanism: value
       recommend: Use `accessibilityHint`. It maps to the iOS hint; on Android it is appended to the description.
+      options:
+      - name: Set the hint
+        text: Add `accessibilityHint="Opens in a new window"`. On iOS it is read after the role as a hint; on Android it is appended to the description.
     flutter:
       fidelity: Partial
       api: '`Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android'
       mechanism: value
       recommend: Pass `hint:` to `Semantics`; iOS reads it as a hint, Android joins it after the label. Use `tooltip:` for text that should be part of the label on both.
+      options:
+      - name: Set the hint
+        text: 'Pass `hint: "Opens in a new window"` to `Semantics`. iOS reads it as a hint after the role; Android joins it after the label. If it must be part of the name on both, use `tooltip:` instead, which is appended to the label.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Open report, opens in a new window, button"'
   slug: aria-describedby
@@ -159,6 +221,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped'
       recommend: Set `isAccessibilityElement = false` on one view, or `accessibilityElementsHidden = true` on a container to hide a subtree.
+      options:
+      - name: Hide one view
+        text: Set `isAccessibilityElement = false` on the decorative view so VoiceOver skips it.
+      - name: Hide a subtree
+        text: Set `accessibilityElementsHidden = true` on the container to hide everything inside it.
     swiftui:
       fidelity: Exact
       api: '`.accessibilityHidden(true)`'
@@ -166,11 +233,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Featured item"; the star with `accessibilityHidden(true)` was skipped'
       recommend: Use `.accessibilityHidden(true)`.
+      options:
+      - name: Hide the view
+        text: Add `.accessibilityHidden(true)` to the decorative view. VoiceOver skips it and reads the next element.
     android_views:
       fidelity: Exact
       api: '`importantForAccessibility = no` / `noHideDescendants`'
       mechanism: state
       recommend: Set `importantForAccessibility` to `no`, or `noHideDescendants` for a subtree.
+      options:
+      - name: Mark it not important
+        text: Set `importantForAccessibility` to `no` on the view (`noHideDescendants` for a whole subtree). TalkBack skips it.
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`'
@@ -178,16 +251,27 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Featured item"; the star with `hideFromAccessibility()` was skipped'
       recommend: Use `semantics { hideFromAccessibility() }`, or give an `Image` a null `contentDescription`.
+      options:
+      - name: Hide the node
+        text: Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`.
+      - name: Decorative image
+        text: Pass `contentDescription = null` to the `Image` or `Icon`; it is then skipped.
     react_native:
       fidelity: Exact
       api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
       mechanism: state
       recommend: Use `aria-hidden`; it maps to `accessibilityElementsHidden` on iOS and `importantForAccessibility` on Android.
+      options:
+      - name: Hide it
+        text: Add `aria-hidden` to the element. It becomes `accessibilityElementsHidden` on iOS and `importantForAccessibility="no"` on Android.
     flutter:
       fidelity: Exact
       api: '`ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag'
       mechanism: state
       recommend: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on `Semantics`.'
+      options:
+      - name: Exclude it
+        text: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on its `Semantics`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 25 Sep 2026: "Featured item"; the star was skipped'
   slug: aria-hidden
@@ -207,6 +291,9 @@ entries:
       api: '`accessibilityValue = "Expanded"` / `"Collapsed"`'
       mechanism: value
       recommend: Set `accessibilityValue` to "Expanded" or "Collapsed" and update it when the state changes; VoiceOver announces the new value.
+      options:
+      - name: Expose the state as the value
+        text: Set the control's `accessibilityValue` to "Collapsed" or "Expanded" and update it whenever the state changes. VoiceOver reads "Show details, collapsed, button" on focus and announces the new value when it changes, which matches the web.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityValue("Expanded")`'
@@ -214,6 +301,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"'
       recommend: Use `.accessibilityValue("Expanded")` / `"Collapsed"` bound to the state.
+      options:
+      - name: Expose the state as the value
+        text: 'Add `.accessibilityValue(isExpanded ? "Expanded" : "Collapsed")` to the button, bound to the state. VoiceOver reads "Show details, collapsed, button" and announces "expanded" when it changes.'
     android_views:
       fidelity: Partial
       api: '`ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus'
@@ -222,6 +312,11 @@ entries:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details views, button, double tap to activate, actions available..." for a button with `ACTION_EXPAND` added and `setStateDescription("Collapsed")`. Double tap did nothing and the expand action said "action not supported" because the probe had not implemented either; fixed afterwards'
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Collapsed, show details views actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep until focus left and returned, then "Expanded, show details views actions only, button..."'
       recommend: Add `ACTION_EXPAND` or `ACTION_COLLAPSE` to the node and handle it in `performAccessibilityAction`. If the change itself must be announced, add `setStateDescription` as well and accept the doubled state on focus.
+      options:
+      - name: Add the expand and collapse actions
+        text: Add `ACTION_EXPAND` when collapsed and `ACTION_COLLAPSE` when expanded to the node's info (`AccessibilityActionCompat.ACTION_EXPAND`), and handle both in `performAccessibilityAction`. TalkBack reads the state on focus, "collapsed, Show details, button", and offers the action.
+      - name: Also announce the change
+        text: If the user must hear the change at the moment it happens, also call `ViewCompat.setStateDescription(view, "Expanded" or "Collapsed")` on each change. TalkBack then announces "Expanded" at once, but reads the state twice on focus, "collapsed, collapsed". Choose which matters more.
     jetpack_compose:
       fidelity: Partial
       api: '`semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus'
@@ -230,16 +325,27 @@ entries:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details, button, double tap to activate, actions available, swipe up or swipe down and double tap to activate" with both the expand action and `stateDescription = "Collapsed"`; after activation "Expanded, expanded, show details, button..."; then "Delivery takes 3 to 5 days". The state was spoken once by TalkBack from the action and once from the description'
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, second pass: actions only, "Collapsed, show details, actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep, no announcement, until focus left and returned, then "Expanded, show details, actions only, button...". Actions plus stateDescription, "Collapsed, collapsed, show details, actions plus state description, button..."; on activation "Expanded" at once; on return "Expanded, expanded, ..."'
       recommend: Use `semantics { expand {} }` and `collapse {}` bound to the state. Add `stateDescription` only if the change must be announced; it doubles the state on focus.
+      options:
+      - name: Add the expand and collapse actions
+        text: Add `Modifier.semantics { if (expanded) collapse { ...; true } else expand { ...; true } }` to the control. TalkBack reads "collapsed, Show details, button" on focus and offers the action, but a change made by activating the control is only a beep.
+      - name: Also announce the change
+        text: If the change must be announced at once, add `stateDescription = if (expanded) "Expanded" else "Collapsed"` to the same semantics block. TalkBack then says "Expanded" on activation, at the cost of "collapsed, collapsed" on focus.
     react_native:
       fidelity: Partial
       api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string'
       mechanism: state / value
       recommend: Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" or "collapsed" to the value string.
+      options:
+      - name: Set the expanded state
+        text: 'Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions; on iOS React Native appends "expanded" or "collapsed" to the value string.'
     flutter:
       fidelity: None
       api: '`Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it'
       mechanism: action / none
       recommend: Set `expanded:` with `onExpand` and `onCollapse`. Only Android hears it, and only as actions below API 36; on iOS nothing is conveyed, so put the state in the label.
+      options:
+      - name: Set expanded, and put it in the label for iOS
+        text: Pass `expanded:` with `onExpand` and `onCollapse` to `Semantics`. Only Android hears it, as actions; the iOS bridge ignores it entirely, so also put "collapsed" or "expanded" in the `value:` so VoiceOver has something to read.
   web_heard:
   - 'Safari on macOS with VoiceOver, 1 Oct 2026: "Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Show details collapsed button"; after activation "Show details expanded button" at once'
@@ -262,6 +368,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for the `.toggleButton` trait + value; activation said "Checked" and the value never changed because the probe had no handler, fixed afterwards, after which activation said "Unchecked"'
       recommend: On iOS 17 and later use the `.toggleButton` trait with a value of "checked" or "unchecked". Before that, a button with the value text.
+      options:
+      - name: Toggle button trait with a value
+        text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", updating it on change. VoiceOver reads "Agree to terms, switch button, checked" and announces the new value on toggle. It will say "switch button", never "checkbox".
+      - name: Before iOS 17
+        text: Use the `.button` trait with the same value strings; the toggle wording is lost but the state is still read.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively'
@@ -269,6 +380,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for `.isToggle` + value; on toggle "Unchecked"; on return "Agree to terms, switch button, unchecked, double tap to toggle setting". Mixed: "Select all, switch button, mixed, double tap to toggle setting" and "Mixed" on activation, the value being the probe''s own string'
       recommend: Add the `.isToggle` trait and bind `.accessibilityValue` to "checked", "unchecked" or "mixed". A real checkbox role does not exist; `Toggle` is the native control.
+      options:
+      - name: Toggle trait with a value
+        text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isChecked ? "checked" : "unchecked")` to the control, with "mixed" for the third state. VoiceOver reads "Agree to terms, switch button, checked".'
+      - name: Use Toggle
+        text: If a system control fits, `Toggle` does this itself, read as "switch button, on".
     android_views:
       fidelity: Exact
       api: '`isCheckable` + `isChecked` on the node'
@@ -277,6 +393,11 @@ entries:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, views, custom checkable, double tap to toggle" for a `TextView` whose node was made checkable and checked through a delegate; a double tap gave only a beep because the probe''s click event carried no checked flag, fixed afterwards'
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Agree to terms views custom checkable, double tap to toggle" with no state, and only a beep on double tap. A node dump showed the node checkable and unchecked at that moment, so the taps had worked; TalkBack 17 simply says nothing for an unchecked custom checkable node, on focus or on change, while saying "Ticked" when it is checked'
       recommend: Use the `CheckBox` widget, or give a custom node the `CheckBox` class name as well as checkable and checked. A checkable node of another class is silent when unchecked.
+      options:
+      - name: Use the CheckBox widget
+        text: Use a `CheckBox` (or `MaterialCheckBox`). TalkBack reads "ticked, Agree to terms, tick box" and announces "not ticked" at the moment it is toggled.
+      - name: Custom view
+        text: For a custom view, set the node's class name to `android.widget.CheckBox` as well as `isCheckable = true` and `isChecked`, through an accessibility delegate. A checkable node with any other class is silent when unchecked.
     jetpack_compose:
       fidelity: Partial
       api: '`Modifier.toggleable()` or `semantics { toggleableState }`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, unlike a native `CheckBox`'
@@ -284,11 +405,19 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, tickbox, double tap to toggle" for `toggleable(role = Checkbox)`; on toggle only a muted beep; on return "Agree to terms, tickbox, double tap to toggle" with no unticked state spoken. Mixed: "Partially ticked, select all mixed, tickbox, double tap to toggle" for `triStateToggleable(Indeterminate)`, unchanged on activation by design'
       recommend: Use `Modifier.toggleable(role = Role.Checkbox)` but expect TalkBack 17 to say nothing for the unchecked state; add a `stateDescription` of "not ticked" if that matters, or embed a Views `CheckBox`.
+      options:
+      - name: Toggleable with the checkbox role, plus a state description
+        text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` on the row. TalkBack 17 reads "ticked, tick box" when checked but says nothing for the unchecked state and only beeps on toggle, so also set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics so the unchecked state is spoken.
+      - name: Embed a Views CheckBox
+        text: Where the state matters most, an `AndroidView` wrapping a `CheckBox` gives the native behaviour, including the change announcement.
     react_native:
       fidelity: Partial
       api: '`aria-checked` / `accessibilityState={{ checked }}`'
       mechanism: state
       recommend: Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role.
+      options:
+      - name: Set the checked state
+        text: Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role.
     flutter:
       fidelity: Weak
       api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio'
@@ -296,6 +425,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter''s bridge builds'
       recommend: Set `checked:`; on Android it becomes a `CheckBox`. On iOS the bridge speaks a value of "1" or "0", so supply a `value:` of "checked" or "unchecked" as well.
+      options:
+      - name: Set checked, and a value for iOS
+        text: 'Pass `checked:` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS the bridge gives VoiceOver a value of "1" or "0", which it reads out literally, so also pass `value: "checked"` or `"unchecked"`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 1 Oct 2026: "ticked, tickbox, agree to terms, ticked, tickbox"; "white rectangle, select all, mixed, tickbox" where the rectangle was an unhidden glyph in the probe; neither responded to Space or Enter because the probe lacked a key handler, fixed afterwards, after which Space gave "unticked"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"'
@@ -315,6 +447,9 @@ entries:
       api: '`.selected` trait'
       mechanism: state
       recommend: Add the `.selected` trait.
+      options:
+      - name: Add the selected trait
+        text: Add the `.selected` trait to the selected item and remove it from the others. VoiceOver reads "selected, Inbox, button".
     swiftui:
       fidelity: Exact
       api: '`.accessibilityAddTraits(.isSelected)`'
@@ -322,6 +457,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Selected, inbox, button" and "Sent, button" for `.isSelected` on the first of two buttons; static in the probe'
       recommend: Add `.accessibilityAddTraits(.isSelected)` bound to the state.
+      options:
+      - name: Add the selected trait
+        text: Add `.accessibilityAddTraits(.isSelected)` to the selected item, bound to the state. VoiceOver reads "selected, Inbox, button".
     android_views:
       fidelity: Exact
       api: '`isSelected`'
@@ -329,6 +467,9 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox views, button, out of list, double tap to activate" for a `Button` with `isSelected = true`; "out of list" marked leaving the Compose group above it; static in the probe'
       recommend: Set `isSelected` on the view.
+      options:
+      - name: Set isSelected
+        text: Set `isSelected = true` on the selected view. TalkBack reads "selected, Inbox".
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.selectable()` or `semantics { selected }`'
@@ -336,16 +477,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox, tab 1 of 2" and "Sent, tab 2 of 2, double tap to activate" for `selectable(role = Tab)` inside `selectableGroup()`; static in the probe'
       recommend: Use `Modifier.selectable(selected = ...)`, with a role, inside `selectableGroup()` for a set.
+      options:
+      - name: Use selectable
+        text: Use `Modifier.selectable(selected = isSelected, role = Role.Tab, onClick = ...)` on each item, inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Inbox, tab, 1 of 2".
     react_native:
       fidelity: Exact
       api: '`aria-selected` / `accessibilityState={{ selected }}`'
       mechanism: state
       recommend: Use `aria-selected` or `accessibilityState={{ selected }}`.
+      options:
+      - name: Set the selected state
+        text: Add `aria-selected` (or `accessibilityState={{ selected }}`) to the selected item.
     flutter:
       fidelity: Exact
       api: '`Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()`'
       mechanism: state
       recommend: Set `selected:` on `Semantics`.
+      options:
+      - name: Set selected
+        text: 'Pass `selected: true` to the item''s `Semantics`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 1 Oct 2026: "Inbox, selected, tab, 1 of 2" and "Sent, tab, 2 of 2"; selection is static in the probe'
   slug: aria-selected
@@ -365,6 +515,9 @@ entries:
       api: '`.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected`'
       mechanism: state
       recommend: Use the `.toggleButton` trait (iOS 17) with a value of "On" or "Off". Before iOS 17, the `.selected` trait.
+      options:
+      - name: Toggle button trait with On and Off
+        text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "On" or "Off". VoiceOver reads "Bold, switch button, on". Before iOS 17, use the `.selected` trait for the pressed state.
     swiftui:
       fidelity: Partial
       api: '`.isToggle` trait + value (iOS 17+)'
@@ -372,6 +525,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Bold, Switch button, On, Double-tap to toggle setting." for `.isToggle` + value'
       recommend: Add `.isToggle` and bind the value to "On" or "Off".
+      options:
+      - name: Toggle trait with On and Off
+        text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isOn ? "On" : "Off")`. VoiceOver reads "Bold, switch button, on".'
     android_views:
       fidelity: Partial
       api: '`isChecked` on a checkable node, or `stateDescription`'
@@ -379,6 +535,9 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Bold on, switch" for a `ToggleButton` widget'
       recommend: Use `ToggleButton`, or `isChecked` on a checkable node; TalkBack calls it a switch.
+      options:
+      - name: Use ToggleButton
+        text: Use a `ToggleButton` widget, or set `isCheckable` and `isChecked` on a custom node. TalkBack reads "Bold on, switch".
     jetpack_compose:
       fidelity: Partial
       api: '`Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3''s `IconToggleButton` uses'
@@ -386,16 +545,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ticked, capital B, tick box" for Material 3''s `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"'
       recommend: Use `toggleable(role = Role.Switch)` rather than the checkbox role, since the switch role announces its change and the checkbox role does not.
+      options:
+      - name: Toggleable with the switch role
+        text: Use `Modifier.toggleable(value = isOn, role = Role.Switch, onValueChange = ...)`. TalkBack reads "On, Bold, switch" and announces "Off" when toggled. Prefer this to `Role.Checkbox`, whose unchecked state and change are silent on TalkBack 17.
     react_native:
       fidelity: Partial
       api: '`accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}`'
       mechanism: state
       recommend: Use `accessibilityRole="togglebutton"` with `accessibilityState={{ checked }}`.
+      options:
+      - name: Toggle button role with a checked state
+        text: 'Set `accessibilityRole="togglebutton"` and `accessibilityState={{ checked: isOn }}`.'
     flutter:
       fidelity: Partial
       api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy'
       mechanism: state
       recommend: Set `toggled:`; Android makes it a switch and iOS uses a native switch proxy, which is the clearest of the options.
+      options:
+      - name: Set toggled
+        text: Pass `toggled:` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Bold selected toggle button"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Bold selected toggle button"; after activation "Bold toggle button"'
@@ -418,6 +586,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, Button" for a `UIButton` with `isEnabled = false` inside a SwiftUI wrapper, with no "dimmed"; whether the wrapper dropped the trait is untested'
       recommend: Set `isEnabled = false` on controls, or add the `.notEnabled` trait to a custom element.
+      options:
+      - name: Disable the control
+        text: Set `isEnabled = false` on the control. VoiceOver reads it as "dimmed" and keeps it in the reading order.
+      - name: Custom element
+        text: For a custom element that is not a control, add the `.notEnabled` trait.
     swiftui:
       fidelity: Exact
       api: '`.disabled(true)`, which also blocks input; SwiftUI''s trait set has no not-enabled trait'
@@ -425,6 +598,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, dimmed, Button" for `.disabled(true)`'
       recommend: Use `.disabled(true)`; it both blocks input and marks the element dimmed. There is no accessibility-only trait.
+      options:
+      - name: Disable the view
+        text: Add `.disabled(true)`. VoiceOver reads "Submit, dimmed, button". This also blocks input; there is no accessibility-only form.
     android_views:
       fidelity: Exact
       api: '`isEnabled = false`'
@@ -432,6 +608,9 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Submit (Views), button, disabled"'
       recommend: Set `isEnabled = false`.
+      options:
+      - name: Disable the view
+        text: Set `isEnabled = false`. TalkBack reads "Submit, button, disabled" and keeps it focusable.
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { disabled() }`'
@@ -439,16 +618,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Submit, button, disabled" for `enabled = false`; "Submit (semantics disabled), disabled" for a text with `semantics { disabled() }`'
       recommend: Pass `enabled = false` to controls, or `semantics { disabled() }` on anything else.
+      options:
+      - name: Disable the control
+        text: Pass `enabled = false` to the control, or add `Modifier.semantics { disabled() }` to a non-control. TalkBack reads "disabled" after the role.
     react_native:
       fidelity: Exact
       api: '`aria-disabled` / `accessibilityState={{ disabled }}`'
       mechanism: state
       recommend: Use `aria-disabled` or `accessibilityState={{ disabled }}`.
+      options:
+      - name: Set the disabled state
+        text: 'Add `aria-disabled` (or `accessibilityState={{ disabled: true }}`).'
     flutter:
       fidelity: Exact
       api: '`Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)`'
       mechanism: state
       recommend: 'Set `enabled: false` on `Semantics`.'
+      options:
+      - name: Set enabled false
+        text: 'Pass `enabled: false` to `Semantics`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Submit dimmed button"'
   slug: aria-disabled
@@ -468,6 +656,9 @@ entries:
       api: '`.selected` trait for the current tab or page; otherwise value text'
       mechanism: state / value
       recommend: Use the `.selected` trait on the current item; for anything that is not a selection, say it in the value.
+      options:
+      - name: Mark it selected
+        text: Add the `.selected` trait to the current item. VoiceOver reads "selected, Home, link". The kind of current (page, step, date) is not expressible; if it matters, add it to the label, for example "Home, current page".
     swiftui:
       fidelity: Partial
       api: '`.isSelected` trait or value'
@@ -475,11 +666,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "selected, Home, Link", then "Orders, Link", "Account, Link"'
       recommend: Add `.isSelected` to the current item.
+      options:
+      - name: Mark it selected
+        text: Add `.accessibilityAddTraits(.isSelected)` to the current item, and the kind of current to the label if it matters.
     android_views:
       fidelity: Partial
       api: '`isSelected`'
       mechanism: state
       recommend: Set `isSelected`.
+      options:
+      - name: Mark it selected
+        text: Set `isSelected = true` on the current item. TalkBack reads "selected"; add the kind of current to the content description if it matters.
     jetpack_compose:
       fidelity: Partial
       api: '`semantics { selected }`'
@@ -487,16 +684,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Selected, Home, button", "Not selected, Orders, button" for `semantics { role = Role.Button; selected }`; a selected button is told apart from the others, but nothing says page'
       recommend: Use `semantics { selected = true }` with a role; TalkBack then also says "not selected" on the others.
+      options:
+      - name: Mark it selected
+        text: Add `Modifier.semantics { selected = true }` with a role on the current item. TalkBack reads "Selected, Home" and "Not selected" on the others.
     react_native:
       fidelity: Partial
       api: '`accessibilityState={{ selected }}`'
       mechanism: state
       recommend: Use `accessibilityState={{ selected }}`.
+      options:
+      - name: Mark it selected
+        text: 'Add `accessibilityState={{ selected: true }}` to the current item.'
     flutter:
       fidelity: Partial
       api: '`Semantics(selected:)`'
       mechanism: state
       recommend: Set `selected:`.
+      options:
+      - name: Mark it selected
+        text: 'Pass `selected: true` to the current item''s `Semantics`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "current page link Home", then "link Orders", "link Account", inside "Site navigation"'
   slug: aria-current
@@ -514,6 +720,9 @@ entries:
       api: none; `.updatesFrequently` trait or an announcement
       mechanism: workaround
       recommend: Say it in the text and announce when loading ends. The `.updatesFrequently` trait only makes VoiceOver re-read a focused element.
+      options:
+      - name: Say it in the text, announce when done
+        text: 'Show "Loading" as visible text in the region and post `UIAccessibility.post(notification: .announcement, argument: "Results loaded")` when the content arrives. The `.updatesFrequently` trait adds nothing audible on its own.'
     swiftui:
       fidelity: Weak
       api: none; `.updatesFrequently` trait or an announcement
@@ -521,11 +730,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Loading results"; the `.updatesFrequently` trait added nothing audible'
       recommend: 'As UIKit: visible text, then an announcement when the content arrives.'
+      options:
+      - name: Say it in the text, announce when done
+        text: Show "Loading" as visible text and post `AccessibilityNotification.Announcement("Results loaded").post()` when the content arrives.
     android_views:
       fidelity: Weak
       api: none
       mechanism: workaround
       recommend: Visible text, or a polite live region that reads "Loading" then the result.
+      options:
+      - name: Use a polite live region
+        text: Set `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` on a text view that reads "Loading" and then the result; TalkBack announces each change.
     jetpack_compose:
       fidelity: Weak
       api: none
@@ -533,16 +748,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Loading results", nothing more'
       recommend: A `Text` with `liveRegion = Polite` whose content changes from loading to loaded.
+      options:
+      - name: Use a polite live region
+        text: Give a `Text` `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` and change its text from "Loading" to the result.
     react_native:
       fidelity: Partial
       api: '`aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string'
       mechanism: state / value
       recommend: '`accessibilityState={{ busy }}` is spoken as "busy" on iOS only; pair it with visible text.'
+      options:
+      - name: Visible text plus the busy state
+        text: 'Show "Loading" as text and add `accessibilityState={{ busy: true }}`; iOS reads "busy" as value text, Android nothing extra.'
     flutter:
       fidelity: Weak
       api: none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it
       mechanism: workaround
       recommend: Visible text; the loading-spinner role reaches only the web.
+      options:
+      - name: Say it in the text
+        text: Show "Loading" as visible text and announce the result with `SemanticsService.sendAnnouncement`. The loading-spinner role reaches only the web.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Loading results website region busy"'
   slug: aria-busy
@@ -562,6 +786,9 @@ entries:
       api: none; put the error in the label, value or hint
       mechanism: workaround
       recommend: Put the error in `accessibilityValue` or the label and post an announcement when it appears.
+      options:
+      - name: Put the error in the value and announce it
+        text: Set the field's `accessibilityValue` to the entered text followed by "invalid" and the message, for example "craig@, invalid, enter an email address in the correct format", and post an announcement of the message when it appears. VoiceOver reads the value before "text field".
     swiftui:
       fidelity: Weak
       api: none; show a `Text` and post an announcement of the error
@@ -569,11 +796,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`'
       recommend: 'Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance.'
+      options:
+      - name: Put the error in the value and announce it
+        text: Add `.accessibilityValue("\(text), invalid, \(message)")` to the field while it is invalid, and post `AccessibilityNotification.Announcement(message).post()` when the error appears.
     android_views:
       fidelity: Exact
       api: '`setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`'
       mechanism: state
       recommend: Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both.
+      options:
+      - name: Set the error on the field
+        text: Call `setError(message)` on the `EditText`, or set `error` on a `TextInputLayout`, and set `isContentInvalid = true` on the node through a delegate. TalkBack reads the error with the field.
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { error("...") }` + `TextField(isError = true)`'
@@ -581,16 +814,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first'
       recommend: Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws.
+      options:
+      - name: Mark the field as an error
+        text: 'Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin''s `error()`, which throws.'
     react_native:
       fidelity: Weak
       api: none; no error-message prop exists in the current docs or types
       mechanism: workaround
       recommend: Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`.
+      options:
+      - name: Put the error in the label and announce it
+        text: Include the message in the field's `accessibilityLabel` or `accessibilityValue` while invalid, and call `AccessibilityInfo.announceForAccessibility(message)` when it appears. React Native has no error prop.
     flutter:
       fidelity: Weak
       api: '`validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it'
       mechanism: workaround
       recommend: Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it.
+      options:
+      - name: Put the error in the label and announce it
+        text: Include the message in the field's `label:` or `value:` while invalid and announce it with `SemanticsService.sendAnnouncement`. The `validationResult` property is ignored by both mobile bridges.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item'
   slug: aria-invalid
@@ -610,6 +852,9 @@ entries:
       api: 'none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite'
       mechanism: workaround
       recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` when the content changes; use a queued announcement attribute for polite behaviour.'
+      options:
+      - name: Announce the change
+        text: 'When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus.'
     swiftui:
       fidelity: Weak
       api: '`.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that'
@@ -617,11 +862,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority'
       recommend: Post `AccessibilityNotification.Announcement` on change, with `accessibilitySpeechAnnouncementPriority` `.low` for polite and `.high` for assertive.
+      options:
+      - name: Announce the change
+        text: When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive.
     android_views:
       fidelity: Exact
       api: '`setAccessibilityLiveRegion(POLITE / ASSERTIVE)`'
       mechanism: state
       recommend: Set `setAccessibilityLiveRegion(POLITE)` or `ASSERTIVE` on the view whose text changes.
+      options:
+      - name: Make the view a live region
+        text: Call `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` (or `ASSERTIVE`) on the view whose text changes. TalkBack announces each change without moving focus.
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { liveRegion = LiveRegionMode.Polite }`'
@@ -629,16 +880,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround'
       recommend: Add `semantics { liveRegion = LiveRegionMode.Polite }` and set `contentDescription` to the same text, otherwise a text change alone does not announce.
+      options:
+      - name: Make the composable a live region
+        text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` to the `Text`, with the content description set to the same string, because a text change on its own does not trigger the announcement. Use `LiveRegionMode.Assertive` to interrupt.
     react_native:
       fidelity: Weak
       api: '`aria-live` / `accessibilityLiveRegion`, Android only'
       mechanism: state / none
       recommend: Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS.
+      options:
+      - name: Live region on Android, announcement on iOS
+        text: Add `accessibilityLiveRegion="polite"` (or `"assertive"`) to the view for Android, and call `AccessibilityInfo.announceForAccessibility(text)` when the content changes for iOS.
     flutter:
       fidelity: Weak
       api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android)'
       mechanism: state / workaround
       recommend: 'Set `liveRegion: true` on the `Semantics`; Android gets a polite region, iOS gets an announcement on label change. Use `SemanticsService.sendAnnouncement` for one-off messages.'
+      options:
+      - name: Mark it a live region
+        text: 'Pass `liveRegion: true` to the `Semantics`; Android gets a polite region and iOS an announcement when the label changes. For a one-off message use `SemanticsService.sendAnnouncement`.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Add item button", then "0 items in basket" on the region itself'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Add item, "1 items in basket" at once'
@@ -659,6 +919,9 @@ entries:
       api: '`accessibilityViewIsModal = true`'
       mechanism: state
       recommend: Set `accessibilityViewIsModal = true` on the overlay and post `.screenChanged` with the first element.
+      options:
+      - name: Mark the overlay modal and move focus
+        text: 'On a custom overlay set `accessibilityViewIsModal = true` so VoiceOver ignores everything behind it, and post `UIAccessibility.post(notification: .screenChanged, argument: firstElement)` so focus lands inside. System alerts and sheets do this already.'
     swiftui:
       fidelity: Exact
       api: '`.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already'
@@ -666,11 +929,21 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet''s heading'
       recommend: Prefer `.sheet`, `.alert` or `.confirmationDialog`, which are modal already. For a custom overlay add the `.isModal` trait.
+      options:
+      - name: Use a system presentation
+        text: Present the dialog with `.sheet`, `.alert` or `.confirmationDialog`, which are modal already, and give it a heading so VoiceOver announces something on open.
+      - name: Custom overlay
+        text: For a custom overlay, add `.accessibilityAddTraits(.isModal)` to its root so VoiceOver ignores sibling content.
     android_views:
       fidelity: Weak
       api: none; hide the background with `noHideDescendants` or use a `Dialog` window
       mechanism: workaround
       recommend: Use `Dialog` or `AlertDialog`. For a custom overlay set `importantForAccessibility` to `noHideDescendants` on everything behind it.
+      options:
+      - name: Use a Dialog
+        text: Present it as a `Dialog` or `AlertDialog`, which TalkBack keeps focus inside.
+      - name: Custom overlay
+        text: For a custom overlay, set `importantForAccessibility = noHideDescendants` on every view behind it while it is open, and restore afterwards.
     jetpack_compose:
       fidelity: Weak
       api: '`Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap'
@@ -678,16 +951,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: clicking Delete item was followed by "Delete this item?", the `AlertDialog` title, with focus moved into the dialog'
       recommend: Use `Dialog` or `AlertDialog`, which trap focus. `paneTitle` on custom content names it but traps nothing and was not announced on open.
+      options:
+      - name: Use a Dialog
+        text: Present it with `Dialog` or `AlertDialog`; TalkBack traps focus inside and announces the title. A custom overlay has to hide the content behind it itself; `paneTitle` names a pane but does not trap focus.
     react_native:
       fidelity: Weak
       api: '`accessibilityViewIsModal`, iOS only'
       mechanism: state / none
       recommend: Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.
+      options:
+      - name: Use Modal
+        text: Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.
     flutter:
       fidelity: Weak
       api: '`BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route'
       mechanism: workaround
       recommend: Use `showDialog`, which sets `scopesRoute` and `namesRoute` and blocks what is behind. `BlockSemantics` does the same for a custom overlay.
+      options:
+      - name: Use showDialog
+        text: Present it with `showDialog`, which marks the route and blocks what is behind. For a custom overlay wrap the page in `BlockSemantics`.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Delete item button"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Delete item, "Delete this item? web dialogue with 4 items Cancel button"'
@@ -710,6 +992,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value." for the `.adjustable` trait with increment and decrement'
       recommend: Add the `.adjustable` trait, keep `accessibilityValue` as text, and implement `accessibilityIncrement()` and `accessibilityDecrement()`.
+      options:
+      - name: Adjustable trait with increment and decrement
+        text: Add the `.adjustable` trait, set `accessibilityValue` to the current value as text, for example "40 percent", and override `accessibilityIncrement()` and `accessibilityDecrement()` to change it. VoiceOver reads "Volume, 40 percent, adjustable" and swipes up and down adjust it. Minimum and maximum are never spoken; put them in the label if they matter.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityValue()` + `.accessibilityAdjustableAction {}`'
@@ -717,6 +1002,11 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value."'
       recommend: Use `Slider`, or `.accessibilityValue()` plus `.accessibilityAdjustableAction {}` on a custom control.
+      options:
+      - name: Use Slider
+        text: Use `Slider`, which does this itself.
+      - name: Custom adjustable
+        text: On a custom control add `.accessibilityValue("40 percent")` and `.accessibilityAdjustableAction { direction in ... }`.
     android_views:
       fidelity: Exact
       api: '`setRangeInfo(RangeInfoCompat)`'
@@ -724,6 +1014,11 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "40.0 per cent, Volume, progress bar" for a `TextView` given only `setRangeInfo()`; range info alone makes TalkBack call it a progress bar'
       recommend: Use `SeekBar`, or `setRangeInfo()` on a custom node with `ACTION_SET_PROGRESS`.
+      options:
+      - name: Use SeekBar
+        text: Use a `SeekBar`, which reports the range.
+      - name: Custom node
+        text: On a custom node set `rangeInfo` to a `RangeInfoCompat` with min, max and current, and handle `ACTION_SET_PROGRESS`. TalkBack reads the value and the role.
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action'
@@ -731,16 +1026,27 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "40 percent, Volume, slider" with the hint "Swipe up or swipe down to adjust" for `progressSemantics` + `setProgress`'
       recommend: Use `Slider`, or `Modifier.progressSemantics(value, range)` with `semantics { setProgress {} }`.
+      options:
+      - name: Use Slider
+        text: Use `Slider`.
+      - name: Custom control
+        text: Add `Modifier.progressSemantics(value, range)` and `semantics { setProgress { ...; true } }`. TalkBack reads "40 percent, Volume, slider".
     react_native:
       fidelity: Partial
       api: '`aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}`'
       mechanism: state
       recommend: Use `accessibilityValue={{ min, max, now, text }}` with `accessibilityRole="adjustable"`; on iOS it becomes the value string.
+      options:
+      - name: Adjustable with a value
+        text: Set `accessibilityRole="adjustable"` and `accessibilityValue={{ min, max, now, text }}`, with `accessibilityActions` for increment and decrement. On iOS the value becomes a string.
     flutter:
       fidelity: Partial
       api: '`Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info'
       mechanism: value + action
       recommend: Use `Semantics(value:, increasedValue:, decreasedValue:)` with `onIncrease` and `onDecrease`; iOS gets adjustable, Android a seek bar without range info.
+      options:
+      - name: Value with increase and decrease
+        text: Pass `value:`, `increasedValue:`, `decreasedValue:`, `onIncrease` and `onDecrease` to `Semantics`. iOS gets adjustable; Android a seek bar without range info.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "40 percent Volume slider"'
   slug: aria-valuenow
@@ -759,6 +1065,11 @@ entries:
       api: none; say it in `accessibilityHint`
       mechanism: workaround
       recommend: Use `UIMenu` on a button for the system announcement. For a custom popup, say "Opens a menu" in `accessibilityHint`.
+      options:
+      - name: Use a system menu
+        text: Attach a `UIMenu` to the button. VoiceOver reads "pop-up button" and the items as buttons.
+      - name: Say it in the hint
+        text: For a custom popup, set `accessibilityHint` to "Opens a menu". VoiceOver reads it after the role.
     swiftui:
       fidelity: Weak
       api: none; hint
@@ -767,6 +1078,11 @@ entries:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Options (system Menu), Button, Pop-up button, Double-tap to activate the picker" for a `Menu`; "Options (custom, hint), Button, Opens a menu" for a button with a hint'
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the system `Menu` moved the cursor to "Rename, Button"'
       recommend: Use `Menu` for the system announcement, or a hint on a custom button.
+      options:
+      - name: Use Menu
+        text: Use `Menu`; VoiceOver reads "pop-up button".
+      - name: Say it in the hint
+        text: For a custom popup add `.accessibilityHint("Opens a menu")`.
     android_views:
       fidelity: Weak
       api: '`setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint'
@@ -774,6 +1090,9 @@ entries:
       heard:
       - 'Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button'
       recommend: Set the node's class name to `Spinner` for a drop-down list, or use `PopupMenu`. `setCanOpenPopup` is silent; put the outcome in the description.
+      options:
+      - name: Use a Spinner class name or PopupMenu
+        text: Set the trigger's node class name to `android.widget.Spinner`, or use `PopupMenu`; TalkBack reads "drop-down menu" and offers "double-tap to change". `setCanOpenPopup(true)` is silent, so do not rely on it; otherwise say "opens a menu" in the content description.
     jetpack_compose:
       fidelity: Weak
       api: none
@@ -781,16 +1100,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Options, button" for the trigger of a `DropdownMenu`'
       recommend: Use `ExposedDropdownMenuBox` or `Role.DropdownList` on the trigger; otherwise say it in the content description.
+      options:
+      - name: Use ExposedDropdownMenuBox or the dropdown role
+        text: Use `ExposedDropdownMenuBox`, or add `Modifier.semantics { role = Role.DropdownList }` to the trigger; TalkBack reads "drop-down menu". For anything else, say "opens a menu" in the content description.
     react_native:
       fidelity: Weak
       api: none
       mechanism: workaround
       recommend: Say it in `accessibilityHint`; no role or state carries it.
+      options:
+      - name: Say it in the hint
+        text: Add `accessibilityHint="Opens a menu"`. No role or state carries this.
     flutter:
       fidelity: Weak
       api: none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS
       mechanism: workaround
       recommend: Use `SemanticsRole.comboBox` or `menu`, which Android speaks as a drop-down menu; on iOS put the outcome in the hint.
+      options:
+      - name: Combo box or menu role for Android, hint for iOS
+        text: 'Use `SemanticsRole.comboBox` or `menu`, which Android reads as a drop-down menu, and pass `hint: "Opens a menu"` for iOS.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Options menu pop-up button"'
   slug: aria-haspopup
@@ -810,6 +1138,9 @@ entries:
       api: '`.header` trait, no level'
       mechanism: state
       recommend: Add the `.header` trait. There is no level.
+      options:
+      - name: Add the header trait
+        text: Add the `.header` trait. VoiceOver reads "Delivery, heading" and lets users jump between headings. No level is spoken or available.
     swiftui:
       fidelity: Partial
       api: '`.accessibilityHeading(.h1)` sets a level for the rotor but on iOS 26 did not make VoiceOver say heading; add the `.isHeader` trait as well, and no level is spoken'
@@ -817,6 +1148,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery" with no heading word at all for `.accessibilityHeading(.h2)` on its own; "Returns, Heading." for `.isHeader`'
       recommend: Add `.accessibilityAddTraits(.isHeader)`; add `.accessibilityHeading(.h2)` as well if rotor levels matter, but not instead.
+      options:
+      - name: Add the header trait
+        text: 'Add `.accessibilityAddTraits(.isHeader)`. If rotor levels matter, add `.accessibilityHeading(.h2)` as well, not instead: on iOS 26 the level modifier alone was not announced as a heading.'
     android_views:
       fidelity: Partial
       api: '`setAccessibilityHeading(true)` (API 28, a compat extra before), no level'
@@ -824,6 +1158,9 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Returns (Views heading), heading"'
       recommend: Call `ViewCompat.setAccessibilityHeading(view, true)`.
+      options:
+      - name: Mark it a heading
+        text: Call `ViewCompat.setAccessibilityHeading(view, true)`. TalkBack reads "heading"; Android has no levels.
     jetpack_compose:
       fidelity: Partial
       api: '`semantics { heading() }`, no level'
@@ -831,16 +1168,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Delivery, heading"'
       recommend: Use `semantics { heading() }` on the text, not `clearAndSetSemantics`, which drops the text.
+      options:
+      - name: Mark it a heading
+        text: Add `Modifier.semantics { heading() }` to the `Text`. Use `semantics`, not `clearAndSetSemantics`, which would drop the text.
     react_native:
       fidelity: Partial
       api: '`accessibilityRole="header"`, no level'
       mechanism: state
       recommend: Use `role="heading"` or `accessibilityRole="header"`.
+      options:
+      - name: Heading role
+        text: Set `role="heading"` or `accessibilityRole="header"`.
     flutter:
       fidelity: Partial
       api: '`Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web'
       mechanism: state
       recommend: 'Set `header: true` or `headingLevel:`; both become a plain heading on mobile.'
+      options:
+      - name: Mark it a header
+        text: 'Pass `header: true` to `Semantics` (or `headingLevel:`); both become a plain heading on mobile.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "heading level 2 Delivery"'
   slug: aria-level
@@ -859,6 +1205,9 @@ entries:
       api: none
       mechanism: none
       recommend: Nothing. Put the position in the label if it matters, or use a `UITableView`, which still does not announce position.
+      options:
+      - name: Put the position in the label
+        text: VoiceOver does not announce position in custom lists. If it matters, add it to the label, for example "Apples, 1 of 3".
     swiftui:
       fidelity: None
       api: none
@@ -866,6 +1215,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", no position'
       recommend: Nothing native; add the position to the label where it matters.
+      options:
+      - name: Put the position in the label
+        text: Add it to the label where it matters, for example "Apples, 1 of 3".
     android_views:
       fidelity: Exact
       api: '`setCollectionInfo()` + `setCollectionItemInfo()`'
@@ -873,6 +1225,9 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Apples (Views), 1 of 3, in list, 3 items" for `setCollectionInfo()` + `setCollectionItemInfo()`'
       recommend: Set `setCollectionInfo()` on the container and `setCollectionItemInfo()` on each item.
+      options:
+      - name: Set collection info
+        text: Call `setCollectionInfo(CollectionInfoCompat.obtain(rows, 1, false))` on the container's node and `setCollectionItemInfo(...)` with the row index on each item. TalkBack reads "Apples, 1 of 3, in list, 3 items".
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { collectionInfo; collectionItemInfo }`'
@@ -880,16 +1235,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`'
       recommend: Set `collectionInfo` on the container and `collectionItemInfo` on each item; `LazyColumn` does the container part itself.
+      options:
+      - name: Set collection info
+        text: Add `Modifier.semantics { collectionInfo = CollectionInfo(rowCount, 1) }` on the container and `collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)` on each item. `LazyColumn` sets the container part itself.
     react_native:
       fidelity: None
       api: none
       mechanism: none
       recommend: Nothing; add the position to the label.
+      options:
+      - name: Put the position in the label
+        text: Add it to the label where it matters.
     flutter:
       fidelity: Weak
       api: none explicit; the Android bridge sets collection info on scrollables itself
       mechanism: workaround
       recommend: Nothing explicit; the Android bridge sets collection info on scrollables, iOS gets nothing.
+      options:
+      - name: Put the position in the label
+        text: Add it to the label where it matters; the Android bridge sets collection info on scrollables itself, iOS gets nothing.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "list 3 items", "Apples 1 of 3", "Pears 2 of 3", "Plums", "end of list"'
   slug: aria-posinset
@@ -907,6 +1271,9 @@ entries:
       api: none; add to the label
       mechanism: workaround
       recommend: Add "required" to the label.
+      options:
+      - name: Put required in the label
+        text: Add "required" to the field's `accessibilityLabel`, for example "Name, required".
     swiftui:
       fidelity: None
       api: none
@@ -914,11 +1281,17 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Name (required), Text field, Double-tap to edit."'
       recommend: Add it to the label.
+      options:
+      - name: Put required in the label
+        text: Add it to the label.
     android_views:
       fidelity: None
       api: none known
       mechanism: workaround
       recommend: Add it to the label or hint text.
+      options:
+      - name: Put required in the label or hint
+        text: Add it to the field's label or hint text.
     jetpack_compose:
       fidelity: None
       api: none
@@ -926,16 +1299,25 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Edit box, Name (required)"; the word comes only from the label'
       recommend: Add it to the `TextField` label.
+      options:
+      - name: Put required in the label
+        text: Add it to the `TextField` label.
     react_native:
       fidelity: None
       api: none
       mechanism: workaround
       recommend: Add it to the label.
+      options:
+      - name: Put required in the label
+        text: Add it to the `accessibilityLabel`.
     flutter:
       fidelity: None
       api: '`Semantics(isRequired:)` exists but neither mobile bridge reads it'
       mechanism: workaround
       recommend: Add it to the label; `isRequired` is ignored by both mobile bridges.
+      options:
+      - name: Put required in the label
+        text: Add it to the label; `isRequired` is ignored by both mobile bridges.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Name required edit text"'
   slug: aria-required
@@ -953,6 +1335,9 @@ entries:
       api: none
       mechanism: none
       recommend: Put the word in the label or value. Traits are a closed set.
+      options:
+      - name: Put the word in the label
+        text: Traits are a closed set, so add the word to the label or value, for example "Welcome, slide".
     swiftui:
       fidelity: None
       api: none
@@ -960,6 +1345,9 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Welcome, slide", the word coming from the label'
       recommend: Same as UIKit.
+      options:
+      - name: Put the word in the label
+        text: Add it to the label or value.
     android_views:
       fidelity: Exact
       api: '`setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API'
@@ -967,21 +1355,33 @@ entries:
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Welcome to the tour (Views), Slide" for `setRoleDescription("Slide")`'
       recommend: Use `AccessibilityNodeInfoCompat.setRoleDescription()`.
+      options:
+      - name: Set a role description
+        text: Call `setRoleDescription("Slide")` on the node through an accessibility delegate. TalkBack reads "Welcome to the tour, slide".
     jetpack_compose:
       fidelity: None
       api: none; there is no role-description semantics property and `Role` is a closed set
       mechanism: none
       recommend: Put the word in the content description; there is no role-description semantic.
+      options:
+      - name: Put the word in the content description
+        text: There is no role-description semantic; add the word to the content description.
     react_native:
       fidelity: None
       api: none; `role` and `accessibilityRole` are both closed sets
       mechanism: none
       recommend: Put the word in the label; both role props are closed sets.
+      options:
+      - name: Put the word in the label
+        text: Both role props are closed sets; add it to the label.
     flutter:
       fidelity: None
       api: none
       mechanism: none
       recommend: Put the word in the label.
+      options:
+      - name: Put the word in the label
+        text: Add it to the label.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"'
   slug: aria-roledescription
@@ -1001,6 +1401,9 @@ entries:
       api: none; `accessibilityElements` sets reading order
       mechanism: workaround
       recommend: Set `accessibilityElements` on the container to control reading order, and move focus to the panel with `.layoutChanged` if the user needs to find it.
+      options:
+      - name: Order the elements, and move focus if needed
+        text: 'Set `accessibilityElements` on the container so the panel comes straight after its button in reading order. If the user needs to find the panel after opening it, post `UIAccessibility.post(notification: .layoutChanged, argument: panel)` to move VoiceOver there.'
     swiftui:
       fidelity: Weak
       api: '`.accessibilitySortPriority()`'
@@ -1008,26 +1411,41 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder'
       recommend: Use `.accessibilitySortPriority()` to put the panel right after its button, or move focus with `AccessibilityFocusState`.
+      options:
+      - name: Order the elements, and move focus if needed
+        text: Use `.accessibilitySortPriority()` to put the panel straight after its button, or move focus to it with `@AccessibilityFocusState` when it opens.
     android_views:
       fidelity: Weak
       api: '`accessibilityTraversalAfter` / `Before`'
       mechanism: workaround
       recommend: Use `accessibilityTraversalAfter` to place the panel after its button.
+      options:
+      - name: Order the elements
+        text: Set `accessibilityTraversalAfter` on the panel to the button's id so TalkBack reads it next.
     jetpack_compose:
       fidelity: Weak
       api: '`semantics { isTraversalGroup = true; traversalIndex }`'
       mechanism: workaround
       recommend: Use `isTraversalGroup` on the container and `traversalIndex` on the children.
+      options:
+      - name: Order the elements
+        text: Add `Modifier.semantics { isTraversalGroup = true }` on the container and `traversalIndex` on the children so the panel follows its button.
     react_native:
       fidelity: None
       api: none
       mechanism: none
       recommend: Nothing; order the elements in the tree so the panel follows its button.
+      options:
+      - name: Order the elements
+        text: Place the panel straight after its button in the component tree; there is no relationship prop that reaches either platform.
     flutter:
       fidelity: Weak
       api: '`controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order'
       mechanism: workaround
       recommend: Use `sortKey` with an `OrdinalSortKey`; `controlsNodes` reaches only the web.
+      options:
+      - name: Order the elements
+        text: 'Use `sortKey: OrdinalSortKey(n)` so the panel follows its button; `controlsNodes` reaches only the web.'
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently'

@@ -7,9 +7,10 @@ Every ARIA state, property and role that comes up in mobile work has a page here
 ## How to use it
 
 1. Start from the web term you would reach for. [quick-reference.md](quick-reference.md) lists every entry with a yes, differently, workaround or no for each platform.
-2. Open the entry's page under [entries/](entries/). Read **What to ask for** under the platform the team is on. Each line names the API, says what to do with it, and is followed by what the user hears.
-3. Where the answer is "only by a workaround" or "no", the line says what to ask for instead, which is usually the visible text or the label carrying the meaning.
-4. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the recorded screen reader output.
+2. Open the entry's page under [entries/](entries/) and find the framework the team is on under **What to ask for**. The first line under each framework sets the expectation on a four-step scale: works like the web; works like the web, with differences; possible only as a workaround; no equivalent.
+3. Below that, each option is a paragraph written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one paragraph they are alternatives, and the first is the usual choice.
+4. Where the answer is a workaround or no equivalent, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
+5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the recorded screen reader output.
 
 The two indexes, [states-and-properties.md](states-and-properties.md) and [roles.md](roles.md), list the entries with a one-line verdict each.
 

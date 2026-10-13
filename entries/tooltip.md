@@ -8,27 +8,67 @@ A web screen reader said: "Info Prices include VAT button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Put the text in `accessibilityHint`. API: none; `UIToolTipInteraction` (iOS 15+, iPadOS pointer only); use `accessibilityHint`.
-- **SwiftUI: Only by a workaround.** Use `.accessibilityHint()`. API: `.help()`, macOS only; use `.accessibilityHint()`.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the text in the hint.** Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT".
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the text in the hint.** Add `.accessibilityHint("Prices include VAT")`.
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:))
 
 What the user hears with VoiceOver: "Info, Button, Prices include VAT"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Set `tooltipText`; TalkBack reads it after the role. API: `tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint.
-- **Jetpack Compose: Only by a workaround.** Put the text in the trigger's content description; `TooltipBox` itself is silent. API: `TooltipBox` / `PlainTooltip`; no semantics role.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set tooltipText.** Set `tooltipText` (`View.setTooltipText`) on the view. TalkBack reads it after the role, "Info, button, Prices include VAT", and offers a long-press hint.
+
+Docs: [View.setTooltipText](https://developer.android.com/reference/android/view/View#setTooltipText(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the text in the content description.** Add the tooltip text to the trigger's `contentDescription`; `TooltipBox` has no semantics of its own.
+
+Docs: [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [TooltipBox](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "Info, button, Prices include VAT (Views)"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Put the text in `accessibilityHint`. API: `role="tooltip"` accepted, no iOS trait; `accessibilityHint`.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the text in the hint.** Add `accessibilityHint` with the text.
+
+Docs: [accessibilityHint](https://reactnative.dev/docs/accessibility#accessibilityhint)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Set `tooltip:`; it is appended to the iOS label and becomes Android's tooltip text. API: `Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+).
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set tooltip.** Pass `tooltip:` to `Semantics`; it is appended to the iOS label and becomes Android's tooltip text.
+
+Docs: [SemanticsProperties.tooltip](https://api.flutter.dev/flutter/semantics/SemanticsProperties/tooltip.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Info Prices include VAT button" with the tooltip as a separate ite
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

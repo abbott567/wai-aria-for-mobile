@@ -8,27 +8,67 @@ A web screen reader said: "Inbox selected tab 1 of 2"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Add the `.selected` trait. API: `.selected` trait.
-- **SwiftUI: Yes, and it sounds the same.** Add `.accessibilityAddTraits(.isSelected)` bound to the state. API: `.accessibilityAddTraits(.isSelected)`.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Add the selected trait.** Add the `.selected` trait to the selected item and remove it from the others. VoiceOver reads "selected, Inbox, button".
+
+Docs: [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Add the selected trait.** Add `.accessibilityAddTraits(.isSelected)` to the selected item, bound to the state. VoiceOver reads "selected, Inbox, button".
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isSelected](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected)
 
 What the user hears with VoiceOver: "selected, Inbox, Button"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `isSelected` on the view. API: `isSelected`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Modifier.selectable(selected = ...)`, with a role, inside `selectableGroup()` for a set. API: `Modifier.selectable()` or `semantics { selected }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set isSelected.** Set `isSelected = true` on the selected view. TalkBack reads "selected, Inbox".
+
+Docs: [View.setSelected](https://developer.android.com/reference/android/view/View#setSelected(boolean))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use selectable.** Use `Modifier.selectable(selected = isSelected, role = Role.Tab, onClick = ...)` on each item, inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Inbox, tab, 1 of 2".
+
+Docs: [selectable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [selected](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Tab](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "selected, Inbox, tab, 1 of 2"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `aria-selected` or `accessibilityState={{ selected }}`. API: `aria-selected` / `accessibilityState={{ selected }}`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set the selected state.** Add `aria-selected` (or `accessibilityState={{ selected }}`) to the selected item.
+
+Docs: [aria-selected](https://reactnative.dev/docs/accessibility#aria-selected), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `selected:` on `Semantics`. API: `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()`.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set selected.** Pass `selected: true` to the item's `Semantics`.
+
+Docs: [SemanticsProperties.selected](https://api.flutter.dev/flutter/semantics/SemanticsProperties/selected.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ All three said the same thing in a different order: "Inbox, selected, tab" on th
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

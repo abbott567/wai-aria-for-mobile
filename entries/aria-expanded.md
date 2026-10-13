@@ -8,27 +8,75 @@ A web screen reader said: "Show details collapsed button, then expanded on activ
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Set `accessibilityValue` to "Expanded" or "Collapsed" and update it when the state changes; VoiceOver announces the new value. API: `accessibilityValue = "Expanded"` / `"Collapsed"`.
-- **SwiftUI: Yes, with a difference.** Use `.accessibilityValue("Expanded")` / `"Collapsed"` bound to the state. API: `.accessibilityValue("Expanded")`.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Expose the state as the value.** Set the control's `accessibilityValue` to "Collapsed" or "Expanded" and update it whenever the state changes. VoiceOver reads "Show details, collapsed, button" on focus and announces the new value when it changes, which matches the web.
+
+Docs: [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Expose the state as the value.** Add `.accessibilityValue(isExpanded ? "Expanded" : "Collapsed")` to the button, bound to the state. VoiceOver reads "Show details, collapsed, button" and announces "expanded" when it changes.
+
+Docs: [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:))
 
 What the user hears with VoiceOver: "Show details, Collapsed, Button, then Show details, expanded"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Add `ACTION_EXPAND` or `ACTION_COLLAPSE` to the node and handle it in `performAccessibilityAction`. If the change itself must be announced, add `setStateDescription` as well and accept the doubled state on focus. API: `ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus.
-- **Jetpack Compose: Yes, with a difference.** Use `semantics { expand {} }` and `collapse {}` bound to the state. Add `stateDescription` only if the change must be announced; it doubles the state on focus. API: `semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Add the expand and collapse actions.** Add `ACTION_EXPAND` when collapsed and `ACTION_COLLAPSE` when expanded to the node's info (`AccessibilityActionCompat.ACTION_EXPAND`), and handle both in `performAccessibilityAction`. TalkBack reads the state on focus, "collapsed, Show details, button", and offers the action.
+
+Docs: [AccessibilityActionCompat.ACTION_EXPAND](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat.AccessibilityActionCompat#ACTION_EXPAND()), [AccessibilityActionCompat.ACTION_COLLAPSE](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat.AccessibilityActionCompat#ACTION_COLLAPSE()), [View.performAccessibilityAction](https://developer.android.com/reference/android/view/View#performAccessibilityAction(int,%20android.os.Bundle))
+
+**Also announce the change.** If the user must hear the change at the moment it happens, also call `ViewCompat.setStateDescription(view, "Expanded" or "Collapsed")` on each change. TalkBack then announces "Expanded" at once, but reads the state twice on focus, "collapsed, collapsed". Choose which matters more.
+
+Docs: [ViewCompat.setStateDescription](https://developer.android.com/reference/androidx/core/view/ViewCompat#setStateDescription(android.view.View,java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Add the expand and collapse actions.** Add `Modifier.semantics { if (expanded) collapse { ...; true } else expand { ...; true } }` to the control. TalkBack reads "collapsed, Show details, button" on focus and offers the action, but a change made by activating the control is only a beep.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+
+**Also announce the change.** If the change must be announced at once, add `stateDescription = if (expanded) "Expanded" else "Collapsed"` to the same semantics block. TalkBack then says "Expanded" on activation, at the cost of "collapsed, collapsed" on focus.
+
+Docs: [stateDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "collapsed, Show details, button, then only a beep on activation"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" or "collapsed" to the value string. API: `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set the expanded state.** Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions; on iOS React Native appends "expanded" or "collapsed" to the value string.
+
+Docs: [aria-expanded](https://reactnative.dev/docs/accessibility#aria-expanded), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: No.** Set `expanded:` with `onExpand` and `onCollapse`. Only Android hears it, and only as actions below API 36; on iOS nothing is conveyed, so put the state in the label. API: `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Set expanded, and put it in the label for iOS.** Pass `expanded:` with `onExpand` and `onCollapse` to `Semantics`. Only Android hears it, as actions; the iOS bridge ignores it entirely, so also put "collapsed" or "expanded" in the `value:` so VoiceOver has something to read.
+
+Docs: [SemanticsProperties.expanded](https://api.flutter.dev/flutter/semantics/SemanticsProperties/expanded.html), [SemanticsProperties.onExpand](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onExpand.html), [SemanticsProperties.onCollapse](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onCollapse.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ The web says "Show details, collapsed, button" and announces the change at once.
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

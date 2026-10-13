@@ -8,27 +8,75 @@ A web screen reader said: "Delete this item? web dialogue with 4 items"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Set `accessibilityViewIsModal = true` on the overlay and post `.screenChanged` with the first element. API: `accessibilityViewIsModal = true`.
-- **SwiftUI: Yes, and it sounds the same.** Prefer `.sheet`, `.alert` or `.confirmationDialog`, which are modal already. For a custom overlay add the `.isModal` trait. API: `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark the overlay modal and move focus.** On a custom overlay set `accessibilityViewIsModal = true` so VoiceOver ignores everything behind it, and post `UIAccessibility.post(notification: .screenChanged, argument: firstElement)` so focus lands inside. System alerts and sheets do this already.
+
+Docs: [accessibilityViewIsModal](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityviewismodal), [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.screenChanged](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/screenchanged)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use a system presentation.** Present the dialog with `.sheet`, `.alert` or `.confirmationDialog`, which are modal already, and give it a heading so VoiceOver announces something on open.
+
+Docs: [sheet](https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)), [alert](https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)), [confirmationDialog](https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:))
+
+**Custom overlay.** For a custom overlay, add `.accessibilityAddTraits(.isModal)` to its root so VoiceOver ignores sibling content.
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isModal](https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal)
 
 What the user hears with VoiceOver: "Delete this item?, Heading"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Use `Dialog` or `AlertDialog`. For a custom overlay set `importantForAccessibility` to `noHideDescendants` on everything behind it. API: none; hide the background with `noHideDescendants` or use a `Dialog` window.
-- **Jetpack Compose: Only by a workaround.** Use `Dialog` or `AlertDialog`, which trap focus. `paneTitle` on custom content names it but traps nothing and was not announced on open. API: `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a Dialog.** Present it as a `Dialog` or `AlertDialog`, which TalkBack keeps focus inside.
+
+Docs: [Dialog](https://developer.android.com/reference/android/app/Dialog), [AlertDialog](https://developer.android.com/reference/android/app/AlertDialog)
+
+**Custom overlay.** For a custom overlay, set `importantForAccessibility = noHideDescendants` on every view behind it while it is open, and restore afterwards.
+
+Docs: [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a Dialog.** Present it with `Dialog` or `AlertDialog`; TalkBack traps focus inside and announces the title. A custom overlay has to hide the content behind it itself; `paneTitle` names a pane but does not trap focus.
+
+Docs: [Dialog](https://developer.android.com/reference/kotlin/androidx/compose/ui/window/package-summary), [AlertDialog](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [paneTitle](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Delete this item?"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only. API: `accessibilityViewIsModal`, iOS only.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use Modal.** Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.
+
+Docs: [Modal](https://reactnative.dev/docs/modal), [accessibilityViewIsModal](https://reactnative.dev/docs/accessibility#accessibilityviewismodal-ios)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `showDialog`, which sets `scopesRoute` and `namesRoute` and blocks what is behind. `BlockSemantics` does the same for a custom overlay. API: `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use showDialog.** Present it with `showDialog`, which marks the route and blocks what is behind. For a custom overlay wrap the page in `BlockSemantics`.
+
+Docs: [showDialog](https://api.flutter.dev/flutter/material/showDialog.html), [BlockSemantics](https://api.flutter.dev/flutter/widgets/BlockSemantics-class.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ The web dialog announced "Delete this item? web dialogue with 4 items". The Swif
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

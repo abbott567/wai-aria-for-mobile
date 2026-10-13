@@ -8,27 +8,67 @@ A web screen reader said: "Quantity incrementable number field"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `UIStepper`, or the `.adjustable` trait on a custom view so the value can be swiped. API: `.adjustable` trait; `UIStepper`.
-- **SwiftUI: Yes, with a difference.** `Stepper` works but is heard as two buttons. For a single adjustable element use `.accessibilityAdjustableAction {}`. API: `Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use UIStepper or the adjustable trait.** Use `UIStepper`, or make the control one adjustable element with the `.adjustable` trait and increment and decrement so the value can be swiped.
+
+Docs: [UIStepper](https://developer.apple.com/documentation/uikit/uistepper), [UIAccessibilityTraits.adjustable](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use Stepper, or one adjustable element.** `Stepper` works but VoiceOver reads it as two buttons, "Quantity: 2, increment, button". For a single element add `.accessibilityValue("2")` and `.accessibilityAdjustableAction {}` to the control.
+
+Docs: [Stepper](https://developer.apple.com/documentation/swiftui/stepper), [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)), [accessibilityAdjustableAction](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:))
 
 What the user hears with VoiceOver: "Quantity: 2, Increment 2, Button, as two buttons"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Use `NumberPicker`, or range info plus a role description on a custom node. API: none; `NumberPicker` widget, or `setRangeInfo()` + role description.
-- **Jetpack Compose: Yes, with a difference.** Use `progressSemantics` with `setProgress`; the value picker role is spoken as slider. API: `Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use NumberPicker.** Use `NumberPicker`, or on a custom node set `rangeInfo` and a role description.
+
+Docs: [NumberPicker](https://developer.android.com/reference/android/widget/NumberPicker), [AccessibilityNodeInfoCompat.setRangeInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setRangeInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Progress semantics with setProgress.** Add `Modifier.progressSemantics(value, range, steps)` and `semantics { setProgress { ...; true } }`; TalkBack reads it as a slider. The value picker role is also spoken as slider.
+
+Docs: [progressSemantics](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "2, slider"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only. API: `role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Adjustable role.** Set `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use the slider machinery; the spin button role reaches only the web. API: `SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use the slider machinery.** Pass `value:` with `onIncrease` and `onDecrease`; the spin button role reaches only the web.
+
+Docs: [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html), [SemanticsProperties.onIncrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onIncrease.html), [SemanticsProperties.onDecrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onDecrease.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Quantity incrementable number field". SwiftUI's `Stepper` was expo
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

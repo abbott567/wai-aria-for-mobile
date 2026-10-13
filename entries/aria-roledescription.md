@@ -8,27 +8,67 @@ A web screen reader said: "Welcome slide"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: No.** Put the word in the label or value. Traits are a closed set. API: none.
-- **SwiftUI: No.** Same as UIKit. API: none.
+#### UIKit
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the word in the label.** Traits are a closed set, so add the word to the label or value, for example "Welcome, slide".
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+#### SwiftUI
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the word in the label.** Add it to the label or value.
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 What the user hears with VoiceOver: "Welcome, slide, from the label"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `AccessibilityNodeInfoCompat.setRoleDescription()`. API: `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API.
-- **Jetpack Compose: No.** Put the word in the content description; there is no role-description semantic. API: none; there is no role-description semantics property and `Role` is a closed set.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set a role description.** Call `setRoleDescription("Slide")` on the node through an accessibility delegate. TalkBack reads "Welcome to the tour, slide".
+
+Docs: [AccessibilityNodeInfoCompat.setRoleDescription](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setRoleDescription(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the word in the content description.** There is no role-description semantic; add the word to the content description.
+
+Docs: [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Welcome to the tour, Slide"
 
 ### React Native
 
-- **React Native: No.** Put the word in the label; both role props are closed sets. API: none; `role` and `accessibilityRole` are both closed sets.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the word in the label.** Both role props are closed sets; add it to the label.
+
+Docs: [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-- **Flutter: No.** Put the word in the label. API: none.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the word in the label.** Add it to the label.
+
+Docs: [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Welcome slide". Android Views' role description was spoken as a re
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

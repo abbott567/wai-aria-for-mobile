@@ -8,27 +8,75 @@ A web screen reader said: "Options menu pop-up button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Use `UIMenu` on a button for the system announcement. For a custom popup, say "Opens a menu" in `accessibilityHint`. API: none; say it in `accessibilityHint`.
-- **SwiftUI: Only by a workaround.** Use `Menu` for the system announcement, or a hint on a custom button. API: none; hint.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a system menu.** Attach a `UIMenu` to the button. VoiceOver reads "pop-up button" and the items as buttons.
+
+Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu)
+
+**Say it in the hint.** For a custom popup, set `accessibilityHint` to "Opens a menu". VoiceOver reads it after the role.
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use Menu.** Use `Menu`; VoiceOver reads "pop-up button".
+
+Docs: [Menu](https://developer.apple.com/documentation/swiftui/menu)
+
+**Say it in the hint.** For a custom popup add `.accessibilityHint("Opens a menu")`.
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:))
 
 What the user hears with VoiceOver: "Options, Button, Pop-up button (a system Menu) or Options, Button, Opens a menu (a hint)"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Set the node's class name to `Spinner` for a drop-down list, or use `PopupMenu`. `setCanOpenPopup` is silent; put the outcome in the description. API: `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint.
-- **Jetpack Compose: Only by a workaround.** Use `ExposedDropdownMenuBox` or `Role.DropdownList` on the trigger; otherwise say it in the content description. API: none.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a Spinner class name or PopupMenu.** Set the trigger's node class name to `android.widget.Spinner`, or use `PopupMenu`; TalkBack reads "drop-down menu" and offers "double-tap to change". `setCanOpenPopup(true)` is silent, so do not rely on it; otherwise say "opens a menu" in the content description.
+
+Docs: [Spinner](https://developer.android.com/reference/android/widget/Spinner), [PopupMenu](https://developer.android.com/reference/android/widget/PopupMenu), [AccessibilityNodeInfoCompat.setCanOpenPopup](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCanOpenPopup(boolean))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use ExposedDropdownMenuBox or the dropdown role.** Use `ExposedDropdownMenuBox`, or add `Modifier.semantics { role = Role.DropdownList }` to the trigger; TalkBack reads "drop-down menu". For anything else, say "opens a menu" in the content description.
+
+Docs: [ExposedDropdownMenuBox](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "Options, button, with nothing about a popup"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Say it in `accessibilityHint`; no role or state carries it. API: none.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Say it in the hint.** Add `accessibilityHint="Opens a menu"`. No role or state carries this.
+
+Docs: [accessibilityHint](https://reactnative.dev/docs/accessibility#accessibilityhint)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `SemanticsRole.comboBox` or `menu`, which Android speaks as a drop-down menu; on iOS put the outcome in the hint. API: none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Combo box or menu role for Android, hint for iOS.** Use `SemanticsRole.comboBox` or `menu`, which Android reads as a drop-down menu, and pass `hint: "Opens a menu"` for iOS.
+
+Docs: [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html), [SemanticsProperties.hint](https://api.flutter.dev/flutter/semantics/SemanticsProperties/hint.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ The web says "Options menu pop-up button". iOS says "Pop-up button" only for a s
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

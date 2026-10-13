@@ -8,27 +8,71 @@ A web screen reader said: "Delete this item? web dialogue with 4 items"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `UIAlertController` for alerts; for a custom dialog set `accessibilityViewIsModal` and post `.screenChanged` to its heading. API: `UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification.
-- **SwiftUI: Yes, with a difference.** Use `.alert`, `.confirmationDialog` or `.sheet`, and give a custom sheet a heading so VoiceOver has something to announce. API: `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use UIAlertController for alerts.** Use `UIAlertController`; VoiceOver announces the title.
+
+Docs: [UIAlertController](https://developer.apple.com/documentation/uikit/uialertcontroller)
+
+**Custom dialog.** For a custom dialog set `accessibilityViewIsModal = true` and post `.screenChanged` with its heading so VoiceOver announces it.
+
+Docs: [accessibilityViewIsModal](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityviewismodal), [UIAccessibility.Notification.screenChanged](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/screenchanged)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use a system presentation with a heading.** Use `.alert`, `.confirmationDialog` or `.sheet`, and give a sheet a heading with the `.isHeader` trait so VoiceOver announces "Edit name, heading" on open. Nothing says dialog.
+
+Docs: [alert](https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:)), [confirmationDialog](https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)), [sheet](https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)), [AccessibilityTraits.isHeader](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader)
 
 What the user hears with VoiceOver: "Discard changes? for an alert; Edit name, Heading for a sheet"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use `AlertDialog` or `DialogFragment`; set a pane title on a custom one. API: `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026).
-- **Jetpack Compose: Yes, with a difference.** Use `AlertDialog` with a title. A plain `Dialog` needs a heading inside it; `paneTitle` was not announced on open. API: `AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use AlertDialog or DialogFragment.** Use `AlertDialog` or `DialogFragment`, which announce the title and keep focus inside. Set a pane title on a custom one.
+
+Docs: [AlertDialog](https://developer.android.com/reference/android/app/AlertDialog), [DialogFragment](https://developer.android.com/reference/androidx/fragment/app/DialogFragment)
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use AlertDialog with a title.** Use `AlertDialog` with a title; TalkBack announces it. A plain `Dialog` needs a heading inside it, since a pane title was not announced on open.
+
+Docs: [AlertDialog](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Dialog](https://developer.android.com/reference/kotlin/androidx/compose/ui/window/package-summary)
 
 What the user hears with TalkBack: "Discard changes?"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `Modal`, with `role="dialog"` accepted but silent on iOS; give it a heading. API: `role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use Modal with a heading.** Use `Modal` and give it a heading; `role="dialog"` is accepted but silent on iOS.
+
+Docs: [Modal](https://reactnative.dev/docs/modal), [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `showDialog` and give the dialog a heading; the dialog roles reach only the web. API: `SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use showDialog with a heading.** Present it with `showDialog` and give it a heading; the dialog roles reach only the web.
+
+Docs: [showDialog](https://api.flutter.dev/flutter/material/showDialog.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web says "web dialogue with 4 items". iOS's alert announced "Discard changes
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

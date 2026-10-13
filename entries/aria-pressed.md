@@ -8,27 +8,67 @@ A web screen reader said: "Bold selected toggle button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use the `.toggleButton` trait (iOS 17) with a value of "On" or "Off". Before iOS 17, the `.selected` trait. API: `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected`.
-- **SwiftUI: Yes, with a difference.** Add `.isToggle` and bind the value to "On" or "Off". API: `.isToggle` trait + value (iOS 17+).
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggle button trait with On and Off.** On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "On" or "Off". VoiceOver reads "Bold, switch button, on". Before iOS 17, use the `.selected` trait for the pressed state.
+
+Docs: [UIAccessibilityTraits.toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue), [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggle trait with On and Off.** Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isOn ? "On" : "Off")`. VoiceOver reads "Bold, switch button, on".
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isToggle](https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle), [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:))
 
 What the user hears with VoiceOver: "Bold, Switch button, On"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use `ToggleButton`, or `isChecked` on a checkable node; TalkBack calls it a switch. API: `isChecked` on a checkable node, or `stateDescription`.
-- **Jetpack Compose: Yes, with a difference.** Use `toggleable(role = Role.Switch)` rather than the checkbox role, since the switch role announces its change and the checkbox role does not. API: `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use ToggleButton.** Use a `ToggleButton` widget, or set `isCheckable` and `isChecked` on a custom node. TalkBack reads "Bold on, switch".
+
+Docs: [ToggleButton](https://developer.android.com/reference/android/widget/ToggleButton), [AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean)), [AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggleable with the switch role.** Use `Modifier.toggleable(value = isOn, role = Role.Switch, onValueChange = ...)`. TalkBack reads "On, Bold, switch" and announces "Off" when toggled. Prefer this to `Role.Checkbox`, whose unchecked state and change are silent on TalkBack 17.
+
+Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Switch](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "Bold on, switch (Views); ticked, B, tick box (Compose)"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityRole="togglebutton"` with `accessibilityState={{ checked }}`. API: `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}`.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggle button role with a checked state.** Set `accessibilityRole="togglebutton"` and `accessibilityState={{ checked: isOn }}`.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Set `toggled:`; Android makes it a switch and iOS uses a native switch proxy, which is the clearest of the options. API: `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set toggled.** Pass `toggled:` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state.
+
+Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Bold selected toggle button". iOS says "Bold, Switch button, On"; 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -8,27 +8,67 @@ A web screen reader said: "Name required edit text"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: No.** Add "required" to the label. API: none; add to the label.
-- **SwiftUI: No.** Add it to the label. API: none.
+#### UIKit
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label.** Add "required" to the field's `accessibilityLabel`, for example "Name, required".
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+#### SwiftUI
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label.** Add it to the label.
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 What the user hears with VoiceOver: "Name (required), Text field, from the label"
 
 ### Android
 
-- **Android Views: No.** Add it to the label or hint text. API: none known.
-- **Jetpack Compose: No.** Add it to the `TextField` label. API: none.
+#### Android Views
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label or hint.** Add it to the field's label or hint text.
+
+Docs: [View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label.** Add it to the `TextField` label.
+
+Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "Edit box, Name (required), from the label"
 
 ### React Native
 
-- **React Native: No.** Add it to the label. API: none.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label.** Add it to the `accessibilityLabel`.
+
+Docs: [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-- **Flutter: No.** Add it to the label; `isRequired` is ignored by both mobile bridges. API: `Semantics(isRequired:)` exists but neither mobile bridge reads it.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put required in the label.** Add it to the label; `isRequired` is ignored by both mobile bridges.
+
+Docs: [SemanticsProperties.isRequired](https://api.flutter.dev/flutter/semantics/SemanticsProperties/isRequired.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Name required edit text". Every native platform read only what was
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

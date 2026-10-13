@@ -8,27 +8,67 @@ A web screen reader said: "60 Brightness slider"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Use `UISlider`, or the `.adjustable` trait with increment and decrement on a custom view. API: `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it.
-- **SwiftUI: Yes, and it sounds the same.** Use `Slider`. API: `Slider`; `.accessibilityAdjustableAction {}` on anything else.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use UISlider or the adjustable trait.** Use `UISlider`, or on a custom view add the `.adjustable` trait with `accessibilityValue` and `accessibilityIncrement()` / `accessibilityDecrement()`. VoiceOver reads "Brightness, 60 per cent, adjustable".
+
+Docs: [UISlider](https://developer.apple.com/documentation/uikit/uislider), [UIAccessibilityTraits.adjustable](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue), [accessibilityIncrement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityincrement()), [accessibilityDecrement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitydecrement())
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Slider.** Use `Slider`; VoiceOver reads the value and "adjustable".
+
+Docs: [Slider](https://developer.apple.com/documentation/swiftui/slider)
 
 What the user hears with VoiceOver: "Brightness, 60 per cent, adjustable"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `SeekBar`. API: `className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Slider`. API: `Slider`; `Modifier.progressSemantics(value, range)` + `semantics { setProgress {} }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use SeekBar.** Use `SeekBar`; TalkBack reads "60 per cent, Brightness, slider".
+
+Docs: [SeekBar](https://developer.android.com/reference/android/widget/SeekBar)
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Slider.** Use `Slider`.
+
+Docs: [Slider](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "60 per cent, Brightness, slider"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `accessibilityRole="adjustable"` with `accessibilityValue` and increment and decrement actions. `role="slider"` gets no iOS trait. API: `accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Adjustable role with a value.** Set `accessibilityRole="adjustable"`, `accessibilityValue={{ min, max, now }}` and increment and decrement actions. `role="slider"` gets no iOS trait.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue), [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `slider: true` with `value:`, `onIncrease` and `onDecrease`. API: `Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar`.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set slider with a value.** Pass `slider: true`, `value:`, `onIncrease` and `onDecrease` to `Semantics`.
+
+Docs: [SemanticsProperties.slider](https://api.flutter.dev/flutter/semantics/SemanticsProperties/slider.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html), [SemanticsProperties.onIncrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onIncrease.html), [SemanticsProperties.onDecrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onDecrease.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ Every platform said the value, the name and either "slider" or "adjustable", wit
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

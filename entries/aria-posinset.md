@@ -8,27 +8,67 @@ A web screen reader said: "Apples 1 of 3"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: No.** Nothing. Put the position in the label if it matters, or use a `UITableView`, which still does not announce position. API: none.
-- **SwiftUI: No.** Nothing native; add the position to the label where it matters. API: none.
+#### UIKit
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the position in the label.** VoiceOver does not announce position in custom lists. If it matters, add it to the label, for example "Apples, 1 of 3".
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+#### SwiftUI
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the position in the label.** Add it to the label where it matters, for example "Apples, 1 of 3".
+
+Docs: [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 What the user hears with VoiceOver: "Apples, with no position"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `setCollectionInfo()` on the container and `setCollectionItemInfo()` on each item. API: `setCollectionInfo()` + `setCollectionItemInfo()`.
-- **Jetpack Compose: Yes, and it sounds the same.** Set `collectionInfo` on the container and `collectionItemInfo` on each item; `LazyColumn` does the container part itself. API: `semantics { collectionInfo; collectionItemInfo }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set collection info.** Call `setCollectionInfo(CollectionInfoCompat.obtain(rows, 1, false))` on the container's node and `setCollectionItemInfo(...)` with the row index on each item. TalkBack reads "Apples, 1 of 3, in list, 3 items".
+
+Docs: [AccessibilityNodeInfoCompat.setCollectionInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionInfo(java.lang.Object)), [CollectionInfoCompat](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat.CollectionInfoCompat), [AccessibilityNodeInfoCompat.setCollectionItemInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionItemInfo(java.lang.Object))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set collection info.** Add `Modifier.semantics { collectionInfo = CollectionInfo(rowCount, 1) }` on the container and `collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)` on each item. `LazyColumn` sets the container part itself.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [CollectionInfo](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/CollectionInfo), [CollectionItemInfo](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/CollectionItemInfo), [LazyColumn](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary)
 
 What the user hears with TalkBack: "Apples, 1 of 3, in list, 3 items"
 
 ### React Native
 
-- **React Native: No.** Nothing; add the position to the label. API: none.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Put the position in the label.** Add it to the label where it matters.
+
+Docs: [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Nothing explicit; the Android bridge sets collection info on scrollables, iOS gets nothing. API: none explicit; the Android bridge sets collection info on scrollables itself.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the position in the label.** Add it to the label where it matters; the Android bridge sets collection info on scrollables itself, iOS gets nothing.
+
+Docs: [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web and Android both said "Apples, 1 of 3" with the list size; Android Views
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

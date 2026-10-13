@@ -8,27 +8,79 @@ A web screen reader said: "link delivery policy"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Use the `.link` trait on a standalone link, or a `UITextView` with data detectors for links inside text. API: `.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links.
-- **SwiftUI: Yes, and it sounds the same.** Use `Link`, or add `.isLink` to a custom element. Expect VoiceOver to say "Button, Link" for `Link`. API: `Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use the link trait.** Add the `.link` trait to a standalone link. VoiceOver reads "Delivery policy, link". For links inside text use a `UITextView` with data detectors.
+
+Docs: [UIAccessibilityTraits.link](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/link), [UITextView](https://developer.apple.com/documentation/uikit/uitextview)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Link.** Use `Link`; VoiceOver reads it as "button, link". For a link inside text, a markdown link in `Text` becomes its own element read as "link".
+
+Docs: [Link](https://developer.apple.com/documentation/swiftui/link), [Text](https://developer.apple.com/documentation/swiftui/text)
+
+**Custom element.** Add `.accessibilityAddTraits(.isLink)` to a custom tappable element.
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isLink](https://developer.apple.com/documentation/swiftui/accessibilitytraits/islink)
 
 What the user hears with VoiceOver: "Delivery policy, Button, Link"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** For inline links use a `URLSpan` in a `TextView`; for a standalone link there is no role, so set a role description of "Link" or say it in the text. API: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links.
-- **Jetpack Compose: Only by a workaround.** For inline links use `LinkAnnotation.Url` in an `AnnotatedString`. For a standalone link nothing exists; the hint is the only cue, so consider a button whose label says where it goes. API: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+).
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Inline links with URLSpan.** For a link inside text use a `URLSpan` in a `TextView`; TalkBack offers "double-tap to open link".
+
+Docs: [URLSpan](https://developer.android.com/reference/android/text/style/URLSpan), [TextView](https://developer.android.com/reference/android/widget/TextView)
+
+**Standalone link.** There is no link role for a standalone view. Call `setRoleDescription("Link")` on the node through a delegate, or make the label say where it goes.
+
+Docs: [AccessibilityNodeInfoCompat.setRoleDescription](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setRoleDescription(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Inline links with LinkAnnotation.** For a link inside text use `LinkAnnotation.Url` in an `AnnotatedString`; TalkBack offers "double-tap to open link" but speaks no link role.
+
+Docs: [LinkAnnotation](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/LinkAnnotation), [AnnotatedString](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/AnnotatedString)
+
+**Standalone link.** There is no link role in Compose. Use a `Button` whose label says where it goes, for example "Delivery policy", and accept it is read as a button.
+
+Docs: [Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "Read the delivery policy, with the hint Double-tap to open link"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="link"` or `accessibilityRole="link"`. API: `role="link"` / `accessibilityRole="link"`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Link role.** Set `role="link"` (or `accessibilityRole="link"`).
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Set `link: true` with `linkUrl:`; iOS gets the link trait, Android a URL span. API: `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set link with a URL.** Pass `link: true` and `linkUrl:` to `Semantics`; iOS gets the link trait and Android a URL span.
+
+Docs: [SemanticsProperties.link](https://api.flutter.dev/flutter/semantics/SemanticsProperties/link.html), [SemanticsProperties.linkUrl](https://api.flutter.dev/flutter/semantics/SemanticsProperties/linkUrl.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +88,7 @@ The web says "link delivery policy". A SwiftUI `Link` was read with both traits,
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

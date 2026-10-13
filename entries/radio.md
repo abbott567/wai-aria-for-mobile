@@ -8,27 +8,71 @@ A web screen reader said: "Standard selected radio button, 1 of 2, in the Delive
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Use buttons with the `.selected` trait on the chosen one, inside a container with `accessibilityContainerType = .semanticGroup` and a label for the group name. API: none; `.button` + `.selected` trait, group via `accessibilityContainerType` or a label prefix.
-- **SwiftUI: Only by a workaround.** Buttons with `.isSelected` on the chosen one, inside `.accessibilityElement(children: .contain)` with a label; VoiceOver speaks the group name on entry. API: `Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Buttons with selection in a named group.** Make each option a button, add the `.selected` trait to the chosen one, and put them in a container with `accessibilityContainerType = .semanticGroup` and an `accessibilityLabel` of the group name. VoiceOver reads the group name once on entry, then "selected, Standard, button". There is no radio role.
+
+Docs: [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected), [accessibilityContainerType](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitycontainertype), [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Buttons with selection in a contained group.** Use buttons with `.accessibilityAddTraits(.isSelected)` on the chosen one, inside a container with `.accessibilityElement(children: .contain)` and `.accessibilityLabel("Delivery speed")`. VoiceOver reads "Delivery speed, selected, Standard, button".
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isSelected](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected), [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)), [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 What the user hears with VoiceOver: "Delivery speed, selected, Standard, Button"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `RadioGroup` and `RadioButton`, or the `RadioButton` class name with checked state on custom nodes. API: `className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `selectable(role = Role.RadioButton)` on each item inside `selectableGroup()`. API: `Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use RadioGroup and RadioButton.** Use a `RadioGroup` of `RadioButton`s. TalkBack reads "selected, Standard, radio button" and "not selected" on the others.
+
+Docs: [RadioGroup](https://developer.android.com/reference/android/widget/RadioGroup), [RadioButton](https://developer.android.com/reference/android/widget/RadioButton)
+
+**Custom view.** Set the node's class name to `android.widget.RadioButton` with `isCheckable` and `isChecked`.
+
+Docs: [RadioButton](https://developer.android.com/reference/android/widget/RadioButton), [AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean)), [AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Selectable with the radio role in a group.** Use `Modifier.selectable(selected = ..., role = Role.RadioButton, onClick = ...)` on each option inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Standard, radio button, 1 of 2".
+
+Docs: [selectable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [selected](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "Selected, Standard, radio button, 1 of 2"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `role="radio"` with `accessibilityState={{ checked }}` and `role="radiogroup"` on the container; iOS speaks the roles as value text. API: `role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Radio and radiogroup roles.** Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS speaks the roles as value text.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Set `checked:` and `inMutuallyExclusiveGroup: true` on each item and `SemanticsRole.radioGroup` on the container; Android gets real radio buttons, iOS buttons with selection. API: `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Checked in a mutually exclusive group.** Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons; iOS buttons with selection.
+
+Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [SemanticsProperties.inMutuallyExclusiveGroup](https://api.flutter.dev/flutter/semantics/SemanticsProperties/inMutuallyExclusiveGroup.html), [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web says "Standard selected radio button, 1 of 2" inside a named group. Andr
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

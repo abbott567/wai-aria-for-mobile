@@ -8,27 +8,75 @@ A web screen reader said: "Open report, opens in a new window, button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `accessibilityHint` for help that describes the outcome of activating. For a description that must always be heard, implement `UIAccessibilityCustomContentProvider` with high importance. API: `accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match.
-- **SwiftUI: Yes, with a difference.** Use `.accessibilityHint()` for action help, or `.accessibilityCustomContent(_:_:importance: .high)` for text that must be spoken inline. API: `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)`.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Hint for action help.** Set `accessibilityHint` to the description, for example "Opens in a new window". VoiceOver reads it after the name and role and a short pause: "Open report, button, opens in a new window". Users can switch hints off, so do not put essential information here.
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
+
+**Custom content for text that must be heard.** Implement `UIAccessibilityCustomContentProvider` on the element and return an `AXCustomContent` with the description and `importance = .high`. VoiceOver reads it inline before the role, "Open report, note, opens in a new window, button", and it cannot be switched off.
+
+Docs: [UIAccessibilityCustomContentProvider](https://developer.apple.com/documentation/accessibility/axcustomcontentprovider), [AXCustomContent](https://developer.apple.com/documentation/accessibility/axcustomcontent)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Hint for action help.** Add `.accessibilityHint("Opens in a new window")`. VoiceOver reads it after the role and a pause; users can switch hints off.
+
+Docs: [accessibilityHint](https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:))
+
+**Custom content for text that must be heard.** Add `.accessibilityCustomContent("Note", "Opens in a new window", importance: .high)`. VoiceOver reads the label and text inline before the role and the user cannot switch it off. The label you give it ("Note") is spoken too, so choose it carefully.
+
+Docs: [accessibilityCustomContent](https://developer.apple.com/documentation/swiftui/view/accessibilitycustomcontent(_:_:importance:))
 
 What the user hears with VoiceOver: "Open report, Button, Opens in a new window"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Fold the description into the content description, or for a text field put it in the hint text. There is no described-by relationship. API: none; append to `contentDescription`.
-- **Jetpack Compose: Only by a workaround.** Put the description in the `TextField` label or a visible `Text` with `mergeDescendants` so it reads as one element. Appending it to `contentDescription` on a button duplicates the button's own text. API: none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the description in the content description.** There is no described-by relationship in Android Views. Append the description to the element's `contentDescription` after the name, for example "Open report, opens in a new window", or for a text field put it in the hint text. TalkBack reads it as part of the name.
+
+Docs: [View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the description where it reads once.** Compose has no described-by relationship. For a text field, put the description in the `label` or supporting text; for other elements, show the description as visible `Text` and merge it with the control using `Modifier.semantics(mergeDescendants = true)` so it reads as one element. Do not append it to a button's `contentDescription`: TalkBack then reads the description and the button's own text again.
+
+Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Open report, opens in a new window, Open report, button"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityHint`. It maps to the iOS hint; on Android it is appended to the description. API: `accessibilityHint`.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set the hint.** Add `accessibilityHint="Opens in a new window"`. On iOS it is read after the role as a hint; on Android it is appended to the description.
+
+Docs: [accessibilityHint](https://reactnative.dev/docs/accessibility#accessibilityhint)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Pass `hint:` to `Semantics`; iOS reads it as a hint, Android joins it after the label. Use `tooltip:` for text that should be part of the label on both. API: `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set the hint.** Pass `hint: "Opens in a new window"` to `Semantics`. iOS reads it as a hint after the role; Android joins it after the label. If it must be part of the name on both, use `tooltip:` instead, which is appended to the label.
+
+Docs: [SemanticsProperties.hint](https://api.flutter.dev/flutter/semantics/SemanticsProperties/hint.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.tooltip](https://api.flutter.dev/flutter/semantics/SemanticsProperties/tooltip.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ The web read the description between the name and the role: "Open report, opens 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

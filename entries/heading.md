@@ -8,27 +8,67 @@ A web screen reader said: "heading level 3 Your basket"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Add the `.header` trait. API: `.header` trait.
-- **SwiftUI: Yes, and it sounds the same.** Add `.accessibilityAddTraits(.isHeader)`. API: `.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Add the header trait.** Add the `.header` trait. VoiceOver reads "Your basket, heading".
+
+Docs: [UIAccessibilityTraits.header](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/header)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Add the header trait.** Add `.accessibilityAddTraits(.isHeader)`.
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isHeader](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader)
 
 What the user hears with VoiceOver: "Your basket, Heading"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Call `ViewCompat.setAccessibilityHeading(view, true)`. API: `setAccessibilityHeading(true)`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `semantics { heading() }`. API: `semantics { heading() }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark it a heading.** Call `ViewCompat.setAccessibilityHeading(view, true)`.
+
+Docs: [ViewCompat.setAccessibilityHeading](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityHeading(android.view.View,boolean))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark it a heading.** Add `Modifier.semantics { heading() }`.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Your basket, heading"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="heading"` or `accessibilityRole="header"`. API: `role="heading"` / `accessibilityRole="header"`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Heading role.** Set `role="heading"` or `accessibilityRole="header"`.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `header: true`. API: `Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()`.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set header.** Pass `header: true` to `Semantics`.
+
+Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "heading level 3 Your basket". Every platform said "heading" and no
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

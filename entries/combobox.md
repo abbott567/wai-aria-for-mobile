@@ -8,27 +8,71 @@ A web screen reader said: "United Kingdom Country pop-up button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Use a button that presents a picker, with `UIMenu` for the system pop-up announcement; otherwise say "opens a list" in the hint. API: none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint.
-- **SwiftUI: Yes, with a difference.** Use `Picker` with `.pickerStyle(.menu)`. API: `Picker` with `.menu` style announces "pop-up button".
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Button that opens a picker, with a menu for the announcement.** Make the trigger a button that presents the list. Attach a `UIMenu` for the "pop-up button" announcement, or set `accessibilityHint` to "Opens a list". Make each option a button with the `.selected` trait on the chosen one.
+
+Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu), [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint), [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use Picker with the menu style.** Use `Picker(...).pickerStyle(.menu)`. VoiceOver reads "Country, United Kingdom, button, pop-up button".
+
+Docs: [Picker](https://developer.apple.com/documentation/swiftui/picker)
 
 What the user hears with VoiceOver: "Country, United Kingdom, Button, Pop-up button"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use `Spinner`, or set a custom trigger's class name to `Spinner`. API: `className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list.
-- **Jetpack Compose: Yes, with a difference.** Use `ExposedDropdownMenuBox`, or `Role.DropdownList` on the trigger. API: `Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn`.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use Spinner or the Spinner class name.** Use a `Spinner`, or set a custom trigger's node class name to `android.widget.Spinner`. TalkBack reads "drop-down menu" and offers "double-tap to change". Give each option a selected state.
+
+Docs: [Spinner](https://developer.android.com/reference/android/widget/Spinner)
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use ExposedDropdownMenuBox.** Use `ExposedDropdownMenuBox` with a read-only `TextField` as the anchor; TalkBack reads "United Kingdom, edit box, Country, drop-down menu".
+
+Docs: [ExposedDropdownMenuBox](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
+
+**Custom trigger.** Add `Modifier.semantics { role = Role.DropdownList }` to the trigger and make each option `selectable`.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role), [selectable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary)
 
 What the user hears with TalkBack: "United Kingdom, edit box, Country, drop-down menu"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `role="combobox"` or `accessibilityRole="combobox"`; iOS speaks it as value text. API: `role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Combobox role.** Set `role="combobox"` on the trigger; iOS speaks it as value text. Make the options selectable items.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `SemanticsRole.comboBox`; Android gets a spinner, iOS nothing, so give the iOS side a hint. API: `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Combo box role, with a hint for iOS.** Use `SemanticsRole.comboBox`; Android reads a spinner, iOS nothing, so add `hint: "Opens a list"`.
+
+Docs: [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html), [SemanticsProperties.hint](https://api.flutter.dev/flutter/semantics/SemanticsProperties/hint.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web says "United Kingdom Country pop-up button". iOS's `Picker` in menu styl
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

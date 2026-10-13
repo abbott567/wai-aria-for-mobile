@@ -8,27 +8,65 @@ A web screen reader said: "Toggle filters button, the panel appearing silently"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Set `accessibilityElements` on the container to control reading order, and move focus to the panel with `.layoutChanged` if the user needs to find it. API: none; `accessibilityElements` sets reading order.
-- **SwiftUI: Only by a workaround.** Use `.accessibilitySortPriority()` to put the panel right after its button, or move focus with `AccessibilityFocusState`. API: `.accessibilitySortPriority()`.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Order the elements, and move focus if needed.** Set `accessibilityElements` on the container so the panel comes straight after its button in reading order. If the user needs to find the panel after opening it, post `UIAccessibility.post(notification: .layoutChanged, argument: panel)` to move VoiceOver there.
+
+Docs: [accessibilityElements](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelements), [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.layoutChanged](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/layoutchanged)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Order the elements, and move focus if needed.** Use `.accessibilitySortPriority()` to put the panel straight after its button, or move focus to it with `@AccessibilityFocusState` when it opens.
+
+Docs: [accessibilitySortPriority](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)), [AccessibilityFocusState](https://developer.apple.com/documentation/swiftui/accessibilityfocusstate)
 
 What the user hears with VoiceOver: "Toggle filters, Button"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Use `accessibilityTraversalAfter` to place the panel after its button. API: `accessibilityTraversalAfter` / `Before`.
-- **Jetpack Compose: Only by a workaround.** Use `isTraversalGroup` on the container and `traversalIndex` on the children. API: `semantics { isTraversalGroup = true; traversalIndex }`.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Order the elements.** Set `accessibilityTraversalAfter` on the panel to the button's id so TalkBack reads it next.
+
+Docs: [View.setAccessibilityTraversalAfter](https://developer.android.com/reference/android/view/View#setAccessibilityTraversalAfter(int))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Order the elements.** Add `Modifier.semantics { isTraversalGroup = true }` on the container and `traversalIndex` on the children so the panel follows its button.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Toggle filters, button"
 
 ### React Native
 
-- **React Native: No.** Nothing; order the elements in the tree so the panel follows its button. API: none.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Order the elements.** Place the panel straight after its button in the component tree; there is no relationship prop that reaches either platform.
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `sortKey` with an `OrdinalSortKey`; `controlsNodes` reaches only the web. API: `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Order the elements.** Use `sortKey: OrdinalSortKey(n)` so the panel follows its button; `controlsNodes` reaches only the web.
+
+Docs: [SemanticsProperties.sortKey](https://api.flutter.dev/flutter/semantics/SemanticsProperties/sortKey.html), [OrdinalSortKey](https://api.flutter.dev/flutter/semantics/OrdinalSortKey-class.html), [SemanticsProperties.controlsNodes](https://api.flutter.dev/flutter/semantics/SemanticsProperties/controlsNodes.html)
 
 ## Why
 
@@ -36,7 +74,7 @@ On the web, activating the button opened the panel silently, and the relationshi
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

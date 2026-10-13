@@ -8,27 +8,67 @@ A web screen reader said: "Loading results region busy"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Say it in the text and announce when loading ends. The `.updatesFrequently` trait only makes VoiceOver re-read a focused element. API: none; `.updatesFrequently` trait or an announcement.
-- **SwiftUI: Only by a workaround.** As UIKit: visible text, then an announcement when the content arrives. API: none; `.updatesFrequently` trait or an announcement.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Say it in the text, announce when done.** Show "Loading" as visible text in the region and post `UIAccessibility.post(notification: .announcement, argument: "Results loaded")` when the content arrives. The `.updatesFrequently` trait adds nothing audible on its own.
+
+Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement), [UIAccessibilityTraits.updatesFrequently](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/updatesfrequently)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Say it in the text, announce when done.** Show "Loading" as visible text and post `AccessibilityNotification.Announcement("Results loaded").post()` when the content arrives.
+
+Docs: [AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement)
 
 What the user hears with VoiceOver: "Loading results"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Visible text, or a polite live region that reads "Loading" then the result. API: none.
-- **Jetpack Compose: Only by a workaround.** A `Text` with `liveRegion = Polite` whose content changes from loading to loaded. API: none.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a polite live region.** Set `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` on a text view that reads "Loading" and then the result; TalkBack announces each change.
+
+Docs: [ViewCompat.setAccessibilityLiveRegion](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityLiveRegion(android.view.View,int))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a polite live region.** Give a `Text` `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` and change its text from "Loading" to the result.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [LiveRegionMode](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/LiveRegionMode)
 
 What the user hears with TalkBack: "Loading results"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** `accessibilityState={{ busy }}` is spoken as "busy" on iOS only; pair it with visible text. API: `aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Visible text plus the busy state.** Show "Loading" as text and add `accessibilityState={{ busy: true }}`; iOS reads "busy" as value text, Android nothing extra.
+
+Docs: [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Visible text; the loading-spinner role reaches only the web. API: none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Say it in the text.** Show "Loading" as visible text and announce the result with `SemanticsService.sendAnnouncement`. The loading-spinner role reaches only the web.
+
+Docs: [SemanticsService.sendAnnouncement](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Loading results website region busy". iOS read "Loading results" w
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

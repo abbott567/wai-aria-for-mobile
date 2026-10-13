@@ -8,27 +8,67 @@ A web screen reader said: "A red bicycle leaning on a wall image"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Use `UIImageView` with a label; set `isAccessibilityElement = false` on decoration. API: `.image` trait; `UIImageView` sets it.
-- **SwiftUI: Yes, and it sounds the same.** Use `Image` with `.accessibilityLabel()`; `.accessibilityHidden(true)` on decoration. API: `Image`; `.accessibilityAddTraits(.isImage)`.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Image with a label.** Use `UIImageView` with an `accessibilityLabel`; VoiceOver reads the description and "image". For decoration set `isAccessibilityElement = false`.
+
+Docs: [UIImageView](https://developer.apple.com/documentation/uikit/uiimageview), [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel), [isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Image with a label.** Use `Image` with `.accessibilityLabel(...)`; add `.accessibilityHidden(true)` to decoration.
+
+Docs: [Image](https://developer.apple.com/documentation/swiftui/image), [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)), [accessibilityHidden](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:))
 
 What the user hears with VoiceOver: "A red bicycle leaning on a wall, Image"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `ImageView` with a content description; `importantForAccessibility = no` on decoration. API: `className = ImageView::class.java.name`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Image(contentDescription = ...)`; pass null for decoration. API: `Image(contentDescription = ...)` or `semantics { role = Role.Image }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Image with a content description.** Use `ImageView` with a `contentDescription`; set `importantForAccessibility = no` on decoration.
+
+Docs: [ImageView](https://developer.android.com/reference/android/widget/ImageView), [View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence)), [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Image with a content description.** Pass `contentDescription` to `Image`; pass null for decoration.
+
+Docs: [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary)
 
 What the user hears with TalkBack: "A red bicycle leaning on a wall, image"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="img"` or `accessibilityRole="image"` with a label; omit both on decoration. API: `role="img"` / `accessibilityRole="image"`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Image role with a label.** Set `role="img"` (or `accessibilityRole="image"`) with an `accessibilityLabel`; omit both on decoration.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `image: true` with a `label:`; `ExcludeSemantics` for decoration. API: `Semantics(image: true)`; iOS `.image`, Android `ImageView` class.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set image with a label.** Pass `image: true` and `label:` to `Semantics`; wrap decoration in `ExcludeSemantics`.
+
+Docs: [SemanticsProperties.image](https://api.flutter.dev/flutter/semantics/SemanticsProperties/image.html), [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ Every platform said the description and "image", and skipped the decorative one.
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

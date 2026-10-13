@@ -8,27 +8,65 @@ A web screen reader said: "horizontal separator"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: No.** Nothing; keep dividers out of the accessibility tree. API: none; VoiceOver skips `UIView` dividers with no label.
-- **SwiftUI: No.** Nothing; `Divider` is already hidden. API: `Divider` is hidden from VoiceOver.
+#### UIKit
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Keep it out of the tree.** Nothing to ask for. Make sure the divider has `isAccessibilityElement = false`.
+
+Docs: [isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+
+#### SwiftUI
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Nothing to ask for.** `Divider` is already hidden from VoiceOver.
+
+Docs: [Divider](https://developer.apple.com/documentation/swiftui/divider)
 
 What the user hears with VoiceOver: "nothing"
 
 ### Android
 
-- **Android Views: No.** Nothing; mark decorative dividers not important for accessibility. API: none; dividers are `importantForAccessibility = no`.
-- **Jetpack Compose: No.** Nothing; `HorizontalDivider` has no semantics. API: `HorizontalDivider` has no semantics.
+#### Android Views
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Keep it out of the tree.** Mark decorative dividers `importantForAccessibility = no`.
+
+Docs: [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+
+#### Jetpack Compose
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Nothing to ask for.** `HorizontalDivider` has no semantics.
+
+Docs: [HorizontalDivider](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "nothing"
 
 ### React Native
 
-- **React Native: No.** Nothing; `role="separator"` is accepted and silent. API: `role="separator"` accepted, no `accessibilityRole` value.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Nothing to ask for.** `role="separator"` is accepted and silent.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: No.** Nothing. API: none.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Nothing to ask for.** Dividers have no semantics.
 
 ## Why
 
@@ -36,7 +74,7 @@ The web says "horizontal separator". Every native divider was silent, which matc
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

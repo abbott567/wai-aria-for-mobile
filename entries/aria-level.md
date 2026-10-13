@@ -8,27 +8,67 @@ A web screen reader said: "heading level 2 Delivery"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Add the `.header` trait. There is no level. API: `.header` trait, no level.
-- **SwiftUI: Yes, with a difference.** Add `.accessibilityAddTraits(.isHeader)`; add `.accessibilityHeading(.h2)` as well if rotor levels matter, but not instead. API: `.accessibilityHeading(.h1)` sets a level for the rotor but on iOS 26 did not make VoiceOver say heading; add the `.isHeader` trait as well, and no level is spoken.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Add the header trait.** Add the `.header` trait. VoiceOver reads "Delivery, heading" and lets users jump between headings. No level is spoken or available.
+
+Docs: [UIAccessibilityTraits.header](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/header)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Add the header trait.** Add `.accessibilityAddTraits(.isHeader)`. If rotor levels matter, add `.accessibilityHeading(.h2)` as well, not instead: on iOS 26 the level modifier alone was not announced as a heading.
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isHeader](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader), [accessibilityHeading](https://developer.apple.com/documentation/swiftui/view/accessibilityheading(_:))
 
 What the user hears with VoiceOver: "Returns, Heading, with no level"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Call `ViewCompat.setAccessibilityHeading(view, true)`. API: `setAccessibilityHeading(true)` (API 28, a compat extra before), no level.
-- **Jetpack Compose: Yes, with a difference.** Use `semantics { heading() }` on the text, not `clearAndSetSemantics`, which drops the text. API: `semantics { heading() }`, no level.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Mark it a heading.** Call `ViewCompat.setAccessibilityHeading(view, true)`. TalkBack reads "heading"; Android has no levels.
+
+Docs: [ViewCompat.setAccessibilityHeading](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityHeading(android.view.View,boolean))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Mark it a heading.** Add `Modifier.semantics { heading() }` to the `Text`. Use `semantics`, not `clearAndSetSemantics`, which would drop the text.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Delivery, heading, with no level"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `role="heading"` or `accessibilityRole="header"`. API: `accessibilityRole="header"`, no level.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Heading role.** Set `role="heading"` or `accessibilityRole="header"`.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Set `header: true` or `headingLevel:`; both become a plain heading on mobile. API: `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Mark it a header.** Pass `header: true` to `Semantics` (or `headingLevel:`); both become a plain heading on mobile.
+
+Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.headingLevel](https://api.flutter.dev/flutter/semantics/SemanticsProperties/headingLevel.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "heading level 2 Delivery". Every platform marks a heading, but no 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

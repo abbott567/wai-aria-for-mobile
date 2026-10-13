@@ -8,27 +8,79 @@ A web screen reader said: "40 percent Volume slider"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Add the `.adjustable` trait, keep `accessibilityValue` as text, and implement `accessibilityIncrement()` and `accessibilityDecrement()`. API: `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`.
-- **SwiftUI: Yes, with a difference.** Use `Slider`, or `.accessibilityValue()` plus `.accessibilityAdjustableAction {}` on a custom control. API: `.accessibilityValue()` + `.accessibilityAdjustableAction {}`.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Adjustable trait with increment and decrement.** Add the `.adjustable` trait, set `accessibilityValue` to the current value as text, for example "40 percent", and override `accessibilityIncrement()` and `accessibilityDecrement()` to change it. VoiceOver reads "Volume, 40 percent, adjustable" and swipes up and down adjust it. Minimum and maximum are never spoken; put them in the label if they matter.
+
+Docs: [UIAccessibilityTraits.adjustable](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue), [accessibilityIncrement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityincrement()), [accessibilityDecrement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitydecrement())
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use Slider.** Use `Slider`, which does this itself.
+
+Docs: [Slider](https://developer.apple.com/documentation/swiftui/slider)
+
+**Custom adjustable.** On a custom control add `.accessibilityValue("40 percent")` and `.accessibilityAdjustableAction { direction in ... }`.
+
+Docs: [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)), [accessibilityAdjustableAction](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:))
 
 What the user hears with VoiceOver: "Volume, 40 percent, adjustable"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `SeekBar`, or `setRangeInfo()` on a custom node with `ACTION_SET_PROGRESS`. API: `setRangeInfo(RangeInfoCompat)`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Slider`, or `Modifier.progressSemantics(value, range)` with `semantics { setProgress {} }`. API: `Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use SeekBar.** Use a `SeekBar`, which reports the range.
+
+Docs: [SeekBar](https://developer.android.com/reference/android/widget/SeekBar)
+
+**Custom node.** On a custom node set `rangeInfo` to a `RangeInfoCompat` with min, max and current, and handle `ACTION_SET_PROGRESS`. TalkBack reads the value and the role.
+
+Docs: [AccessibilityNodeInfoCompat.setRangeInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setRangeInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat)), [RangeInfoCompat](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat.RangeInfoCompat)
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Slider.** Use `Slider`.
+
+Docs: [Slider](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
+
+**Custom control.** Add `Modifier.progressSemantics(value, range)` and `semantics { setProgress { ...; true } }`. TalkBack reads "40 percent, Volume, slider".
+
+Docs: [progressSemantics](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "40 percent, Volume, slider"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityValue={{ min, max, now, text }}` with `accessibilityRole="adjustable"`; on iOS it becomes the value string. API: `aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}`.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Adjustable with a value.** Set `accessibilityRole="adjustable"` and `accessibilityValue={{ min, max, now, text }}`, with `accessibilityActions` for increment and decrement. On iOS the value becomes a string.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue), [accessibilityActions](https://reactnative.dev/docs/accessibility#accessibility-actions)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Use `Semantics(value:, increasedValue:, decreasedValue:)` with `onIncrease` and `onDecrease`; iOS gets adjustable, Android a seek bar without range info. API: `Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Value with increase and decrease.** Pass `value:`, `increasedValue:`, `decreasedValue:`, `onIncrease` and `onDecrease` to `Semantics`. iOS gets adjustable; Android a seek bar without range info.
+
+Docs: [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html), [SemanticsProperties.increasedValue](https://api.flutter.dev/flutter/semantics/SemanticsProperties/increasedValue.html), [SemanticsProperties.decreasedValue](https://api.flutter.dev/flutter/semantics/SemanticsProperties/decreasedValue.html), [SemanticsProperties.onIncrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onIncrease.html), [SemanticsProperties.onDecrease](https://api.flutter.dev/flutter/semantics/SemanticsProperties/onDecrease.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +88,7 @@ All three spoke the value and the role: "40 percent Volume slider" on the web, "
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

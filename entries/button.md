@@ -8,27 +8,67 @@ A web screen reader said: "Save button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Use `UIButton`, or the `.button` trait on a custom view. API: `.button` trait; `UIButton` sets it.
-- **SwiftUI: Yes, and it sounds the same.** Use `Button`, or `.accessibilityAddTraits(.isButton)` on a custom tappable view. API: `Button`; `.accessibilityAddTraits(.isButton)` on anything else.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use UIButton or the button trait.** Use a `UIButton`, or add the `.button` trait to a custom tappable view. VoiceOver reads "Save, button".
+
+Docs: [UIButton](https://developer.apple.com/documentation/uikit/uibutton), [UIAccessibilityTraits.button](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Button or the button trait.** Use `Button`, or add `.accessibilityAddTraits(.isButton)` to a custom tappable view.
+
+Docs: [Button](https://developer.apple.com/documentation/swiftui/button), [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isButton](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isbutton)
 
 What the user hears with VoiceOver: "Save, Button"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `Button`, or set the node's class name to `Button`. API: `className = Button::class.java.name` on the node; `Button` widget sets it.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Button`, or `Modifier.clickable(role = Role.Button)`. API: `Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Button or the Button class name.** Use a `Button` widget, or set the node's class name to `android.widget.Button` on a custom clickable view. TalkBack reads "Save, button".
+
+Docs: [Button](https://developer.android.com/reference/android/widget/Button)
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Button or the button role.** Use `Button`, or `Modifier.clickable(role = Role.Button)` on a custom composable.
+
+Docs: [Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [clickable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "Save, button"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="button"` or `accessibilityRole="button"`. API: `role="button"` / `accessibilityRole="button"`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Button role.** Set `role="button"` (or `accessibilityRole="button"`) on a `Pressable`.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [Pressable](https://reactnative.dev/docs/pressable)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `button: true` on `Semantics`. API: `Semantics(button: true)`; iOS `.button`, Android `Button` class.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set button.** Pass `button: true` to `Semantics`.
+
+Docs: [SemanticsProperties.button](https://api.flutter.dev/flutter/semantics/SemanticsProperties/button.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ Every platform said the name and "button" and nothing else. Compose's clickable 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

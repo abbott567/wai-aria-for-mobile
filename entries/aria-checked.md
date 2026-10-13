@@ -8,27 +8,83 @@ A web screen reader said: "Agree to terms ticked tickbox, then unticked"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** On iOS 17 and later use the `.toggleButton` trait with a value of "checked" or "unchecked". Before that, a button with the value text. API: `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"`.
-- **SwiftUI: Yes, with a difference.** Add the `.isToggle` trait and bind `.accessibilityValue` to "checked", "unchecked" or "mixed". A real checkbox role does not exist; `Toggle` is the native control. API: `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggle button trait with a value.** On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", updating it on change. VoiceOver reads "Agree to terms, switch button, checked" and announces the new value on toggle. It will say "switch button", never "checkbox".
+
+Docs: [UIAccessibilityTraits.toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton), [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
+
+**Before iOS 17.** Use the `.button` trait with the same value strings; the toggle wording is lost but the state is still read.
+
+Docs: [UIAccessibilityTraits.button](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggle trait with a value.** Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isChecked ? "checked" : "unchecked")` to the control, with "mixed" for the third state. VoiceOver reads "Agree to terms, switch button, checked".
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isToggle](https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle), [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:))
+
+**Use Toggle.** If a system control fits, `Toggle` does this itself, read as "switch button, on".
+
+Docs: [Toggle](https://developer.apple.com/documentation/swiftui/toggle)
 
 What the user hears with VoiceOver: "Agree to terms, Switch button, checked, then Unchecked"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use the `CheckBox` widget, or give a custom node the `CheckBox` class name as well as checkable and checked. A checkable node of another class is silent when unchecked. API: `isCheckable` + `isChecked` on the node.
-- **Jetpack Compose: Yes, with a difference.** Use `Modifier.toggleable(role = Role.Checkbox)` but expect TalkBack 17 to say nothing for the unchecked state; add a `stateDescription` of "not ticked" if that matters, or embed a Views `CheckBox`. API: `Modifier.toggleable()` or `semantics { toggleableState }`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, unlike a native `CheckBox`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use the CheckBox widget.** Use a `CheckBox` (or `MaterialCheckBox`). TalkBack reads "ticked, Agree to terms, tick box" and announces "not ticked" at the moment it is toggled.
+
+Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox), [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)
+
+**Custom view.** For a custom view, set the node's class name to `android.widget.CheckBox` as well as `isCheckable = true` and `isChecked`, through an accessibility delegate. A checkable node with any other class is silent when unchecked.
+
+Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox), [AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean)), [AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Toggleable with the checkbox role, plus a state description.** Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` on the row. TalkBack 17 reads "ticked, tick box" when checked but says nothing for the unchecked state and only beeps on toggle, so also set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics so the unchecked state is spoken.
+
+Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
+
+**Embed a Views CheckBox.** Where the state matters most, an `AndroidView` wrapping a `CheckBox` gives the native behaviour, including the change announcement.
+
+Docs: [AndroidView](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/package-summary)
 
 What the user hears with TalkBack: "ticked, Agree to terms, tick box, then nothing when unchecked (Compose) or not ticked (a Views CheckBox)"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role. API: `aria-checked` / `accessibilityState={{ checked }}`.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Set the checked state.** Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role.
+
+Docs: [aria-checked](https://reactnative.dev/docs/accessibility#aria-checked), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Set `checked:`; on Android it becomes a `CheckBox`. On iOS the bridge speaks a value of "1" or "0", so supply a `value:` of "checked" or "unchecked" as well. API: `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Set checked, and a value for iOS.** Pass `checked:` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS the bridge gives VoiceOver a value of "1" or "0", which it reads out literally, so also pass `value: "checked"` or `"unchecked"`.
+
+Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.mixed](https://api.flutter.dev/flutter/semantics/SemanticsProperties/mixed.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html)
 
 ## Why
 
@@ -36,7 +92,7 @@ The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's togg
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

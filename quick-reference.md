@@ -1,6 +1,6 @@
 # Quick reference
 
-Can the web behaviour be asked for on each platform? Yes means a dedicated API that sounds the same; "yes, differently" means it exists but through a value string or an action, or drops something; workaround means no API, only a convention; no means nothing carries it. Each row links to the page with the exact ask.
+Can the web behaviour be asked for on each platform? Yes: works like the web. Yes, differently: works with differences. Workaround: possible only as a workaround. No: no equivalent. Each row links to the page with the ticket text.
 
 ## States and properties
 

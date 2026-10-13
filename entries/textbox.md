@@ -8,27 +8,75 @@ A web screen reader said: "Town edit text; search text field"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Use `UITextField`; use `UISearchBar` or the `.searchField` trait for search. API: `UITextField` / `UITextView` announce "text field"; `.searchField` trait for search.
-- **SwiftUI: Yes, and it sounds the same.** Use `TextField`; add `.isSearchField` or use `.searchable()` for search. API: `TextField`; `.searchable()` for search; `.isSearchField` trait.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use UITextField.** Use `UITextField` or `UITextView`; VoiceOver reads "text field".
+
+Docs: [UITextField](https://developer.apple.com/documentation/uikit/uitextfield), [UITextView](https://developer.apple.com/documentation/uikit/uitextview)
+
+**Search field.** Use `UISearchBar`, or add the `.searchField` trait; VoiceOver reads "search field".
+
+Docs: [UISearchBar](https://developer.apple.com/documentation/uikit/uisearchbar), [UIAccessibilityTraits.searchField](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/searchfield)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use TextField.** Use `TextField`.
+
+Docs: [TextField](https://developer.apple.com/documentation/swiftui/textfield)
+
+**Search field.** Add `.accessibilityAddTraits(.isSearchField)` or use `.searchable()`; VoiceOver reads "search field".
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isSearchField](https://developer.apple.com/documentation/swiftui/accessibilitytraits/issearchfield), [searchable](https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:))
 
 What the user hears with VoiceOver: "Town, Text field; Search, Search field"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use `EditText`; there is no search variant, so say search in the hint. API: `className = EditText::class.java.name`; `isEditable`; no search variant.
-- **Jetpack Compose: Yes, with a difference.** Use `TextField`; say search in the label. API: `BasicTextField` / `TextField` set `editableText` semantics; no search variant.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use EditText.** Use `EditText`; TalkBack reads "edit box". There is no search variant, so say "search" in the hint text.
+
+Docs: [EditText](https://developer.android.com/reference/android/widget/EditText)
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use TextField.** Use `TextField`; TalkBack reads "edit box". Say "search" in the label for a search field; nothing marks it otherwise.
+
+Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "Edit box, Town; Edit box, Search"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `TextInput`; `accessibilityRole="search"` for a search field. `role="searchbox"` gets no iOS trait. API: `accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use TextInput.** Use `TextInput`. For a search field set `accessibilityRole="search"`; `role="searchbox"` gets no iOS trait.
+
+Docs: [TextInput](https://reactnative.dev/docs/textinput), [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Use `TextField`; the search input type is web only, so put search in the label. API: `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use TextField.** Use `TextField`; say "search" in the label for a search field, since the search input type reaches only the web.
+
+Docs: [TextField](https://api.flutter.dev/flutter/material/TextField-class.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ The web says "edit text" and "search text field". iOS said "Text field" and, wit
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

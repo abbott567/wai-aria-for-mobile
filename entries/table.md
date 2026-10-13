@@ -8,27 +8,67 @@ A web screen reader said: "row 2 of 3 Item Apples column 1 of 2"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Group the grid with `accessibilityContainerType = .semanticGroup` and a label, and put the header text into each cell's label if it matters. API: none; `UICollectionView` container.
-- **SwiftUI: Only by a workaround.** Use `.accessibilityElement(children: .contain)` with a label on the grid, and write the header into cell labels where the table needs it. API: `Table` on macOS only; `Grid` has no semantics.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Group the grid and put headers in the cells.** Put the cells in a container with `accessibilityContainerType = .semanticGroup` and a label such as "Prices". VoiceOver speaks the name on entry and then plain cells, so if the header matters write it into each cell's label, for example "Price, £1.20".
+
+Docs: [accessibilityContainerType](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitycontainertype)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Group the grid and put headers in the cells.** Wrap the grid in `.accessibilityElement(children: .contain)` with `.accessibilityLabel("Prices")`, and include the header in each cell's label where the table needs it.
+
+Docs: [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)), [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 What the user hears with VoiceOver: "Prices, Item, then plain cells"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use the `GridView` class name with collection info giving rows and columns, and item info with the heading flag on header cells. API: `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)`.
-- **Jetpack Compose: Yes, with a difference.** Use `LazyVerticalGrid`, or `collectionInfo(rows, columns)` with `collectionItemInfo` per cell. API: `LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Collection info with rows and columns.** Set the container's class name to `android.widget.GridView` with `setCollectionInfo(rows, columns)` and `setCollectionItemInfo(row, 1, column, 1, isHeading)` on each cell. TalkBack reads "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns". It never reads a cell's header, so put the header in the cell's description if it matters.
+
+Docs: [GridView](https://developer.android.com/reference/android/widget/GridView), [AccessibilityNodeInfoCompat.setCollectionInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionInfo(java.lang.Object)), [AccessibilityNodeInfoCompat.setCollectionItemInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionItemInfo(java.lang.Object))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Collection info with rows and columns.** Use `LazyVerticalGrid`, or `Modifier.semantics { collectionInfo = CollectionInfo(rows, columns) }` on the container and `collectionItemInfo` on each cell. TalkBack reads row and column, not the header.
+
+Docs: [LazyVerticalGrid](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/grid/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [CollectionInfo](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/CollectionInfo)
 
 What the user hears with TalkBack: "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Use `role="grid"` for Android's grid announcements; `table`, `row` and `cell` do nothing on iOS. API: `role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Grid role.** Set `role="grid"` for Android's grid announcements. `table`, `row` and `cell` do nothing on iOS; put headers into cell labels.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** The table roles reach only the web; group and label, and put headers into cell labels. API: `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Group and label.** The table roles reach only the web. Merge each row with `MergeSemantics` or group the grid with a `label:`, and put headers into cell labels.
+
+Docs: [MergeSemantics](https://api.flutter.dev/flutter/widgets/MergeSemantics-class.html), [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web reads the header with each cell: "row 2 of 3 Item Apples column 1 of 2".
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

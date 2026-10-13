@@ -8,27 +8,67 @@ A web screen reader said: "content information, on reaching the footer"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: No.** Nothing; use headings to give the same navigation. API: none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation.
-- **SwiftUI: No.** Nothing; use headings. API: none.
+#### UIKit
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Use headings instead.** There are no landmarks on iOS. Give each major region a heading with the `.header` trait so users can jump between them.
+
+Docs: [UIAccessibilityTraits.header](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/header)
+
+#### SwiftUI
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Use headings instead.** Give each major region a heading with `.accessibilityAddTraits(.isHeader)`.
+
+Docs: [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isHeader](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader)
 
 What the user hears with VoiceOver: "nothing"
 
 ### Android
 
-- **Android Views: Only by a workaround.** A pane title on a major region is the nearest thing; otherwise headings. API: none; `setPaneTitle()` is the nearest thing.
-- **Jetpack Compose: Only by a workaround.** `paneTitle` on a major region; otherwise headings. API: none; `paneTitle`.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use headings, and a pane title for a major region.** Give each major region a heading with `setAccessibilityHeading`; `setAccessibilityPaneTitle` on a region is announced once when it appears.
+
+Docs: [View.setAccessibilityHeading](https://developer.android.com/reference/android/view/View#setAccessibilityHeading(boolean)), [View.setAccessibilityPaneTitle](https://developer.android.com/reference/android/view/View#setAccessibilityPaneTitle(java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use headings, and a pane title for a major region.** Give each major region a `heading()`; `paneTitle` is announced once when the region appears.
+
+Docs: [heading](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "nothing"
 
 ### React Native
 
-- **React Native: No.** The landmark roles are accepted and do nothing on iOS; use headings. API: `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS.
+#### React Native
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Use headings instead.** The landmark roles are accepted and do nothing on iOS; use `role="heading"` on each region's title.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: No.** The landmark roles reach only the web; use headings. API: `SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them.
+#### Flutter
+
+**No equivalent.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+
+**Use headings instead.** The landmark roles reach only the web; give each region `header: true`.
+
+Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web page's landmarks are reachable through the rotor and announced on entry 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

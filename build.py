@@ -227,6 +227,36 @@ def render_readouts(e, number):
         out += [f"**{labels[key]}** ({SOURCES[key]})", "", "```"] + lines + ["```", ""]
     return out if any_ else []
 
+# ---- developer documentation links for the APIs an option names ---------------------------------
+DOCS = yaml.safe_load((ROOT / "data" / "docs.yaml").read_text())
+_PREFIXES = {"uikit": ["UIAccessibilityTraits.", "UIAccessibility.Notification.", "NSAttributedString.Key.", "UIControl."],
+             "swiftui": ["AccessibilityTraits."],
+             "android_views": ["View.", "ViewCompat.", "AccessibilityNodeInfoCompat.", "AccessibilityActionCompat."],
+             "jetpack_compose": [], "react_native": [], "flutter": ["SemanticsProperties."]}
+_IDENT = _re.compile(r"[A-Za-z_][A-Za-z0-9_\-]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+
+
+def doc_links(platform, text):
+    """Links for the backticked identifiers in an option paragraph, in order of first mention."""
+    table = DOCS.get(platform, {})
+    found = []
+    for token in _re.findall(r"`([^`]+)`", text):
+        for word in _IDENT.findall(token):
+            cands = [word] + [pre + word for pre in _PREFIXES[platform]]
+            if "." in word:
+                cands.append(word.split(".")[-1])
+                cands += [pre + word.split(".")[-1] for pre in _PREFIXES[platform]]
+                cands.append(word.split(".")[0])
+            for c in cands:
+                if c in table and table[c]["url"] not in [u for _, u in found]:
+                    found.append((table[c]["title"], table[c]["url"]))
+                    break
+    if not found and _re.search(r"\b(label|content description)\b", text):
+        fb = {"uikit": "accessibilityLabel", "swiftui": "accessibilityLabel", "android_views": "View.setContentDescription",
+              "jetpack_compose": "contentDescription", "react_native": "accessibilityLabel", "flutter": "SemanticsProperties.label"}[platform]
+        found.append((table[fb]["title"], table[fb]["url"]))
+    return found[:6]
+
 
 def render(doc):
     """The index page for a data file: one line per entry, linking to its page under entries/."""
@@ -237,7 +267,13 @@ def render(doc):
     return "\n".join(out) + "\n"
 
 
-FEAS = {"Exact": "Yes, and it sounds the same", "Partial": "Yes, with a difference", "Weak": "Only by a workaround", "None": "No"}
+FEAS = {"Exact": "Works like the web.", "Partial": "Works like the web, with differences.", "Weak": "Possible only as a workaround.", "None": "No equivalent."}
+FEAS_MEANS = {
+    "Exact": "There is a dedicated API, and the user hears what a web screen reader user would hear.",
+    "Partial": "It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.",
+    "Weak": "There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.",
+    "None": "Nothing carries this. Ask for the meaning to be in the visible text or the label instead.",
+}
 FEAS_SHORT = {"Exact": "Yes", "Partial": "Yes, differently", "Weak": "Workaround", "None": "No"}
 OS_GROUPS = [("iOS", [("uikit", "UIKit"), ("swiftui", "SwiftUI")], "ios", "VoiceOver"),
              ("Android", [("android_views", "Android Views"), ("jetpack_compose", "Jetpack Compose")], "android", "TalkBack"),
@@ -254,20 +290,25 @@ def render_entry(e, doc):
         out += [f"A web screen reader said: \"{e['hears']['web']}\"", ""]
     if e.get("summary"):
         out += [f"**In short:** {e['summary']}", ""]
-    out += ["## What to ask for", ""]
+    out += ["## What to ask for", "",
+            "Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.", ""]
     for os_name, frameworks, hear_key, reader in OS_GROUPS:
         out += [f"### {os_name}", ""]
         for key, label in frameworks:
             p = e["platforms"][key]
-            rec = (p.get("recommend") or "").rstrip("\n")
-            out.append(f"- **{label}: {FEAS[p['fidelity']]}.** {rec} API: {p['api']}.")
+            out += [f"#### {label}", "", f"**{FEAS[p['fidelity']]}** {FEAS_MEANS[p['fidelity']]}", ""]
+            options = p.get("options") or ([{"name": "Ask", "text": p["recommend"]}] if p.get("recommend") else [])
+            for o in options:
+                out += [f"**{o['name']}.** {o['text'].strip()}", ""]
+                links = doc_links(key, o["text"])
+                if links:
+                    out += ["Docs: " + ", ".join(f"[{t}]({u})" for t, u in links), ""]
         if hear_key and e.get("hears", {}).get(hear_key):
-            out += ["", f"What the user hears with {reader}: \"{e['hears'][hear_key]}\""]
-        out.append("")
+            out += [f"What the user hears with {reader}: \"{e['hears'][hear_key]}\"", ""]
     if e.get("findings"):
         out += ["## Why", "", e["findings"].rstrip("\n"), ""]
     out += ["## Evidence", "",
-            "How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.", "",
+            "How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.", "",
             "| " + " | ".join(l for _, l in PLATFORMS) + " | Overall |", "|" + " --- |" * (len(PLATFORMS) + 1),
             "| " + " | ".join(e["platforms"][k]["fidelity"] for k, _ in PLATFORMS) + f" | **{entry_fidelity(e)}** |", ""]
     out += render_readouts(e, e["number"])
@@ -287,7 +328,7 @@ def render_entry(e, doc):
 
 def render_quick(docs):
     out = ["# Quick reference", "",
-           "Can the web behaviour be asked for on each platform? Yes means a dedicated API that sounds the same; \"yes, differently\" means it exists but through a value string or an action, or drops something; workaround means no API, only a convention; no means nothing carries it. Each row links to the page with the exact ask.", ""]
+           "Can the web behaviour be asked for on each platform? Yes: works like the web. Yes, differently: works with differences. Workaround: possible only as a workaround. No: no equivalent. Each row links to the page with the ticket text.", ""]
     for doc in docs:
         out += [f"## {doc['title']}", "", "| ARIA | What it does on the web | iOS (UIKit / SwiftUI) | Android (Views / Compose) | React Native | Flutter |", "| --- | --- | --- | --- | --- | --- |"]
         for e in doc["entries"]:

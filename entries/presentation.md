@@ -8,27 +8,67 @@ A web screen reader said: "Text after a presentational image, the image skipped"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Set `isAccessibilityElement = false`; children that matter need their own elements. API: `isAccessibilityElement = false`.
-- **SwiftUI: Yes, and it sounds the same.** Use `.accessibilityHidden(true)`, or `.accessibilityElement(children: .ignore)` to drop a container's own semantics. API: `.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)`.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide the element.** Set `isAccessibilityElement = false`. Children that matter must then be their own elements, since native has no role-only removal.
+
+Docs: [isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide the element, or ignore the container's semantics.** Add `.accessibilityHidden(true)` to hide it, or `.accessibilityElement(children: .ignore)` to drop a container's own semantics while keeping the children.
+
+Docs: [accessibilityHidden](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:)), [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:))
 
 What the user hears with VoiceOver: "Text after a presentational image"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `importantForAccessibility = no`. API: `importantForAccessibility = no`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `clearAndSetSemantics {}` on a container to drop its own semantics while keeping the children. API: `clearAndSetSemantics {}` on a container to drop its own semantics.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark it not important.** Set `importantForAccessibility = no`.
+
+Docs: [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Clear the container's semantics.** Add `Modifier.clearAndSetSemantics {}` to drop a container's own semantics while keeping its children.
+
+Docs: [clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Text after a presentational image"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="none"` or `accessible={false}`. API: `role="none"` / `accessibilityRole="none"`; `accessible={false}`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**None role.** Set `role="none"` (or `accessible={false}`).
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessible](https://reactnative.dev/docs/accessibility#accessible)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Use `ExcludeSemantics`, or `BlockSemantics` for an overlay. API: `ExcludeSemantics`; `BlockSemantics` for overlays.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Exclude it.** Wrap it in `ExcludeSemantics`, or use `BlockSemantics` for an overlay.
+
+Docs: [ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html), [BlockSemantics](https://api.flutter.dev/flutter/widgets/BlockSemantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web read the presentational list as plain text. Native has no role-only remo
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

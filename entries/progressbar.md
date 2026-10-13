@@ -8,27 +8,71 @@ A web screen reader said: "Upload 70% progress indicator"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `UIProgressView`, and put "progress" in the label, since no role is spoken. API: `UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom.
-- **SwiftUI: Yes, with a difference.** Use `ProgressView`, and name it so the label carries the meaning. API: `ProgressView`, spoken as label and value with no role word.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use UIProgressView with a label that says progress.** Use `UIProgressView` and give it a label such as "Upload progress". VoiceOver reads the label and value, "Upload, 70 per cent", but no role word.
+
+Docs: [UIProgressView](https://developer.apple.com/documentation/uikit/uiprogressview)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use ProgressView with a label that says progress.** Use `ProgressView("Upload", value:)`. VoiceOver reads "Upload, 70 per cent" and, for an indeterminate one, just the label, with no role word, so let the label carry the meaning.
+
+Docs: [ProgressView](https://developer.apple.com/documentation/swiftui/progressview)
 
 What the user hears with VoiceOver: "Upload, 70 per cent, with no role word"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `ProgressBar`, or the `ProgressBar` class name with range info. API: `className = ProgressBar::class.java.name` + `setRangeInfo()`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `LinearProgressIndicator`; `progressSemantics()` with no value for indeterminate. API: `Modifier.progressSemantics(value)`; `progressSemantics()` with no value for indeterminate.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use ProgressBar.** Use `ProgressBar`; TalkBack reads "70 per cent, Upload, progress bar".
+
+Docs: [ProgressBar](https://developer.android.com/reference/android/widget/ProgressBar)
+
+**Custom node.** Set the node's class name to `android.widget.ProgressBar` with `rangeInfo`.
+
+Docs: [ProgressBar](https://developer.android.com/reference/android/widget/ProgressBar), [AccessibilityNodeInfoCompat.setRangeInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setRangeInfo(androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use LinearProgressIndicator.** Use `LinearProgressIndicator(progress = ...)`; TalkBack reads "70 per cent, Upload, progress bar". Without a value it reads "in progress".
+
+Docs: [LinearProgressIndicator](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "70 per cent, Upload, progress bar"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityRole="progressbar"` with `accessibilityValue`; iOS gets the updates-frequently trait and "progress bar" as value text. API: `role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Progressbar role with a value.** Set `accessibilityRole="progressbar"` and `accessibilityValue`; iOS gets the updates-frequently trait and "progress bar" as value text.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Use `SemanticsRole.progressBar`; Android gets the role, iOS only the value. API: `SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Progress bar role.** Use `SemanticsRole.progressBar`; Android reads the role, iOS only the value.
+
+Docs: [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web says "70% progress indicator" and "indeterminate progress indicator". An
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

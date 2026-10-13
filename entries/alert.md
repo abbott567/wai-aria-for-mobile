@@ -8,27 +8,67 @@ A web screen reader said: "Connection lost, announced at once"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Post `UIAccessibility.post(notification: .announcement, argument:)` with the message. API: none; `UIAccessibility.post(notification: .announcement)`.
-- **SwiftUI: Only by a workaround.** Post `AccessibilityNotification.Announcement`, `.high` priority for an alert and `.low` for a status. API: `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Post an announcement.** Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus.
+
+Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Post an announcement with a priority.** Post `AccessibilityNotification.Announcement(message).post()`, with `accessibilitySpeechAnnouncementPriority = .high` on the `AttributedString` for an alert and `.low` for a status.
+
+Docs: [AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement), [accessibilitySpeechAnnouncementPriority](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechannouncementpriority)
 
 What the user hears with VoiceOver: "Connection lost, announced at once"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `setAccessibilityLiveRegion(ASSERTIVE)` for an alert and `POLITE` for a status on the view whose text changes. API: `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `semantics { liveRegion = LiveRegionMode.Assertive }` or `.Polite`, with `contentDescription` set to the same text. API: `semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Live region on the message view.** Set `ViewCompat.setAccessibilityLiveRegion` to `ASSERTIVE` for an alert or `POLITE` for a status on the view whose text changes.
+
+Docs: [ViewCompat.setAccessibilityLiveRegion](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityLiveRegion(android.view.View,int))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Live region on the message text.** Add `Modifier.semantics { liveRegion = LiveRegionMode.Assertive }` (or `.Polite`) with `contentDescription` set to the same text.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [LiveRegionMode](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/LiveRegionMode)
 
 What the user hears with TalkBack: "Connection lost, announced at once"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS. API: `role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Live region on Android, announcement on iOS.** Set `accessibilityLiveRegion` on the message view for Android and call `AccessibilityInfo.announceForAccessibility` for iOS.
+
+Docs: [accessibilityLiveRegion](https://reactnative.dev/docs/accessibility#accessibilityliveregion-android), [AccessibilityInfo.announceForAccessibility](https://reactnative.dev/docs/accessibilityinfo#announceforaccessibility)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Set `liveRegion: true` for a polite region, or `SemanticsService.sendAnnouncement` for a one-off. API: `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()`.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Live region or announcement.** Pass `liveRegion: true` for a polite region, or call `SemanticsService.sendAnnouncement` for a one-off message.
+
+Docs: [SemanticsProperties.liveRegion](https://api.flutter.dev/flutter/semantics/SemanticsProperties/liveRegion.html), [SemanticsService.sendAnnouncement](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ Every platform announced the new message at once: "Saved" and "Connection lost" 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -8,27 +8,67 @@ A web screen reader said: "menu bar Edit; Cut menu item (1 of 3)"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Use `UIMenu` on a button; VoiceOver says pop-up button and reads the items as buttons. API: `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group.
-- **SwiftUI: Only by a workaround.** Use `Menu`. API: `Menu`; no trait for custom.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use UIMenu.** Attach a `UIMenu` to the button. VoiceOver reads "pop-up button" and, when opened, each item as a button.
+
+Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use Menu.** Use `Menu`; VoiceOver reads "Edit, button, pop-up button" and lands on "Cut, button" when opened.
+
+Docs: [Menu](https://developer.apple.com/documentation/swiftui/menu)
 
 What the user hears with VoiceOver: "Edit, Button, Pop-up button, then Cut, Button"
 
 ### Android
 
-- **Android Views: Only by a workaround.** Use `PopupMenu`; a custom menu has no class name, so say "menu" in the trigger's description. API: `PopupMenu` widget; no class for custom menus.
-- **Jetpack Compose: Yes, with a difference.** Use `DropdownMenu` with `DropdownMenuItem`; put `Role.DropdownList` on a custom trigger. API: `Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role.
+#### Android Views
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use PopupMenu.** Use `PopupMenu`. A custom menu has no class name, so say "menu" in the trigger's content description.
+
+Docs: [PopupMenu](https://developer.android.com/reference/android/widget/PopupMenu)
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use DropdownMenu.** Use `DropdownMenu` with `DropdownMenuItem`; TalkBack lands on the first item when opened. Add `Role.DropdownList` to a custom trigger.
+
+Docs: [DropdownMenu](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "Edit, button, then Cut"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `role="menu"` and `"menuitem"`; iOS speaks them as value text. API: `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Menu roles.** Set `role="menu"` on the container and `"menuitem"` on items; iOS speaks them as value text.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `SemanticsRole.menu` and `menuItem`; Android gets a spinner and menu item classes, iOS nothing. API: `SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Menu roles.** Use `SemanticsRole.menu` and `menuItem`; Android gets menu classes, iOS nothing.
+
+Docs: [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "menu bar Edit" and "Cut menu item (1 of 3)". iOS's `Menu` said "Ed
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

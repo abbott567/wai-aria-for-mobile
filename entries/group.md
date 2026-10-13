@@ -8,27 +8,87 @@ A web screen reader said: "Delivery options group, on entry"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `accessibilityContainerType = .semanticGroup` with a label for a navigable group; merge with `shouldGroupAccessibilityChildren` only when the children are one unit. API: `accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren`.
-- **SwiftUI: Yes, with a difference.** Use `.accessibilityElement(children: .contain)` with a label for a navigable group. Use `.combine` only for children that are one unit, never over a text field. API: `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Named group that keeps its children.** Set `accessibilityContainerType = .semanticGroup` and an `accessibilityLabel` on the container. VoiceOver reads the name once on entering the group, then each child as usual.
+
+Docs: [accessibilityContainerType](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitycontainertype), [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+
+**Merge into one element.** Only when the children are one unit of meaning, set `shouldGroupAccessibilityChildren = true` or make the container the element; the children are then no longer reachable.
+
+Docs: [shouldGroupAccessibilityChildren](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/shouldgroupaccessibilitychildren)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Named group that keeps its children.** Add `.accessibilityElement(children: .contain)` and `.accessibilityLabel("Delivery options")` to the container. VoiceOver reads the name on entry, then each child.
+
+Docs: [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)), [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
+
+**Merge into one element.** Only when the children are one unit, use `.accessibilityElement(children: .combine)`. Never over a text field: it becomes unreachable.
+
+Docs: [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:))
 
 What the user hears with VoiceOver: "Delivery options, Standard, Button, the name spoken once on entry"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Give the `ViewGroup` a content description and accept that TalkBack does not announce it; make it screen-reader focusable only to merge. API: `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry.
-- **Jetpack Compose: Yes, with a difference.** Use `isTraversalGroup` to keep children together, `mergeDescendants` to merge them. Neither announces a group name. API: `Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Name the group, and accept it is not announced.** Give the `ViewGroup` a `contentDescription`; TalkBack reads the children as usual and never speaks the group name. To merge the children into one element, also set `screenReaderFocusable = true`.
+
+Docs: [ViewGroup](https://developer.android.com/reference/android/view/ViewGroup), [View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence)), [View.setScreenReaderFocusable](https://developer.android.com/reference/android/view/View#setScreenReaderFocusable(boolean))
+
+**Region.** For a major region, `ViewCompat.setAccessibilityPaneTitle(view, "Basket summary")` is announced once when the pane appears, not on focus.
+
+Docs: [ViewCompat.setAccessibilityPaneTitle](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityPaneTitle(android.view.View,java.lang.CharSequence))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Keep the children together.** Add `Modifier.semantics { isTraversalGroup = true }` to the container so TalkBack reads the children in order; it does not announce a group name.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+
+**Merge into one element.** Use `Modifier.semantics(mergeDescendants = true) {}` only when the children are one unit.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+
+**Region.** `Modifier.semantics { paneTitle = "Basket summary" }` is announced once when the pane appears, not on focus.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Standard, button, with nothing about the group"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessible={true}` with a label to merge; `role="group"` is silent on iOS. API: `accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Merge with a label.** Set `accessible={true}` and an `accessibilityLabel` on the container to merge the children; `role="group"` is silent on iOS.
+
+Docs: [accessible](https://reactnative.dev/docs/accessibility#accessible), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel), [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Yes, with a difference.** Use `MergeSemantics` to merge; a `container: true` boundary with a label announces nothing on its own. API: `MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web.
+#### Flutter
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Merge or group.** Use `MergeSemantics` to merge the children into one element; a `container: true` boundary with a label announces nothing on its own.
+
+Docs: [MergeSemantics](https://api.flutter.dev/flutter/widgets/MergeSemantics-class.html), [Semantics.container](https://api.flutter.dev/flutter/widgets/Semantics/container.html)
 
 ## Why
 
@@ -36,7 +96,7 @@ The web says "Delivery options group" on entry. iOS spoke the container's name o
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

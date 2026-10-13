@@ -8,27 +8,71 @@ A web screen reader said: "Submit dimmed button"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Set `isEnabled = false` on controls, or add the `.notEnabled` trait to a custom element. API: `.notEnabled` trait; `isEnabled = false` on controls.
-- **SwiftUI: Yes, and it sounds the same.** Use `.disabled(true)`; it both blocks input and marks the element dimmed. There is no accessibility-only trait. API: `.disabled(true)`, which also blocks input; SwiftUI's trait set has no not-enabled trait.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Disable the control.** Set `isEnabled = false` on the control. VoiceOver reads it as "dimmed" and keeps it in the reading order.
+
+Docs: [UIControl.isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)
+
+**Custom element.** For a custom element that is not a control, add the `.notEnabled` trait.
+
+Docs: [UIAccessibilityTraits.notEnabled](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/notenabled)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Disable the view.** Add `.disabled(true)`. VoiceOver reads "Submit, dimmed, button". This also blocks input; there is no accessibility-only form.
+
+Docs: [disabled](https://developer.apple.com/documentation/swiftui/view/disabled(_:))
 
 What the user hears with VoiceOver: "Submit, dimmed, Button"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `isEnabled = false`. API: `isEnabled = false`.
-- **Jetpack Compose: Yes, and it sounds the same.** Pass `enabled = false` to controls, or `semantics { disabled() }` on anything else. API: `semantics { disabled() }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Disable the view.** Set `isEnabled = false`. TalkBack reads "Submit, button, disabled" and keeps it focusable.
+
+Docs: [View.setEnabled](https://developer.android.com/reference/android/view/View#setEnabled(boolean))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Disable the control.** Pass `enabled = false` to the control, or add `Modifier.semantics { disabled() }` to a non-control. TalkBack reads "disabled" after the role.
+
+Docs: [Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Submit, button, disabled"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `aria-disabled` or `accessibilityState={{ disabled }}`. API: `aria-disabled` / `accessibilityState={{ disabled }}`.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set the disabled state.** Add `aria-disabled` (or `accessibilityState={{ disabled: true }}`).
+
+Docs: [aria-disabled](https://reactnative.dev/docs/accessibility#aria-disabled), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `enabled: false` on `Semantics`. API: `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)`.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set enabled false.** Pass `enabled: false` to `Semantics`.
+
+Docs: [SemanticsProperties.enabled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/enabled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +80,7 @@ The web says "Submit dimmed button", SwiftUI "Submit, dimmed, Button", Android "
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

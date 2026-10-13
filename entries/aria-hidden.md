@@ -8,27 +8,75 @@ A web screen reader said: "Featured item, with the star skipped"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, and it sounds the same.** Set `isAccessibilityElement = false` on one view, or `accessibilityElementsHidden = true` on a container to hide a subtree. API: `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree.
-- **SwiftUI: Yes, and it sounds the same.** Use `.accessibilityHidden(true)`. API: `.accessibilityHidden(true)`.
+#### UIKit
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide one view.** Set `isAccessibilityElement = false` on the decorative view so VoiceOver skips it.
+
+Docs: [isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+
+**Hide a subtree.** Set `accessibilityElementsHidden = true` on the container to hide everything inside it.
+
+Docs: [accessibilityElementsHidden](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementshidden)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide the view.** Add `.accessibilityHidden(true)` to the decorative view. VoiceOver skips it and reads the next element.
+
+Docs: [accessibilityHidden](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:))
 
 What the user hears with VoiceOver: "Featured item, with the star skipped"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `importantForAccessibility` to `no`, or `noHideDescendants` for a subtree. API: `importantForAccessibility = no` / `noHideDescendants`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `semantics { hideFromAccessibility() }`, or give an `Image` a null `contentDescription`. API: `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark it not important.** Set `importantForAccessibility` to `no` on the view (`noHideDescendants` for a whole subtree). TalkBack skips it.
+
+Docs: [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide the node.** Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+
+**Decorative image.** Pass `contentDescription = null` to the `Image` or `Icon`; it is then skipped.
+
+Docs: [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [Icon](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 What the user hears with TalkBack: "Featured item, with the star skipped"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `aria-hidden`; it maps to `accessibilityElementsHidden` on iOS and `importantForAccessibility` on Android. API: `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Hide it.** Add `aria-hidden` to the element. It becomes `accessibilityElementsHidden` on iOS and `importantForAccessibility="no"` on Android.
+
+Docs: [aria-hidden](https://reactnative.dev/docs/accessibility#aria-hidden), [accessibilityElementsHidden](https://reactnative.dev/docs/accessibility#accessibilityelementshidden-ios), [importantForAccessibility](https://reactnative.dev/docs/accessibility#importantforaccessibility-android)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on `Semantics`. API: `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Exclude it.** Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on its `Semantics`.
+
+Docs: [ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html), [Semantics.excludeSemantics](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +84,7 @@ Every platform skipped the hidden star and read the visible text alone: "Feature
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -8,27 +8,67 @@ A web screen reader said: "1 items in basket, announced at once"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Post `UIAccessibility.post(notification: .announcement, argument:)` when the content changes; use a queued announcement attribute for polite behaviour. API: none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite.
-- **SwiftUI: Only by a workaround.** Post `AccessibilityNotification.Announcement` on change, with `accessibilitySpeechAnnouncementPriority` `.low` for polite and `.high` for assertive. API: `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Announce the change.** When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus.
+
+Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement), [NSAttributedString.Key.accessibilitySpeechQueueAnnouncement](https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechqueueannouncement)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Announce the change.** When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive.
+
+Docs: [AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement), [accessibilitySpeechAnnouncementPriority](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechannouncementpriority)
 
 What the user hears with VoiceOver: "1 items in basket, announced at once"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Set `setAccessibilityLiveRegion(POLITE)` or `ASSERTIVE` on the view whose text changes. API: `setAccessibilityLiveRegion(POLITE / ASSERTIVE)`.
-- **Jetpack Compose: Yes, and it sounds the same.** Add `semantics { liveRegion = LiveRegionMode.Polite }` and set `contentDescription` to the same text, otherwise a text change alone does not announce. API: `semantics { liveRegion = LiveRegionMode.Polite }`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Make the view a live region.** Call `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` (or `ASSERTIVE`) on the view whose text changes. TalkBack announces each change without moving focus.
+
+Docs: [ViewCompat.setAccessibilityLiveRegion](https://developer.android.com/reference/androidx/core/view/ViewCompat#setAccessibilityLiveRegion(android.view.View,int))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Make the composable a live region.** Add `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` to the `Text`, with the content description set to the same string, because a text change on its own does not trigger the announcement. Use `LiveRegionMode.Assertive` to interrupt.
+
+Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [LiveRegionMode](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/LiveRegionMode)
 
 What the user hears with TalkBack: "1 items in basket, announced at once"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS. API: `aria-live` / `accessibilityLiveRegion`, Android only.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Live region on Android, announcement on iOS.** Add `accessibilityLiveRegion="polite"` (or `"assertive"`) to the view for Android, and call `AccessibilityInfo.announceForAccessibility(text)` when the content changes for iOS.
+
+Docs: [accessibilityLiveRegion](https://reactnative.dev/docs/accessibility#accessibilityliveregion-android), [AccessibilityInfo.announceForAccessibility](https://reactnative.dev/docs/accessibilityinfo#announceforaccessibility)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Set `liveRegion: true` on the `Semantics`; Android gets a polite region, iOS gets an announcement on label change. Use `SemanticsService.sendAnnouncement` for one-off messages. API: `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android).
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Mark it a live region.** Pass `liveRegion: true` to the `Semantics`; Android gets a polite region and iOS an announcement when the label changes. For a one-off message use `SemanticsService.sendAnnouncement`.
+
+Docs: [SemanticsProperties.liveRegion](https://api.flutter.dev/flutter/semantics/SemanticsProperties/liveRegion.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsService.sendAnnouncement](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ Every platform announced the basket count at once after the button, without focu
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

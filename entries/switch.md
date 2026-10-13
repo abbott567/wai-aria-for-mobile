@@ -8,27 +8,67 @@ A web screen reader said: "Notifications on switch"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `UISwitch`. A custom view can only be a toggle button. API: `UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+).
-- **SwiftUI: Yes, and it sounds the same.** Use `Toggle`. API: `Toggle`.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use UISwitch.** Use `UISwitch`. VoiceOver reads "Notifications, switch button, on". A custom view cannot get the switch wording; it can only be a toggle button.
+
+Docs: [UISwitch](https://developer.apple.com/documentation/uikit/uiswitch)
+
+#### SwiftUI
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Toggle.** Use `Toggle`; VoiceOver reads "switch button, on".
+
+Docs: [Toggle](https://developer.apple.com/documentation/swiftui/toggle)
 
 What the user hears with VoiceOver: "Notifications, Switch button, on"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use the `Switch` widget, or the `Switch` class name on a custom checkable node. API: `className = Switch::class.java.name` + `isCheckable` + `isChecked`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `Switch`, or `toggleable(role = Role.Switch)` on a custom row. API: `Modifier.toggleable(role = Role.Switch)`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Switch.** Use the `Switch` widget, or the `android.widget.Switch` class name on a custom checkable node. TalkBack reads "on, Notifications, switch".
+
+Docs: [Switch](https://developer.android.com/reference/android/widget/Switch)
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use Switch or the switch role.** Use `Switch`, or `Modifier.toggleable(value = on, role = Role.Switch, onValueChange = ...)` on a custom row. TalkBack reads the switch and announces "Off" at once when toggled.
+
+Docs: [Switch](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "On, Notifications, switch"
 
 ### React Native
 
-- **React Native: Yes, and it sounds the same.** Use `role="switch"` with `accessibilityState={{ checked }}`; iOS gets the private switch trait. API: `role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait.
+#### React Native
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Switch role with a checked state.** Set `role="switch"` and `accessibilityState={{ checked }}`. iOS gets the switch trait.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Yes, and it sounds the same.** Set `toggled:`; both platforms announce a switch. API: `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch.
+#### Flutter
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set toggled.** Pass `toggled:` to `Semantics`; both platforms read it as a switch.
+
+Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Notifications on switch" and "off" on toggle. SwiftUI's `Toggle`, 
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -11,7 +11,8 @@ How the files fit together, how the content was produced, and how to rerun the r
 
 ## Files, for the maintainer
 
-- `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth. One entry per ARIA attribute or role with a summary, a findings paragraph, and six platform cells, each with a rating, an `api` string, a `mechanism` tag, a recommendation and the announcements heard
+- `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth. One entry per ARIA attribute or role with `web` (what it does on the web), `summary`, `findings`, `hears` (one quote per platform), and six platform cells, each with a `fidelity` rating, an `api` string, a `mechanism` tag, `options` (the ticket paragraphs, each with a name and text), the older one-line `recommend`, and the announcements `heard`
+- `data/docs.yaml` - the documentation link map, one table per platform from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter. Every URL was checked on 13 October 2026
 - `build.py` - regenerates the indexes, the entry pages and the appendices from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`). The generated files are not for hand editing
 - `platforms/` - appendices: one file per platform with every entry's line, `matrix.md` with every rating on one page, and `heard.md` with every announcement
 - `annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded

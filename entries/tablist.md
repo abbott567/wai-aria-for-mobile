@@ -8,27 +8,67 @@ A web screen reader said: "Summary selected tab, 1 of 2; Summary tab panel"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Yes, with a difference.** Use `UITabBar`, or the `.tabBar` trait on a container of selectable buttons. API: `.tabBar` trait on any element that represents an ordered list of tabs (iOS 10+); `UITabBar` items announce "tab, 1 of 3" + `.selected`.
-- **SwiftUI: Yes, with a difference.** Use `TabView`, or `.isTabBar` on a `.contain` container whose children carry `.isSelected`. API: `TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children.
+#### UIKit
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Tab bar trait on a container of selectable buttons.** Use `UITabBar`, or put the tab buttons in a container with the `.tabBar` trait and the `.selected` trait on the current one. VoiceOver reads "selected, Summary, tab, 1 of 2". Give the panel a heading; there is no panel role.
+
+Docs: [UITabBar](https://developer.apple.com/documentation/uikit/uitabbar), [UIAccessibilityTraits.tabBar](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/tabbar), [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
+
+#### SwiftUI
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Tab bar trait on a contained group.** Use `TabView`, or put the tab buttons in `.accessibilityElement(children: .contain)` with `.accessibilityAddTraits(.isTabBar)` and `.isSelected` on the current tab. VoiceOver reads "Order, selected, Summary, tab, 1 of 2".
+
+Docs: [TabView](https://developer.apple.com/documentation/swiftui/tabview), [accessibilityElement](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)), [accessibilityAddTraits](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), [AccessibilityTraits.isTabBar](https://developer.apple.com/documentation/swiftui/accessibilitytraits/istabbar), [AccessibilityTraits.isSelected](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected)
 
 What the user hears with VoiceOver: "Order, selected, Summary, Tab, 1 of 2"
 
 ### Android
 
-- **Android Views: Yes, with a difference.** Use `TabLayout`, or the `TabWidget` class name with `isSelected` on items. API: `className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected`.
-- **Jetpack Compose: Yes, with a difference.** Use `TabRow` with `Tab`, or `selectable(role = Role.Tab)` in a `selectableGroup()`. API: `Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row.
+#### Android Views
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use TabLayout.** Use `TabLayout`, or the `android.widget.TabWidget` class name on the container with `isSelected` on items.
+
+Docs: [TabLayout](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout), [TabWidget](https://developer.android.com/reference/android/widget/TabWidget), [View.setSelected](https://developer.android.com/reference/android/view/View#setSelected(boolean))
+
+#### Jetpack Compose
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Use TabRow.** Use `TabRow` with `Tab`; TalkBack reads "selected, Summary, tab, 1 of 2" and announces "selected" on change. For custom tabs use `selectable(role = Role.Tab)` in a `selectableGroup()`.
+
+Docs: [TabRow](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [selectable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
 What the user hears with TalkBack: "selected, Summary, tab, 1 of 2"
 
 ### React Native
 
-- **React Native: Yes, with a difference.** Use `accessibilityRole="tabbar"` on the container for the iOS trait and `role="tab"` with `accessibilityState={{ selected }}` on items. API: `accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` + `accessibilityState={{ selected }}` are spoken as value text on iOS; `role="tabpanel"` is accepted and does nothing.
+#### React Native
+
+**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+
+**Tab bar on the container, tab on the items.** Set `accessibilityRole="tabbar"` on the container for the iOS trait and `role="tab"` with `accessibilityState={{ selected }}` on each tab.
+
+Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [role](https://reactnative.dev/docs/accessibility#role), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `selected:` on the active tab; the tab roles reach only the web. API: `SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Selected on the active tab.** Pass `selected: true` to the active tab; the tab roles reach only the web.
+
+Docs: [SemanticsProperties.selected](https://api.flutter.dev/flutter/semantics/SemanticsProperties/selected.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "Summary selected tab, 1 of 2" and names the panel. iOS 17's tab ba
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

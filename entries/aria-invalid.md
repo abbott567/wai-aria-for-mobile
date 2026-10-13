@@ -8,27 +8,67 @@ A web screen reader said: "Email invalid data email field, then the message"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Put the error in `accessibilityValue` or the label and post an announcement when it appears. API: none; put the error in the label, value or hint.
-- **SwiftUI: Only by a workaround.** Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance. API: none; show a `Text` and post an announcement of the error.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the error in the value and announce it.** Set the field's `accessibilityValue` to the entered text followed by "invalid" and the message, for example "craig@, invalid, enter an email address in the correct format", and post an announcement of the message when it appears. VoiceOver reads the value before "text field".
+
+Docs: [accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the error in the value and announce it.** Add `.accessibilityValue("\(text), invalid, \(message)")` to the field while it is invalid, and post `AccessibilityNotification.Announcement(message).post()` when the error appears.
+
+Docs: [accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)), [AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement)
 
 What the user hears with VoiceOver: "craig at, invalid, enter an email address in the correct format, Text field"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both. API: `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws. API: `semantics { error("...") }` + `TextField(isError = true)`.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Set the error on the field.** Call `setError(message)` on the `EditText`, or set `error` on a `TextInputLayout`, and set `isContentInvalid = true` on the node through a delegate. TalkBack reads the error with the field.
+
+Docs: [AccessibilityNodeInfoCompat.setError](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setError(java.lang.CharSequence)), [EditText](https://developer.android.com/reference/android/widget/EditText), [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout), [AccessibilityNodeInfoCompat.setContentInvalid](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setContentInvalid(boolean))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Mark the field as an error.** Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin's `error()`, which throws.
+
+Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Error: Enter an email address in the correct format, craig@, edit box"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`. API: none; no error-message prop exists in the current docs or types.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the error in the label and announce it.** Include the message in the field's `accessibilityLabel` or `accessibilityValue` while invalid, and call `AccessibilityInfo.announceForAccessibility(message)` when it appears. React Native has no error prop.
+
+Docs: [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel), [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue), [AccessibilityInfo.announceForAccessibility](https://reactnative.dev/docs/accessibilityinfo#announceforaccessibility)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it. API: `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Put the error in the label and announce it.** Include the message in the field's `label:` or `value:` while invalid and announce it with `SemanticsService.sendAnnouncement`. The `validationResult` property is ignored by both mobile bridges.
+
+Docs: [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html), [SemanticsService.sendAnnouncement](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html), [SemanticsProperties.validationResult](https://api.flutter.dev/flutter/semantics/SemanticsProperties/validationResult.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "invalid data email field" and reads the linked message as the next
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |

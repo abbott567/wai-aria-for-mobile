@@ -8,27 +8,67 @@ A web screen reader said: "list 3 items; Apples 1 of 3"
 
 ## What to ask for
 
+Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+
 ### iOS
 
-- **UIKit: Only by a workaround.** Use `UITableView` or `UICollectionView` for the container semantics, and accept that VoiceOver says nothing about lists; put a count in a heading if it matters. API: none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list".
-- **SwiftUI: Only by a workaround.** Use `List`; same limits as UIKit. API: `List`.
+#### UIKit
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use a table or collection view, and accept no announcement.** Use `UITableView` or `UICollectionView` for the container. VoiceOver never says list or position, so if the count matters put it in a heading above the list.
+
+Docs: [UITableView](https://developer.apple.com/documentation/uikit/uitableview), [UICollectionView](https://developer.apple.com/documentation/uikit/uicollectionview)
+
+#### SwiftUI
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**Use List, and accept no announcement.** Use `List`. Same limits as UIKit.
+
+Docs: [List](https://developer.apple.com/documentation/swiftui/list)
 
 What the user hears with VoiceOver: "Apples, with nothing about a list"
 
 ### Android
 
-- **Android Views: Yes, and it sounds the same.** Use `RecyclerView` or `ListView`, or collection info on a custom container with item info on rows. API: `className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows.
-- **Jetpack Compose: Yes, and it sounds the same.** Use `LazyColumn`, which sets collection info itself; add `collectionItemInfo` on custom items. API: `LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom.
+#### Android Views
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use RecyclerView or collection info.** Use `RecyclerView` or `ListView`, which report the list, or on a custom container set `setCollectionInfo()` with `setCollectionItemInfo()` on each row. TalkBack reads "Apples, 1 of 3, in list, 3 items".
+
+Docs: [RecyclerView](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView), [ListView](https://developer.android.com/reference/android/widget/ListView), [AccessibilityNodeInfoCompat.setCollectionInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionInfo(java.lang.Object)), [AccessibilityNodeInfoCompat.setCollectionItemInfo](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCollectionItemInfo(java.lang.Object))
+
+#### Jetpack Compose
+
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+
+**Use LazyColumn.** Use `LazyColumn`, which sets collection info itself; on a custom container set `collectionInfo` and `collectionItemInfo`. There is no ordered list.
+
+Docs: [LazyColumn](https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary), [collectionInfo](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 What the user hears with TalkBack: "Apples, 1 of 3, in list, 3 items"
 
 ### React Native
 
-- **React Native: Only by a workaround.** Use `role="list"` and `"listitem"`; Android only. API: `role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS.
+#### React Native
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**List roles.** Set `role="list"` on the container and `"listitem"` on items; Android only.
+
+Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 ### Flutter
 
-- **Flutter: Only by a workaround.** Use `SemanticsRole.list` and `listItem`; Android gets a list view, iOS nothing. API: `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing.
+#### Flutter
+
+**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+
+**List roles.** Use `SemanticsRole.list` and `listItem`; Android gets a list, iOS nothing.
+
+Docs: [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html)
 
 ## Why
 
@@ -36,7 +76,7 @@ The web says "list 3 items", each item "1 of 3", and the ordered list numbers it
 
 ## Evidence
 
-How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
+How well each platform carries the web behaviour, rated from the recordings below. Exact: works like the web. Partial: works with differences. Weak: possible only as a workaround. None: no equivalent.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
