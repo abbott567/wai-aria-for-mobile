@@ -1,14 +1,46 @@
 # `aria-controls` / `aria-owns` / `aria-flowto`
 
-Relationships between elements. Nothing native; reading order is the nearest tool.
+**On the web:** Says that one element controls another, such as a button and the panel it opens; also owns and flowto for other relationships.
+
+A web screen reader said: "Toggle filters button, the panel appearing silently"
+
+**In short:** Relationships between elements. Nothing native; reading order is the nearest tool.
+
+## What to ask for
+
+### iOS
+
+- **UIKit: Only by a workaround.** Set `accessibilityElements` on the container to control reading order, and move focus to the panel with `.layoutChanged` if the user needs to find it. API: none; `accessibilityElements` sets reading order.
+- **SwiftUI: Only by a workaround.** Use `.accessibilitySortPriority()` to put the panel right after its button, or move focus with `AccessibilityFocusState`. API: `.accessibilitySortPriority()`.
+
+What the user hears with VoiceOver: "Toggle filters, Button"
+
+### Android
+
+- **Android Views: Only by a workaround.** Use `accessibilityTraversalAfter` to place the panel after its button. API: `accessibilityTraversalAfter` / `Before`.
+- **Jetpack Compose: Only by a workaround.** Use `isTraversalGroup` on the container and `traversalIndex` on the children. API: `semantics { isTraversalGroup = true; traversalIndex }`.
+
+What the user hears with TalkBack: "Toggle filters, button"
+
+### React Native
+
+- **React Native: No.** Nothing; order the elements in the tree so the panel follows its button. API: none.
+
+### Flutter
+
+- **Flutter: Only by a workaround.** Use `sortKey` with an `OrdinalSortKey`; `controlsNodes` reaches only the web. API: `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order.
+
+## Why
+
+On the web, activating the button opened the panel silently, and the relationship is only reachable through the rotor. No native platform has a relationship between two elements. What they have is reading order: sort priority on SwiftUI, traversal order on Android. The probe's Compose row read the panel before the button because the walker ignores traversal index; TalkBack's own navigation would honour it.
+
+## Evidence
+
+How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
 | Weak | Weak | Weak | Weak | None | Weak | **None** |
-
-## What the tests show
-
-On the web, activating the button opened the panel silently, and the relationship is only reachable through the rotor. No native platform has a relationship between two elements. What they have is reading order: sort priority on SwiftUI, traversal order on Android. The probe's Compose row read the panel before the button because the walker ignores traversal index; TalkBack's own navigation would honour it.
 
 ## Screen reader output
 
@@ -50,50 +82,13 @@ Filter panel content (read second)
 Toggle filters (read first). Button
 ```
 
-## UIKit
+### Notes from listening
 
-**Rating: Weak.** Set `accessibilityElements` on the container to control reading order, and move focus to the panel with `.layoutChanged` if the user needs to find it.
+Earlier results by ear and from the emulator, with the device and date.
 
-API: none; `accessibilityElements` sets reading order (workaround)
-
-## SwiftUI
-
-**Rating: Weak.** Use `.accessibilitySortPriority()` to put the panel right after its button, or move focus with `AccessibilityFocusState`.
-
-API: `.accessibilitySortPriority()` (workaround)
-
-Notes from listening:
-
-- iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder
-
-## Android Views
-
-**Rating: Weak.** Use `accessibilityTraversalAfter` to place the panel after its button.
-
-API: `accessibilityTraversalAfter` / `Before` (workaround)
-
-## Jetpack Compose
-
-**Rating: Weak.** Use `isTraversalGroup` on the container and `traversalIndex` on the children.
-
-API: `semantics { isTraversalGroup = true; traversalIndex }` (workaround)
-
-## React Native
-
-**Rating: None.** Nothing; order the elements in the tree so the panel follows its button.
-
-API: none (none)
-
-## Flutter
-
-**Rating: Weak.** Use `sortKey` with an `OrdinalSortKey`; `controlsNodes` reaches only the web.
-
-API: `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order (workaround)
-
-## Web reference
-
-- Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden
-- Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently
 
 ---
 

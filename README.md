@@ -1,77 +1,38 @@
-# ARIA to native mobile mapping
+# ARIA to native: what to ask a mobile team for
 
-Web ARIA attributes mapped to their nearest equivalents in UIKit, SwiftUI, Android Views, Jetpack Compose, React Native and Flutter, with a note on how much is lost on the way.
+A guide for people who know web accessibility and are asked to help on iOS and Android. You find an issue on a mobile app, you know what you would say on the web ("this field needs its help text linked like aria-describedby"), and you need to know whether that is possible on the platform, what to ask the developer for, and what the user will actually hear afterwards.
 
-Started 23 September 2026. Built off the structure of the [Appt accessibility code examples](https://github.com/appt-org/accessibility-code-examples) repo, which is keyed by native technique rather than by ARIA attribute.
+Every ARIA state, property and role that comes up in mobile work has a page here. Each page says what the attribute does on the web, whether the same thing can be asked for on iOS, Android, React Native and Flutter, the exact API to name in the ticket, and what VoiceOver and TalkBack said when it was tried on real devices.
 
-## Start here
+## How to use it
 
-- `states-and-properties.md` and `roles.md` - the two indexes: one line per entry with its overall rating and a one-line verdict, linking to the entry's page
-- `entries/` - one page per ARIA state or role, 44 in all. Each opens with the verdict and the six ratings, then "What the tests show", then a section per platform with the recommended approach, the API that carries it, and the screen-reader readouts as quotes, then the web reference readout
+1. Start from the web term you would reach for. [quick-reference.md](quick-reference.md) lists every entry with a yes, differently, workaround or no for each platform.
+2. Open the entry's page under [entries/](entries/). Read **What to ask for** under the platform the team is on. Each line names the API, says what to do with it, and is followed by what the user hears.
+3. Where the answer is "only by a workaround" or "no", the line says what to ask for instead, which is usually the visible text or the label carrying the meaning.
+4. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the recorded screen reader output.
 
-## Everything else
+The two indexes, [states-and-properties.md](states-and-properties.md) and [roles.md](roles.md), list the entries with a one-line verdict each.
 
-- `data/states-and-properties.yaml` and `data/roles.yaml` - the source of truth. One entry per ARIA attribute or role with a summary, a findings paragraph, and six platform cells, each with a rating, an `api` string, a `mechanism` tag, a recommendation and the announcements heard
-- `build.py` - regenerates the indexes, the entry pages and the appendices from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`). The generated files are not for hand editing
-- `platforms/` - appendices: one file per platform with every entry's line, `matrix.md` with every rating on one page, and `heard.md` with every announcement
-- `annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
-- `devicetests/` - the probe apps and the scripts that drive the screen readers and record what they say; raw transcripts live in each platform's `transcripts/` folder
-  - `ios/` - the SwiftUI probe with UIKit variants, generated with xcodegen from `project.yml`. `voiceover-transcript.py` drives VoiceOver through the app's `Driver.swift` and OCRs the Caption Panel; `voiceover-walk.py` is the older inspector route
-  - `android-compose/` - the Compose probe with Views cases embedded, built with Gradle; `talkback-run.sh` drives TalkBack through an instrumentation test and reads its log
-  - `android/` - the first Views-only probe, built with the SDK tools alone
-  - `web/` - the reference page in plain HTML and ARIA, also published as an artifact; `voiceover-mac-transcript.sh` drives macOS VoiceOver in Safari over AppleScript
+## Five things to know before asking
 
-## How to read an entry page
+**iOS has traits, not roles.** A VoiceOver element carries a set of flags: button, link, header, selected, not enabled, adjustable, and a few more. There is no checkbox, radio, list, tab panel or dialog role. A custom control that is not a system control is usually a button plus a value string, and VoiceOver reads the value string out, so "checked", "collapsed" and "mixed" are things the developer writes. Since iOS 17 a toggle trait exists, which VoiceOver announces as "switch button".
 
-**The verdict** is the one-line summary under the title, then the six ratings and the overall worst case.
+**Android reads the role from a class name.** TalkBack calls a node what its class says it is: Button, CheckBox, Switch, SeekBar, Spinner. In Views that is the widget used or a class name set on the node; in Compose it is a small set of `Role` values. The native widgets behave best. A Compose checkbox role, for example, is silent when unchecked where a Views `CheckBox` says "not ticked".
 
-**What the tests show** is the prose conclusion drawn from the readouts: what each screen reader actually said, where that differs from the web, and why the ratings fall where they do.
+**There are no relationships.** Nothing native links one element to another the way aria-labelledby, aria-describedby and aria-controls do, with two exceptions: Android Views can name a field from a label, and SwiftUI can pair a label with its content. Everything else is done by putting the text into the element itself, or by reading order.
 
-**Screen reader output** is the verbatim transcript for that entry's section of the probe apps, from the saved runs under `devicetests/*/transcripts`: the web reference in Safari with macOS VoiceOver, iOS with VoiceOver, Android with TalkBack, plus any activation run on a control in the section.
+**Live regions exist only on Android.** iOS has no region that announces its own changes; the app posts an announcement when the content changes, and since iOS 17 can mark it high or low priority. Android has polite and assertive regions in both Views and Compose.
 
-**Each platform section** gives the recommended approach first, in a sentence or two, then the API that carries it with a mechanism tag, then the announcements heard on a named device and date. The tags:
+**Mobile screen readers have no landmarks, no heading levels and no list on iOS.** Headings exist everywhere and are the main way to navigate, but no level is spoken. TalkBack announces lists and positions; VoiceOver never does. Landmark roles do nothing on either, so a page is structured with headings instead.
 
-| Tag | Meaning |
-| --- | --- |
-| (state) | a property, trait or flag the screen reader reads |
-| (action) | something the user performs |
-| (value) | free text in the value or state-description slot |
-| (ref) | a relationship to another element |
-| (workaround) | achievable without a dedicated API |
-| (none) | no equivalent |
+## What the platforms are
 
-A tag with a slash, such as (state / none), means the two operating systems a framework runs on differ.
+- **UIKit** and **SwiftUI** are the two iOS frameworks; a SwiftUI app can embed UIKit views. The page gives both.
+- **Android Views** and **Jetpack Compose** are the two Android frameworks, likewise.
+- **React Native** and **Flutter** are cross-platform frameworks that run on both operating systems; their lines say what reaches each one. React Native has two role props, `role` with web names and `accessibilityRole` with its own, and on iOS only the older names produce traits. Flutter's vocabulary looks like ARIA but most of it stops at the Flutter layer on mobile.
 
-**Appt technique** links, where present, go to the folder in the Appt code-examples repo that covers the concept. That repo has UIKit, Android Views and React Native samples only; Appt's SwiftUI and Jetpack Compose samples live in a second repo, `appt-samples`, under the same technique names: `https://github.com/appt-org/appt-samples/tree/main/data/en/<technique>`.
+## Where the recordings come from
 
-**Flutter** is the most ARIA-shaped vocabulary here, with a 33-value `SemanticsRole` enum, but the iOS bridge ignores roles entirely and the Android bridge uses six of them; most of the vocabulary stops at the Flutter layer on mobile.
+The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a running Android 17 and TalkBack 17; VoiceOver's caption panel on an iPhone 16e running iOS 26; and macOS VoiceOver in Safari for the web reference. The probe apps and the scripts that drive the screen readers are in `devicetests/`, and the transcripts are printed in full on each page under Evidence. How to rerun them, and how the pages are built, is in [MAINTAINING.md](MAINTAINING.md).
 
-**Fidelity** is rated per platform. React Native and Flutter are each rated at the worse of their two operating systems. The overall rating is derived by the build as the worst case across the six platforms:
-
-| Rating | Meaning |
-| --- | --- |
-| Exact | a dedicated API and the screen-reader experience matches the web |
-| Partial | expressible, but through a value string or an action, or dropping information |
-| Weak | achievable only through a workaround or by convention |
-| None | nothing carries it; put the intent in the label or visible text |
-
-**Heard** lines are screen-reader announcements transcribed on a named device and date, by ear or by machine: TalkBack's own log on Android, VoiceOver's Caption Panel on iOS, macOS VoiceOver's last phrase on the web. They are the evidence behind a rating.
-
-## Reviewing a rating
-
-Read the entry page: the verdict, the findings, and the heard lines under the platform in question. If the evidence contradicts the rating, change that platform's `fidelity` key in `data/`, adjust the recommendation if it changes, and run `python3 build.py`. For new evidence, rerun the scripts under `devicetests/`: each records the screen reader's own words without anyone listening, on a connected Pixel, a connected iPhone with VoiceOver and its Caption Panel on, or this Mac's VoiceOver in Safari.
-
-## Provenance
-
-The API lines were drafted from memory on 23 September 2026, then checked against Appt's samples, the annotation kit notes, and the Apple, Compose, AndroidX, React Native and Flutter sources over the following days; `TODO.md` keeps the verify list with each item's answer. Every rating was then tested with a screen reader: by ear for the first rows, then by machine for every entry on the web reference, SwiftUI, UIKit, Android Views and Compose on 11 October 2026. React Native and Flutter lines rest on source reading and have no probe app yet. Appt's own React Native state example passes a string where the prop takes an object, so Appt lines were checked rather than copied.
-
-## Sources opened
-
-- [Appt accessibility code examples](https://github.com/appt-org/accessibility-code-examples) - cloned 23 Sep 2026; 56 technique folders, 18 API-level; files for UIKit, Android Views, React Native, Flutter, Xamarin and .NET MAUI
-- [Appt samples](https://github.com/appt-org/appt-samples) - the data behind appt.org's code samples; SwiftUI and Jetpack Compose files for every technique, last pushed 4 February 2026. Read 23 September 2026 for the SwiftUI and Compose lines.
-- `annotation-kit/` - notes rebuilt on 23 September 2026 from earlier conversations (May to September 2026); SwiftUI and Compose reference lists plus later findings. Merged 25 September 2026. Where they disagree with Appt's samples, Appt stands
-- Apple documentation JSON (`developer.apple.com/tutorials/data/documentation/...json`) - availability and abstracts for the UIKit and SwiftUI traits, `AXCustomContent` and `accessibilityLabeledPair`; read 25 September 2026
-- [androidx `SemanticsProperties.kt`](https://github.com/androidx/androidx/blob/androidx-main/compose/ui/ui/src/commonMain/kotlin/androidx/compose/ui/semantics/SemanticsProperties.kt), Material 3 `Tab.kt`, `Menu.kt`, `ExposedDropdownMenu.kt`, `IconButton.kt`, and core `AccessibilityNodeInfoCompat.java` - Compose roles, Material role usage and Android API levels; read 25 September 2026
-- [React Native accessibility docs](https://reactnative.dev/docs/accessibility) and source (`ViewAccessibility.js`, `RCTViewManager.m`, `RCTView.m`, `accessibilityPropsConversions.h`, `RCTViewComponentView.mm`) - role lists and the iOS role-to-trait tables; read 25 September 2026
-- Flutter source: `packages/flutter/lib/src/semantics/semantics.dart` and `engine/src/flutter/lib/ui/semantics.dart` for `SemanticsProperties` and `SemanticsRole`; `SemanticsObject.mm` (iOS) and `AccessibilityBridge.java` with the `*RoleConfigurator.java` files (Android) for what reaches each OS; read 25 September 2026
-- [Spectrum Design Data: Accessibility adapters](https://opensource.adobe.com/spectrum-design-data/spec/accessibility-adapters/) - draft spec mapping a role and intent vocabulary to ARIA, UIAccessibility and AccessibilityNodeInfo; useful for shape, some iOS entries look wrong
+Two columns are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.

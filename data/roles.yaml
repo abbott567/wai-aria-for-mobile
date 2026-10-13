@@ -53,6 +53,11 @@ entries:
   slug: button
   summary: A button. Exact everywhere.
   findings: Every platform said the name and "button" and nothing else. Compose's clickable box with the button role sounded the same as a real `Button`.
+  web: A control that performs an action when activated.
+  hears:
+    web: Save button
+    ios: Save, Button
+    android: Save, button
 - name: '`link`'
   notes: Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
   appt: accessibility-link
@@ -98,6 +103,11 @@ entries:
   slug: link
   summary: A link. Exact on iOS and React Native; inline only on Android.
   findings: 'The web says "link delivery policy". A SwiftUI `Link` was read with both traits, "Delivery policy, Button, Link", and a markdown link inside text became its own element. Android has no link role for a standalone view at all: inline links in text, whether a Compose link annotation or a Views URL span, were read as plain text with the hint "Double-tap to open link" carrying the meaning, and no role word.'
+  web: A control that navigates somewhere.
+  hears:
+    web: link delivery policy
+    ios: Delivery policy, Button, Link
+    android: Read the delivery policy, with the hint Double-tap to open link
 - name: '`checkbox`'
   notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
   appt: accessibility-state
@@ -144,6 +154,11 @@ entries:
   slug: checkbox
   summary: A checkbox. Exact in Android Views; a switch on iOS; silent when unchecked in Compose.
   findings: 'The web says "ticked tickbox" and "unticked" on toggle. The Android `CheckBox` matched it. iOS has no checkbox role: `Toggle` and the toggle trait are both spoken as "switch button" with "on" or "checked". Compose''s checkbox role is the weak one: "ticked" when checked, nothing when unchecked, a beep on toggle.'
+  web: A control with a checked, unchecked or mixed state.
+  hears:
+    web: Send me updates ticked tickbox
+    ios: Send me updates, Switch button, on
+    android: ticked, Send me updates, tick box
 - name: '`radio` / `radiogroup`'
   notes: iOS has no radio role or group container. Android and Compose have both.
   appt: accessibility-state
@@ -189,6 +204,11 @@ entries:
   slug: radio
   summary: Radio buttons and their group. Exact on Android; buttons with selection on iOS.
   findings: 'The web says "Standard selected radio button, 1 of 2" inside a named group. Android matched it in both Views and Compose, with the group giving "1 of 2". iOS has no radio role or group: the probe''s buttons read "Delivery speed, selected, Standard, Button", the container''s label spoken once on entry, which is the best iOS can do.'
+  web: One choice from a set, inside a named group.
+  hears:
+    web: Standard selected radio button, 1 of 2, in the Delivery speed group
+    ios: Delivery speed, selected, Standard, Button
+    android: Selected, Standard, radio button, 1 of 2
 - name: '`switch`'
   notes: Custom iOS switches are announced as toggle buttons ("On" / "Off"), not switches.
   appt: accessibility-state
@@ -235,6 +255,11 @@ entries:
   slug: switch
   summary: A switch. Exact everywhere except custom UIKit.
   findings: The web says "Notifications on switch" and "off" on toggle. SwiftUI's `Toggle`, `UISwitch`, Compose's switch role and the Views `Switch` all said "switch" with the state, and the Compose switch announced "Off" at once on toggle, where its checkbox role did not. A custom UIKit view cannot get the switch wording; it gets the toggle button trait.
+  web: An on/off control.
+  hears:
+    web: Notifications on switch
+    ios: Notifications, Switch button, on
+    android: On, Notifications, switch
 - name: '`textbox` / `searchbox`'
   notes: Only iOS and RN distinguish search from a plain text field.
   appt: input-label
@@ -282,6 +307,11 @@ entries:
   slug: textbox
   summary: Text and search fields. Fields everywhere; only iOS and the web distinguish search.
   findings: The web says "edit text" and "search text field". iOS said "Text field" and, with the search trait, "Search field". Android said "Edit box" for both; nothing marks a search field in Views or Compose, and Flutter's search input type reaches only the web.
+  web: A text field, or a search field when the purpose is search.
+  hears:
+    web: Town edit text; search text field
+    ios: Town, Text field; Search, Search field
+    android: Edit box, Town; Edit box, Search
 - name: '`combobox` / `listbox` / `option`'
   notes: Only RN names all three. Native platforms model the trigger as a pop-up button or spinner and the options as selected rows.
   platforms:
@@ -327,6 +357,11 @@ entries:
   slug: combobox
   summary: A select control. Pop-up button on iOS, drop-down menu on Android, nothing on Flutter's iOS side.
   findings: The web says "United Kingdom Country pop-up button". iOS's `Picker` in menu style said "Country, United Kingdom, Button, Pop-up button". Android's exposed dropdown and the Spinner class name both said "drop-down menu" on TalkBack 17, where 15 said "drop down list". The options themselves are rows with a selected state; only React Native names listbox and option, and does nothing with them on iOS.
+  web: 'A select control: a button that opens a list of options, one of which is chosen.'
+  hears:
+    web: United Kingdom Country pop-up button
+    ios: Country, United Kingdom, Button, Pop-up button
+    android: United Kingdom, edit box, Country, drop-down menu
 - name: '`slider`'
   notes: Every platform has a swipe-to-adjust idiom. See the `aria-valuenow` entry for what the value string carries.
   appt: accessibility-value
@@ -374,6 +409,11 @@ entries:
   slug: slider
   summary: A slider. Exact everywhere.
   findings: Every platform said the value, the name and either "slider" or "adjustable", with the adjust gesture. Minimum and maximum are not spoken anywhere.
+  web: A control for choosing a value in a range by moving along it.
+  hears:
+    web: 60 Brightness slider
+    ios: Brightness, 60 per cent, adjustable
+    android: 60 per cent, Brightness, slider
 - name: '`spinbutton`'
   notes: Native platforms fold spinbutton into the same adjustable idiom as slider.
   appt: accessibility-value
@@ -417,6 +457,11 @@ entries:
   slug: spinbutton
   summary: A numeric stepper. Two buttons on iOS, a slider on Compose, a number field on the web.
   findings: The web says "Quantity incrementable number field". SwiftUI's `Stepper` was exposed as separate "Decrement" and "Increment" buttons, not an adjustable. Compose's value picker role was announced as "slider". Nothing says spin button.
+  web: A numeric field stepped up and down with buttons or keys.
+  hears:
+    web: Quantity incrementable number field
+    ios: 'Quantity: 2, Increment 2, Button, as two buttons'
+    android: 2, slider
 - name: '`progressbar`'
   notes: Indeterminate is expressible everywhere except UIKit, which has no flag for it.
   appt: accessibility-value
@@ -464,6 +509,11 @@ entries:
   slug: progressbar
   summary: A progress bar. Role spoken on Android and the web, not on iOS.
   findings: The web says "70% progress indicator" and "indeterminate progress indicator". Android said "progress bar" for determinate and indeterminate alike, "In progress, Working, progress bar". iOS spoke only the label and value, "Upload, 70 per cent" and "Working.", for both SwiftUI's `ProgressView` and `UIProgressView`.
+  web: Shows how far a task has got, or that it is running with no known end.
+  hears:
+    web: Upload 70% progress indicator
+    ios: Upload, 70 per cent, with no role word
+    android: 70 per cent, Upload, progress bar
 - name: '`heading`'
   notes: Levels are covered in the `aria-level` entry; only SwiftUI has them.
   appt: screen-headers
@@ -507,6 +557,11 @@ entries:
   slug: heading
   summary: A heading. Exact everywhere, without levels.
   findings: The web says "heading level 3 Your basket". Every platform said "heading" and no level. See the heading level entry for the SwiftUI level modifier, which on its own did not make a heading.
+  web: A heading, used to navigate the page by structure.
+  hears:
+    web: heading level 3 Your basket
+    ios: Your basket, Heading
+    android: Your basket, heading
 - name: '`img`'
   notes: 'Decorative images: iOS `isAccessibilityElement = false`, Compose `contentDescription = null`, RN omit the role and label.'
   appt: accessibility-role
@@ -550,6 +605,11 @@ entries:
   slug: img
   summary: An image. Exact everywhere.
   findings: Every platform said the description and "image", and skipped the decorative one.
+  web: An image with a text description, or marked decorative.
+  hears:
+    web: A red bicycle leaning on a wall image
+    ios: A red bicycle leaning on a wall, Image
+    android: A red bicycle leaning on a wall, image
 - name: '`list` / `listitem`'
   notes: 'TalkBack announces "list, 10 items" and "in list"; VoiceOver has no list announcement. Neither platform distinguishes ordered from unordered: sequence comes only from reading order and the item index.'
   appt: element-position
@@ -593,6 +653,11 @@ entries:
   slug: list
   summary: A list. Android announces it; iOS never does.
   findings: The web says "list 3 items", each item "1 of 3", and the ordered list numbers its items. Android matched the list and position in both Views and Compose. iOS read the rows as plain text with no list, position or count, for SwiftUI and UIKit alike. No platform distinguishes ordered from unordered.
+  web: A list of items, announced with its size and each item's position.
+  hears:
+    web: list 3 items; Apples 1 of 3
+    ios: Apples, with nothing about a list
+    android: Apples, 1 of 3, in list, 3 items
 - name: '`table` / `grid` / `row` / `cell`'
   notes: Only Android and Compose carry row and column position. No platform carries a cell-to-header association, so `scope` and `headers` are lost; a genuine WCAG 1.3.1 parity loss worth flagging in annotations. RN accepts the roles but does nothing with them on iOS.
   platforms:
@@ -635,6 +700,11 @@ entries:
   slug: table
   summary: A table. Row and column on Android, nothing on iOS, header association nowhere.
   findings: 'The web reads the header with each cell: "row 2 of 3 Item Apples column 1 of 2". Compose''s grid semantics gave "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns" and positions for each cell, but never the header. iOS read "Prices, Item" on entering the grouped grid and then plain cells. No platform associates a cell with its header, which is a genuine WCAG 1.3.1 loss to flag in annotations.'
+  web: A table whose cells are read with their row and column headers.
+  hears:
+    web: row 2 of 3 Item Apples column 1 of 2
+    ios: Prices, Item, then plain cells
+    android: Item, row 1, column 1, in grid Prices, 3 rows, 2 columns
 - name: '`tablist` / `tab` / `tabpanel`'
   notes: '`tabpanel` has no native equivalent anywhere.'
   platforms:
@@ -679,6 +749,11 @@ entries:
   slug: tablist
   summary: Tabs. Position and selection everywhere; a panel role nowhere.
   findings: The web says "Summary selected tab, 1 of 2" and names the panel. iOS 17's tab bar trait on a container gave "Order, selected, Summary, Tab, 1 of 2"; Compose's `TabRow` gave "selected, Summary, tab, 1 of 2" and announced "selected" on activation. No platform has a tab panel role; the panel was read as plain text. Flutter's tab roles reach only the web.
+  web: A set of tabs, the selected one shown with its panel.
+  hears:
+    web: Summary selected tab, 1 of 2; Summary tab panel
+    ios: Order, selected, Summary, Tab, 1 of 2
+    android: selected, Summary, tab, 1 of 2
 - name: '`menu` / `menuitem`'
   notes: System menus are fine; custom menus lose the role on iOS and Android Views.
   platforms:
@@ -723,6 +798,11 @@ entries:
   slug: menu
   summary: A menu. System menus are fine; custom ones lose the role on iOS and Android Views.
   findings: The web says "menu bar Edit" and "Cut menu item (1 of 3)". iOS's `Menu` said "Edit, Button, Pop-up button" and landed on "Cut, Button" when opened. Compose's dropdown trigger said "Edit, button" and landed on "Cut" with no role; its items are buttons, checkboxes or radio buttons by role. Nothing native says menu item.
+  web: A menu of commands, each a menu item.
+  hears:
+    web: menu bar Edit; Cut menu item (1 of 3)
+    ios: Edit, Button, Pop-up button, then Cut, Button
+    android: Edit, button, then Cut
 - name: '`dialog` / `alertdialog`'
   notes: Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment and for where focus lands after close, which is reliable on iOS and not in Compose.
   appt: accessibility-dialog
@@ -769,6 +849,11 @@ entries:
   slug: dialog
   summary: A dialog. Titles announced everywhere; the word dialog only on the web.
   findings: The web says "web dialogue with 4 items". iOS's alert announced "Discard changes?" and the custom sheet its heading, "Edit name, Heading"; nothing said dialog or alert. Compose's `AlertDialog` announced its title, but a plain `Dialog` with a pane title announced only its first button. Focus after close is reliable on iOS and not in Compose.
+  web: A dialog, or an alert dialog that needs a response.
+  hears:
+    web: Delete this item? web dialogue with 4 items
+    ios: Discard changes? for an alert; Edit name, Heading for a sheet
+    android: Discard changes?
 - name: '`alert` / `status`'
   notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
   appt: accessibility-announcement
@@ -813,6 +898,11 @@ entries:
   slug: alert
   summary: Alerts and status messages. Live regions on Android, announcements on iOS.
   findings: 'Every platform announced the new message at once: "Saved" and "Connection lost" on the web, iOS and Android. Android has polite and assertive live regions; iOS has announcements with a priority level; nothing says alert or status as a role.'
+  web: A message announced at once (alert) or when convenient (status), without moving focus.
+  hears:
+    web: Connection lost, announced at once
+    ios: Connection lost, announced at once
+    android: Connection lost, announced at once
 - name: '`tooltip`'
   notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
   platforms:
@@ -855,6 +945,11 @@ entries:
   slug: tooltip
   summary: A tooltip. The hint on iOS, the tooltip text on Android Views, nothing elsewhere.
   findings: The web says "Info Prices include VAT button" with the tooltip as a separate item too. iOS read the hint, "Info, Button, Prices include VAT". Android Views' tooltip text was spoken after the role with a long-press hint, which is better than the entry expected. Compose's tooltip box has no semantics role.
+  web: Extra text shown on hover or focus and read as the control's description.
+  hears:
+    web: Info Prices include VAT button
+    ios: Info, Button, Prices include VAT
+    android: Info, button, Prices include VAT (Views)
 - name: '`group` / `region`'
   notes: 'Two different things are on offer natively, and the annotation should say which. A merged group (SwiftUI `.combine`, Compose `mergeDescendants`, RN `accessible`) makes one focus stop and loses the children as separate elements; that matches a web group only when the children are one unit of meaning, such as a card or a labelled pair. A non-merging container (UIKit `.semanticGroup`, SwiftUI `.contain`, Compose `isTraversalGroup`) keeps the children reachable, which is what a web `group` does, but only iOS announces the group''s name on entry; Android Views announces nothing for it, confirmed with TalkBack 15 on 25 September 2026. Default to the non-merging form and merge deliberately. `region` with a name is closest to `paneTitle` on Android. Web `fieldset` / `legend`, `figure` / `figcaption` and `dl` all land here too: no native role exists, so the annotation is what to group and what label the group carries. In SwiftUI, `.combine` over a label and a `TextField` did worse than break editing: on iOS 26, inside a `List`, VoiceOver read only the label and the field was unreachable (device test 25 Sep 2026).'
   appt: accessibility-group
@@ -903,6 +998,11 @@ entries:
   slug: group
   summary: Grouping. A named container on iOS, a merged element everywhere, no group word on Android.
   findings: 'The web says "Delivery options group" on entry. iOS spoke the container''s name once on entering it, for both SwiftUI''s contain and UIKit''s semantic group: "Delivery options, Standard, Button". Android never mentioned the group, in Views or Compose. Merging children into one element works everywhere but loses the children; on SwiftUI it hid a text field entirely. Regions have no equivalent beyond a pane title, which was not announced on focus.'
+  web: A named group of related controls, or a named region of the page.
+  hears:
+    web: Delivery options group, on entry
+    ios: Delivery options, Standard, Button, the name spoken once on entry
+    android: Standard, button, with nothing about the group
 - name: '`banner` / `navigation` / `main` / `contentinfo`'
   notes: Mobile screen readers have no landmark rotor. Use headings for the same navigation benefit.
   appt: screen-skip
@@ -942,6 +1042,11 @@ entries:
   slug: landmarks
   summary: Landmarks. Web only.
   findings: The web page's landmarks are reachable through the rotor and announced on entry and exit. No mobile screen reader has landmarks, and every native line is either nothing or a pane title. Headings are the mobile substitute.
+  web: 'Page regions a screen reader can jump between: banner, navigation, main, content info.'
+  hears:
+    web: content information, on reaching the footer
+    ios: nothing
+    android: nothing
 - name: '`separator`'
   notes: A visual divider should stay hidden; no platform announces one.
   platforms:
@@ -984,6 +1089,11 @@ entries:
   slug: separator
   summary: A separator. Web only, and that is fine.
   findings: The web says "horizontal separator". Every native divider was silent, which matches the usual intent of a visual rule.
+  web: A divider between sections.
+  hears:
+    web: horizontal separator
+    ios: nothing
+    android: nothing
 - name: '`presentation` / `none`'
   notes: On the web `presentation` removes the role but keeps the content; native has no role-only removal, so children must be kept reachable another way.
   appt: accessibility-focusable
@@ -1027,3 +1137,8 @@ entries:
   slug: presentation
   summary: Removing a role. Hide the element instead.
   findings: 'The web read the presentational list as plain text. Native has no role-only removal: hiding the element is the tool, and the probe''s hidden image was skipped on every platform. The difference from the web is that hidden content is gone entirely, so children must stay reachable another way.'
+  web: Removes an element's role while keeping its content.
+  hears:
+    web: Text after a presentational image, the image skipped
+    ios: Text after a presentational image
+    android: Text after a presentational image

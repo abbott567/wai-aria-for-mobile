@@ -231,37 +231,71 @@ def render_readouts(e, number):
 def render(doc):
     """The index page for a data file: one line per entry, linking to its page under entries/."""
     out = [f"# {doc['title']}", "", doc["intro"].rstrip("\n"), "",
-           "| Entry | Fidelity | In short |", "| --- | --- | --- |"]
+           "| ARIA | What it does on the web | In short |", "| --- | --- | --- |"]
     for e in doc["entries"]:
-        out.append(f"| [{e['name']}](entries/{e['slug']}.md) | {entry_fidelity(e)} | {e.get('summary', '')} |")
+        out.append(f"| [{e['name']}](entries/{e['slug']}.md) | {e.get('web', '')} | {e.get('summary', '')} |")
     return "\n".join(out) + "\n"
 
 
+FEAS = {"Exact": "Yes, and it sounds the same", "Partial": "Yes, with a difference", "Weak": "Only by a workaround", "None": "No"}
+FEAS_SHORT = {"Exact": "Yes", "Partial": "Yes, differently", "Weak": "Workaround", "None": "No"}
+OS_GROUPS = [("iOS", [("uikit", "UIKit"), ("swiftui", "SwiftUI")], "ios", "VoiceOver"),
+             ("Android", [("android_views", "Android Views"), ("jetpack_compose", "Jetpack Compose")], "android", "TalkBack"),
+             ("React Native", [("react_native", "React Native")], None, None),
+             ("Flutter", [("flutter", "Flutter")], None, None)]
+
+
 def render_entry(e, doc):
-    """One page per entry: summary, ratings, findings, then a section per platform."""
+    """One page per entry, written for someone who knows the web and is advising a mobile team."""
     out = [f"# {e['name']}", ""]
+    if e.get("web"):
+        out += [f"**On the web:** {e['web']}", ""]
+    if e.get("hears", {}).get("web"):
+        out += [f"A web screen reader said: \"{e['hears']['web']}\"", ""]
     if e.get("summary"):
-        out += [e["summary"], ""]
-    out += ["| " + " | ".join(l for _, l in PLATFORMS) + " | Overall |", "|" + " --- |" * (len(PLATFORMS) + 1)]
-    out.append("| " + " | ".join(e["platforms"][k]["fidelity"] for k, _ in PLATFORMS) + f" | **{entry_fidelity(e)}** |")
-    out.append("")
+        out += [f"**In short:** {e['summary']}", ""]
+    out += ["## What to ask for", ""]
+    for os_name, frameworks, hear_key, reader in OS_GROUPS:
+        out += [f"### {os_name}", ""]
+        for key, label in frameworks:
+            p = e["platforms"][key]
+            rec = (p.get("recommend") or "").rstrip("\n")
+            out.append(f"- **{label}: {FEAS[p['fidelity']]}.** {rec} API: {p['api']}.")
+        if hear_key and e.get("hears", {}).get(hear_key):
+            out += ["", f"What the user hears with {reader}: \"{e['hears'][hear_key]}\""]
+        out.append("")
     if e.get("findings"):
-        out += ["## What the tests show", "", e["findings"].rstrip("\n"), ""]
-    elif e.get("notes"):
-        out += ["## Notes", "", e["notes"], ""]
+        out += ["## Why", "", e["findings"].rstrip("\n"), ""]
+    out += ["## Evidence", "",
+            "How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.", "",
+            "| " + " | ".join(l for _, l in PLATFORMS) + " | Overall |", "|" + " --- |" * (len(PLATFORMS) + 1),
+            "| " + " | ".join(e["platforms"][k]["fidelity"] for k, _ in PLATFORMS) + f" | **{entry_fidelity(e)}** |", ""]
     out += render_readouts(e, e["number"])
+    notes = []
     for key, label in PLATFORMS:
-        p = e["platforms"][key]
-        out += [f"## {label}", "", f"**Rating: {p['fidelity']}.** " + (p.get("recommend") or "").rstrip("\n"), "",
-                f"API: {p['api']} ({p['mechanism']})", ""]
-        if p.get("heard"):
-            out += ["Notes from listening:", ""] + [f"- {h}" for h in p["heard"]] + [""]
-    if e.get("web_heard"):
-        out += ["## Web reference", ""] + [f"- {h}" for h in e["web_heard"]] + [""]
+        for h in e["platforms"][key].get("heard", []):
+            notes.append(f"- **{label}:** {h}")
+    for h in e.get("web_heard", []):
+        notes.append(f"- **Web:** {h}")
+    if notes:
+        out += ["### Notes from listening", "", "Earlier results by ear and from the emulator, with the device and date.", ""] + notes + [""]
     src = [f"[Appt {e['appt']}]({APPT}{e['appt']})"] if e.get("appt") else []
     src.append(f"[{doc['title']}](../{doc['file']})")
     out += ["---", "", "Sources and index: " + ", ".join(src), ""]
     return "\n".join(out)
+
+
+def render_quick(docs):
+    out = ["# Quick reference", "",
+           "Can the web behaviour be asked for on each platform? Yes means a dedicated API that sounds the same; \"yes, differently\" means it exists but through a value string or an action, or drops something; workaround means no API, only a convention; no means nothing carries it. Each row links to the page with the exact ask.", ""]
+    for doc in docs:
+        out += [f"## {doc['title']}", "", "| ARIA | What it does on the web | iOS (UIKit / SwiftUI) | Android (Views / Compose) | React Native | Flutter |", "| --- | --- | --- | --- | --- | --- |"]
+        for e in doc["entries"]:
+            p = e["platforms"]
+            f = lambda k: FEAS_SHORT[p[k]["fidelity"]]
+            out.append(f"| [{e['name']}](entries/{e['slug']}.md) | {e.get('web', '')} | {f('uikit')} / {f('swiftui')} | {f('android_views')} / {f('jetpack_compose')} | {f('react_native')} | {f('flutter')} |")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
 
 
 def render_platform(key, label, docs):
@@ -342,12 +376,12 @@ def main():
                 stale.append(str(target.relative_to(ROOT)))
         else:
             target.write_text(text)
-    for name, fn in [("matrix.md", render_matrix), ("heard.md", render_heard)]:
+    for name, fn in [("matrix.md", render_matrix), ("heard.md", render_heard), ("../quick-reference.md", render_quick)]:
         text = fn(docs)
         target = ROOT / "platforms" / name
         if check:
             if not target.exists() or target.read_text() != text:
-                stale.append(f"platforms/{name}")
+                stale.append(f"platforms/{name}".replace("platforms/../", ""))
         else:
             target.write_text(text)
     if not check:

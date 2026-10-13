@@ -45,6 +45,11 @@ entries:
   slug: aria-label
   summary: A name that replaces the content. Exact everywhere, with one Compose trap.
   findings: 'Every platform has a property that names an element, and every screen reader spoke the name and role and nothing else: "Search, Button" on iOS, "Search button" on the web, and the same on Android once the right Compose call was used. The trap is Compose: a content description set through the ordinary semantics modifier is added to the children''s text rather than replacing it, so the Pixel read "Search, magnifying glass, button" for an icon button whose icon was an emoji. The clearing form of the modifier gave "Search, button".'
+  web: Gives an element a name that replaces its content. A screen reader says the name and the role.
+  hears:
+    web: Search button
+    ios: Search, Button
+    android: Search, button
 - name: '`aria-labelledby`'
   notes: 'UIKit has no label reference, so you build the label string yourself. SwiftUI''s labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views'' `labelFor` and the web.'
   appt: accessibility-label
@@ -90,6 +95,11 @@ entries:
   slug: aria-labelledby
   summary: Naming one element from another. Real on Android Views and SwiftUI, absent on Compose, React Native's iOS side and Flutter.
   findings: 'The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple''s documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. UIKit has no reference at all, so the label text has to be written into the field''s own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native''s prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.'
+  web: Names an element from the text of another element, such as a visible label beside a field.
+  hears:
+    web: Postcode edit text
+    ios: Postcode, Text field
+    android: Edit box for Postcode
 - name: '`aria-describedby`'
   notes: 'A hint describes the outcome of activating, is read after a pause, and users can switch hints off. On iOS, custom content is the closer semantic match: its importance level decides whether it is spoken or only reachable through the More Content rotor. Use high-importance custom content for help text. Error text has its own entry.'
   appt: accessibility-hint
@@ -133,6 +143,11 @@ entries:
   slug: aria-describedby
   summary: Extra text read after the name. Hints everywhere, custom content on iOS, and nothing clean on Android.
   findings: 'The web read the description between the name and the role: "Open report, opens in a new window, button". iOS has two routes. A hint is read after the role and a pause, "Open report, Button, Opens in a new window", and users can switch hints off. Custom content with high importance is read inline before the role, "Open report, Note, Opens in a new window, Button", which is the closest match to the web. Android has neither. Appt''s Compose workaround of appending the hint to the content description made TalkBack read the description and then the button''s own text again: "Open report, opens in a new window, open report, button".'
+  web: 'Attaches extra text to an element, read after its name and role: help text, a hint, or a note.'
+  hears:
+    web: Open report, opens in a new window, button
+    ios: Open report, Button, Opens in a new window
+    android: Open report, opens in a new window, Open report, button
 - name: '`aria-hidden`'
   notes: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
   appt: accessibility-focusable
@@ -178,6 +193,11 @@ entries:
   slug: aria-hidden
   summary: Hiding decoration from the screen reader. Exact everywhere.
   findings: 'Every platform skipped the hidden star and read the visible text alone: "Featured item" on the web, iOS and Android. The UIKit image with `isAccessibilityElement = false` was not focusable at all. The only history here is naming: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`, and Appt''s samples use the new name.'
+  web: Removes decoration from the screen reader entirely.
+  hears:
+    web: Featured item, with the star skipped
+    ios: Featured item, with the star skipped
+    android: Featured item, with the star skipped
 - name: '`aria-expanded`'
   notes: No iOS trait exists, but the value string sounds the same as the web. On Android 17 with TalkBack 17 the expand and collapse actions alone are announced as a collapsed or expanded state on focus, but a change is not announced at all, only a beep. Adding `stateDescription` announces the change immediately, at the cost of the state being spoken twice on focus ("Collapsed, collapsed"). Neither form gives both, which is why Android stays Partial. Older TalkBack versions unverified.
   appt: accessibility-state
@@ -226,6 +246,11 @@ entries:
   slug: aria-expanded
   summary: A control that reports expanded or collapsed. Value text on iOS, actions on Android, nothing on Flutter's iOS side.
   findings: 'The web says "Show details, collapsed, button" and announces the change at once. iOS has no trait, but a value string sounds identical: "Show details, Collapsed, Button", then "Show details, expanded" on activation. Android models the state as expand and collapse actions, and TalkBack 17 does speak "collapsed" from the actions alone on focus, but a change is only a beep. Adding a state description makes the change audible at the cost of "Collapsed, collapsed" on focus. Neither Android form gives both at once, which is why it stays Partial. Flutter''s iOS bridge ignores the expanded flag entirely.'
+  web: Tells the user whether a disclosure or menu button is open, and announces the change when it opens.
+  hears:
+    web: Show details collapsed button, then expanded on activation
+    ios: Show details, Collapsed, Button, then Show details, expanded
+    android: collapsed, Show details, button, then only a beep on activation
 - name: '`aria-checked`'
   notes: '`mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle trait is announced as "switch button", so a checkbox never sounds like a checkbox, and a value of "mixed" is spoken as given; before iOS 17 there is no mixed state. RN speaks "mixed" as value text on iOS. On Android 17 with TalkBack 17 a checkable node whose class is not a real `CheckBox`, whether Compose `toggleable` or a Views node made checkable through a delegate, is announced as "Ticked" when checked and with no state at all when unchecked, and a toggle produces only a beep. Compare the native `CheckBox` in the checkbox role entry before trusting that.'
   appt: accessibility-state
@@ -277,6 +302,11 @@ entries:
   slug: aria-checked
   summary: A checked state. Real on Android Views and the web; a switch on iOS; silent when unchecked in Compose.
   findings: 'The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17''s toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, so the difference is the real `CheckBox` class. Flutter builds the same tree as UIKit''s button plus a value of "1" or "0", which VoiceOver reads out literally.'
+  web: The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change.
+  hears:
+    web: Agree to terms ticked tickbox, then unticked
+    ios: Agree to terms, Switch button, checked, then Unchecked
+    android: ticked, Agree to terms, tick box, then nothing when unchecked (Compose) or not ticked (a Views CheckBox)
 - name: '`aria-selected`'
   appt: accessibility-state
   platforms:
@@ -321,6 +351,11 @@ entries:
   slug: aria-selected
   summary: A selected state. Exact everywhere.
   findings: 'All three said the same thing in a different order: "Inbox, selected, tab" on the web, "selected, Inbox, Button" on iOS, "selected, Inbox, tab, 1 of 2" on Android. Compose''s selectable with the tab role added the position for free.'
+  web: Marks the selected item in a set such as tabs or options.
+  hears:
+    web: Inbox selected tab 1 of 2
+    ios: selected, Inbox, Button
+    android: selected, Inbox, tab, 1 of 2
 - name: '`aria-pressed`'
   notes: No native platform separates pressed from checked; both land on the toggle machinery.
   appt: accessibility-state
@@ -367,6 +402,11 @@ entries:
   slug: aria-pressed
   summary: A toggle button. Every platform folds it into checked or switch machinery.
   findings: The web says "Bold selected toggle button". iOS says "Bold, Switch button, On"; Compose's icon toggle is "ticked, capital B, tick box" and goes silent when off; the Views `ToggleButton` is "Bold on, switch". Nothing native says pressed, so the user hears a checkbox or a switch where the web has a toggle button.
+  web: Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox.
+  hears:
+    web: Bold selected toggle button
+    ios: Bold, Switch button, On
+    android: Bold on, switch (Views); ticked, B, tick box (Compose)
 - name: '`aria-disabled`'
   notes: Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
   appt: accessibility-state
@@ -414,6 +454,11 @@ entries:
   slug: aria-disabled
   summary: A disabled control that stays in the reading order. Exact everywhere, with one UIKit question.
   findings: The web says "Submit dimmed button", SwiftUI "Submit, dimmed, Button", Android "Submit, button, disabled" for a disabled button and also for a plain text with the disabled semantic. The UIKit button wrapped in SwiftUI was read without "dimmed", which may be the wrapper dropping the trait; it is flagged in the entry rather than counted against UIKit.
+  web: Marks a control as disabled while leaving it in the reading order.
+  hears:
+    web: Submit dimmed button
+    ios: Submit, dimmed, Button
+    android: Submit, button, disabled
 - name: '`aria-current`'
   notes: Loses the token (`page`, `step`, `date`, `location`); nothing native distinguishes them.
   appt: accessibility-state
@@ -457,6 +502,11 @@ entries:
   slug: aria-current
   summary: The current item in a set. Selection stands in; the kind of current is lost.
   findings: 'The web says "current page link Home". Everything native drops to selection: "selected, Home, Link" on iOS, "Selected, Home, button" and "Not selected, Orders, button" on Compose. The token (page, step, date) has no home anywhere.'
+  web: Marks the current item in a set, such as the current page in navigation, with a word for what kind of current it is.
+  hears:
+    web: current page link Home
+    ios: selected, Home, Link
+    android: Selected, Home, button
 - name: '`aria-busy`'
   platforms:
     uikit:
@@ -498,6 +548,11 @@ entries:
   slug: aria-busy
   summary: A busy region. Nothing native; say it in the text.
   findings: The web says "Loading results website region busy". iOS read "Loading results" with the updates-frequently trait adding nothing audible; Android read the text alone. React Native's state is appended to the iOS value as "busy". The only reliable signal is the visible text or an announcement.
+  web: Marks a region as loading so a screen reader can wait or say busy.
+  hears:
+    web: Loading results region busy
+    ios: Loading results
+    android: Loading results
 - name: '`aria-invalid` + `aria-errormessage`'
   notes: Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
   appt: input-errors
@@ -541,6 +596,11 @@ entries:
   slug: aria-invalid
   summary: An invalid field with an error. Native on Android, by value on iOS, missing in React Native.
   findings: 'The web says "invalid data email field" and reads the linked message as the next item. Android is first class: Compose read "Error: Enter an email address in the correct format, craig@, edit box, Email" with the error first. iOS has no invalid state, so the error written into the value gave "craig at, invalid, enter an email address in the correct format, Text field", which is complete if hand-made. React Native has no error prop in current docs or types.'
+  web: Marks a field as invalid and, with aria-errormessage, links the error text to it.
+  hears:
+    web: Email invalid data email field, then the message
+    ios: craig at, invalid, enter an email address in the correct format, Text field
+    android: 'Error: Enter an email address in the correct format, craig@, edit box'
 - name: '`aria-live` (+ `aria-atomic`, `aria-relevant`)'
   notes: 'Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt''s workaround sets `contentDescription` to the same string.'
   appt: accessibility-live-region
@@ -585,6 +645,11 @@ entries:
   slug: aria-live
   summary: Announcing a change without moving focus. Real regions on Android; announcements on iOS.
   findings: 'Every platform announced the basket count at once after the button, without focus moving: "1 items in basket" on the web, iOS and Android. Android has real live regions in both Views and Compose, though Compose needs the content description set as well as the text to fire. iOS is imperative: the app posts an announcement, and iOS 17''s priority levels are the nearest thing to polite and assertive. Flutter''s Android live region is polite only.'
+  web: A region whose changes are announced without moving focus, politely or assertively.
+  hears:
+    web: 1 items in basket, announced at once
+    ios: 1 items in basket, announced at once
+    android: 1 items in basket, announced at once
 - name: '`aria-modal`'
   notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'
   appt: accessibility-modal
@@ -629,6 +694,11 @@ entries:
   slug: aria-modal
   summary: Keeping the screen reader inside a dialog. Exact on iOS, by component on Android.
   findings: 'The web dialog announced "Delete this item? web dialogue with 4 items". The SwiftUI sheet announced its heading, "Delete this item?, Heading", and Compose''s `AlertDialog` its title. iOS has a real modal trait for custom overlays; Android relies on the dialog components, and a custom overlay has to hide what is behind it. Where focus lands after the dialog closes also differs: iOS can place it, Compose cannot reliably.'
+  web: Keeps the screen reader inside a dialog so the page behind it cannot be reached.
+  hears:
+    web: Delete this item? web dialogue with 4 items
+    ios: Delete this item?, Heading
+    android: Delete this item?
 - name: '`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`'
   notes: iOS carries only the current value as text; min and max are not announced. `valuetext` becomes the iOS value string or Android `stateDescription`.
   appt: accessibility-value
@@ -676,6 +746,11 @@ entries:
   slug: aria-valuenow
   summary: A range value. Exact on Android, value text on iOS.
   findings: 'All three spoke the value and the role: "40 percent Volume slider" on the web, "Volume 40 percent, adjustable" on iOS, "40 percent, Volume, slider" on Compose. iOS carries only the current value as text; minimum and maximum are never spoken, and the adjust gesture is announced instead of a range. Android''s range info is a real property, and on its own it makes TalkBack call a text view a progress bar.'
+  web: The current, minimum and maximum value of a slider or similar, with optional text for the value.
+  hears:
+    web: 40 percent Volume slider
+    ios: Volume, 40 percent, adjustable
+    android: 40 percent, Volume, slider
 - name: '`aria-haspopup`'
   notes: Put the outcome in the hint ("opens a menu"). iOS announces "Pop Up Button" only for system `Menu` / `UIMenu`, through a private trait. Use `accessibilityValue` for expanded / collapsed only when the trigger stays reachable after the popup opens.
   platforms:
@@ -721,6 +796,11 @@ entries:
   slug: aria-haspopup
   summary: A control that opens a menu. Only system menus say so; everything else is a hint.
   findings: The web says "Options menu pop-up button". iOS says "Pop-up button" only for a system `Menu`, through a private trait; a custom button needs "Opens a menu" in its hint. Android's popup flag exists but TalkBack 17 announced nothing for it; a Compose dropdown trigger read as a plain button. Compose's `ExposedDropdownMenuBox` and the Spinner class name are the Android routes that do announce, as "drop-down menu".
+  web: Tells the user that activating the control opens a menu, list or dialog.
+  hears:
+    web: Options menu pop-up button
+    ios: Options, Button, Pop-up button (a system Menu) or Options, Button, Opens a menu (a hint)
+    android: Options, button, with nothing about a popup
 - name: '`aria-level` (with `role="heading"`)'
   notes: Only SwiftUI carries a level, for the rotor; VoiceOver speaks no level anywhere, and on iOS 26 `.accessibilityHeading()` alone was not even announced as a heading. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
   appt: screen-headers
@@ -766,6 +846,11 @@ entries:
   slug: aria-level
   summary: Heading levels. Headings everywhere, levels nowhere audible.
   findings: The web says "heading level 2 Delivery". Every platform marks a heading, but no mobile screen reader speaks a level. SwiftUI's level modifier feeds the rotor only; on iOS 26 it did not even make VoiceOver say heading on its own, where the header trait did. Android has no levels at all.
+  web: The level of a heading, so headings read as a hierarchy.
+  hears:
+    web: heading level 2 Delivery
+    ios: Returns, Heading, with no level
+    android: Delivery, heading, with no level
 - name: '`aria-posinset` / `aria-setsize`'
   notes: TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists.
   platforms:
@@ -810,6 +895,11 @@ entries:
   slug: aria-posinset
   summary: Position in a set. Android only.
   findings: The web and Android both said "Apples, 1 of 3" with the list size; Android Views and Compose through collection info. iOS has nothing for custom lists, and the probe's three rows were read as plain text. React Native and Flutter have no explicit API, though Flutter's Android bridge sets collection info on scrollables itself.
+  web: An item's position in a set and the size of the set, such as 2 of 10.
+  hears:
+    web: Apples 1 of 3
+    ios: Apples, with no position
+    android: Apples, 1 of 3, in list, 3 items
 - name: '`aria-required`'
   platforms:
     uikit:
@@ -851,6 +941,11 @@ entries:
   slug: aria-required
   summary: A required field. Nothing native; put it in the label.
   findings: The web says "Name required edit text". Every native platform read only what was in the label, "Name (required), Text field" on iOS and "Edit box, Name (required)" on Android. Flutter's required flag reaches only the web.
+  web: Marks a field as required.
+  hears:
+    web: Name required edit text
+    ios: Name (required), Text field, from the label
+    android: Edit box, Name (required), from the label
 - name: '`aria-roledescription`'
   platforms:
     uikit:
@@ -892,6 +987,11 @@ entries:
   slug: aria-roledescription
   summary: A custom role word. Android Views only.
   findings: 'The web says "Welcome slide". Android Views'' role description was spoken as a real role, "Welcome to the tour, Slide". Nothing else has one: the other platforms'' role sets are closed, and the probe put the word in the label, which iOS read as "Welcome, slide".'
+  web: Replaces the role word with a custom one, such as slide instead of region.
+  hears:
+    web: Welcome slide
+    ios: Welcome, slide, from the label
+    android: Welcome to the tour, Slide
 - name: '`aria-controls` / `aria-owns` / `aria-flowto`'
   notes: Reading-order APIs are the nearest thing, and they are not relationships.
   appt: accessibility-order
@@ -934,3 +1034,8 @@ entries:
   slug: aria-controls
   summary: Relationships between elements. Nothing native; reading order is the nearest tool.
   findings: 'On the web, activating the button opened the panel silently, and the relationship is only reachable through the rotor. No native platform has a relationship between two elements. What they have is reading order: sort priority on SwiftUI, traversal order on Android. The probe''s Compose row read the panel before the button because the walker ignores traversal index; TalkBack''s own navigation would honour it.'
+  web: Says that one element controls another, such as a button and the panel it opens; also owns and flowto for other relationships.
+  hears:
+    web: Toggle filters button, the panel appearing silently
+    ios: Toggle filters, Button
+    android: Toggle filters, button

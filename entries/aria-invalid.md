@@ -1,14 +1,46 @@
 # `aria-invalid` + `aria-errormessage`
 
-An invalid field with an error. Native on Android, by value on iOS, missing in React Native.
+**On the web:** Marks a field as invalid and, with aria-errormessage, links the error text to it.
+
+A web screen reader said: "Email invalid data email field, then the message"
+
+**In short:** An invalid field with an error. Native on Android, by value on iOS, missing in React Native.
+
+## What to ask for
+
+### iOS
+
+- **UIKit: Only by a workaround.** Put the error in `accessibilityValue` or the label and post an announcement when it appears. API: none; put the error in the label, value or hint.
+- **SwiftUI: Only by a workaround.** Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance. API: none; show a `Text` and post an announcement of the error.
+
+What the user hears with VoiceOver: "craig at, invalid, enter an email address in the correct format, Text field"
+
+### Android
+
+- **Android Views: Yes, and it sounds the same.** Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both. API: `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`.
+- **Jetpack Compose: Yes, and it sounds the same.** Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws. API: `semantics { error("...") }` + `TextField(isError = true)`.
+
+What the user hears with TalkBack: "Error: Enter an email address in the correct format, craig@, edit box"
+
+### React Native
+
+- **React Native: Only by a workaround.** Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`. API: none; no error-message prop exists in the current docs or types.
+
+### Flutter
+
+- **Flutter: Only by a workaround.** Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it. API: `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it.
+
+## Why
+
+The web says "invalid data email field" and reads the linked message as the next item. Android is first class: Compose read "Error: Enter an email address in the correct format, craig@, edit box, Email" with the error first. iOS has no invalid state, so the error written into the value gave "craig at, invalid, enter an email address in the correct format, Text field", which is complete if hand-made. React Native has no error prop in current docs or types.
+
+## Evidence
+
+How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
 | Weak | Weak | Exact | Exact | Weak | Weak | **Weak** |
-
-## What the tests show
-
-The web says "invalid data email field" and reads the linked message as the next item. Android is first class: Compose read "Error: Enter an email address in the correct format, craig@, edit box, Email" with the error first. iOS has no invalid state, so the error written into the value gave "craig at, invalid, enter an email address in the correct format, Text field", which is complete if hand-made. React Native has no error prop in current docs or types.
 
 ## Screen reader output
 
@@ -43,53 +75,13 @@ Compose: TextField isError + semantics { error() }. Views: setError + setContent
 Error: Enter an email address in the correct format. craig@. Edit box. Email
 ```
 
-## UIKit
+### Notes from listening
 
-**Rating: Weak.** Put the error in `accessibilityValue` or the label and post an announcement when it appears.
+Earlier results by ear and from the emulator, with the device and date.
 
-API: none; put the error in the label, value or hint (workaround)
-
-## SwiftUI
-
-**Rating: Weak.** Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance.
-
-API: none; show a `Text` and post an announcement of the error (workaround)
-
-Notes from listening:
-
-- iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`
-
-## Android Views
-
-**Rating: Exact.** Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both.
-
-API: `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` (state)
-
-## Jetpack Compose
-
-**Rating: Exact.** Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws.
-
-API: `semantics { error("...") }` + `TextField(isError = true)` (state)
-
-Notes from listening:
-
-- Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first
-
-## React Native
-
-**Rating: Weak.** Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`.
-
-API: none; no error-message prop exists in the current docs or types (workaround)
-
-## Flutter
-
-**Rating: Weak.** Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it.
-
-API: `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it (workaround)
-
-## Web reference
-
-- Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item
 
 ---
 

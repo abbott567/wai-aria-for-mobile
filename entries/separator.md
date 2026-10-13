@@ -1,14 +1,46 @@
 # `separator`
 
-A separator. Web only, and that is fine.
+**On the web:** A divider between sections.
+
+A web screen reader said: "horizontal separator"
+
+**In short:** A separator. Web only, and that is fine.
+
+## What to ask for
+
+### iOS
+
+- **UIKit: No.** Nothing; keep dividers out of the accessibility tree. API: none; VoiceOver skips `UIView` dividers with no label.
+- **SwiftUI: No.** Nothing; `Divider` is already hidden. API: `Divider` is hidden from VoiceOver.
+
+What the user hears with VoiceOver: "nothing"
+
+### Android
+
+- **Android Views: No.** Nothing; mark decorative dividers not important for accessibility. API: none; dividers are `importantForAccessibility = no`.
+- **Jetpack Compose: No.** Nothing; `HorizontalDivider` has no semantics. API: `HorizontalDivider` has no semantics.
+
+What the user hears with TalkBack: "nothing"
+
+### React Native
+
+- **React Native: No.** Nothing; `role="separator"` is accepted and silent. API: `role="separator"` accepted, no `accessibilityRole` value.
+
+### Flutter
+
+- **Flutter: No.** Nothing. API: none.
+
+## Why
+
+The web says "horizontal separator". Every native divider was silent, which matches the usual intent of a visual rule.
+
+## Evidence
+
+How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
 | None | None | None | None | None | None | **None** |
-
-## What the tests show
-
-The web says "horizontal separator". Every native divider was silent, which matches the usual intent of a visual rule.
 
 ## Screen reader output
 
@@ -40,53 +72,13 @@ Before the rule
 After the rule
 ```
 
-## UIKit
+### Notes from listening
 
-**Rating: None.** Nothing; keep dividers out of the accessibility tree.
+Earlier results by ear and from the emulator, with the device and date.
 
-API: none; VoiceOver skips `UIView` dividers with no label (none)
-
-## SwiftUI
-
-**Rating: None.** Nothing; `Divider` is already hidden.
-
-API: `Divider` is hidden from VoiceOver (none)
-
-Notes from listening:
-
-- iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Before the rule" then "After the rule"; the `Divider` was silent
-
-## Android Views
-
-**Rating: None.** Nothing; mark decorative dividers not important for accessibility.
-
-API: none; dividers are `importantForAccessibility = no` (none)
-
-## Jetpack Compose
-
-**Rating: None.** Nothing; `HorizontalDivider` has no semantics.
-
-API: `HorizontalDivider` has no semantics (none)
-
-Notes from listening:
-
-- Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Before the rule" then "After the rule"; the `HorizontalDivider` was silent
-
-## React Native
-
-**Rating: None.** Nothing; `role="separator"` is accepted and silent.
-
-API: `role="separator"` accepted, no `accessibilityRole` value (none)
-
-## Flutter
-
-**Rating: None.** Nothing.
-
-API: none (none)
-
-## Web reference
-
-- Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Before the rule", "horizontal separator", "After the rule"
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Before the rule" then "After the rule"; the `Divider` was silent
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Before the rule" then "After the rule"; the `HorizontalDivider` was silent
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Before the rule", "horizontal separator", "After the rule"
 
 ---
 

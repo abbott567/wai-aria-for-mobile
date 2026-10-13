@@ -1,14 +1,46 @@
 # `aria-modal`
 
-Keeping the screen reader inside a dialog. Exact on iOS, by component on Android.
+**On the web:** Keeps the screen reader inside a dialog so the page behind it cannot be reached.
+
+A web screen reader said: "Delete this item? web dialogue with 4 items"
+
+**In short:** Keeping the screen reader inside a dialog. Exact on iOS, by component on Android.
+
+## What to ask for
+
+### iOS
+
+- **UIKit: Yes, and it sounds the same.** Set `accessibilityViewIsModal = true` on the overlay and post `.screenChanged` with the first element. API: `accessibilityViewIsModal = true`.
+- **SwiftUI: Yes, and it sounds the same.** Prefer `.sheet`, `.alert` or `.confirmationDialog`, which are modal already. For a custom overlay add the `.isModal` trait. API: `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already.
+
+What the user hears with VoiceOver: "Delete this item?, Heading"
+
+### Android
+
+- **Android Views: Only by a workaround.** Use `Dialog` or `AlertDialog`. For a custom overlay set `importantForAccessibility` to `noHideDescendants` on everything behind it. API: none; hide the background with `noHideDescendants` or use a `Dialog` window.
+- **Jetpack Compose: Only by a workaround.** Use `Dialog` or `AlertDialog`, which trap focus. `paneTitle` on custom content names it but traps nothing and was not announced on open. API: `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap.
+
+What the user hears with TalkBack: "Delete this item?"
+
+### React Native
+
+- **React Native: Only by a workaround.** Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only. API: `accessibilityViewIsModal`, iOS only.
+
+### Flutter
+
+- **Flutter: Only by a workaround.** Use `showDialog`, which sets `scopesRoute` and `namesRoute` and blocks what is behind. `BlockSemantics` does the same for a custom overlay. API: `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route.
+
+## Why
+
+The web dialog announced "Delete this item? web dialogue with 4 items". The SwiftUI sheet announced its heading, "Delete this item?, Heading", and Compose's `AlertDialog` its title. iOS has a real modal trait for custom overlays; Android relies on the dialog components, and a custom overlay has to hide what is behind it. Where focus lands after the dialog closes also differs: iOS can place it, Compose cannot reliably.
+
+## Evidence
+
+How well each platform carries the web behaviour, rated from the recordings below. Exact: a dedicated API and it sounds the same. Partial: expressible, but through a value string or an action, or dropping information. Weak: only by a workaround. None: nothing carries it.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
 | Exact | Exact | Weak | Weak | Weak | Weak | **Weak** |
-
-## What the tests show
-
-The web dialog announced "Delete this item? web dialogue with 4 items". The SwiftUI sheet announced its heading, "Delete this item?, Heading", and Compose's `AlertDialog` its title. iOS has a real modal trait for custom overlays; Android relies on the dialog components, and a custom overlay has to hide what is behind it. Where focus lands after the dialog closes also differs: iOS can place it, Compose cannot reliably.
 
 ## Screen reader output
 
@@ -51,54 +83,14 @@ Delete item. Button
 [activated] Delete this item?
 ```
 
-## UIKit
+### Notes from listening
 
-**Rating: Exact.** Set `accessibilityViewIsModal = true` on the overlay and post `.screenChanged` with the first element.
+Earlier results by ear and from the emulator, with the device and date.
 
-API: `accessibilityViewIsModal = true` (state)
-
-## SwiftUI
-
-**Rating: Exact.** Prefer `.sheet`, `.alert` or `.confirmationDialog`, which are modal already. For a custom overlay add the `.isModal` trait.
-
-API: `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state)
-
-Notes from listening:
-
-- iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet's heading
-
-## Android Views
-
-**Rating: Weak.** Use `Dialog` or `AlertDialog`. For a custom overlay set `importantForAccessibility` to `noHideDescendants` on everything behind it.
-
-API: none; hide the background with `noHideDescendants` or use a `Dialog` window (workaround)
-
-## Jetpack Compose
-
-**Rating: Weak.** Use `Dialog` or `AlertDialog`, which trap focus. `paneTitle` on custom content names it but traps nothing and was not announced on open.
-
-API: `Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap (workaround)
-
-Notes from listening:
-
-- Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Delete item was followed by "Delete this item?", the `AlertDialog` title, with focus moved into the dialog
-
-## React Native
-
-**Rating: Weak.** Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.
-
-API: `accessibilityViewIsModal`, iOS only (state / none)
-
-## Flutter
-
-**Rating: Weak.** Use `showDialog`, which sets `scopesRoute` and `namesRoute` and blocks what is behind. `BlockSemantics` does the same for a custom overlay.
-
-API: `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route (workaround)
-
-## Web reference
-
-- Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Delete item button"
-- Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Delete item, "Delete this item? web dialogue with 4 items Cancel button"
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet's heading
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Delete item was followed by "Delete this item?", the `AlertDialog` title, with focus moved into the dialog
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Delete item button"
+- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Delete item, "Delete this item? web dialogue with 4 items Cancel button"
 
 ---
 
