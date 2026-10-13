@@ -2,30 +2,31 @@ EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to lo
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
 MARK click start target="open dialog" clicks=1
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 4. aria-hidden. Heading
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 3. aria-describedby. Heading
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. SHOW DETAILS (VIEWS, ACTIONS ONLY). Button
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 8. aria-pressed. Heading
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 10. aria-current. Heading
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. Collapsed. Show details (announces the change). Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. INBOX (VIEWS). Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Home. Button
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Compose: progressSemantics + setProgress. Views: setRangeInfo
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 15. aria-valuenow / valuemin / valuemax / valuetext. Heading
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to open link. Actions available; use Tap with three fingers to view.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Read the delivery policy.
-EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= not selected. Express (Views). Radio button
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 28. combobox / listbox / option. Heading
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Standard. Radio button. 1 of 2. In list. 2 items
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit box. Out of list
 EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 2. Slider
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. 1 of 3. In list. 3 items
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 60%. Brightness (Views). Slider
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 70%. Upload (Views). Progress bar
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Plums. 3 of 3. In list. 3 items
 MARK focus "Open dialog" class=android.view.View
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Open dialog. Button. Out of list
 MARK click "Open dialog"
-EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Done. Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit name. Heading
 MARK refocus elsewhere
-MARK focus "Apples" class=android.widget.TextView
+MARK focus "Plums" class=android.widget.TextView
 MARK refocus target
 MARK click end
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.

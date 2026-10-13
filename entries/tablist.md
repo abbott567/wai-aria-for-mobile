@@ -36,9 +36,9 @@ What the user hears with VoiceOver: "Order, selected, Summary, Tab, 1 of 2"
 
 **Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Use TabLayout.** Use `TabLayout`, or the `android.widget.TabWidget` class name on the container with `isSelected` on items.
+**Use TabLayout.** Use `TabLayout` from the Material components, which exposes tabs with their position and selection. Setting the `TabWidget` class name on a container of buttons does not make the children tabs: TalkBack read them as "selected, Summary, button" and "Items, button".
 
-Docs: [TabLayout](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout), [TabWidget](https://developer.android.com/reference/android/widget/TabWidget), [View.setSelected](https://developer.android.com/reference/android/view/View#setSelected(boolean))
+Docs: [TabLayout](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout), [TabWidget](https://developer.android.com/reference/android/widget/TabWidget)
 
 #### Jetpack Compose
 
@@ -108,10 +108,11 @@ end of 36. tablist, tab, tabpanel region
 
 ```
 tab slash tabpanel, Heading 36. tablist slash
-is Tab Bar on the container (iOS 17), is Selected on the tab
 Order, selected, Summary, Tab, 1 of 2
 Items, Tab, 2 of 2
 Two items, £2.70
+selected, Summary, Tab, 1 of 2
+Items, Tab, 2 of 2
 [activation run on "Items"]
 [focused] Order, Items, Tab, 2 of 2
 [activated] Order, Items, Tab, 2 of 2
@@ -126,16 +127,19 @@ Two items, £2.70
 
 ```
 36. tablist / tab / tabpanel. Heading. Out of grid Prices
+Summary. 1 of 2. In list. 2 items
 selected. Summary. Tab. 1 of 2. In list. 2 items
-Summary
 (hint) Double-tap to activate.
 Items. Tab. 2 of 2
 Two items, £2.70. Out of list
+selected. SUMMARY (VIEWS). 1 of 2. In list. 2 items
+(hint) Double-tap to select
+Items (Views). Tab. 2 of 2
 [activation run on "Items"]
 [focused] Items. Tab. 2 of 2. In list. 2 items
 [activated] Items
 selected
-[moved away] 31. progressbar. Heading. Out of list
+[moved away] Plums. 3 of 3. In list. 3 items
 [back] selected. Items. Tab. 2 of 2. In list. 2 items
 ```
 
@@ -143,8 +147,11 @@ selected
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons in a container with the `.tabBar` trait
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Order, selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons inside a `.contain` container with the `.isTabBar` trait; the panel text was "Two items, £2.70" with no role
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the Items tab announced nothing at once; on return it read "selected, Items, Tab, 2 of 2"
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "selected, Summary (Views), button" and "Items (Views), button" for buttons inside a container with the `TabWidget` class name; no tab role
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with a Material `TabLayout`: "selected, Summary (Views), 1 of 2, in list, 2 items" and "Items (Views), tab, 2 of 2"; activating Items was followed on return by "selected, Items (Views), 2 of 2"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "selected, Summary, tab, 1 of 2, in list, 2 items", "Items, tab, 2 of 2" for a `TabRow`; clicking Items was followed by "Items" then "selected"; the panel text was "Two items, £2.70, out of list" with no panel role
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Order tab group", "Summary selected tab, 1 of 2", "Items tab, 2 of 2", "Summary tab panel", "Two items, £2.70", "end of Summary tab panel"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Items tab, 2 of 2"; after activation "Items selected tab, 2 of 2" at once

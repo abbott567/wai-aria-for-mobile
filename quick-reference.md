@@ -11,7 +11,7 @@ Can the web behaviour be asked for on each platform? Yes: works like the web. Ye
 | [`aria-describedby`](entries/aria-describedby.md) | Attaches extra text to an element, read after its name and role: help text, a hint, or a note. | Yes, differently / Yes, differently | Workaround / Workaround | Yes, differently | Yes, differently |
 | [`aria-hidden`](entries/aria-hidden.md) | Removes decoration from the screen reader entirely. | Yes / Yes | Yes / Yes | Yes | Yes |
 | [`aria-expanded`](entries/aria-expanded.md) | Tells the user whether a disclosure or menu button is open, and announces the change when it opens. | Yes, differently / Yes, differently | Yes, differently / Yes, differently | Yes, differently | No |
-| [`aria-checked`](entries/aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Yes, differently / Yes, differently | Yes / Yes, differently | Yes, differently | Workaround |
+| [`aria-checked`](entries/aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Yes, differently / Yes, differently | Yes / Yes | Yes, differently | Workaround |
 | [`aria-selected`](entries/aria-selected.md) | Marks the selected item in a set such as tabs or options. | Yes / Yes | Yes / Yes | Yes | Yes |
 | [`aria-pressed`](entries/aria-pressed.md) | Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox. | Yes, differently / Yes, differently | Yes, differently / Yes, differently | Yes, differently | Yes, differently |
 | [`aria-disabled`](entries/aria-disabled.md) | Marks a control as disabled while leaving it in the reading order. | Yes / Yes | Yes / Yes | Yes | Yes |
@@ -22,7 +22,7 @@ Can the web behaviour be asked for on each platform? Yes: works like the web. Ye
 | [`aria-modal`](entries/aria-modal.md) | Keeps the screen reader inside a dialog so the page behind it cannot be reached. | Yes / Yes | Workaround / Workaround | Workaround | Workaround |
 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](entries/aria-valuenow.md) | The current, minimum and maximum value of a slider or similar, with optional text for the value. | Yes, differently / Yes, differently | Yes / Yes | Yes, differently | Yes, differently |
 | [`aria-haspopup`](entries/aria-haspopup.md) | Tells the user that activating the control opens a menu, list or dialog. | Workaround / Workaround | Workaround / Workaround | Workaround | Workaround |
-| [`aria-level` (with `role="heading"`)](entries/aria-level.md) | The level of a heading, so headings read as a hierarchy. | Yes, differently / Yes, differently | Yes, differently / Yes, differently | Yes, differently | Yes, differently |
+| [`aria-level` (with `role="heading"`)](entries/aria-level.md) | The level of a heading, so headings read as a hierarchy. | Yes, differently / Yes | Yes, differently / Yes, differently | Yes, differently | Yes, differently |
 | [`aria-posinset` / `aria-setsize`](entries/aria-posinset.md) | An item's position in a set and the size of the set, such as 2 of 10. | No / No | Yes / Yes | No | Workaround |
 | [`aria-required`](entries/aria-required.md) | Marks a field as required. | No / No | No / No | No | No |
 | [`aria-roledescription`](entries/aria-roledescription.md) | Replaces the role word with a custom one, such as slide instead of region. | No / No | Yes / No | No | No |
@@ -34,7 +34,7 @@ Can the web behaviour be asked for on each platform? Yes: works like the web. Ye
 | --- | --- | --- | --- | --- | --- |
 | [`button`](entries/button.md) | A control that performs an action when activated. | Yes / Yes | Yes / Yes | Yes | Yes |
 | [`link`](entries/link.md) | A control that navigates somewhere. | Yes / Yes | Yes, differently / Workaround | Yes | Yes, differently |
-| [`checkbox`](entries/checkbox.md) | A control with a checked, unchecked or mixed state. | Yes, differently / Yes, differently | Yes / Yes, differently | Yes, differently | Workaround |
+| [`checkbox`](entries/checkbox.md) | A control with a checked, unchecked or mixed state. | Yes, differently / Yes, differently | Yes / Yes | Yes, differently | Workaround |
 | [`radio` / `radiogroup`](entries/radio.md) | One choice from a set, inside a named group. | Workaround / Workaround | Yes / Yes | Yes, differently | Yes, differently |
 | [`switch`](entries/switch.md) | An on/off control. | Yes, differently / Yes | Yes / Yes | Yes | Yes |
 | [`textbox` / `searchbox`](entries/textbox.md) | A text field, or a search field when the purpose is search. | Yes / Yes | Yes, differently / Yes, differently | Yes | Yes, differently |

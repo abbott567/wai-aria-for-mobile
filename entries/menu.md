@@ -16,9 +16,9 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Use UIMenu.** Attach a `UIMenu` to the button. VoiceOver reads "pop-up button" and, when opened, each item as a button.
+**Use UIMenu.** Attach a `UIMenu` to the button for the behaviour. VoiceOver read the button as "Edit, button" with no pop-up wording, unlike a SwiftUI `Menu`, so add `accessibilityHint` "Opens a menu"; once open, the items are read as buttons.
 
-Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu)
+Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu), [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
 
 #### SwiftUI
 
@@ -103,35 +103,48 @@ end of 37. menu and menuitem region
 ```
 menuitem, Heading 37. menu slash
 Edit, Button, Pop-up button, Double-tap to activate the picker
+Edit (UlKit), Button
 [activation run on "Edit"]
 [focused] Edit, Button, Pop-up button, Double-tap to activate the picker
 [activated] Cut, Button
 [moved away and back] Edit, Button, Pop-up button, Double-tap to activate the picker
+[activation run on "Edit (UIKit)"]
+[focused] Edit (UlKit), Button
+[activated] Edit (UlKit), Button
+[moved away and back] Edit (UlKit), Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
-37. menu / menuitem. Heading
-£1.20. Row 2
-£1.50. Row 3
+37. menu / menuitem. Heading. Out of list
 (hint) Double-tap to activate.
-Edit. Button
+Edit. Drop-down menu
+(hint) Double-tap to activate.
+EDIT (VIEWS). Button
 [activation run on "Edit"]
-[focused] Edit. Button
+[focused] Edit. Drop-down menu. Out of list
 [activated] (hint) Double-tap to activate.
 Cut
+[activation run on "Edit (Views)"]
+[focused] EDIT (VIEWS). Button. Out of list
+[activated] (hint) Double-tap to activate.
+Cut. 1 of 3. In list. 3 items
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Edit (UIKit), Button" for a `UIButton` with a `UIMenu`, no pop-up wording
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Edit, Button, Pop-up button, Double-tap to activate the picker" for a `Menu`
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the `Menu` was followed by "Rename, Button", VoiceOver's cursor landing on the first item, which is spoken as a plain button
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the Edit `Menu` was followed by "Cut, Button"
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Edit (Views), button"; activating it opened a `PopupMenu` and TalkBack read "Cut, 1 of 3, in list, 3 items"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Edit, button" for the trigger; clicking it was followed by "Cut", the first `DropdownMenuItem`, spoken with no menu or item role
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Edit, drop-down menu" for a trigger with `Role.DropdownList`; activating it was followed by "Cut"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "menu bar Edit", "Cut menu item (1 of 3)", "Copy menu item (2 of 3)", "Paste menu item (3 of 3)"
+- **Web:** Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: after activating the Options menu button in the haspopup section, "Rename menu item"
 
 ---
 

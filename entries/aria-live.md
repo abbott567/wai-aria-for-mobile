@@ -104,15 +104,17 @@ end of 13. aria-live region
 
 ```
 13. aria-live, Heading
-Accessibility Notification.Announcement on change, polite priority
 Add item, Button
 O items in basket
-UlKit: UIAccessibility.post(announcement)
-Announce (UlKit), Button
+Add item (UlKit), Button
 [activation run on "Add item"]
 [focused] Add item, Button
 [activated] 1 items in basket
 [moved away and back] 1 items in basket
+[activation run on "Add item (UIKit)"]
+[focused] Add item (UlKit)., Button
+[activated] Add item (UlKit), Button
+[moved away and back] Add item (UlKit), Button
 [activation run on "Announce (UIKit)"]
 [focused] Announce (UlKit), Button
 [activated] Announce (UlKit), Button
@@ -123,19 +125,24 @@ Announce (UlKit), Button
 
 ```
 13. aria-live. Heading
-Compose: liveRegion Polite (+ contentDescription workaround). Views: setAccessibilityLiveRegion
 (hint) Double-tap to activate.
 Add item. Button
 0 items in basket
 (hint) Double-tap to activate.
-Live region (Views): idle
+ADD ITEM (VIEWS). Button
+0 items in basket (Views)
 [activation run on "Add item"]
 [focused] Add item. Button
 [activated] 1 items in basket=5
-[moved away] (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Error: Enter an email address in the correct format. craig@. Edit box
+[moved away] Selected. Home. Button
 [back] (hint) Double-tap to activate.
 Add item. Button
+[activation run on "Add item (Views)"]
+[focused] ADD ITEM (VIEWS). Button
+[activated] 1 items in basket (Views)=5
+[moved away] Selected. Home. Button
+[back] (hint) Double-tap to activate.
+ADD ITEM (VIEWS). Button
 ```
 
 ### Notes from listening
@@ -143,6 +150,7 @@ Add item. Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Add item button", then "0 items in basket" on the region itself
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Add item, "1 items in basket" at once

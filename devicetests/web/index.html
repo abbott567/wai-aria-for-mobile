@@ -70,7 +70,8 @@
 
 <section aria-labelledby="s11"><h2 id="s11">11. aria-busy</h2>
 <p class="what">A region marked busy while it loads.</p>
-<div aria-busy="true" role="region" aria-label="Results">Loading results</div></section>
+<button onclick="var r=document.getElementById('s11-r');r.setAttribute('aria-busy','true');r.textContent='Loading results';setTimeout(function(){r.setAttribute('aria-busy','false');r.textContent='3 results loaded'},2000)">Load results</button>
+<div id="s11-r" aria-busy="false" role="region" aria-label="Results" aria-live="polite">Not started</div></section>
 
 <section aria-labelledby="s12"><h2 id="s12">12. aria-invalid and aria-errormessage</h2>
 <p class="what">An email field that is invalid, with its error message linked.</p>
@@ -93,7 +94,8 @@
 
 <section aria-labelledby="s16"><h2 id="s16">16. aria-haspopup</h2>
 <p class="what">A button that opens a menu.</p>
-<button aria-haspopup="menu" aria-expanded="false">Options</button></section>
+<div class="row" style="position:relative"><button id="s16-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="s16-menu" onclick="var m=document.getElementById('s16-menu'),o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);m.classList.toggle('hidden',o);if(!o)m.querySelector('[role=menuitem]').focus()">Options</button>
+<ul id="s16-menu" role="menu" aria-labelledby="s16-btn" class="hidden" style="list-style:none;margin:0;padding:4px;border:1px solid #8884"><li role="menuitem" tabindex="-1">Rename</li><li role="menuitem" tabindex="-1">Delete</li></ul></div></section>
 
 <section aria-labelledby="s17"><h2 id="s17">17. aria-level</h2>
 <p class="what">A heading at level 2 made from a div.</p>

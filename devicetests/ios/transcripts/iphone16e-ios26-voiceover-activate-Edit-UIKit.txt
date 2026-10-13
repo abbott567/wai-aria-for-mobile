@@ -1,0 +1,8 @@
+MARK activate start Edit (UIKit)
+MARK focus Edit (UIKit)
+    VoiceOver: Edit (UlKit), Button
+MARK press 1
+    VoiceOver: Edit (UlKit), Button
+MARK refocus
+    VoiceOver: Edit (UlKit), Button
+MARK activate end

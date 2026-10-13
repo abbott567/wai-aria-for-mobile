@@ -111,24 +111,32 @@ end of 14. aria-modal region
 
 ```
 14. aria-modal, Heading.
-A sheet is modal already; custom overlays use the is Modal trait
 Delete item, Button
+Delete item (UlKit), Button
 [activation run on "Delete item"]
 [focused] Delete item, Button
 [activated] Delete this item?, Heading
 [moved away and back] Delete item, Button
+[activation run on "Delete item (UIKit)"]
+[focused] Delete item (UlKit), Button
+[activated] Delete item (UlKit), Button
+[moved away and back] Delete item (UlKit), Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 14. aria-modal. Heading
-AlertDialog traps focus
 (hint) Double-tap to activate.
 Delete item. Button
+(hint) Double-tap to activate.
+DELETE ITEM (VIEWS). Button
 [activation run on "Delete item"]
 [focused] Delete item. Button
 [activated] Delete this item?
+[activation run on "Delete item (Views)"]
+[focused] DELETE ITEM (VIEWS). Button
+[activated] This cannot be undone.
 ```
 
 ### Notes from listening
@@ -136,6 +144,8 @@ Delete item. Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet's heading
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: activating Delete item was followed by "Delete this item?, Heading"
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Delete item (Views) was followed by "This cannot be undone.", the `AlertDialog` message, with focus inside the dialog
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Delete item was followed by "Delete this item?", the `AlertDialog` title, with focus moved into the dialog
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Delete item button"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Delete item, "Delete this item? web dialogue with 4 items Cancel button"

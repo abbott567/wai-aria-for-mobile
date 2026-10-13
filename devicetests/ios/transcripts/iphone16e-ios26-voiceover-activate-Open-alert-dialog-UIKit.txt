@@ -1,0 +1,8 @@
+MARK activate start Open alert dialog (UIKit)
+MARK focus Open alert dialog (UIKit)
+    VoiceOver: Open alert dialog (UlKit), Button
+MARK press 1
+    VoiceOver: Open alert dialog (UlKit), Button
+MARK refocus
+    VoiceOver: Open alert dialog (UlKit), Button
+MARK activate end

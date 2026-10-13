@@ -95,7 +95,7 @@ Break connection button
 end of 39. alert and status region
 [activation run on "Save draft"]
 [focused] Save draft button
-[activated] Saved at 17:53:03
+[activated] Saved at 17:22:18
 [moved away and back] Save draft button
 [activation run on "Break connection"]
 [focused] Break connection button
@@ -107,10 +107,10 @@ end of 39. alert and status region
 
 ```
 status, Heading 39. alert slash
-No roles; announcements with high and low priority
 Save draft, Button
 Break connection, Button
 A11y probe, Heading.
+Break connection (UlKit), Button
 [activation run on "Save draft"]
 [focused] Save draft, Button
 [activated] Saved
@@ -119,29 +119,48 @@ A11y probe, Heading.
 [focused] Break connection, Button
 [activated] Connection lost
 [moved away and back] Connection lost
+[activation run on "Break connection (UIKit)"]
+[focused] Break connection (UlKit), Button
+[activated] Break connection (UlKit), Button
+[moved away and back] Break connection (UlKit), Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 39. alert / status. Heading
-liveRegion Polite for status, Assertive for alert
 (hint) Double-tap to activate.
 Save draft. Button
 (hint) Double-tap to activate.
 Break connection. Button
+(hint) Double-tap to activate.
+SAVE DRAFT (VIEWS). Button
+(hint) Double-tap to activate.
+BREAK CONNECTION (VIEWS). Button
 [activation run on "Save draft"]
 [focused] Save draft. Button
-[activated] Saved at 13728
-[moved away] 39. alert / status. Heading
+[activated] Saved at 46924
+[moved away] 36. tablist / tab / tabpanel. Heading
 [back] (hint) Double-tap to activate.
 Save draft. Button
 [activation run on "Break connection"]
 [focused] Break connection. Button
 [activated] Connection lost
-[moved away] 39. alert / status. Heading
+[moved away] 36. tablist / tab / tabpanel. Heading
 [back] (hint) Double-tap to activate.
 Break connection. Button
+[activation run on "Save draft (Views)"]
+[focused] SAVE DRAFT (VIEWS). Button
+[activated] Saved (Views)=5
+[moved away] 36. tablist / tab / tabpanel. Heading
+[back] (hint) Double-tap to activate.
+SAVE DRAFT (VIEWS). Button
+[activation run on "Break connection (Views)"]
+[focused] BREAK CONNECTION (VIEWS). Button
+[activated] Connection lost (Views)=5
+[moved away] 36. tablist / tab / tabpanel. Heading
+[back] (hint) Double-tap to activate.
+BREAK CONNECTION (VIEWS). Button
 ```
 
 ### Notes from listening
@@ -149,6 +168,7 @@ Break connection. Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Save draft was followed at once by "Saved" (low priority) and Break connection by "Connection lost" (high priority)
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Save draft (Views) was followed at once by "Saved (Views)" from a polite region, and Break connection (Views) by "Connection lost (Views)" from an assertive one
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Save draft was followed at once by "Saved at 13728" from the Polite region, and Break connection by "Connection lost" from the Assertive one
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Save draft button", "Break connection button"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after Save draft, "Saved at 17:53:03" at once from the status role; after Break connection, "Connection lost" from the alert role

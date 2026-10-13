@@ -1,0 +1,8 @@
+MARK activate start Show details (UIKit)
+MARK focus Show details (UIKit)
+    VoiceOver: Show details (UlKit), Collapsed, Button
+MARK press 1
+    VoiceOver: Show details (UlKit), Collapsed, Button
+MARK refocus
+    VoiceOver: Show details (UlKit), Collapsed, Button
+MARK activate end

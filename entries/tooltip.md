@@ -99,15 +99,14 @@ end of 40. tooltip region
 
 ```
 40. tooltip, Heading
-No tooltip; the text goes in the hint
 Info, Button, Prices include VAT
+Info (UlKit), Button, Prices include VAT
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 40. tooltip. Heading
-Compose: TooltipBox. Views: tooltipText
 (hint) Double-tap and hold to show tooltip.
 (hint) Double-tap to activate.
 INFO (VIEWS). Button. Prices include VAT
@@ -117,6 +116,7 @@ INFO (VIEWS). Button. Prices include VAT
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Info (UIKit), Button, Prices include VAT"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Info, Button, Prices include VAT" for a hint
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Info (Views), button, Prices include VAT" with the hint "Double-tap and hold to show tooltip" for `tooltipText`; the tooltip text is spoken after the role
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Info Prices include VAT button", then "Prices include VAT" as its own item

@@ -22,7 +22,7 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | `aria-modal` | Exact | `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state) |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action) |
 | `aria-haspopup` | Weak | none; hint (workaround) |
-| `aria-level` (with `role="heading"`) | Partial | `.accessibilityHeading(.h1)` sets a level for the rotor but on iOS 26 did not make VoiceOver say heading; add the `.isHeader` trait as well, and no level is spoken (state) |
+| `aria-level` (with `role="heading"`) | Exact | `.accessibilityAddTraits(.isHeader)` together with `.accessibilityHeading(.h2)`; either alone falls short (state) |
 | `aria-posinset` / `aria-setsize` | None | none (none) |
 | `aria-required` | None | none (workaround) |
 | `aria-roledescription` | None | none (none) |

@@ -48,15 +48,15 @@ What the user hears with VoiceOver: "Agree to terms, Switch button, checked, the
 
 Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox), [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)
 
-**Custom view.** For a custom view, set the node's class name to `android.widget.CheckBox` as well as `isCheckable = true` and `isChecked`, through an accessibility delegate. A checkable node with any other class is silent when unchecked.
+**Custom view.** For a custom view, set the node's class name to `android.widget.CheckBox` with `isCheckable = true` and `isChecked` through an accessibility delegate, and also call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked. TalkBack read the checked custom node as "ticked, tick box" but said nothing for the unchecked state and nothing on toggle even with the class name, so the state description is what makes the unchecked state audible. The `CheckBox` widget needs none of this.
 
-Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox), [AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean)), [AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean))
+Docs: [CheckBox](https://developer.android.com/reference/android/widget/CheckBox), [AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean)), [AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean)), [ViewCompat.setStateDescription](https://developer.android.com/reference/androidx/core/view/ViewCompat#setStateDescription(android.view.View,java.lang.CharSequence))
 
 #### Jetpack Compose
 
-**Works like the web, with differences.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Toggleable with the checkbox role, plus a state description.** Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` on the row. TalkBack 17 reads "ticked, tick box" when checked but says nothing for the unchecked state and only beeps on toggle, so also set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics so the unchecked state is spoken.
+**Checkbox role with a state description.** Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` on the row and set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. With the state description TalkBack reads "ticked, Agree to terms, tick box", announces "not ticked" at the moment it is toggled, and reads "not ticked" on return, the same as the web. Without it TalkBack 17 says nothing for the unchecked state and only beeps on toggle.
 
 Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
@@ -64,7 +64,7 @@ Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compo
 
 Docs: [AndroidView](https://developer.android.com/reference/kotlin/androidx/compose/ui/viewinterop/package-summary)
 
-What the user hears with TalkBack: "ticked, Agree to terms, tick box, then nothing when unchecked (Compose) or not ticked (a Views CheckBox)"
+What the user hears with TalkBack: "ticked, Agree to terms, tick box; not ticked announced on toggle (Compose with a state description, or a Views CheckBox)"
 
 ### React Native
 
@@ -88,7 +88,7 @@ Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/Se
 
 ## Why
 
-The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, so the difference is the real `CheckBox` class. Flutter builds the same tree as UIKit's button plus a value of "1" or "0", which VoiceOver reads out literally.
+The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter builds the same tree as UIKit's button plus a value of "1" or "0", which VoiceOver reads out literally.
 
 ## Evidence
 
@@ -96,7 +96,7 @@ How well each platform carries the web behaviour, rated from the recordings belo
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
-| Partial | Partial | Exact | Partial | Partial | Weak | **Weak** |
+| Partial | Partial | Exact | Exact | Partial | Weak | **Weak** |
 
 ## Screen reader output
 
@@ -120,29 +120,47 @@ end of 6. aria-checked region
 
 ```
 6. aria-checked, Heading.
-SwiftUl: is Toggle trait plus value (iOS 17)
 Agree to terms, Switch button, checked, Double-tap to toggle setting.
-UlKit: toggle Button trait plus value (iOS 17)
-Agree to terms, Switch button checked, Double-tap to toggle setting.
-Mixed: no iOS state, value text only
 Select all, Switch button, mixed, Double-tap to toggle setting.
+Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
+Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
 [activation run on "Agree to terms"]
 [focused] Agree to terms, Switch button, checked, Double-tap to toggle setting.
 [activated] Agree to terms, Switch button, checked,,Double-tap to toggle setting.
 [moved away and back] Agree to terms, Switch button, checked, , Double-tap to toggle setting.
+[activation run on "Agree to terms (UIKit)"]
+[focused] Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
+[activated] Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+[moved away and back] Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+[activation run on "Agree to terms (UIKit, before iOS 17)"]
+[focused] Agree to terms (UlKit, before iOS 17), checked, Button
+[activated] Agree to terms (UlKit, before iOS 17), checked, Button
+[moved away and back] Agree to terms (UlKit, before iOS 17), checked, Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 6. aria-checked. Heading
-Compose: toggleable(role = Checkbox); triStateToggleable for mixed. Views: isCheckable + isChecked
 (hint) Double-tap to toggle.
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
-Partially ticked. Select all (mixed). Tick box
+Partially ticked. Select all. Tick box
 (hint) Double-tap to toggle.
-ticked. Agree to terms (Views, custom checkable)
+ticked. Agree to terms (Views, custom). Tick box
+[activation run on "Agree to terms"]
+[focused] ticked. Agree to terms. Tick box
+[activated] not ticked=5
+not ticked=5
+[moved away] 3. aria-describedby. Heading
+[back] (hint) Double-tap to toggle.
+not ticked. Agree to terms. Tick box
+[activation run on "Agree to terms (Views, custom)"]
+[focused] ticked. Agree to terms (Views, custom). Tick box
+[activated] not ticked=5
+[moved away] 3. aria-describedby. Heading
+[back] (hint) Double-tap to toggle.
+not ticked. Agree to terms (Views, custom). Tick box
 ```
 
 ### Notes from listening
@@ -150,10 +168,14 @@ ticked. Agree to terms (Views, custom checkable)
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for the `.toggleButton` trait + value; activation said "Checked" and the value never changed because the probe had no handler, fixed afterwards, after which activation said "Unchecked"
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Agree to terms (UIKit, before iOS 17), checked, Button" for the `.button` trait with a value
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for `.isToggle` + value; on toggle "Unchecked"; on return "Agree to terms, switch button, unchecked, double tap to toggle setting". Mixed: "Select all, switch button, mixed, double tap to toggle setting" and "Mixed" on activation, the value being the probe's own string
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, views, custom checkable, double tap to toggle" for a `TextView` whose node was made checkable and checked through a delegate; a double tap gave only a beep because the probe's click event carried no checked flag, fixed afterwards
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Agree to terms views custom checkable, double tap to toggle" with no state, and only a beep on double tap. A node dump showed the node checkable and unchecked at that moment, so the taps had worked; TalkBack 17 simply says nothing for an unchecked custom checkable node, on focus or on change, while saying "Ticked" when it is checked
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "ticked, Agree to terms (Views, custom), tick box" for a custom node with the `CheckBox` class name; on toggle nothing; on return "Agree to terms (Views, custom), tick box" with no state
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with `setStateDescription` added to the custom node: on toggle "not ticked" at once; on return "not ticked, Agree to terms (Views, custom), tick box"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, tickbox, double tap to toggle" for `toggleable(role = Checkbox)`; on toggle only a muted beep; on return "Agree to terms, tickbox, double tap to toggle" with no unticked state spoken. Mixed: "Partially ticked, select all mixed, tickbox, double tap to toggle" for `triStateToggleable(Indeterminate)`, unchanged on activation by design
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "ticked, Agree to terms, tick box" for `toggleable(role = Checkbox)` with `stateDescription`; on toggle "not ticked" at once; on return "not ticked, Agree to terms, tick box"
 - **Flutter:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
 - **Web:** Safari on macOS with VoiceOver, 1 Oct 2026: "ticked, tickbox, agree to terms, ticked, tickbox"; "white rectangle, select all, mixed, tickbox" where the rectangle was an unhidden glyph in the probe; neither responded to Space or Enter because the probe lacked a key handler, fixed afterwards, after which Space gave "unticked"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"

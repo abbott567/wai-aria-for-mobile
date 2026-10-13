@@ -110,23 +110,19 @@ end of 15. aria-valuenow, valuemin, valuemax, valuetext region
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
-valuemin slash valuemax slash valuetext, Heading 15. aria-valuenow slash
-SwiftUl: accessibility Value plus accessibility Adjustable Action
+15. aria-valuenow slash valuemin slash valuemax slash valuetext, Heading
 Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
-UIKit: adjustable trait plus accessibility Increment slash Decrement
-Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 15. aria-valuenow / valuemin / valuemax / valuetext. Heading
-Compose: progressSemantics + setProgress. Views: setRangeInfo
 (hint) 'Swipe up' or 'Swipe down' to adjust
 40 percent. Volume. Slider
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Error: Enter an email address in the correct format. craig@. Edit box
-40.0 per cent. Volume. Progress bar
+(hint) 'Swipe up' or 'Swipe down' to adjust
+40%. Volume (Views). Slider
 ```
 
 ### Notes from listening

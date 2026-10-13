@@ -100,8 +100,7 @@ end of 29. slider region
 ```
 29. slider, Heading.
 Brightness, 60 per cent, adjustable, Swipe up or down with one finger to adjust the value.
-UlKit: UlSlider
-Brightness (UlKit), 60%, adjustable, Swipe up or down with one finger to adjust the value.
+Brightness, 60 per cent, adjustable,, Swipe up or down with one finger to adjust the value.
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)

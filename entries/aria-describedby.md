@@ -52,11 +52,11 @@ Docs: [View.setContentDescription](https://developer.android.com/reference/andro
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Put the description where it reads once.** Compose has no described-by relationship. For a text field, put the description in the `label` or supporting text; for other elements, show the description as visible `Text` and merge it with the control using `Modifier.semantics(mergeDescendants = true)` so it reads as one element. Do not append it to a button's `contentDescription`: TalkBack then reads the description and the button's own text again.
+**Write the description into the control's name.** Compose has no described-by relationship, and merging a visible description with a `Button` does not work, because a button keeps its own node: TalkBack read "Opens in a new window" and "Open report, button" as two elements. For a control, use `Modifier.clearAndSetSemantics { contentDescription = "Open report, opens in a new window"; role = Role.Button }` so the name and description read once. For a text field, put the description in the `label` or supporting text.
 
-Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+Docs: [Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
-What the user hears with TalkBack: "Open report, opens in a new window, Open report, button"
+What the user hears with TalkBack: "Open report, opens in a new window, button (the description written into the name)"
 
 ### React Native
 
@@ -108,18 +108,29 @@ end of 3. aria-describedby region
 
 ```
 3. aria-describedby, Heading
-SwiftUl: accessibility Hint, then accessibility Custom Content
 Open report (hint), Button, Opens in a new window
 Open report (custom content), Note, Opens in a new window, Button
-A11y probe, Heading.
+Open report (UlKit, hint), Button, Opens in a new window
+Open report (UlKit, hint), Button, , Opens in a new window
+```
+
+**Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
+
+```
+3. aria-describedby. Heading
+Open report, opens in a new window. Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Open report (UIKit, hint), Button, Opens in a new window" for `accessibilityHint`; the custom-content button could not be focused by the driver, so its wording is unverified
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Open report, hint, button, opens in a new window" with `accessibilityHint`, the hint after the role and a pause; "Open report, custom content, note, opens in a new window, button" with `accessibilityCustomContent("Note", ..., importance: .high)`, inline before the role. The words "hint" and "custom content" were part of the buttons' own labels
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Open report, opens in a new window, button" for a button whose `contentDescription` carries both
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Open report, opens in a new window, open report, button, double tap to activate" for a button with the hint appended to `contentDescription`; the description was spoken, then the child text again
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Opens in a new window" then "Open report, button" as two elements for a `Button` and a `Text` under `mergeDescendants`; the button kept its own node
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with `clearAndSetSemantics`: "Open report, opens in a new window, button" as one element
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Open report, opens in a new window, button"
 
 ---

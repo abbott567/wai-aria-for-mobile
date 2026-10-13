@@ -1,0 +1,8 @@
+MARK activate start Load results
+MARK focus Load results
+    VoiceOver: Load results, Button
+MARK press 1
+    VoiceOver: Load results, Button
+MARK refocus
+    VoiceOver: Results loaded
+MARK activate end

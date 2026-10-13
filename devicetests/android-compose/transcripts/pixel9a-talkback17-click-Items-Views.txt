@@ -1,0 +1,39 @@
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK click start target="items (views)" clicks=1
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 3. aria-describedby. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. Collapsed
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. INBOX (VIEWS). Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Home. Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 13. aria-live. Heading
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 15. aria-valuenow / valuemin / valuemax / valuetext. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to open link. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Read the delivery policy.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. 1 of 2. In list. 2 items
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Town (Views). Edit box. Out of list
+EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 60%. Brightness (Views). Slider
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 32. heading. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples (Views). 1 of 3. In list. 3 items
+MARK focus "Items (Views)" class=android.widget.LinearLayout
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to select
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Items (Views). Tab. 2 of 2. In list. 2 items
+MARK click "Items (Views)"
+TYPE_VIEW_SELECTED:  ttsOutput= ITEMS (VIEWS)
+TYPE_VIEW_SELECTED:  ttsOutput= Items (Views)
+TYPE_VIEW_CLICKED:  ttsOutput= selected
+MARK refocus elsewhere
+MARK focus "Apples (Views)" class=android.widget.TextView
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples (Views). 1 of 3. In list. 3 items
+MARK refocus target
+MARK focus "ITEMS (VIEWS)" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. ITEMS (VIEWS). 2 of 2. In list. 2 items
+MARK click end
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester. Out of list

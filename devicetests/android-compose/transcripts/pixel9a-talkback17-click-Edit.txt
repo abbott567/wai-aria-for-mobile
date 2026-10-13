@@ -2,33 +2,32 @@ EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to lo
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
 MARK click start target="edit" clicks=1
-MARK pass 1: 23 nodes, first="1. aria-label" last="Agree to terms"
-MARK scrollable=true scrolled=true
-EVENT_SPEAK_HINT:  ttsOutput= Double-tap to toggle.
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= ticked. Agree to terms (Views, custom checkable)
-MARK pass 2: 25 nodes, first="Agree to terms (Views, custom checkable)" last="Compose: TextField isError + semantics { error() }. Views: setError + setContentInvalid"
-MARK scrollable=true scrolled=true
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 3. aria-describedby. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. Collapsed. Show details (announces the change). Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. INBOX (VIEWS). Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Home. Button
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Error: Enter an email address in the correct format. craig@. Edit box
-MARK pass 3: 24 nodes, first="craig@" last="Compose: collectionInfo + collectionItemInfo. Views: setCollectionInfo + setCollectionItemInfo"
-MARK scrollable=true scrolled=true
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Apples. 1 of 3. In list. 3 items
-MARK pass 4: 26 nodes, first="Apples" last="Send me updates (Views)"
-MARK scrollable=true scrolled=true
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 15. aria-valuenow / valuemin / valuemax / valuetext. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to open link. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Read the delivery policy.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Selected. Standard. Radio button. 1 of 2. In list. 2 items
-MARK pass 5: 24 nodes, first="Standard" last=""
-MARK scrollable=true scrolled=true
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 31. progressbar. Heading. Out of list
-MARK pass 6: 33 nodes, first="31. progressbar" last=""
-MARK hit bounds=Rect(42, 2078 - 231, 2204) visible=true
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit box. Out of list
+EVENT_SPEAK_HINT:  ttsOutput= 'Swipe up' or 'Swipe down' to adjust
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 60%. Brightness (Views). Slider
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 70%. Upload (Views). Progress bar
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Plums. 3 of 3. In list. 3 items
 MARK focus "Edit" class=android.view.View
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
-TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit. Button
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Edit. Drop-down menu. Out of list
 MARK click "Edit"
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
 TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Cut
 MARK refocus elsewhere
-MARK focus "31. progressbar" class=android.widget.TextView
+MARK focus "Plums" class=android.widget.TextView
 MARK refocus target
 MARK click end
 EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.

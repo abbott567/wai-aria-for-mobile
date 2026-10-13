@@ -60,7 +60,7 @@ Docs: [LinkAnnotation](https://developer.android.com/reference/kotlin/androidx/c
 
 Docs: [Button](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
-What the user hears with TalkBack: "Read the delivery policy, with the hint Double-tap to open link"
+What the user hears with TalkBack: "Delivery policy, link (Views, with a role description); Read the delivery policy with a double-tap-to-open-link hint (inline)"
 
 ### React Native
 
@@ -113,32 +113,41 @@ end of 23. link region
 ```
 23. link, Heading.
 Delivery policy, Button, Link
-Read the, delivery policy, Link, .
+Read the, delivery policy, Link, •
+Delivery policy (UIKit), Link
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 23. link. Heading
-Compose: LinkAnnotation inline only. Views: URLSpan inline only
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Read the delivery policy.
 22. button. Heading
 (hint) Double-tap to activate.
 Save. Button
 (hint) Double-tap to activate.
-Save (Box with Role.Button). Button
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
-Read the delivery policy.
+Save (custom). Button
+(hint) Double-tap to activate.
+SAVE (VIEWS). Button
+(hint) Double-tap to activate.
+Delivery policy. Button
 (hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
 Read the delivery policy (Views).
+(hint) Double-tap to activate.
+DELIVERY POLICY (VIEWS). Link
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery policy (UIKit), Link" for the `.link` trait
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery policy, Button, Link" for a `Link` view, both traits spoken; "Read the, delivery policy, Link, ." for a markdown link in `Text`, the link being its own element
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Delivery policy (Views), link" for a button with `setRoleDescription("Link")`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Read the delivery policy." with the hint "Double-tap to open link" for a `LinkAnnotation.Url`; no link role is spoken, the hint carries it
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Delivery policy, button" for a standalone `Button`
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Read the", "link delivery policy", "."
 
 ---

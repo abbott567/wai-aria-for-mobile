@@ -101,16 +101,14 @@ end of 20. aria-roledescription region
 
 ```
 20. aria-roledescription, Heading
-No API; the word slide put in the label
-Welcome, slide
-A11y probe, Heading.
+Welcome to the tour, slide
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 20. aria-roledescription. Heading
-Compose: none. Views: setRoleDescription
+Welcome to the tour, slide
 Welcome to the tour (Views). Slide
 ```
 
@@ -120,6 +118,7 @@ Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Welcome, slide", the word coming from the label
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Welcome to the tour (Views), Slide" for `setRoleDescription("Slide")`
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Welcome to the tour, slide" with the word in the content description
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"
 
 ---

@@ -98,9 +98,10 @@ end of 33. img region
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
-33. img, Heading.
+33. img, Heading
 A red bicycle leaning on a wall, , Image
 Decorative dot before this text
+A red bicycle leaning on a wall (UlKit), , Image
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
@@ -108,13 +109,16 @@ Decorative dot before this text
 ```
 33. img. Heading
 A red bicycle leaning on a wall. Image
+A red bicycle leaning on a wall (Views). Image
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "A red bicycle leaning on a wall (UIKit), , Image"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "A red bicycle leaning on a wall, , Image"; the decorative dot was silent
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "A red bicycle leaning on a wall (Views), image" for an `ImageView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "A red bicycle leaning on a wall, image" for `Role.Image`
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "A red bicycle leaning on a wall image"; the decorative image was silent
 

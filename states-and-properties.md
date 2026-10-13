@@ -20,7 +20,7 @@
 | [`aria-modal`](entries/aria-modal.md) | Keeps the screen reader inside a dialog so the page behind it cannot be reached. | Keeping the screen reader inside a dialog. Exact on iOS, by component on Android. |
 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](entries/aria-valuenow.md) | The current, minimum and maximum value of a slider or similar, with optional text for the value. | A range value. Exact on Android, value text on iOS. |
 | [`aria-haspopup`](entries/aria-haspopup.md) | Tells the user that activating the control opens a menu, list or dialog. | A control that opens a menu. Only system menus say so; everything else is a hint. |
-| [`aria-level` (with `role="heading"`)](entries/aria-level.md) | The level of a heading, so headings read as a hierarchy. | Heading levels. Headings everywhere, levels nowhere audible. |
+| [`aria-level` (with `role="heading"`)](entries/aria-level.md) | The level of a heading, so headings read as a hierarchy. | Heading levels. Headings everywhere; the level is spoken only on SwiftUI, and only with both modifiers. |
 | [`aria-posinset` / `aria-setsize`](entries/aria-posinset.md) | An item's position in a set and the size of the set, such as 2 of 10. | Position in a set. Android only. |
 | [`aria-required`](entries/aria-required.md) | Marks a field as required. | A required field. Nothing native; put it in the label. |
 | [`aria-roledescription`](entries/aria-roledescription.md) | Replaces the role word with a custom one, such as slide instead of region. | A custom role word. Android Views only. |

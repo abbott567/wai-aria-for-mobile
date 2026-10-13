@@ -69,9 +69,10 @@ end of 10. aria-current region
 11. aria-busy region
 heading level 2 11. aria-busy
 A region marked busy while it loads.
-Results website region busy region
-Loading results website region busy
-end of Results website region busy region
+Load results button
+Results region
+Not started
+end of Results region
 end of 11. aria-busy region
 12. aria-invalid and aria-errormessage region
 heading level 2 12. aria-invalid and aria-errormessage

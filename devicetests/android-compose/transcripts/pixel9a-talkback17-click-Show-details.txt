@@ -1,0 +1,18 @@
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK click start target="show details" clicks=1
+MARK focus "Show details" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. Show details. Button
+MARK click "Show details"
+MARK refocus elsewhere
+MARK focus "1. aria-label" class=android.widget.TextView
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK refocus target
+MARK focus "Show details" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= expanded. Show details. Button
+MARK click end
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester

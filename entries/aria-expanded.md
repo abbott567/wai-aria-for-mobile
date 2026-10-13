@@ -110,35 +110,64 @@ end of 5. aria-expanded region
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
-5. aria-expanded, Heading
-SwiftUl: accessibility Value Expanded slash Collapsed
+5. aria-expanded, Heading.
 Show details Collapsed, Button
+Show details (UlKit), Collapsed, Button
 [activation run on "Show details"]
 [focused] Show details Collapsed, Button
-[activated] Search, Button
-[moved away and back] Search, Button
+[activated] A11y probe, Heading.
+[moved away and back] A11y probe, Heading
+[activation run on "Show details (UIKit)"]
+[focused] Show details (UlKit), Collapsed, Button
+[activated] Show details (UlKit), Collapsed, Button
+[moved away and back] Show details (UlKit), Collapsed, Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 5. aria-expanded. Heading
-Compose: expand / collapse actions alone, then with stateDescription. Views: actions handled in performAccessibilityAction
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Show details (actions only). Button
+collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Collapsed. Show details (actions + stateDescription). Button
+collapsed. Collapsed. Show details (announces the change). Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. SHOW DETAILS (VIEWS, ACTIONS ONLY). Button
+collapsed. SHOW DETAILS (VIEWS). Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
+[activation run on "Show details"]
+[focused] collapsed. Show details. Button
+[moved away] 1. aria-label. Heading
+[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+expanded. Show details. Button
+[activation run on "Show details (announces the change)"]
+[focused] collapsed. Collapsed. Show details (announces the change). Button
+[activated] Expanded=5
+[moved away] 1. aria-label. Heading
+[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+expanded. Expanded. Show details (announces the change). Button
+[activation run on "Show details (Views)"]
+[focused] collapsed. SHOW DETAILS (VIEWS). Button
+[moved away] 3. aria-describedby. Heading
+[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+expanded. SHOW DETAILS (VIEWS). Button
+[activation run on "Show details (Views, announces the change)"]
+[focused] collapsed. Collapsed. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
+[activated] Expanded=5
+[moved away] 3. aria-describedby. Heading
+[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+expanded. Expanded. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Show details (UIKit), Collapsed, Button" for `accessibilityValue`
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details views, button, double tap to activate, actions available..." for a button with `ACTION_EXPAND` added and `setStateDescription("Collapsed")`. Double tap did nothing and the expand action said "action not supported" because the probe had not implemented either; fixed afterwards
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, after the fix: "Collapsed, show details views actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep until focus left and returned, then "Expanded, show details views actions only, button..."
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "collapsed, Show details (Views), button" for the expand action alone, with nothing announced on toggle and "expanded" on return; with `setStateDescription` as well, "Expanded" at once on toggle and "collapsed, collapsed" on focus
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Collapsed, collapsed, show details, button, double tap to activate, actions available, swipe up or swipe down and double tap to activate" with both the expand action and `stateDescription = "Collapsed"`; after activation "Expanded, expanded, show details, button..."; then "Delivery takes 3 to 5 days". The state was spoken once by TalkBack from the action and once from the description
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026, second pass: actions only, "Collapsed, show details, actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep, no announcement, until focus left and returned, then "Expanded, show details, actions only, button...". Actions plus stateDescription, "Collapsed, collapsed, show details, actions plus state description, button..."; on activation "Expanded" at once; on return "Expanded, expanded, ..."
 - **Web:** Safari on macOS with VoiceOver, 1 Oct 2026: "Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"

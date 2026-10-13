@@ -103,15 +103,25 @@ end of 1. aria-label region
 
 ```
 1. aria-label, Heading
-Icon button named with accessibility Label
 Search, Button
+Search (UlKit), Button
+```
+
+**Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
+
+```
+Search. Button
+(hint) Double-tap to activate.
+Search (Views). Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Search (UIKit), Button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Search (Views), button" for an `ImageButton` with a `contentDescription`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"
 

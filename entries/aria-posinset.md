@@ -28,7 +28,7 @@ Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/
 
 Docs: [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
-What the user hears with VoiceOver: "Apples, with no position"
+What the user hears with VoiceOver: "Apples, 1 of 3, with the position written into the label"
 
 ### Android
 
@@ -103,20 +103,19 @@ end of 18. aria-posinset and aria-setsize region
 
 ```
 18. aria-posinset slash aria-setsize, Heading
-No API; three plain rows
-Apples
-Pears
-Plums
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 18. aria-posinset / aria-setsize. Heading
-Compose: collectionInfo + collectionItemInfo. Views: setCollectionInfo + setCollectionItemInfo
 Apples. 1 of 3. In list. 3 items
 Pears. 2 of 3
-Plums. 3 of 3
+15. aria-valuenow / valuemin / valuemax / valuetext. Heading. Out of list
+Plums. 3 of 3. In list. 3 items
 Apples (Views). 1 of 3. In list. 3 items
 Pears (Views). 2 of 3
 Plums (Views). 3 of 3
@@ -127,6 +126,7 @@ Plums (Views). 3 of 3
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", no position
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Apples, 1 of 3", "Pears, 2 of 3", "Plums, 3 of 3" with the position written into the labels
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples (Views), 1 of 3, in list, 3 items" for `setCollectionInfo()` + `setCollectionItemInfo()`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "list 3 items", "Apples 1 of 3", "Pears 2 of 3", "Plums", "end of list"

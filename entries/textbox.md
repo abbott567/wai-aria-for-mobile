@@ -111,7 +111,7 @@ end of 27. textbox and searchbox region
 27. textbox slash searchbox, Heading
 Town, Text field, Double-tap to edit.
 Search, Search field, Double-tap to edit.
-UlKit: UlSearch Bar
+Town (UlKit), Text field, Double-tap to edit.
 A11y probe, Heading.
 Search (UlKit), Search field, Double-tap to edit.
 ```
@@ -126,6 +126,11 @@ Edit box. Town
 Edit box. Search
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 Town (Views). Edit box
+Selected. 1 of 2. In list. 2 items
+(hint) Double-tap to toggle.
+selected. Standard (Views). Radio button. Out of list
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+Search (Views). Edit box
 ```
 
 ### Notes from listening
@@ -133,8 +138,10 @@ Town (Views). Edit box
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Search (UIKit), Search field, Double-tap to edit." for a `UISearchBar`
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Town (UIKit), Text field"; "Search (UIKit), Search field"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Town, Text field, Double-tap to edit."; "Search, Search field, Double-tap to edit." for the `.isSearchField` trait
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Town (Views), edit box"
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Town (Views), edit box" and "Search (Views), edit box"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Edit box, Town" and "Edit box, Search"; nothing marks the search field
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Town edit text"; "search text field blank"
 

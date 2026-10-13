@@ -101,15 +101,13 @@ End of reference page.
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
-44. presentation slash none, Heading
-accessibility Hidden, and children: .ignore
+none, Heading 44. presentation slash
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 44. presentation / none. Heading
-clearAndSetSemantics {} drops a node's own semantics
 ```
 
 ### Notes from listening

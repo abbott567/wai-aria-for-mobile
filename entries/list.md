@@ -105,9 +105,8 @@ end of 34. list and listitem region
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
-listitem, Heading 34. list slash
-VoiceOver has no list announcement; three rows
-A11y probe, Heading.
+34. list slash listitem, Heading
+3 items, Heading.
 Apples
 Pears
 Plums
@@ -117,10 +116,9 @@ Plums
 
 ```
 34. list / listitem. Heading
-Compose: collectionInfo. Views: ListView class name + collection info
-(hint) 'Swipe up' or 'Swipe down' to adjust
-2. Slider. Out of list
-Plums. 3 of 3. In list. 3 items
+32. heading. Heading. Out of list
+(hint) Double-tap to activate.
+Pears (Views). 2 of 3. In list. 3 items
 ```
 
 ### Notes from listening
@@ -128,6 +126,8 @@ Plums. 3 of 3. In list. 3 items
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", nothing about a list
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "3 items, Heading." then "Apples", "Pears", "Plums" with the count in a heading above the list
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Apples (Views), 1 of 3, in list, 3 items" for a `ListView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "list 3 items", "Apples 1 of 3" ... "end of list"; the ordered list as "list 2 items", "1. Boil water 1 of 2", "2. Add tea 2 of 2"
 

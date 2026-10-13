@@ -107,17 +107,13 @@ end of 4. aria-hidden region
 
 ```
 4. aria-hidden, Heading
-Decorative star hidden, then visible text
 Featured item
-UlKit: is Accessibility Element equals false
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 4. aria-hidden. Heading
-Compose: hideFromAccessibility(). Views: importantForAccessibility = no
-1. aria-label. Heading
 ```
 
 ### Notes from listening

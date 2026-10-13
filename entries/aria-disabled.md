@@ -16,9 +16,9 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Disable the control.** Set `isEnabled = false` on the control. VoiceOver reads it as "dimmed" and keeps it in the reading order.
+**Disable the control.** Set `isEnabled = false` on the control and also add the `.notEnabled` trait to its `accessibilityTraits`. On iOS 26 a disabled `UIButton` hosted in SwiftUI was read as "Submit, button" with no "dimmed", while an element carrying the trait was read "Submit, dimmed, button".
 
-Docs: [UIControl.isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)
+Docs: [UIControl.isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled), [UIAccessibilityTraits.notEnabled](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/notenabled), [accessibilityTraits](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitytraits), [UIButton](https://developer.apple.com/documentation/uikit/uibutton)
 
 **Custom element.** For a custom element that is not a control, add the `.notEnabled` trait.
 
@@ -103,19 +103,16 @@ end of 9. aria-disabled region
 
 ```
 9. aria-disabled, Heading.
-disabled(true)
 Submit, dimmed, Button
-Ulkit: is Enabled equals false
-Submit, Button
+Submit (UlKit), Button
+Submit (Ulkit, custom), dimmed, Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 9. aria-disabled. Heading
-Compose: enabled = false / semantics { disabled() }. Views: isEnabled = false
 Submit. Button. disabled
-Submit (semantics disabled). disabled
 SUBMIT (VIEWS). Button. disabled
 ```
 
@@ -124,6 +121,7 @@ SUBMIT (VIEWS). Button. disabled
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, Button" for a `UIButton` with `isEnabled = false` inside a SwiftUI wrapper, with no "dimmed"; whether the wrapper dropped the trait is untested
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Submit (UIKit), Button" for a `UIButton` with `isEnabled = false`, no "dimmed"; "Submit (UIKit, custom), dimmed, Button" for a label with the `.notEnabled` trait
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, dimmed, Button" for `.disabled(true)`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit (Views), button, disabled"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit, button, disabled" for `enabled = false`; "Submit (semantics disabled), disabled" for a text with `semantics { disabled() }`

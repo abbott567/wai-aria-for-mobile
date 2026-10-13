@@ -100,7 +100,6 @@ end of 19. aria-required region
 
 ```
 19. aria-required, Heading
-No API; required in the label
 Name (required), Text field, Double-tap to edit.
 ```
 
@@ -108,9 +107,10 @@ Name (required), Text field, Double-tap to edit.
 
 ```
 19. aria-required. Heading. Out of list
-No API; required in the label
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 Edit box. Name (required)
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+Name (required) (Views). Edit box
 ```
 
 ### Notes from listening

@@ -98,16 +98,14 @@ end of 42. banner, navigation, main, contentinfo region
 
 ```
 navigation slash main slash contentinfo, Heading 42. banner slash
-No landmarks on iOS; nothing to hear here
-Landmarks have no equivalent.
+Landmarks have no equivalent; use headings., Heading
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 42. banner / navigation / main / contentinfo. Heading
-No landmarks; paneTitle is the nearest thing
-Landmarks have no equivalent.
+Landmarks have no equivalent; this is a pane title.
 ```
 
 ### Notes from listening

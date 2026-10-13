@@ -16,7 +16,7 @@ How the files fit together, how the content was produced, and how to rerun the r
 - `build.py` - regenerates the indexes, the entry pages and the appendices from the data; `python3 build.py --check` says whether they are stale. Needs PyYAML (`pip3 install --user pyyaml`). The generated files are not for hand editing
 - `platforms/` - appendices: one file per platform with every entry's line, `matrix.md` with every rating on one page, and `heard.md` with every announcement
 - `annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
-- `devicetests/` - the probe apps and the scripts that drive the screen readers and record what they say; raw transcripts live in each platform's `transcripts/` folder
+- `devicetests/` - the probe apps and the scripts that drive the screen readers and record what they say; raw transcripts live in each platform's `transcripts/` folder. Each app's sections implement the options on the entry pages and nothing else, so a change to a recommendation should be mirrored in the app and re-recorded
   - `ios/` - the SwiftUI probe with UIKit variants, generated with xcodegen from `project.yml`. `voiceover-transcript.py` drives VoiceOver through the app's `Driver.swift` and OCRs the Caption Panel; `voiceover-walk.py` is the older inspector route
   - `android-compose/` - the Compose probe with Views cases embedded, built with Gradle; `talkback-run.sh` drives TalkBack through an instrumentation test and reads its log
   - `android/` - the first Views-only probe, built with the SDK tools alone

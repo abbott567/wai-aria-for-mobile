@@ -102,11 +102,10 @@ heading level 2 Roles
 
 ```
 21. aria-controls slash aria-owns slash aria-flowto, Heading
-No relationship; accessibility Sort Priority orders reading
 Toggle filters, Button
 [activation run on "Toggle filters"]
 [focused] Toggle filters, Button
-[activated] Vertical scroll bar, 29 pages, 47%, adjustable, Swipe up or down with one finger to adjust the value.
+[activated] Filter panel content
 [moved away and back] Toggle filters, Button
 ```
 
@@ -114,10 +113,16 @@ Toggle filters, Button
 
 ```
 21. aria-controls / aria-owns / aria-flowto. Heading
-Compose: isTraversalGroup + traversalIndex. Views: accessibilityTraversalAfter
-Filter panel content (read second)
+Plums. 3 of 3
 (hint) Double-tap to activate.
-Toggle filters (read first). Button
+Toggle filters. Button
+(hint) Double-tap to activate.
+TOGGLE FILTERS (VIEWS). Button
+[activation run on "Toggle filters"]
+[focused] Toggle filters. Button
+[moved away] 18. aria-posinset / aria-setsize. Heading
+[back] (hint) Double-tap to activate.
+Toggle filters. Button
 ```
 
 ### Notes from listening
@@ -125,8 +130,11 @@ Toggle filters (read first). Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: activating Toggle filters was followed by "Filter panel content", VoiceOver's cursor moved to the panel by `AccessibilityFocusState`
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Toggle filters (Views), button"; the panel, placed after the button with `accessibilityTraversalAfter`, appeared silently on activation
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently
+- **Web:** Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: after activating Toggle filters, nothing; the controlled panel appeared silently
 
 ---
 

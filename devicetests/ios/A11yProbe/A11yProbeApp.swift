@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-// One numbered section per entry of the mapping, in ratings-matrix order.
-// Each section shows the SwiftUI line's API, and the UIKit line's API where it differs.
+// Every section implements the options its entry page recommends, for SwiftUI and for UIKit
+// (the "(UIKit)" items), and nothing else. Numbering follows the ratings matrix.
 
 @main
 struct A11yProbeApp: App {
@@ -24,29 +24,38 @@ struct ContentView: View {
 
 // MARK: - Helpers
 
-struct Caption: View {
-    let text: String
-    init(_ text: String) { self.text = text }
-    var body: some View { Text(text).font(.footnote).foregroundStyle(.secondary) }
-}
-
-/// Wraps any UIKit view for the UIKit lines.
+/// Wraps any UIKit view for the UIKit options.
 struct UIKitView<V: UIView>: UIViewRepresentable {
     let make: () -> V
     func makeUIView(context: Context) -> V { make() }
     func updateUIView(_ uiView: V, context: Context) {}
 }
 
-/// A UIKit view with the .adjustable trait and increment/decrement actions (the aria-valuenow line).
+func uiButton(_ title: String, _ action: ((UIButton) -> Void)? = nil) -> UIButton {
+    let b = UIButton(type: .system); b.setTitle(title, for: .normal)
+    if let action { b.addAction(UIAction { _ in action(b) }, for: .touchUpInside) }
+    return b
+}
+
+enum AnnouncementPriority { case high, low, normal }
+
+func announce(_ text: String, priority: AnnouncementPriority = .normal) {
+    var s = AttributedString(text)
+    switch priority {
+    case .high: s.accessibilitySpeechAnnouncementPriority = .high
+    case .low: s.accessibilitySpeechAnnouncementPriority = .low
+    case .normal: break
+    }
+    AccessibilityNotification.Announcement(s).post()
+}
+
+/// UIKit: the .adjustable trait with increment and decrement (aria-valuenow).
 final class AdjustableView: UIView {
     var level = 40
     override init(frame: CGRect) {
         super.init(frame: frame)
-        isAccessibilityElement = true
-        accessibilityLabel = "Volume"
-        accessibilityTraits = .adjustable
-        accessibilityValue = "\(level) percent"
-        backgroundColor = .systemFill
+        isAccessibilityElement = true; accessibilityLabel = "Volume (UIKit)"; accessibilityTraits = .adjustable
+        accessibilityValue = "\(level) percent"; backgroundColor = .systemFill
     }
     required init?(coder: NSCoder) { fatalError() }
     override var intrinsicContentSize: CGSize { CGSize(width: 200, height: 24) }
@@ -54,23 +63,60 @@ final class AdjustableView: UIView {
     override func accessibilityDecrement() { level = max(0, level - 10); accessibilityValue = "\(level) percent" }
 }
 
-/// A UIKit container with semantic-group container type and a label (the group line).
+/// UIKit: a container with the semantic-group type and a label, keeping its children (group, radio).
 final class SemanticGroupView: UIStackView {
-    override init(frame: CGRect) {
-        super.init(frame: frame)
+    init(label: String, titles: [String], selectedFirst: Bool = false) {
+        super.init(frame: .zero)
         axis = .horizontal; spacing = 12
-        for title in ["Standard", "Express"] {
-            let b = UIButton(type: .system); b.setTitle(title, for: .normal); addArrangedSubview(b)
+        for (i, t) in titles.enumerated() {
+            let b = uiButton(t) { b in self.arrangedSubviews.forEach { ($0 as? UIButton)?.accessibilityTraits.remove(.selected) }; b.accessibilityTraits.insert(.selected) }
+            if selectedFirst && i == 0 { b.accessibilityTraits.insert(.selected) }
+            addArrangedSubview(b)
         }
-        accessibilityContainerType = .semanticGroup
-        accessibilityLabel = "Delivery options"
+        accessibilityContainerType = .semanticGroup; accessibilityLabel = label
     }
     required init(coder: NSCoder) { fatalError() }
 }
 
-func uiButton(_ title: String) -> UIButton {
-    let b = UIButton(type: .system); b.setTitle(title, for: .normal); return b
+/// UIKit: a container with the .tabBar trait (tablist).
+final class TabBarView: UIStackView {
+    init(titles: [String]) {
+        super.init(frame: .zero)
+        axis = .horizontal; spacing = 12
+        for (i, t) in titles.enumerated() {
+            let b = uiButton(t) { b in self.arrangedSubviews.forEach { ($0 as? UIButton)?.accessibilityTraits.remove(.selected) }; b.accessibilityTraits.insert(.selected) }
+            if i == 0 { b.accessibilityTraits.insert(.selected) }
+            addArrangedSubview(b)
+        }
+        isAccessibilityElement = false; accessibilityTraits = .tabBar; accessibilityLabel = "Order (UIKit)"
+    }
+    required init(coder: NSCoder) { fatalError() }
 }
+
+/// UIKit: custom content with high importance (aria-describedby).
+final class CustomContentButton: UIButton, AXCustomContentProvider {
+    var accessibilityCustomContent: [AXCustomContent]! = [{ let c = AXCustomContent(label: "Note", value: "Opens in a new window"); c.importance = .high; return c }()]
+}
+
+/// UIKit: a disabled custom element with the .notEnabled trait (aria-disabled).
+final class NotEnabledLabel: UILabel {
+    override init(frame: CGRect) { super.init(frame: frame); text = "Submit (UIKit, custom)"; isAccessibilityElement = true; accessibilityTraits = [.button, .notEnabled] }
+    required init?(coder: NSCoder) { fatalError() }
+}
+
+/// UIKit: a text field whose value carries the error (aria-invalid).
+final class InvalidTextField: UITextField {
+    override init(frame: CGRect) { super.init(frame: frame); borderStyle = .roundedRect; text = "craig@"; accessibilityLabel = "Email (UIKit)"; accessibilityValue = "craig@, invalid, enter an email address in the correct format" }
+    required init?(coder: NSCoder) { fatalError() }
+}
+
+func presentAlert(from view: UIView, title: String) {
+    let alert = UIAlertController(title: title, message: "This cannot be undone.", preferredStyle: .alert)
+    alert.addAction(UIAlertAction(title: "Cancel", style: .cancel)); alert.addAction(UIAlertAction(title: "Delete", style: .destructive))
+    view.window?.rootViewController?.topMost.present(alert, animated: true)
+}
+
+extension UIViewController { var topMost: UIViewController { presentedViewController?.topMost ?? self } }
 
 // MARK: - States and properties
 
@@ -83,94 +129,93 @@ struct StatesSections: View {
     @State private var volume = 40
     @State private var showFilters = false
     @State private var email = "craig@"
+    @State private var emailInvalid = false
     @State private var postcode = ""
     @State private var name = ""
+    @State private var loading = "Not started"
+    @State private var inbox = 0
+    @AccessibilityFocusState private var filtersFocused: Bool
+    @Namespace private var pairNS
 
     var body: some View {
         Section("1. aria-label") {
-            Caption("Icon button named with accessibilityLabel")
             Button { } label: { Image(systemName: "magnifyingglass") }.accessibilityLabel("Search")
+            UIKitView { let b = UIButton(type: .system); b.setImage(UIImage(systemName: "magnifyingglass"), for: .normal); b.accessibilityLabel = "Search (UIKit)"; return b }
         }
         Section("2. aria-labelledby") {
-            Caption("SwiftUI: accessibilityLabeledPair, and LabeledContent")
             HStack {
                 Text("Postcode").accessibilityLabeledPair(role: .label, id: "pc", in: pairNS)
-                TextField("", text: $postcode).textFieldStyle(.roundedBorder)
-                    .accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
+                TextField("", text: $postcode).textFieldStyle(.roundedBorder).accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
             }
             LabeledContent("Postcode (LabeledContent)") { TextField("", text: $postcode).textFieldStyle(.roundedBorder) }
-            Caption("UIKit: label concatenated into accessibilityLabel")
-            UIKitView { let t = UITextField(); t.borderStyle = .roundedRect; t.accessibilityLabel = "Postcode"; return t }
+            UIKitView { let t = UITextField(); t.borderStyle = .roundedRect; t.accessibilityLabel = "Postcode (UIKit)"; return t }
         }
         Section("3. aria-describedby") {
-            Caption("SwiftUI: accessibilityHint, then accessibilityCustomContent")
             Button("Open report (hint)") { }.accessibilityHint("Opens in a new window")
             Button("Open report (custom content)") { }.accessibilityCustomContent("Note", "Opens in a new window", importance: .high)
+            UIKitView { let b = uiButton("Open report (UIKit, hint)"); b.accessibilityHint = "Opens in a new window"; return b }
+            UIKitView { let b = CustomContentButton(type: .system); b.setTitle("Open report (UIKit, custom content)", for: .normal); return b }
         }
         Section("4. aria-hidden") {
-            Caption("Decorative star hidden, then visible text")
             HStack { Image(systemName: "star.fill").accessibilityHidden(true); Text("Featured item") }
-            Caption("UIKit: isAccessibilityElement = false")
             UIKitView { let v = UIImageView(image: UIImage(systemName: "star.fill")); v.isAccessibilityElement = false; return v }
         }
         Section("5. aria-expanded") {
-            Caption("SwiftUI: accessibilityValue Expanded / Collapsed")
             Button("Show details") { expanded.toggle() }.accessibilityValue(expanded ? "Expanded" : "Collapsed")
             if expanded { Text("Delivery takes 3 to 5 days.") }
+            UIKitView { let b = uiButton("Show details (UIKit)") { b in b.accessibilityValue = b.accessibilityValue == "Expanded" ? "Collapsed" : "Expanded" }; b.accessibilityValue = "Collapsed"; return b }
         }
         Section("6. aria-checked") {
-            Caption("SwiftUI: isToggle trait + value (iOS 17)")
             Button { agreed.toggle() } label: { Label("Agree to terms", systemImage: agreed ? "checkmark.square" : "square") }
                 .accessibilityAddTraits(.isToggle).accessibilityValue(agreed ? "checked" : "unchecked")
-            Caption("UIKit: toggleButton trait + value (iOS 17)")
-            UIKitView { let b = uiButton("Agree to terms"); b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "checked"; b.addAction(UIAction { _ in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }, for: .touchUpInside); return b }
-            Caption("Mixed: no iOS state, value text only")
             Button { } label: { Label("Select all", systemImage: "minus.square") }.accessibilityAddTraits(.isToggle).accessibilityValue("mixed")
+            UIKitView { let b = uiButton("Agree to terms (UIKit)") { b in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }; b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "checked"; return b }
+            UIKitView { let b = uiButton("Agree to terms (UIKit, before iOS 17)") { b in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }; b.accessibilityTraits = [.button]; b.accessibilityValue = "checked"; return b }
         }
         Section("7. aria-selected") {
-            Caption("isSelected trait on the first of two")
             HStack {
-                Text("Inbox").padding(6).background(.blue.opacity(0.2)).accessibilityAddTraits([.isButton, .isSelected])
-                Text("Sent").padding(6).accessibilityAddTraits(.isButton)
+                ForEach(0..<2) { i in
+                    Button(["Inbox", "Sent"][i]) { inbox = i }.accessibilityAddTraits(inbox == i ? .isSelected : [])
+                }
             }
+            UIKitView { SemanticGroupView(label: "Folders (UIKit)", titles: ["Inbox", "Sent"], selectedFirst: true) }
         }
         Section("8. aria-pressed") {
-            Caption("isToggle trait + value On / Off (iOS 17)")
             Button("Bold") { pressed.toggle() }.accessibilityAddTraits(.isToggle).accessibilityValue(pressed ? "On" : "Off")
+            UIKitView { let b = uiButton("Bold (UIKit)") { b in b.accessibilityValue = b.accessibilityValue == "On" ? "Off" : "On" }; b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "On"; return b }
         }
         Section("9. aria-disabled") {
-            Caption("disabled(true)")
             Button("Submit") { }.disabled(true)
-            Caption("UIKit: isEnabled = false")
-            UIKitView { let b = uiButton("Submit"); b.isEnabled = false; return b }
+            UIKitView { let b = uiButton("Submit (UIKit)"); b.isEnabled = false; return b }
+            UIKitView { NotEnabledLabel() }
         }
         Section("10. aria-current") {
-            Caption("isSelected trait on the current page link")
             HStack { Text("Home").accessibilityAddTraits([.isLink, .isSelected]); Text("Orders").accessibilityAddTraits(.isLink); Text("Account").accessibilityAddTraits(.isLink) }
+            UIKitView { let b = uiButton("Home (UIKit)"); b.accessibilityTraits = [.link, .selected]; return b }
         }
         Section("11. aria-busy") {
-            Caption("No API; updatesFrequently trait as the nearest thing")
-            Text("Loading results").accessibilityAddTraits(.updatesFrequently)
+            Button("Load results") {
+                loading = "Loading results"
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { loading = "3 results loaded"; announce("Results loaded") }
+            }
+            Text(loading)
         }
         Section("12. aria-invalid + aria-errormessage") {
-            Caption("No API; error in the value, announced on appearance")
             TextField("Email", text: $email).textFieldStyle(.roundedBorder)
-                .accessibilityValue("\(email), invalid, enter an email address in the correct format")
-            Text("Enter an email address in the correct format").foregroundStyle(.red).font(.footnote)
+                .accessibilityValue(emailInvalid ? "\(email), invalid, enter an email address in the correct format" : email)
+            if emailInvalid { Text("Enter an email address in the correct format").foregroundStyle(.red).font(.footnote) }
+            Button("Validate") {
+                emailInvalid = !email.contains("@") || email.hasSuffix("@")
+                if emailInvalid { announce("Enter an email address in the correct format") }
+            }
+            UIKitView { InvalidTextField() }
         }
         Section("13. aria-live") {
-            Caption("AccessibilityNotification.Announcement on change, polite priority")
-            Button("Add item") {
-                basket += 1
-                var s = AttributedString("\(basket) items in basket"); s.accessibilitySpeechAnnouncementPriority = .low
-                AccessibilityNotification.Announcement(s).post()
-            }
+            Button("Add item") { basket += 1; announce("\(basket) items in basket", priority: .low) }
             Text("\(basket) items in basket")
-            Caption("UIKit: UIAccessibility.post(.announcement)")
-            UIKitView { let b = uiButton("Announce (UIKit)"); b.addAction(UIAction { _ in UIAccessibility.post(notification: .announcement, argument: "Item added") }, for: .touchUpInside); return b }
+            UIKitView { uiButton("Add item (UIKit)") { _ in UIAccessibility.post(notification: .announcement, argument: NSAttributedString(string: "Item added", attributes: [.accessibilitySpeechQueueAnnouncement: true])) } }
         }
         Section("14. aria-modal") {
-            Caption("A sheet is modal already; custom overlays use the isModal trait")
             Button("Delete item") { showModal = true }
                 .sheet(isPresented: $showModal) {
                     VStack(spacing: 16) {
@@ -179,45 +224,39 @@ struct StatesSections: View {
                         HStack { Button("Cancel") { showModal = false }; Button("Delete") { showModal = false } }
                     }.padding().accessibilityAddTraits(.isModal)
                 }
+            UIKitView { uiButton("Delete item (UIKit)") { b in presentAlert(from: b, title: "Delete this item?") } }
         }
         Section("15. aria-valuenow / valuemin / valuemax / valuetext") {
-            Caption("SwiftUI: accessibilityValue + accessibilityAdjustableAction")
             Rectangle().fill(.gray.opacity(0.3)).frame(height: 8)
                 .overlay(alignment: .leading) { Rectangle().fill(.blue).frame(width: CGFloat(volume) * 2, height: 8) }
                 .accessibilityElement().accessibilityLabel("Volume").accessibilityValue("\(volume) percent")
                 .accessibilityAdjustableAction { d in if d == .increment { volume = min(100, volume + 10) } else { volume = max(0, volume - 10) } }
-            Caption("UIKit: adjustable trait + accessibilityIncrement / Decrement")
             UIKitView { AdjustableView() }
         }
         Section("16. aria-haspopup") {
-            Caption("No API; system Menu says pop-up button, custom uses a hint")
-            Menu("Options (system Menu)") { Button("Rename") { }; Button("Delete") { } }
-            Button("Options (custom, hint)") { }.accessibilityHint("Opens a menu")
+            Menu("Options") { Button("Rename") { }; Button("Delete") { } }
+            Button("Options (hint)") { }.accessibilityHint("Opens a menu")
+            UIKitView { let b = uiButton("Options (UIKit)"); b.menu = UIMenu(children: [UIAction(title: "Rename") { _ in }, UIAction(title: "Delete") { _ in }]); b.showsMenuAsPrimaryAction = true; return b }
+            UIKitView { let b = uiButton("Options (UIKit, hint)"); b.accessibilityHint = "Opens a menu"; return b }
         }
         Section("17. aria-level") {
-            Caption("accessibilityHeading(.h2), then the plain isHeader trait")
-            Text("Delivery").font(.title3).accessibilityHeading(.h2)
-            Text("Returns").font(.title3).accessibilityAddTraits(.isHeader)
+            Text("Delivery").font(.title3).accessibilityAddTraits(.isHeader).accessibilityHeading(.h2)
+            UIKitView { let l = UILabel(); l.text = "Returns (UIKit)"; l.font = .preferredFont(forTextStyle: .title3); l.accessibilityTraits = .header; return l }
         }
         Section("18. aria-posinset / aria-setsize") {
-            Caption("No API; three plain rows")
-            Text("Apples"); Text("Pears"); Text("Plums")
+            ForEach(Array(["Apples", "Pears", "Plums"].enumerated()), id: \.offset) { i, t in Text(t).accessibilityLabel("\(t), \(i + 1) of 3") }
         }
         Section("19. aria-required") {
-            Caption("No API; required in the label")
             TextField("Name (required)", text: $name).textFieldStyle(.roundedBorder)
         }
         Section("20. aria-roledescription") {
-            Caption("No API; the word slide put in the label")
-            Text("Welcome to the tour").accessibilityLabel("Welcome, slide")
+            Text("Welcome to the tour").accessibilityLabel("Welcome to the tour, slide")
         }
         Section("21. aria-controls / aria-owns / aria-flowto") {
-            Caption("No relationship; accessibilitySortPriority orders reading")
-            Button("Toggle filters") { showFilters.toggle() }.accessibilitySortPriority(2)
-            if showFilters { Text("Filter panel content").accessibilitySortPriority(1) }
+            Button("Toggle filters") { showFilters.toggle(); if showFilters { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { filtersFocused = true } } }.accessibilitySortPriority(2)
+            if showFilters { Text("Filter panel content").accessibilitySortPriority(1).accessibilityFocused($filtersFocused) }
         }
     }
-    @Namespace private var pairNS
 }
 
 // MARK: - Roles
@@ -237,122 +276,120 @@ struct RolesSections: View {
     @State private var status = ""
 
     var body: some View {
-        Section("22. button") { Button("Save") { } }
+        Section("22. button") {
+            Button("Save") { }
+            UIKitView { uiButton("Save (UIKit)") }
+        }
         Section("23. link") {
             Link("Delivery policy", destination: URL(string: "https://example.com")!)
             Text("Read the [delivery policy](https://example.com).")
+            UIKitView { let b = uiButton("Delivery policy (UIKit)"); b.accessibilityTraits = .link; return b }
         }
         Section("24. checkbox") {
-            Caption("No checkbox role; Toggle, then isToggle trait")
             Toggle("Send me updates (Toggle)", isOn: $updates)
             Button { updates.toggle() } label: { Label("Send me updates", systemImage: updates ? "checkmark.square" : "square") }
                 .accessibilityAddTraits(.isToggle).accessibilityValue(updates ? "checked" : "unchecked")
+            UIKitView { let b = uiButton("Send me updates (UIKit)") { b in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }; b.accessibilityTraits = [.toggleButton]; b.accessibilityValue = "checked"; return b }
         }
         Section("25. radio / radiogroup") {
-            Caption("No radio role; isSelected on the chosen one, group by contain + label")
             HStack {
                 ForEach(["Standard", "Express"], id: \.self) { s in
                     Button(s) { speed = s }.accessibilityAddTraits(speed == s ? .isSelected : [])
                 }
             }.accessibilityElement(children: .contain).accessibilityLabel("Delivery speed")
+            UIKitView { SemanticGroupView(label: "Delivery speed (UIKit)", titles: ["Standard", "Express"], selectedFirst: true) }
         }
         Section("26. switch") {
             Toggle("Notifications", isOn: $notify)
-            Caption("UIKit: UISwitch")
             UIKitView { let s = UISwitch(); s.isOn = true; s.accessibilityLabel = "Notifications (UIKit)"; return s }
         }
         Section("27. textbox / searchbox") {
             TextField("Town", text: $town).textFieldStyle(.roundedBorder)
             TextField("Search", text: $query).textFieldStyle(.roundedBorder).accessibilityAddTraits(.isSearchField)
-            Caption("UIKit: UISearchBar")
+            UIKitView { let t = UITextField(); t.borderStyle = .roundedRect; t.accessibilityLabel = "Town (UIKit)"; return t }
             UIKitView { let s = UISearchBar(); s.placeholder = "Search (UIKit)"; return s }
         }
         Section("28. combobox / listbox / option") {
-            Caption("Picker with menu style")
             Picker("Country", selection: $country) { ForEach(["United Kingdom", "Ireland", "France"], id: \.self) { Text($0) } }.pickerStyle(.menu)
+            UIKitView { let b = uiButton("Country: United Kingdom (UIKit)"); b.menu = UIMenu(children: ["United Kingdom", "Ireland", "France"].map { UIAction(title: $0, state: $0 == "United Kingdom" ? .on : .off) { _ in } }); b.showsMenuAsPrimaryAction = true; return b }
         }
         Section("29. slider") {
             Slider(value: $brightness, in: 0...100) { Text("Brightness") }
-            Caption("UIKit: UISlider")
             UIKitView { let s = UISlider(); s.value = 0.6; s.accessibilityLabel = "Brightness (UIKit)"; return s }
         }
         Section("30. spinbutton") {
             Stepper("Quantity: \(quantity)", value: $quantity, in: 1...10)
+            Text("Quantity: \(quantity) (adjustable)").accessibilityElement().accessibilityLabel("Quantity").accessibilityValue("\(quantity)")
+                .accessibilityAdjustableAction { d in if d == .increment { quantity = min(10, quantity + 1) } else { quantity = max(1, quantity - 1) } }
+            UIKitView { let s = UIStepper(); s.value = 2; s.minimumValue = 1; s.maximumValue = 10; s.accessibilityLabel = "Quantity (UIKit)"; return s }
         }
         Section("31. progressbar") {
-            ProgressView("Upload", value: 0.7)
+            ProgressView("Upload progress", value: 0.7)
             ProgressView("Working")
-            Caption("UIKit: UIProgressView")
-            UIKitView { let p = UIProgressView(progressViewStyle: .default); p.progress = 0.7; p.accessibilityLabel = "Upload (UIKit)"; return p }
+            UIKitView { let p = UIProgressView(progressViewStyle: .default); p.progress = 0.7; p.accessibilityLabel = "Upload progress (UIKit)"; return p }
         }
-        Section("32. heading") { Text("Your basket").font(.headline).accessibilityAddTraits(.isHeader) }
+        Section("32. heading") {
+            Text("Your basket").font(.headline).accessibilityAddTraits(.isHeader)
+            UIKitView { let l = UILabel(); l.text = "Your basket (UIKit)"; l.font = .preferredFont(forTextStyle: .headline); l.accessibilityTraits = .header; return l }
+        }
         Section("33. img") {
             Image(systemName: "bicycle").accessibilityLabel("A red bicycle leaning on a wall")
             HStack { Image(systemName: "circle.fill").accessibilityHidden(true); Text("Decorative dot before this text") }
+            UIKitView { let v = UIImageView(image: UIImage(systemName: "bicycle")); v.isAccessibilityElement = true; v.accessibilityLabel = "A red bicycle leaning on a wall (UIKit)"; return v }
         }
         Section("34. list / listitem") {
-            Caption("VoiceOver has no list announcement; three rows")
+            Text("3 items").font(.headline).accessibilityAddTraits(.isHeader)
             Text("Apples"); Text("Pears"); Text("Plums")
         }
         Section("35. table / grid / row / cell") {
-            Caption("No table role; grid grouped with contain + label")
             Grid {
                 GridRow { Text("Item").bold(); Text("Price").bold() }
-                GridRow { Text("Apples"); Text("£1.20") }
-                GridRow { Text("Pears"); Text("£1.50") }
+                GridRow { Text("Apples"); Text("£1.20").accessibilityLabel("Price, £1.20") }
+                GridRow { Text("Pears"); Text("£1.50").accessibilityLabel("Price, £1.50") }
             }.accessibilityElement(children: .contain).accessibilityLabel("Prices")
         }
         Section("36. tablist / tab / tabpanel") {
-            Caption("isTabBar on the container (iOS 17), isSelected on the tab")
             HStack {
                 ForEach(0..<2) { i in
                     Button(["Summary", "Items"][i]) { tab = i }.accessibilityAddTraits(tab == i ? .isSelected : [])
                 }
             }.accessibilityElement(children: .contain).accessibilityAddTraits(.isTabBar).accessibilityLabel("Order")
             Text(tab == 0 ? "Two items, £2.70" : "Apples, Pears")
+            UIKitView { TabBarView(titles: ["Summary", "Items"]) }
         }
         Section("37. menu / menuitem") {
             Menu("Edit") { Button("Cut") { }; Button("Copy") { }; Button("Paste") { } }
+            UIKitView { let b = uiButton("Edit (UIKit)"); b.menu = UIMenu(children: ["Cut", "Copy", "Paste"].map { UIAction(title: $0) { _ in } }); b.showsMenuAsPrimaryAction = true; return b }
         }
         Section("38. dialog / alertdialog") {
             Button("Open dialog") { showDialog = true }
                 .sheet(isPresented: $showDialog) { VStack { Text("Edit name").font(.headline).accessibilityAddTraits(.isHeader); Button("Done") { showDialog = false } }.padding() }
             Button("Open alert dialog") { showAlert = true }
                 .alert("Discard changes?", isPresented: $showAlert) { Button("Keep", role: .cancel) { }; Button("Discard", role: .destructive) { } }
+            UIKitView { uiButton("Open alert dialog (UIKit)") { b in presentAlert(from: b, title: "Discard changes?") } }
         }
         Section("39. alert / status") {
-            Caption("No roles; announcements with high and low priority")
-            Button("Save draft") {
-                status = "Saved"
-                var s = AttributedString("Saved"); s.accessibilitySpeechAnnouncementPriority = .low
-                AccessibilityNotification.Announcement(s).post()
-            }
-            Button("Break connection") {
-                var s = AttributedString("Connection lost"); s.accessibilitySpeechAnnouncementPriority = .high
-                AccessibilityNotification.Announcement(s).post()
-            }
+            Button("Save draft") { status = "Saved"; announce("Saved", priority: .low) }
+            Button("Break connection") { announce("Connection lost", priority: .high) }
             Text(status)
+            UIKitView { uiButton("Break connection (UIKit)") { _ in UIAccessibility.post(notification: .announcement, argument: "Connection lost") } }
         }
         Section("40. tooltip") {
-            Caption("No tooltip; the text goes in the hint")
             Button("Info") { }.accessibilityHint("Prices include VAT")
+            UIKitView { let b = uiButton("Info (UIKit)"); b.accessibilityHint = "Prices include VAT"; return b }
         }
         Section("41. group / region") {
-            Caption("contain keeps children; combine merges them")
             HStack { Button("Standard") { }; Button("Express") { } }.accessibilityElement(children: .contain).accessibilityLabel("Delivery options")
-            HStack { Text("Two items,"); Text("£2.70") }.accessibilityElement(children: .combine).accessibilityLabel("Basket summary")
-            Caption("UIKit: accessibilityContainerType = .semanticGroup")
-            UIKitView { SemanticGroupView() }
+            HStack { Text("Two items,"); Text("£2.70") }.accessibilityElement(children: .combine)
+            UIKitView { SemanticGroupView(label: "Delivery options (UIKit)", titles: ["Standard", "Express"]) }
         }
         Section("42. banner / navigation / main / contentinfo") {
-            Caption("No landmarks on iOS; nothing to hear here")
-            Text("Landmarks have no equivalent.")
+            Text("Landmarks have no equivalent; use headings.").accessibilityAddTraits(.isHeader)
         }
         Section("43. separator") {
             Text("Before the rule"); Divider(); Text("After the rule")
         }
         Section("44. presentation / none") {
-            Caption("accessibilityHidden, and children: .ignore")
             Image(systemName: "square.dashed").accessibilityHidden(true)
             Text("Text after a presentational image")
         }

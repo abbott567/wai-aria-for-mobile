@@ -105,20 +105,18 @@ end of 35. table, grid, row, cell region
 
 ```
 35. table slash grid slash row slash cell, Heading
-No table role; grid grouped with contain plus label
 Prices, Item
 Price
 Apples
-£1.20
+Price, £1.20
 Pears
-£1.50
+Price, £1.50
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 35. table / grid / row / cell. Heading. Out of list
-collectionInfo rows and columns, collectionItemInfo per cell
 Item. Row 1. Column 1. In grid Prices. 3 rows. 2 columns
 Price. Column 2
 Apples. Row 2. Column 1
@@ -132,6 +130,7 @@ Pears. Row 3. Column 1
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Prices, Item" on entering the `.contain` grid, then "Price", "Apples", "£1.20", "Pears", "£1.50" with no row, column or header
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Prices, Item" on entry, then "Price, £1.20" with the header written into the cell label
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns", "Price, column 2", "Apples, row 2, column 1", "£1.20, column 2"; position yes, header association no
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Prices table 2 columns, 3 rows", "Item column 1 of 2", "row 2 of 3 Item Apples column 1 of 2", "Price £1.20 column 2 of 2"; the header is read with each cell
 

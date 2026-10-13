@@ -11,7 +11,7 @@ Every entry's Jetpack Compose line, generated from `data/`. See `README.md` for 
 | `aria-describedby` | Weak | none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause (workaround) |
 | `aria-hidden` | Exact | `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` (state) |
 | `aria-expanded` | Partial | `semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus (action + value) |
-| `aria-checked` | Partial | `Modifier.toggleable()` or `semantics { toggleableState }`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, unlike a native `CheckBox` (state) |
+| `aria-checked` | Exact | `Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states; without the state description TalkBack 17 is silent when unchecked (state) |
 | `aria-selected` | Exact | `Modifier.selectable()` or `semantics { selected }` (state) |
 | `aria-pressed` | Partial | `Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3's `IconToggleButton` uses (state) |
 | `aria-disabled` | Exact | `semantics { disabled() }` (state) |
@@ -34,7 +34,7 @@ Every entry's Jetpack Compose line, generated from `data/`. See `README.md` for 
 | --- | --- | --- |
 | `button` | Exact | `Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }` (state) |
 | `link` | Weak | none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+) (state / none) |
-| `checkbox` | Partial | `Modifier.toggleable(role = Role.Checkbox)`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, where the Views `CheckBox` says "not ticked" (state) |
+| `checkbox` | Exact | `Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states (state) |
 | `radio` / `radiogroup` | Exact | `Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent (state) |
 | `switch` | Exact | `Modifier.toggleable(role = Role.Switch)` (state) |
 | `textbox` / `searchbox` | Partial | `BasicTextField` / `TextField` set `editableText` semantics; no search variant (state) |

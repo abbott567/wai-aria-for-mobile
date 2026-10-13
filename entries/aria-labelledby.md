@@ -104,12 +104,21 @@ end of 2. aria-labelledby region
 
 ```
 2. aria-labelledby, Heading.
-SwiftUl: accessibility Labeled Pair, and Labeled Content
 Text field, Double-tap to edit.
 Postcode
 Postcode (Labeled Content), Text field, Double-tap to edit.
-Ulkit: label concatenated into accessibility Label
-Postcode, Text field, Double-tap to edit.
+Postcode (Labeled Content), Text field, , Double-tap to edit.
+```
+
+**Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
+
+```
+2. aria-labelledby. Heading
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+Edit box. Postcode
+Postcode (Views)
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+Edit box for Postcode (Views)
 ```
 
 ### Notes from listening
@@ -119,6 +128,7 @@ Earlier results by ear and from the emulator, with the device and date.
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Edit box, Postcode" for `TextField(label = ...)`
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"
 
 ---

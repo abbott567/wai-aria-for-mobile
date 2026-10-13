@@ -124,12 +124,10 @@ end of 41. group and region region
 
 ```
 41. group slash region, Heading
-contain keeps children; combine merges them
 Delivery options, Standard, Button
 Express, Button
-Basket summary
-.semantic Group UlKit: accessibility Container Type equals
-Delivery options, Standard, Button
+Two items,,, £2.70
+Delivery options (UlKit), Standard, Button
 Express, Button
 ```
 
@@ -137,7 +135,6 @@ Express, Button
 
 ```
 41. group / region. Heading
-Compose: isTraversalGroup keeps children; mergeDescendants merges; paneTitle for a region. Views: ViewGroup contentDescription
 (hint) Double-tap to activate.
 Standard. Button
 (hint) Double-tap to activate.
@@ -145,7 +142,7 @@ Express. Button
 Two items, . £2.70
 Two items,
 £2.70
-Region with paneTitle
+Region with a pane title
 (hint) Double-tap to activate.
 STANDARD. Button
 (hint) Double-tap to activate.
@@ -157,6 +154,7 @@ EXPRESS. Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery options, Standard, Button" then "Express, Button" for `accessibilityContainerType = .semanticGroup` with a label
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery options (UIKit), Standard, Button" then "Express, Button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Combined name" and nothing more for a label and `TextField` under `.accessibilityElement(children: .combine)` in a `List`; the field could not be reached
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery options, Standard, Button" then "Express, Button" for `.contain` plus a label, the group name spoken once on entry; "Basket summary" alone for `.combine` with a label, the children's text replaced
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Standard, button" and "Express, button" inside a `ViewGroup` with `contentDescription` "Delivery options"; the group was never mentioned

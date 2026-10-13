@@ -15,7 +15,7 @@ How each platform carries a role:
 | --- | --- | --- |
 | [`button`](entries/button.md) | A control that performs an action when activated. | A button. Exact everywhere. |
 | [`link`](entries/link.md) | A control that navigates somewhere. | A link. Exact on iOS and React Native; inline only on Android. |
-| [`checkbox`](entries/checkbox.md) | A control with a checked, unchecked or mixed state. | A checkbox. Exact in Android Views; a switch on iOS; silent when unchecked in Compose. |
+| [`checkbox`](entries/checkbox.md) | A control with a checked, unchecked or mixed state. | A checkbox. Exact in Android Views and, with a state description, in Compose; a switch on iOS. |
 | [`radio` / `radiogroup`](entries/radio.md) | One choice from a set, inside a named group. | Radio buttons and their group. Exact on Android; buttons with selection on iOS. |
 | [`switch`](entries/switch.md) | An on/off control. | A switch. Exact everywhere except custom UIKit. |
 | [`textbox` / `searchbox`](entries/textbox.md) | A text field, or a search field when the purpose is search. | Text and search fields. Fields everywhere; only iOS and the web distinguish search. |

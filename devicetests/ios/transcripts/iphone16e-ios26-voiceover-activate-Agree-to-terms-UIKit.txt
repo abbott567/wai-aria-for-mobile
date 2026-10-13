@@ -1,0 +1,8 @@
+MARK activate start Agree to terms (UIKit)
+MARK focus Agree to terms (UIKit)
+    VoiceOver: Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
+MARK press 1
+    VoiceOver: Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+MARK refocus
+    VoiceOver: Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+MARK activate end

@@ -103,26 +103,28 @@ end of 10. aria-current region
 
 ```
 10. aria-current, Heading.
-is Selected trait on the current page link
 selected, Home, Link
 Orders, Link
 Account, Link
+selected, Home (UlKit), Link
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 10. aria-current. Heading
-selected on the current page
 Selected. Home. Button
 Not selected. Orders. Button
 Not selected. Account. Button
+(hint) Double-tap to activate.
+selected. INBOX (VIEWS). Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "selected, Home (UIKit), Link" for `.link` and `.selected` traits
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "selected, Home, Link", then "Orders, Link", "Account, Link"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Home, button", "Not selected, Orders, button" for `semantics { role = Role.Button; selected }`; a selected button is told apart from the others, but nothing says page
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "current page link Home", then "link Orders", "link Account", inside "Site navigation"

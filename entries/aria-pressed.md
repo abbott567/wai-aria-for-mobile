@@ -48,7 +48,7 @@ Docs: [ToggleButton](https://developer.android.com/reference/android/widget/Togg
 
 Docs: [toggleable](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary), [role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Switch](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Role](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role)
 
-What the user hears with TalkBack: "Bold on, switch (Views); ticked, B, tick box (Compose)"
+What the user hears with TalkBack: "On, Bold, switch; Bold off announced on toggle (Compose with the switch role)"
 
 ### React Native
 
@@ -103,23 +103,37 @@ end of 8. aria-pressed region
 
 ```
 8. aria-pressed, Heading.
-Off (iOS 17) is Toggle trait plus value On slash
 Bold, Switch button, On, Double-tap to toggle setting.
+Bold (UlKit), Switch button On, Double-tap to toggle setting.
 [activation run on "Bold"]
 [focused] Bold, Switch button, On, Double-tap to toggle setting.
 [activated] Bold, Switch button, On,, Double-tap to toggle setting.
 [moved away and back] Bold, Switch button, On,, Double-tap to toggle setting.
+[activation run on "Bold (UIKit)"]
+[focused] Bold (UlKit), Switch button On, Double-tap to toggle setting.
+[activated] Bold (UlKit), Switch button On,, Double-tap to toggle setting.
+[moved away and back] Bold (UlKit), Switch button On,, Double-tap to toggle setting.
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 8. aria-pressed. Heading
-Compose: toggleable(role = Checkbox), as IconToggleButton does. Views: isChecked on a checkable node
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed
 (hint) Double-tap to toggle.
-ticked. capital B. Tick box
+On. capital B. Bold. Switch
 (hint) Double-tap to toggle.
 Bold on. Switch
+[activation run on "Bold"]
+[focused] Bold on. Switch
+[activated] Bold off
+BOLD OFF=5
+Bold off=5
+[moved away] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed. Show details (announces the change). Button
+[back] (hint) Double-tap to toggle.
+Bold off. Switch
 [activation run on "B"]
 [focused] ticked. capital B. Tick box
 [moved away] (hint) Double-tap to toggle.
@@ -132,9 +146,11 @@ capital B. Tick box
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Bold (UIKit), Switch button, On, Double-tap to toggle setting." for the `.toggleButton` trait with a value
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Bold, Switch button, On, Double-tap to toggle setting." for `.isToggle` + value
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Bold on, switch" for a `ToggleButton` widget
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ticked, capital B, tick box" for Material 3's `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "On, B, Bold, switch" for `toggleable(role = Switch)`; on toggle "Bold off" at once; on return "Bold off, switch"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Bold selected toggle button"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Bold selected toggle button"; after activation "Bold toggle button"
 

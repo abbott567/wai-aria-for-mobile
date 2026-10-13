@@ -100,27 +100,37 @@ end of 7. aria-selected region
 
 ```
 7. aria-selected, Heading.
-is Selected trait on the first of two
 selected, Inbox, Button
 Sent, Button
+Folders (UlKit), selected, Inbox, Button
+Sent, Button
+[activation run on "Sent"]
+[focused] Sent, Button
+[activated] Sent, Button
+[moved away and back] selected, Sent, Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 7. aria-selected. Heading
-Compose: selectable(selected). Views: isSelected
 selected. Inbox. Tab. 1 of 2. In list. 2 items
 (hint) Double-tap to activate.
 Sent. Tab. 2 of 2
 (hint) Double-tap to activate.
 selected. INBOX (VIEWS). Button. Out of list
+[activation run on "Inbox (Views)"]
+[focused] selected. INBOX (VIEWS). Button
+[moved away] 3. aria-describedby. Heading
+[back] (hint) Double-tap to activate.
+INBOX (VIEWS). Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Folders (UIKit), selected, Inbox, Button" then "Sent, Button" for buttons in a semantic group; activating Sent and returning read "selected, Sent, Button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Selected, inbox, button" and "Sent, button" for `.isSelected` on the first of two buttons; static in the probe
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox views, button, out of list, double tap to activate" for a `Button` with `isSelected = true`; "out of list" marked leaving the Compose group above it; static in the probe
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox, tab 1 of 2" and "Sent, tab 2 of 2, double tap to activate" for `selectable(role = Tab)` inside `selectableGroup()`; static in the probe

@@ -2,7 +2,7 @@
 
 **On the web:** Marks a region as loading so a screen reader can wait or say busy.
 
-A web screen reader said: "Loading results region busy"
+A web screen reader said: "Load results button, then 3 results loaded announced from the busy region"
 
 **In short:** A busy region. Nothing native; say it in the text.
 
@@ -48,7 +48,7 @@ Docs: [ViewCompat.setAccessibilityLiveRegion](https://developer.android.com/refe
 
 Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [LiveRegionMode](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/LiveRegionMode)
 
-What the user hears with TalkBack: "Loading results"
+What the user hears with TalkBack: "Loading results, then 3 results loaded, from a polite live region"
 
 ### React Native
 
@@ -91,26 +91,46 @@ Verbatim from the saved runs, section 11 of the probe apps. A line in brackets i
 ```
 heading level 2 11. aria-busy
 A region marked busy while it loads.
-Results website region busy region
-Loading results website region busy
-end of Results website region busy region
+Load results button
+Results region
+Not started
+end of Results region
 end of 11. aria-busy region
+[activation run on "Load results"]
+[focused] Load results button
+[activated] 3 results loaded
+[moved away and back] Load results button
 ```
 
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
 11. aria-busy, Heading.
-No API; updates Frequently trait as the nearest thing
-Loading results
+Load results, Button
+Not started
+[activation run on "Load results"]
+[focused] Load results, Button
+[activated] Load results, Button
+[moved away and back] Results loaded
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 11. aria-busy. Heading
-No API on either
+(hint) Double-tap to activate.
+Load results. Button
+Not started
+[activation run on "Load results"]
+[focused] Load results. Button
+[activated] Loading results=5
 Loading results
+3 results loaded=5
+3 results loaded
+[moved away] (hint) Double-tap to activate.
+selected. INBOX (VIEWS). Button
+[back] (hint) Double-tap to activate.
+Load results. Button
 ```
 
 ### Notes from listening
@@ -118,8 +138,11 @@ Loading results
 Earlier results by ear and from the emulator, with the device and date.
 
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Loading results"; the `.updatesFrequently` trait added nothing audible
+- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Load results, Button", then after activation and a two-second wait "Results loaded" from the announcement
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Loading results", nothing more
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Load results was followed by "Loading results" and two seconds later "3 results loaded" from the polite live region
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Loading results website region busy"
+- **Web:** Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: "Load results button"; three seconds after activation "3 results loaded" from the region, which is also a polite live region
 
 ---
 

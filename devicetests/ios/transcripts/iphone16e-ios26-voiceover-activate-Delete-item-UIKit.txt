@@ -1,0 +1,8 @@
+MARK activate start Delete item (UIKit)
+MARK focus Delete item (UIKit)
+    VoiceOver: Delete item (UlKit), Button
+MARK press 1
+    VoiceOver: Delete item (UlKit), Button
+MARK refocus
+    VoiceOver: Delete item (UlKit), Button
+MARK activate end

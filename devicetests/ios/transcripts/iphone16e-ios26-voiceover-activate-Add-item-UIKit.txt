@@ -1,0 +1,8 @@
+MARK activate start Add item (UIKit)
+MARK focus Add item (UIKit)
+    VoiceOver: Add item (UlKit)., Button
+MARK press 1
+    VoiceOver: Add item (UlKit), Button
+MARK refocus
+    VoiceOver: Add item (UlKit), Button
+MARK activate end

@@ -44,7 +44,7 @@ Docs: [AccessibilityNodeInfoCompat.setError](https://developer.android.com/refer
 
 **Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Mark the field as an error.** Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin's `error()`, which throws.
+**Mark the field as an error.** Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin's `error()`, which throws. The error is read when the field is focused; it is not announced at the moment it appears, so if that matters also show the message in a polite live region or announce it.
 
 Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
@@ -101,26 +101,39 @@ end of 12. aria-invalid and aria-errormessage region
 
 ```
 12. aria-invalid plus aria-errormessage, Heading
-No API; error in the value, announced on appearance
-craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit.
-Enter an email address in the correct format
+craig at, Text field, Double-tap to edit.
+Validate, Button
+Email (UlKit), craig@, invalid, enter an email address in the correct format, Text field, Double-tap to edit.
+[activation run on "Validate"]
+[focused] Validate, Button
+[activated] A11y probe, Heading.
+[moved away and back] A11y probe, Heading
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 12. aria-invalid + aria-errormessage. Heading
-Compose: TextField isError + semantics { error() }. Views: setError + setContentInvalid
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Error: Enter an email address in the correct format. craig@. Edit box. Email
+craig@. Edit box. Email
+(hint) Double-tap to activate.
+Validate. Button
+[activation run on "Validate"]
+[focused] Validate. Button
+[moved away] (hint) Double-tap to activate.
+selected. INBOX (VIEWS). Button
+[back] (hint) Double-tap to activate.
+Validate. Button
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Email (UIKit), craig@, invalid, enter an email address in the correct format, Text field" with the error in `accessibilityValue`
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "craig@, edit box, Email" before validation; activating Validate announced nothing; on focus afterwards "Error: Enter an email address in the correct format, craig@, edit box"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item
 
 ---

@@ -101,6 +101,9 @@ end of 26. switch region
 **iOS (SwiftUI and UIKit)** (iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026)
 
 ```
+26. switch, Heading
+Notifications, Switch button, on, Double-tap to toggle setting.
+Notifications (UlKit), Switch button, on, Double-tap to toggle setting.
 [activation run on "Notifications"]
 [focused] Notifications, Switch button, on, Double-tap to toggle setting.
 [activated] Notifications, Switch button, on,, Double-tap to toggle setting.
@@ -116,11 +119,11 @@ On. Notifications. Switch
 (hint) Double-tap to toggle.
 ON. Notifications (Views). Switch
 [activation run on "Notifications"]
-[focused] On. Notifications. Switch. Out of list
+[focused] On. Notifications. Switch
 [activated] Off=5
-[moved away] Selected. Standard. Radio button. 1 of 2. In list. 2 items
+[moved away] 23. link. Heading
 [back] (hint) Double-tap to toggle.
-Off. Notifications. Switch. Out of list
+Off. Notifications. Switch
 ```
 
 ### Notes from listening
@@ -128,6 +131,7 @@ Off. Notifications. Switch. Out of list
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting." for a `UISwitch`
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting."
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ON, Notifications (Views), switch" for a `Switch` widget
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "On, Notifications, switch" for `toggleable(role = Switch)`; a click was followed at once by "Off"; on return "Off, Notifications, switch"
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Notifications on switch"

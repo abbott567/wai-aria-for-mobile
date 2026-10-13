@@ -2,7 +2,7 @@ MARK activate start Toggle filters
 MARK focus Toggle filters
     VoiceOver: Toggle filters, Button
 MARK press 1
-    VoiceOver: Vertical scroll bar, 29 pages, 47%, adjustable, Swipe up or down with one finger to adjust the value.
+    VoiceOver: Filter panel content
 MARK refocus
     VoiceOver: Toggle filters, Button
 MARK activate end

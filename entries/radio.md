@@ -108,11 +108,14 @@ end of 25. radio and radiogroup region
 
 ```
 radiogroup, Heading 25. radio slash
-No radio role; is Selected on the chosen one, group by contain plus label
 Delivery speed, selected, Standard, Button
-A11y Probe, Delivery speed, Express, Button
-, Charge port to the right
-Notifications (UlKit), Switch button, on, Double-tap to toggle setting.
+Express, Button
+Delivery speed (UlKit), selected, Standard, Button
+Button Express,
+[activation run on "Express"]
+[focused] Delivery speed, Express, Button
+[activated] Delivery speed, Express, Button
+[moved away and back] Button selected, Express,
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
@@ -122,8 +125,9 @@ Notifications (UlKit), Switch button, on, Double-tap to toggle setting.
 Selected. Standard. Radio button. 1 of 2. In list. 2 items
 (hint) Double-tap to toggle.
 Not selected. Express. Radio button. 2 of 2
+23. link. Heading. Out of list
 (hint) Double-tap to toggle.
-selected. Standard (Views). Radio button. Out of list
+selected. Standard (Views). Radio button
 (hint) Double-tap to toggle.
 not selected. Express (Views). Radio button
 ```
@@ -132,8 +136,10 @@ not selected. Express (Views). Radio button
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery speed (UIKit), selected, Standard, Button" then "Express, Button" for a semantic group with a label
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery speed, selected, Standard, Button" on entering the `.contain` group, then "Express, Button"; the group name is spoken once on entry
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button" for a `RadioGroup`
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Standard, radio button, 1 of 2, in list, 2 items" and "Not selected, Express, radio button, 2 of 2" for `selectable(role = RadioButton)` in a `selectableGroup()`
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Delivery speed group", "Standard selected radio button, 1 of 2", "Express radio button, 2 of 2", "end of Delivery speed group"
 

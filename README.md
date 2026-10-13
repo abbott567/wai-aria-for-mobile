@@ -34,6 +34,6 @@ The two indexes, [states-and-properties.md](states-and-properties.md) and [roles
 
 ## Where the recordings come from
 
-The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a running Android 17 and TalkBack 17; VoiceOver's caption panel on an iPhone 16e running iOS 26; and macOS VoiceOver in Safari for the web reference. The probe apps and the scripts that drive the screen readers are in `devicetests/`, and the transcripts are printed in full on each page under Evidence. How to rerun them, and how the pages are built, is in [MAINTAINING.md](MAINTAINING.md).
+The probe apps implement exactly what the pages recommend, one numbered section per entry, and were rebuilt to that standard on 13 October 2026, then recorded again; where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a running Android 17 and TalkBack 17; VoiceOver's caption panel on an iPhone 16e running iOS 26; and macOS VoiceOver in Safari for the web reference. The probe apps and the scripts that drive the screen readers are in `devicetests/`, and the transcripts are printed in full on each page under Evidence. How to rerun them, and how the pages are built, is in [MAINTAINING.md](MAINTAINING.md).
 
 Two columns are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.

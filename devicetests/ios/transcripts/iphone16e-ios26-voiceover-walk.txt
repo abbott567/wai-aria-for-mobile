@@ -2,270 +2,242 @@ MARK walk start 1 44
 MARK section 1
 MARK focus 1. aria-label
     VoiceOver: 1. aria-label, Heading
-MARK focus Icon button named with accessibilityLabel
-    VoiceOver: Icon button named with accessibility Label
 MARK focus Search
     VoiceOver: Search, Button
+MARK focus Search (UIKit)
+    VoiceOver: Search (UlKit), Button
 MARK section 2
 MARK focus 2. aria-labelledby
     VoiceOver: 2. aria-labelledby, Heading.
 MARK scroll 97
-MARK focus SwiftUI: accessibilityLabeledPair, and LabeledContent
-    VoiceOver: SwiftUl: accessibility Labeled Pair, and Labeled Content
 MARK focus
     VoiceOver: Text field, Double-tap to edit.
 MARK focus Postcode
     VoiceOver: Postcode
 MARK focus Postcode (LabeledContent)
     VoiceOver: Postcode (Labeled Content), Text field, Double-tap to edit.
+MARK focus Postcode (UIKit)
+    VoiceOver: Postcode (Labeled Content), Text field, , Double-tap to edit.
 MARK scroll 273
-MARK focus UIKit: label concatenated into accessibilityLabel
-    VoiceOver: Ulkit: label concatenated into accessibility Label
-MARK focus Postcode
-    VoiceOver: Postcode, Text field, Double-tap to edit.
 MARK section 3
 MARK focus 3. aria-describedby
     VoiceOver: 3. aria-describedby, Heading
-MARK scroll 448
-MARK focus SwiftUI: accessibilityHint, then accessibilityCustomContent
-    VoiceOver: SwiftUl: accessibility Hint, then accessibility Custom Content
 MARK focus Open report (hint)
     VoiceOver: Open report (hint), Button, Opens in a new window
 MARK focus Open report (custom content)
     VoiceOver: Open report (custom content), Note, Opens in a new window, Button
-MARK scroll 624
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
+MARK scroll 448
+MARK focus Open report (UIKit, hint)
+    VoiceOver: Open report (UlKit, hint), Button, Opens in a new window
+MARK focus Open report (UIKit, custom content)
+    VoiceOver: Open report (UlKit, hint), Button, , Opens in a new window
 MARK section 4
 MARK focus 4. aria-hidden
     VoiceOver: 4. aria-hidden, Heading
-MARK focus Decorative star hidden, then visible text
-    VoiceOver: Decorative star hidden, then visible text
+MARK scroll 624
 MARK focus Featured item
     VoiceOver: Featured item
-MARK focus UIKit: isAccessibilityElement = false
-    VoiceOver: UlKit: is Accessibility Element equals false
-MARK scroll 799
 MARK section 5
 MARK focus 5. aria-expanded
-    VoiceOver: 5. aria-expanded, Heading
-MARK focus SwiftUI: accessibilityValue Expanded / Collapsed
-    VoiceOver: SwiftUl: accessibility Value Expanded slash Collapsed
-MARK scroll 975
+    VoiceOver: 5. aria-expanded, Heading.
+MARK scroll 799
 MARK focus Show details
     VoiceOver: Show details Collapsed, Button
+MARK focus Show details (UIKit)
+    VoiceOver: Show details (UlKit), Collapsed, Button
 MARK section 6
 MARK focus 6. aria-checked
     VoiceOver: 6. aria-checked, Heading.
-MARK focus SwiftUI: isToggle trait + value (iOS 17)
-    VoiceOver: SwiftUl: is Toggle trait plus value (iOS 17)
 MARK focus Agree to terms
     VoiceOver: Agree to terms, Switch button, checked, Double-tap to toggle setting.
-MARK scroll 1151
-MARK focus UIKit: toggleButton trait + value (iOS 17)
-    VoiceOver: UlKit: toggle Button trait plus value (iOS 17)
-MARK focus Agree to terms
-    VoiceOver: Agree to terms, Switch button checked, Double-tap to toggle setting.
-MARK focus Mixed: no iOS state, value text only
-    VoiceOver: Mixed: no iOS state, value text only
-MARK scroll 1326
+MARK scroll 975
 MARK focus Select all
     VoiceOver: Select all, Switch button, mixed, Double-tap to toggle setting.
+MARK focus Agree to terms (UIKit)
+    VoiceOver: Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
+MARK focus Agree to terms (UIKit, before iOS 17)
+    VoiceOver: Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+MARK scroll 1151
 MARK section 7
 MARK focus 7. aria-selected
     VoiceOver: 7. aria-selected, Heading.
-MARK focus isSelected trait on the first of two
-    VoiceOver: is Selected trait on the first of two
-MARK scroll 1502
 MARK focus Inbox
     VoiceOver: selected, Inbox, Button
 MARK focus Sent
     VoiceOver: Sent, Button
+MARK focus Inbox
+    VoiceOver: Folders (UlKit), selected, Inbox, Button
+MARK focus Sent
+    VoiceOver: Sent, Button
+MARK scroll 1326
 MARK section 8
 MARK focus 8. aria-pressed
     VoiceOver: 8. aria-pressed, Heading.
-MARK focus isToggle trait + value On / Off (iOS 17)
-    VoiceOver: Off (iOS 17) is Toggle trait plus value On slash
-MARK scroll 1677
 MARK focus Bold
     VoiceOver: Bold, Switch button, On, Double-tap to toggle setting.
+MARK focus Bold (UIKit)
+    VoiceOver: Bold (UlKit), Switch button On, Double-tap to toggle setting.
+MARK scroll 1502
 MARK section 9
 MARK focus 9. aria-disabled
     VoiceOver: 9. aria-disabled, Heading.
-MARK focus disabled(true)
-    VoiceOver: disabled(true)
 MARK focus Submit
     VoiceOver: Submit, dimmed, Button
-MARK scroll 1853
-MARK focus UIKit: isEnabled = false
-    VoiceOver: Ulkit: is Enabled equals false
-MARK focus Submit
-    VoiceOver: Submit, Button
+MARK focus Submit (UIKit)
+    VoiceOver: Submit (UlKit), Button
+MARK focus Submit (UIKit, custom)
+    VoiceOver: Submit (Ulkit, custom), dimmed, Button
+MARK scroll 1677
 MARK section 10
 MARK focus 10. aria-current
     VoiceOver: 10. aria-current, Heading.
-MARK scroll 2028
-MARK focus isSelected trait on the current page link
-    VoiceOver: is Selected trait on the current page link
 MARK focus Home
     VoiceOver: selected, Home, Link
 MARK focus Orders
     VoiceOver: Orders, Link
 MARK focus Account
     VoiceOver: Account, Link
+MARK focus Home (UIKit)
+    VoiceOver: selected, Home (UlKit), Link
+MARK scroll 1853
 MARK section 11
 MARK focus 11. aria-busy
     VoiceOver: 11. aria-busy, Heading.
-MARK scroll 2204
-MARK focus No API; updatesFrequently trait as the nearest thing
-    VoiceOver: No API; updates Frequently trait as the nearest thing
-MARK focus Loading results
-    VoiceOver: Loading results
+MARK focus Load results
+    VoiceOver: Load results, Button
+MARK focus Not started
+    VoiceOver: Not started
+MARK scroll 2028
 MARK section 12
 MARK focus 12. aria-invalid + aria-errormessage
     VoiceOver: 12. aria-invalid plus aria-errormessage, Heading
-MARK scroll 2379
-MARK focus No API; error in the value, announced on appearance
-    VoiceOver: No API; error in the value, announced on appearance
-MARK focus craig@, invalid, enter an email address in the correct format
-    VoiceOver: craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit.
-MARK focus Enter an email address in the correct format
-    VoiceOver: Enter an email address in the correct format
+MARK focus craig@
+    VoiceOver: craig at, Text field, Double-tap to edit.
+MARK focus Validate
+    VoiceOver: Validate, Button
+MARK scroll 2204
+MARK focus Email (UIKit)
+    VoiceOver: Email (UlKit), craig@, invalid, enter an email address in the correct format, Text field, Double-tap to edit.
 MARK section 13
 MARK focus 13. aria-live
     VoiceOver: 13. aria-live, Heading
-MARK scroll 2555
-MARK focus AccessibilityNotification.Announcement on change, polite priority
-    VoiceOver: Accessibility Notification.Announcement on change, polite priority
 MARK focus Add item
     VoiceOver: Add item, Button
+MARK scroll 2379
 MARK focus 0 items in basket
     VoiceOver: O items in basket
-MARK scroll 2731
-MARK focus UIKit: UIAccessibility.post(.announcement)
-    VoiceOver: UlKit: UIAccessibility.post(announcement)
-MARK focus Announce (UIKit)
-    VoiceOver: Announce (UlKit), Button
+MARK focus Add item (UIKit)
+    VoiceOver: Add item (UlKit), Button
 MARK section 14
 MARK focus 14. aria-modal
     VoiceOver: 14. aria-modal, Heading.
-MARK scroll 2906
-MARK focus A sheet is modal already; custom overlays use the isModal trait
-    VoiceOver: A sheet is modal already; custom overlays use the is Modal trait
+MARK scroll 2555
 MARK focus Delete item
     VoiceOver: Delete item, Button
+MARK focus Delete item (UIKit)
+    VoiceOver: Delete item (UlKit), Button
 MARK section 15
 MARK focus 15. aria-valuenow / valuemin / valuemax / valuetext
-    VoiceOver: valuemin slash valuemax slash valuetext, Heading 15. aria-valuenow slash
-MARK scroll 3082
-MARK focus SwiftUI: accessibilityValue + accessibilityAdjustableAction
-    VoiceOver: SwiftUl: accessibility Value plus accessibility Adjustable Action
+    VoiceOver: 15. aria-valuenow slash valuemin slash valuemax slash valuetext, Heading
+MARK scroll 2731
 MARK focus Volume
     VoiceOver: Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
-MARK focus UIKit: adjustable trait + accessibilityIncrement / Decrement
-    VoiceOver: UIKit: adjustable trait plus accessibility Increment slash Decrement
-MARK focus Volume
-    VoiceOver: Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
-MARK scroll 3257
+MARK focus Volume (UIKit)
+    VoiceOver: Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
 MARK section 16
 MARK focus 16. aria-haspopup
     VoiceOver: 16. aria-haspopup, Heading
-MARK focus No API; system Menu says pop-up button, custom uses a hint
-    VoiceOver: No API; system Menu says pop-up button, custom uses a hint
-MARK focus Options (system Menu)
-    VoiceOver: Options (system Menu), Button, Pop-up button, Double-tap to activate the picker
-MARK scroll 3433
-MARK focus Options (custom, hint)
-    VoiceOver: Options (custom, hint), Button, Opens a menu
+MARK scroll 2906
+MARK focus Options
+    VoiceOver: Options, Button, Pop-up button, Double-tap to activate the picker
+MARK focus Options (hint)
+    VoiceOver: Options (hint), Button, Opens a menu
+MARK focus Options (UIKit)
+    VoiceOver: Options (UlKit), Button
+MARK focus Options (UIKit, hint)
+    VoiceOver: Options (UlKit, hint), Button, Opens a menu
+MARK scroll 3082
 MARK section 17
 MARK focus 17. aria-level
     VoiceOver: 17. aria-level, Heading.
-MARK focus accessibilityHeading(.h2), then the plain isHeader trait
-    VoiceOver: accessibility Heading(.h2).,. then the plain is Header trait
-MARK scroll 3608
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
 MARK focus Delivery
-    VoiceOver: Delivery
-MARK focus Returns
-    VoiceOver: Returns, Heading.
+    VoiceOver: Delivery, Heading level 2
+MARK focus Returns (UIKit)
+    VoiceOver: Returns (UlKit), Heading
+MARK scroll 3257
 MARK section 18
 MARK focus 18. aria-posinset / aria-setsize
     VoiceOver: 18. aria-posinset slash aria-setsize, Heading
-MARK focus No API; three plain rows
-    VoiceOver: No API; three plain rows
-MARK scroll 3784
-MARK focus Apples
-    VoiceOver: Apples
-MARK focus Pears
-    VoiceOver: Pears
-MARK focus Plums
-    VoiceOver: Plums
-MARK scroll 3959
+MARK focus Apples, 1 of 3
+    VoiceOver: Apples, 1 of 3
+MARK focus Pears, 2 of 3
+    VoiceOver: Pears, 2 of 3
+MARK scroll 3433
+MARK focus Plums, 3 of 3
+    VoiceOver: Plums, 3 of 3
 MARK section 19
 MARK focus 19. aria-required
     VoiceOver: 19. aria-required, Heading
-MARK focus No API; required in the label
-    VoiceOver: No API; required in the label
 MARK focus Name (required)
     VoiceOver: Name (required), Text field, Double-tap to edit.
-MARK scroll 4135
+MARK scroll 3608
 MARK section 20
 MARK focus 20. aria-roledescription
     VoiceOver: 20. aria-roledescription, Heading
-MARK focus No API; the word slide put in the label
-    VoiceOver: No API; the word slide put in the label
-MARK focus Welcome, slide
-    VoiceOver: Welcome, slide
-MARK scroll 4310
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
+MARK focus Welcome to the tour, slide
+    VoiceOver: Welcome to the tour, slide
 MARK section 21
 MARK focus 21. aria-controls / aria-owns / aria-flowto
     VoiceOver: 21. aria-controls slash aria-owns slash aria-flowto, Heading
-MARK focus No relationship; accessibilitySortPriority orders reading
-    VoiceOver: No relationship; accessibility Sort Priority orders reading
+MARK scroll 3784
 MARK focus Toggle filters
     VoiceOver: Toggle filters, Button
 MARK section 22
 MARK focus 22. button
     VoiceOver: 22. button, Heading
-MARK scroll 4486
 MARK focus Save
     VoiceOver: Save, Button
+MARK focus Save (UIKit)
+    VoiceOver: Save (UlKit), Button
+MARK scroll 3959
 MARK section 23
 MARK focus 23. link
     VoiceOver: 23. link, Heading.
 MARK focus Delivery policy
     VoiceOver: Delivery policy, Button, Link
-MARK scroll 4661
 MARK focus Read the delivery policy.
-    VoiceOver: Read the, delivery policy, Link, .
+    VoiceOver: Read the, delivery policy, Link, •
+MARK scroll 4135
+MARK focus Delivery policy (UIKit)
+    VoiceOver: Delivery policy (UIKit), Link
 MARK section 24
 MARK focus 24. checkbox
     VoiceOver: 24. checkbox, Heading
-MARK focus No checkbox role; Toggle, then isToggle trait
-    VoiceOver: No checkbox role; Toggle, then is Toggle trait
-MARK scroll 4837
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
 MARK focus Send me updates (Toggle)
     VoiceOver: Send me updates (Toggle), Switch button, on, Double-tap to toggle setting.
+MARK scroll 4310
 MARK focus Send me updates
     VoiceOver: Send me updates, Switch button, checked, Double-tap to toggle setting.
+MARK focus Send me updates (UIKit)
+    VoiceOver: Send me updates (UlKit), Switch button checked, Double-tap to toggle setting.
 MARK section 25
 MARK focus 25. radio / radiogroup
     VoiceOver: radiogroup, Heading 25. radio slash
-MARK focus No radio role; isSelected on the chosen one, group by contain + label
-    VoiceOver: No radio role; is Selected on the chosen one, group by contain plus label
-MARK scroll 5012
 MARK focus Standard
     VoiceOver: Delivery speed, selected, Standard, Button
 MARK focus Express
-    VoiceOver: A11y Probe, Delivery speed, Express, Button
+    VoiceOver: Express, Button
+MARK scroll 4486
+MARK focus Standard
+    VoiceOver: Delivery speed (UlKit), selected, Standard, Button
+MARK focus Express
+    VoiceOver: Button Express,
+MARK section 26
+MARK focus 26. switch
+    VoiceOver: 26. switch, Heading
 MARK focus Notifications
-    VoiceOver: , Charge port to the right
-MARK scroll 4731
+    VoiceOver: Notifications, Switch button, on, Double-tap to toggle setting.
+MARK scroll 4661
 MARK focus Notifications (UIKit)
     VoiceOver: Notifications (UlKit), Switch button, on, Double-tap to toggle setting.
 MARK section 27
@@ -273,12 +245,12 @@ MARK focus 27. textbox / searchbox
     VoiceOver: 27. textbox slash searchbox, Heading
 MARK focus Town
     VoiceOver: Town, Text field, Double-tap to edit.
-MARK scroll 4907
+MARK scroll 4837
 MARK focus Search
     VoiceOver: Search, Search field, Double-tap to edit.
-MARK focus UIKit: UISearchBar
-    VoiceOver: UlKit: UlSearch Bar
-MARK scroll 5082
+MARK focus Town (UIKit)
+    VoiceOver: Town (UlKit), Text field, Double-tap to edit.
+MARK scroll 5012
 MARK focus A11y probe
     VoiceOver: A11y probe, Heading.
 MARK focus Search (UIKit)
@@ -286,21 +258,19 @@ MARK focus Search (UIKit)
 MARK section 28
 MARK focus 28. combobox / listbox / option
     VoiceOver: 28. combobox slash listbox slash option, Heading
-MARK focus Picker with menu style
-    VoiceOver: Picker with menu style
-MARK scroll 5258
 MARK focus Country, United Kingdom
     VoiceOver: Country, United Kingdom, Button, Pop-up button, Double-tap to activate the picker
+MARK scroll 5188
+MARK focus Country: United Kingdom (UIKit)
+    VoiceOver: Country: United Kingdom (UlKit), Button
 MARK section 29
 MARK focus 29. slider
     VoiceOver: 29. slider, Heading.
 MARK focus Brightness
     VoiceOver: Brightness, 60 per cent, adjustable, Swipe up or down with one finger to adjust the value.
-MARK focus UIKit: UISlider
-    VoiceOver: UlKit: UlSlider
-MARK scroll 5433
+MARK scroll 5363
 MARK focus Brightness (UIKit)
-    VoiceOver: Brightness (UlKit), 60%, adjustable, Swipe up or down with one finger to adjust the value.
+    VoiceOver: Brightness, 60 per cent, adjustable,, Swipe up or down with one finger to adjust the value.
 MARK section 30
 MARK focus 30. spinbutton
     VoiceOver: 30. spinbutton, Heading
@@ -308,45 +278,50 @@ MARK focus Quantity: 2, Decrement
     VoiceOver: Quantity: 2, Decrement 2, Button
 MARK focus Quantity: 2, Increment
     VoiceOver: Quantity: 2, Increment 2, Button
-MARK scroll 5609
+MARK scroll 5539
+MARK focus Quantity
+    VoiceOver: Quantity 2, adjustable, Swipe up or down with one finger to adjust the value.
+MARK focus Quantity (UIKit), Decrement
+    VoiceOver: Quantity (UlKit),. Decrement, Button
+MARK focus Quantity (UIKit), Increment
+    VoiceOver: Quantity (UlKit), Increment, Button
 MARK section 31
 MARK focus 31. progressbar
     VoiceOver: 31. progressbar, Heading.
-MARK focus Upload
-    VoiceOver: Upload, 70 per cent
-MARK scroll 5784
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
+MARK scroll 5714
+MARK focus Upload progress
+    VoiceOver: Upload progress, 70 per cent
 MARK focus Working
     VoiceOver: Working.
-MARK focus UIKit: UIProgressView
-    VoiceOver: UlKit: UlProgress View
-MARK focus Upload (UIKit)
-    VoiceOver: Upload (UlKit), 70%
+MARK focus Upload progress (UIKit)
+    VoiceOver: Upload progress (UlKit), 70%
+MARK scroll 5890
 MARK section 32
 MARK focus 32. heading
     VoiceOver: 32. heading, Heading.
-MARK scroll 5960
 MARK focus Your basket
     VoiceOver: Your basket, Heading.
+MARK focus Your basket (UIKit)
+    VoiceOver: Your basket (UlKit), Heading
+MARK scroll 6065
 MARK section 33
 MARK focus 33. img
-    VoiceOver: 33. img, Heading.
+    VoiceOver: 33. img, Heading
 MARK focus A red bicycle leaning on a wall
     VoiceOver: A red bicycle leaning on a wall, , Image
-MARK scroll 6135
 MARK focus Decorative dot before this text
     VoiceOver: Decorative dot before this text
+MARK focus A red bicycle leaning on a wall (UIKit)
+    VoiceOver: A red bicycle leaning on a wall (UlKit), , Image
+MARK scroll 6241
 MARK section 34
 MARK focus 34. list / listitem
-    VoiceOver: listitem, Heading 34. list slash
-MARK focus VoiceOver has no list announcement; three rows
-    VoiceOver: VoiceOver has no list announcement; three rows
-MARK scroll 6311
-MARK focus A11y probe
-    VoiceOver: A11y probe, Heading.
+    VoiceOver: 34. list slash listitem, Heading
+MARK focus 3 items
+    VoiceOver: 3 items, Heading.
 MARK focus Apples
     VoiceOver: Apples
+MARK scroll 6416
 MARK focus Pears
     VoiceOver: Pears
 MARK focus Plums
@@ -354,108 +329,103 @@ MARK focus Plums
 MARK section 35
 MARK focus 35. table / grid / row / cell
     VoiceOver: 35. table slash grid slash row slash cell, Heading
-MARK scroll 6486
-MARK focus No table role; grid grouped with contain + label
-    VoiceOver: No table role; grid grouped with contain plus label
 MARK focus Item
     VoiceOver: Prices, Item
 MARK focus Price
     VoiceOver: Price
+MARK scroll 6592
 MARK focus Apples
     VoiceOver: Apples
-MARK focus £1.20
-    VoiceOver: £1.20
+MARK focus Price, £1.20
+    VoiceOver: Price, £1.20
 MARK focus Pears
     VoiceOver: Pears
-MARK focus £1.50
-    VoiceOver: £1.50
-MARK scroll 6662
+MARK focus Price, £1.50
+    VoiceOver: Price, £1.50
 MARK section 36
 MARK focus 36. tablist / tab / tabpanel
     VoiceOver: tab slash tabpanel, Heading 36. tablist slash
-MARK focus isTabBar on the container (iOS 17), isSelected on the tab
-    VoiceOver: is Tab Bar on the container (iOS 17), is Selected on the tab
 MARK focus Summary
     VoiceOver: Order, selected, Summary, Tab, 1 of 2
 MARK focus Items
     VoiceOver: Items, Tab, 2 of 2
+MARK scroll 6767
 MARK focus Two items, £2.70
     VoiceOver: Two items, £2.70
-MARK scroll 6837
+MARK focus Summary
+    VoiceOver: selected, Summary, Tab, 1 of 2
+MARK focus Items
+    VoiceOver: Items, Tab, 2 of 2
 MARK section 37
 MARK focus 37. menu / menuitem
     VoiceOver: menuitem, Heading 37. menu slash
+MARK scroll 6943
 MARK focus Edit
     VoiceOver: Edit, Button, Pop-up button, Double-tap to activate the picker
+MARK focus Edit (UIKit)
+    VoiceOver: Edit (UlKit), Button
 MARK section 38
 MARK focus 38. dialog / alertdialog
-    VoiceOver: alertdialog, Heading 38. dialog slash
-MARK scroll 7013
+    VoiceOver: 38. dialog slash alertdialog, Heading
+MARK scroll 7118
 MARK focus Open dialog
     VoiceOver: Open dialog, Button
 MARK focus Open alert dialog
     VoiceOver: Open alert dialog, Button
+MARK focus Open alert dialog (UIKit)
+    VoiceOver: Open alert dialog (UlKit), Button
 MARK section 39
 MARK focus 39. alert / status
     VoiceOver: status, Heading 39. alert slash
-MARK scroll 7188
-MARK focus No roles; announcements with high and low priority
-    VoiceOver: No roles; announcements with high and low priority
+MARK scroll 7294
 MARK focus Save draft
     VoiceOver: Save draft, Button
 MARK focus Break connection
     VoiceOver: Break connection, Button
-MARK scroll 7364
+MARK scroll 7469
 MARK focus A11y probe
     VoiceOver: A11y probe, Heading.
+MARK focus Break connection (UIKit)
+    VoiceOver: Break connection (UlKit), Button
 MARK section 40
 MARK focus 40. tooltip
     VoiceOver: 40. tooltip, Heading
-MARK focus No tooltip; the text goes in the hint
-    VoiceOver: No tooltip; the text goes in the hint
 MARK focus Info
     VoiceOver: Info, Button, Prices include VAT
-MARK scroll 7539
+MARK scroll 7645
+MARK focus Info (UIKit)
+    VoiceOver: Info (UlKit), Button, Prices include VAT
 MARK section 41
 MARK focus 41. group / region
     VoiceOver: 41. group slash region, Heading
-MARK focus contain keeps children; combine merges them
-    VoiceOver: contain keeps children; combine merges them
 MARK focus Standard
     VoiceOver: Delivery options, Standard, Button
 MARK focus Express
     VoiceOver: Express, Button
-MARK scroll 7715
-MARK focus Basket summary
-    VoiceOver: Basket summary
-MARK focus UIKit: accessibilityContainerType = .semanticGroup
-    VoiceOver: .semantic Group UlKit: accessibility Container Type equals
+MARK scroll 7820
+MARK focus Two items,, £2.70
+    VoiceOver: Two items,,, £2.70
 MARK focus Standard
-    VoiceOver: Delivery options, Standard, Button
+    VoiceOver: Delivery options (UlKit), Standard, Button
 MARK focus Express
     VoiceOver: Express, Button
 MARK section 42
 MARK focus 42. banner / navigation / main / contentinfo
     VoiceOver: navigation slash main slash contentinfo, Heading 42. banner slash
-MARK scroll 7890
-MARK focus No landmarks on iOS; nothing to hear here
-    VoiceOver: No landmarks on iOS; nothing to hear here
-MARK focus Landmarks have no equivalent.
-    VoiceOver: Landmarks have no equivalent.
+MARK focus Landmarks have no equivalent; use headings.
+    VoiceOver: Landmarks have no equivalent; use headings., Heading
+MARK scroll 7996
 MARK section 43
 MARK focus 43. separator
     VoiceOver: 43. separator, Heading
-MARK scroll 8066
 MARK focus Before the rule
     VoiceOver: Before the rule
 MARK focus
     VoiceOver: Before the rule
+MARK scroll 8121
 MARK focus After the rule
     VoiceOver: After the rule
-MARK scroll 8166
 MARK section 44
 MARK focus 44. presentation / none
-    VoiceOver: 44. presentation slash none, Heading
-MARK focus accessibilityHidden, and children: .ignore
-    VoiceOver: accessibility Hidden, and children: .ignore
+    VoiceOver: none, Heading 44. presentation slash
 MARK walk end

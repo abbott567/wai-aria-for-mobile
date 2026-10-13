@@ -22,6 +22,8 @@ entries:
       options:
       - name: Use UIButton or the button trait
         text: Use a `UIButton`, or add the `.button` trait to a custom tappable view. VoiceOver reads "Save, button".
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Save (UIKit), Button"'
     swiftui:
       fidelity: Exact
       api: '`Button`; `.accessibilityAddTraits(.isButton)` on anything else'
@@ -40,6 +42,8 @@ entries:
       options:
       - name: Use Button or the Button class name
         text: Use a `Button` widget, or set the node's class name to `android.widget.Button` on a custom clickable view. TalkBack reads "Save, button".
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Save (Views), button"'
     jetpack_compose:
       fidelity: Exact
       api: '`Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }`'
@@ -88,6 +92,8 @@ entries:
       options:
       - name: Use the link trait
         text: Add the `.link` trait to a standalone link. VoiceOver reads "Delivery policy, link". For links inside text use a `UITextView` with data detectors.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery policy (UIKit), Link" for the `.link` trait'
     swiftui:
       fidelity: Exact
       api: '`Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links'
@@ -106,6 +112,7 @@ entries:
       mechanism: value
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Delivery policy (Views), link" for a button with `setRoleDescription("Link")`'
       recommend: For inline links use a `URLSpan` in a `TextView`; for a standalone link there is no role, so set a role description of "Link" or say it in the text.
       options:
       - name: Inline links with URLSpan
@@ -118,6 +125,7 @@ entries:
       mechanism: state / none
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Read the delivery policy." with the hint "Double-tap to open link" for a `LinkAnnotation.Url`; no link role is spoken, the hint carries it'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Delivery policy, button" for a standalone `Button`'
       recommend: For inline links use `LinkAnnotation.Url` in an `AnnotatedString`. For a standalone link nothing exists; the hint is the only cue, so consider a button whose label says where it goes.
       options:
       - name: Inline links with LinkAnnotation
@@ -149,7 +157,7 @@ entries:
   hears:
     web: link delivery policy
     ios: Delivery policy, Button, Link
-    android: Read the delivery policy, with the hint Double-tap to open link
+    android: Delivery policy, link (Views, with a role description); Read the delivery policy with a double-tap-to-open-link hint (inline)
 - name: '`checkbox`'
   notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
   appt: accessibility-state
@@ -162,6 +170,8 @@ entries:
       options:
       - name: Toggle button trait with a value
         text: On iOS 17 and later add the `.toggleButton` trait and set `accessibilityValue` to "checked" or "unchecked". VoiceOver reads "Send me updates, switch button, checked"; it never says checkbox.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Send me updates (UIKit), Switch button, checked"'
     swiftui:
       fidelity: Partial
       api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
@@ -180,22 +190,24 @@ entries:
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ticked, Send me updates (Views), tick box" for a `CheckBox` widget; a click was followed at once by "not ticked"; on return "not ticked, Send me updates (Views), tick box"'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: a custom checkable node with the `CheckBox` class name and a state description announced "not ticked" on toggle'
       recommend: Use the `CheckBox` widget, or give a custom node the `CheckBox` class name.
       options:
       - name: Use CheckBox
         text: Use the `CheckBox` widget. TalkBack reads "ticked, Send me updates, tick box" and says "not ticked" at once when toggled.
       - name: Custom view
-        text: Set the node's class name to `android.widget.CheckBox` plus `isCheckable` and `isChecked` through a delegate; without the class name the unchecked state is silent.
+        text: For a custom view, set the node's class name to `android.widget.CheckBox` with `isCheckable` and `isChecked` through a delegate, and call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked; the class name alone left the unchecked state silent. The `CheckBox` widget needs none of this.
     jetpack_compose:
-      fidelity: Partial
-      api: '`Modifier.toggleable(role = Role.Checkbox)`; on TalkBack 17 the unchecked state is silent and a toggle gives only a beep, where the Views `CheckBox` says "not ticked"'
+      fidelity: Exact
+      api: '`Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states'
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "ticked, Send me updates, tick box" for `toggleable(role = Checkbox)`; a click said nothing; on return "Send me updates, tick box" with no state'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "ticked, Send me updates, tick box" with a state description; on toggle "not ticked" at once; on return "not ticked, Send me updates, tick box"'
       recommend: Use `toggleable(role = Role.Checkbox)`, and add a `stateDescription` for the unchecked state, since TalkBack 17 is silent for it. Or embed a Views `CheckBox` where the state matters.
       options:
       - name: Checkbox role plus a state description
-        text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and add `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack 17 says nothing for the unchecked state of the checkbox role and only beeps on toggle, so the state description is what makes "not ticked" audible.
+        text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack then reads "ticked, Send me updates, tick box", announces "not ticked" at the moment it is toggled, and reads the state on return, the same as the web. Without the state description TalkBack 17 is silent for the unchecked state.
       - name: Embed a Views CheckBox
         text: Where the state matters most, wrap a `CheckBox` in `AndroidView` to get the native announcements.
     react_native:
@@ -218,8 +230,8 @@ entries:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Send me updates ticked tickbox"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Send me updates ticked tickbox"; after activation "unticked Send me updates tickbox" at once'
   slug: checkbox
-  summary: A checkbox. Exact in Android Views; a switch on iOS; silent when unchecked in Compose.
-  findings: 'The web says "ticked tickbox" and "unticked" on toggle. The Android `CheckBox` matched it. iOS has no checkbox role: `Toggle` and the toggle trait are both spoken as "switch button" with "on" or "checked". Compose''s checkbox role is the weak one: "ticked" when checked, nothing when unchecked, a beep on toggle.'
+  summary: A checkbox. Exact in Android Views and, with a state description, in Compose; a switch on iOS.
+  findings: 'The web says "ticked tickbox" and "unticked" on toggle. The Android `CheckBox` matched it. iOS has no checkbox role: `Toggle` and the toggle trait are both spoken as "switch button" with "on" or "checked". Compose''s checkbox role on its own is the weak one: "ticked" when checked, nothing when unchecked, a beep on toggle. With a state description for both states it matched the web: "not ticked" announced at once on toggle and read on return.'
   web: A control with a checked, unchecked or mixed state.
   hears:
     web: Send me updates ticked tickbox
@@ -237,6 +249,8 @@ entries:
       options:
       - name: Buttons with selection in a named group
         text: Make each option a button, add the `.selected` trait to the chosen one, and put them in a container with `accessibilityContainerType = .semanticGroup` and an `accessibilityLabel` of the group name. VoiceOver reads the group name once on entry, then "selected, Standard, button". There is no radio role.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery speed (UIKit), selected, Standard, Button" then "Express, Button" for a semantic group with a label'
     swiftui:
       fidelity: Weak
       api: '`Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS'
@@ -253,6 +267,7 @@ entries:
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button" for a `RadioGroup`'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button"'
       recommend: Use `RadioGroup` and `RadioButton`, or the `RadioButton` class name with checked state on custom nodes.
       options:
       - name: Use RadioGroup and RadioButton
@@ -305,6 +320,7 @@ entries:
       mechanism: state
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting." for a `UISwitch`'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting."'
       recommend: Use `UISwitch`. A custom view can only be a toggle button.
       options:
       - name: Use UISwitch
@@ -374,6 +390,7 @@ entries:
       mechanism: state
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Search (UIKit), Search field, Double-tap to edit." for a `UISearchBar`'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Town (UIKit), Text field"; "Search (UIKit), Search field"'
       recommend: Use `UITextField`; use `UISearchBar` or the `.searchField` trait for search.
       options:
       - name: Use UITextField
@@ -398,6 +415,7 @@ entries:
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Town (Views), edit box"'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Town (Views), edit box" and "Search (Views), edit box"'
       recommend: Use `EditText`; there is no search variant, so say search in the hint.
       options:
       - name: Use EditText
@@ -447,8 +465,10 @@ entries:
       mechanism: workaround
       recommend: Use a button that presents a picker, with `UIMenu` for the system pop-up announcement; otherwise say "opens a list" in the hint.
       options:
-      - name: Button that opens a picker, with a menu for the announcement
-        text: Make the trigger a button that presents the list. Attach a `UIMenu` for the "pop-up button" announcement, or set `accessibilityHint` to "Opens a list". Make each option a button with the `.selected` trait on the chosen one.
+      - name: Button with the value in its label, and a hint
+        text: 'Make the trigger a button whose label carries the field name and the current value, for example "Country: United Kingdom", and set `accessibilityHint` to "Opens a list". A `UIMenu` on the button gives the behaviour but is not announced: VoiceOver read it as "Country: United Kingdom, button". Make each option a button with the `.selected` trait on the chosen one.'
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Country: United Kingdom (UIKit), Button" for a `UIButton` with a `UIMenu` of options, no pop-up wording'
     swiftui:
       fidelity: Partial
       api: '`Picker` with `.menu` style announces "pop-up button"'
@@ -466,6 +486,7 @@ entries:
       heard:
       - 'Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Sort order, drop down list" then "Double-tap to change" for a button whose node class name was set to `android.widget.Spinner`'
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Country (Views, Spinner class), drop-down menu" with the hint "Double-tap to change"; TalkBack 17 says drop-down menu where 15 said drop down list'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Country (Views), drop-down menu" for a `Spinner` widget'
       recommend: Use `Spinner`, or set a custom trigger's class name to `Spinner`.
       options:
       - name: Use Spinner or the Spinner class name
@@ -588,14 +609,17 @@ entries:
       mechanism: state + action
       recommend: Use `UIStepper`, or the `.adjustable` trait on a custom view so the value can be swiped.
       options:
-      - name: Use UIStepper or the adjustable trait
-        text: Use `UIStepper`, or make the control one adjustable element with the `.adjustable` trait and increment and decrement so the value can be swiped.
+      - name: One adjustable element
+        text: Make the control one element with the `.adjustable` trait, an `accessibilityValue` of the number, and `accessibilityIncrement()` / `accessibilityDecrement()`, so VoiceOver reads "Quantity, 2, adjustable" and the value can be swiped. `UIStepper` works but VoiceOver reads it as two buttons, "Quantity, decrement, button" and "Quantity, increment, button".
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Quantity (UIKit), Decrement, Button" and "Quantity (UIKit), Increment, Button" for a `UIStepper`'
     swiftui:
       fidelity: Partial
       api: '`Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable'
       mechanism: state + action
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Quantity: 2, Decrement 2, Button" and "Quantity: 2, Increment 2, Button" for a `Stepper`; VoiceOver exposes it as two buttons, not an adjustable'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Quantity 2, adjustable, Swipe up or down with one finger to adjust the value." for a custom element with `.accessibilityAdjustableAction`'
       recommend: '`Stepper` works but is heard as two buttons. For a single adjustable element use `.accessibilityAdjustableAction {}`.'
       options:
       - name: Use Stepper, or one adjustable element
@@ -607,7 +631,9 @@ entries:
       recommend: Use `NumberPicker`, or range info plus a role description on a custom node.
       options:
       - name: Use NumberPicker
-        text: Use `NumberPicker`, or on a custom node set `rangeInfo` and a role description.
+        text: Use `NumberPicker`, accepting that TalkBack reads it as three elements, a decrement button, an edit box with the value and an increment button. For a single adjustable element, set `rangeInfo` on a custom node with `ACTION_SET_PROGRESS` handled, which TalkBack reads as a slider.
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "1, button", "2, edit box", "3, button" for a `NumberPicker`'
     jetpack_compose:
       fidelity: Partial
       api: '`Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`'
@@ -654,6 +680,7 @@ entries:
       mechanism: state / value
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Upload (UIKit), 70%" for a `UIProgressView`, no role word'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Upload progress (UIKit), 70%"'
       recommend: Use `UIProgressView`, and put "progress" in the label, since no role is spoken.
       options:
       - name: Use UIProgressView with a label that says progress
@@ -664,6 +691,7 @@ entries:
       mechanism: state
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Upload, 70 per cent" and, indeterminate, "Working."; no role word at all'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Upload progress, 70 per cent" with the word progress in the label'
       recommend: Use `ProgressView`, and name it so the label carries the meaning.
       options:
       - name: Use ProgressView with a label that says progress
@@ -728,6 +756,8 @@ entries:
       options:
       - name: Add the header trait
         text: Add the `.header` trait. VoiceOver reads "Your basket, heading".
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Your basket (UIKit), Heading"'
     swiftui:
       fidelity: Exact
       api: '`.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`'
@@ -746,6 +776,8 @@ entries:
       options:
       - name: Mark it a heading
         text: Call `ViewCompat.setAccessibilityHeading(view, true)`.
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Your basket (Views), heading"'
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { heading() }`'
@@ -794,6 +826,8 @@ entries:
       options:
       - name: Image with a label
         text: Use `UIImageView` with an `accessibilityLabel`; VoiceOver reads the description and "image". For decoration set `isAccessibilityElement = false`.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "A red bicycle leaning on a wall (UIKit), , Image"'
     swiftui:
       fidelity: Exact
       api: '`Image`; `.accessibilityAddTraits(.isImage)`'
@@ -812,6 +846,8 @@ entries:
       options:
       - name: Image with a content description
         text: Use `ImageView` with a `contentDescription`; set `importantForAccessibility = no` on decoration.
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "A red bicycle leaning on a wall (Views), image" for an `ImageView`'
     jetpack_compose:
       fidelity: Exact
       api: '`Image(contentDescription = ...)` or `semantics { role = Role.Image }`'
@@ -866,6 +902,7 @@ entries:
       mechanism: workaround
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", nothing about a list'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "3 items, Heading." then "Apples", "Pears", "Plums" with the count in a heading above the list'
       recommend: Use `List`; same limits as UIKit.
       options:
       - name: Use List, and accept no announcement
@@ -878,6 +915,8 @@ entries:
       options:
       - name: Use RecyclerView or collection info
         text: Use `RecyclerView` or `ListView`, which report the list, or on a custom container set `setCollectionInfo()` with `setCollectionItemInfo()` on each row. TalkBack reads "Apples, 1 of 3, in list, 3 items".
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Apples (Views), 1 of 3, in list, 3 items" for a `ListView`'
     jetpack_compose:
       fidelity: Exact
       api: '`LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom'
@@ -931,6 +970,7 @@ entries:
       mechanism: workaround
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Prices, Item" on entering the `.contain` grid, then "Price", "Apples", "£1.20", "Pears", "£1.50" with no row, column or header'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Prices, Item" on entry, then "Price, £1.20" with the header written into the cell label'
       recommend: 'Use `.accessibilityElement(children: .contain)` with a label on the grid, and write the header into cell labels where the table needs it.'
       options:
       - name: Group the grid and put headers in the cells
@@ -990,6 +1030,8 @@ entries:
       options:
       - name: Tab bar trait on a container of selectable buttons
         text: Use `UITabBar`, or put the tab buttons in a container with the `.tabBar` trait and the `.selected` trait on the current one. VoiceOver reads "selected, Summary, tab, 1 of 2". Give the panel a heading; there is no panel role.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons in a container with the `.tabBar` trait'
     swiftui:
       fidelity: Partial
       api: '`TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children'
@@ -1008,7 +1050,10 @@ entries:
       recommend: Use `TabLayout`, or the `TabWidget` class name with `isSelected` on items.
       options:
       - name: Use TabLayout
-        text: Use `TabLayout`, or the `android.widget.TabWidget` class name on the container with `isSelected` on items.
+        text: 'Use `TabLayout` from the Material components, which exposes tabs with their position and selection. Setting the `TabWidget` class name on a container of buttons does not make the children tabs: TalkBack read them as "selected, Summary, button" and "Items, button".'
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "selected, Summary (Views), button" and "Items (Views), button" for buttons inside a container with the `TabWidget` class name; no tab role'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe, with a Material `TabLayout`: "selected, Summary (Views), 1 of 2, in list, 2 items" and "Items (Views), tab, 2 of 2"; activating Items was followed on return by "selected, Items (Views), 2 of 2"'
     jetpack_compose:
       fidelity: Partial
       api: '`Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row'
@@ -1056,7 +1101,9 @@ entries:
       recommend: Use `UIMenu` on a button; VoiceOver says pop-up button and reads the items as buttons.
       options:
       - name: Use UIMenu
-        text: Attach a `UIMenu` to the button. VoiceOver reads "pop-up button" and, when opened, each item as a button.
+        text: Attach a `UIMenu` to the button for the behaviour. VoiceOver read the button as "Edit, button" with no pop-up wording, unlike a SwiftUI `Menu`, so add `accessibilityHint` "Opens a menu"; once open, the items are read as buttons.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Edit (UIKit), Button" for a `UIButton` with a `UIMenu`, no pop-up wording'
     swiftui:
       fidelity: Weak
       api: '`Menu`; no trait for custom'
@@ -1077,12 +1124,15 @@ entries:
       options:
       - name: Use PopupMenu
         text: Use `PopupMenu`. A custom menu has no class name, so say "menu" in the trigger's content description.
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Edit (Views), button"; activating it opened a `PopupMenu` and TalkBack read "Cut, 1 of 3, in list, 3 items"'
     jetpack_compose:
       fidelity: Partial
       api: '`Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role'
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: "Edit, button" for the trigger; clicking it was followed by "Cut", the first `DropdownMenuItem`, spoken with no menu or item role'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: "Edit, drop-down menu" for a trigger with `Role.DropdownList`; activating it was followed by "Cut"'
       recommend: Use `DropdownMenu` with `DropdownMenuItem`; put `Role.DropdownList` on a custom trigger.
       options:
       - name: Use DropdownMenu
@@ -1105,6 +1155,7 @@ entries:
         text: Use `SemanticsRole.menu` and `menuItem`; Android gets menu classes, iOS nothing.
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "menu bar Edit", "Cut menu item (1 of 3)", "Copy menu item (2 of 3)", "Paste menu item (3 of 3)"'
+  - 'Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: after activating the Options menu button in the haspopup section, "Rename menu item"'
   slug: menu
   summary: A menu. System menus are fine; custom ones lose the role on iOS and Android Views.
   findings: The web says "menu bar Edit" and "Cut menu item (1 of 3)". iOS's `Menu` said "Edit, Button, Pop-up button" and landed on "Cut, Button" when opened. Compose's dropdown trigger said "Edit, button" and landed on "Cut" with no role; its items are buttons, checkboxes or radio buttons by role. Nothing native says menu item.
@@ -1143,20 +1194,22 @@ entries:
       mechanism: state
       heard:
       - 'Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Dynamic pane" once, when a pane with `setAccessibilityPaneTitle` became visible; nothing when focus moved into it; nothing for a pane present at launch'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: activating Open dialog (Views), an `AlertDialog` with only a title and a button, was followed by "Done, button"; one with a message was followed by the message'
       recommend: Use `AlertDialog` or `DialogFragment`; set a pane title on a custom one.
       options:
       - name: Use AlertDialog or DialogFragment
-        text: Use `AlertDialog` or `DialogFragment`, which announce the title and keep focus inside. Set a pane title on a custom one.
+        text: Use `AlertDialog` or `DialogFragment`, which keep focus inside. TalkBack lands on and reads the dialog's message when there is one, "This cannot be undone.", and otherwise its first button; a title on its own was not announced, so give the dialog a message that says what it is for.
     jetpack_compose:
       fidelity: Partial
       api: '`AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom'
       mechanism: state
       heard:
       - 'Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack''s log via the walker: clicking Open alert dialog was followed by "Discard changes?", the `AlertDialog` title; clicking Open dialog, a plain `Dialog` whose content had `paneTitle = "Edit name"`, was followed only by "Done, button", the pane title unspoken'
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: activating Open dialog, a `Dialog` with a heading inside it, was followed by "Edit name, heading"'
       recommend: Use `AlertDialog` with a title. A plain `Dialog` needs a heading inside it; `paneTitle` was not announced on open.
       options:
       - name: Use AlertDialog with a title
-        text: Use `AlertDialog` with a title; TalkBack announces it. A plain `Dialog` needs a heading inside it, since a pane title was not announced on open.
+        text: Use `AlertDialog` with a title, which TalkBack announces on open. For a plain `Dialog`, put a `Text` with `semantics { heading() }` first inside it; TalkBack then lands on and reads the heading. A `paneTitle` on the content was not announced on open.
     react_native:
       fidelity: Partial
       api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
@@ -1176,6 +1229,7 @@ entries:
   web_heard:
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver''s last phrase over AppleScript: "Open dialog button", "Open alert dialog button"'
   - 'Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after Open dialog, "Name edit text", focus moved into the dialog; after Open alert dialog, "Keep button"'
+  - 'Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: after Open alert dialog, "Keep button, Discard changes? web alert dialogue"'
   slug: dialog
   summary: A dialog. Titles announced everywhere; the word dialog only on the web.
   findings: The web says "web dialogue with 4 items". iOS's alert announced "Discard changes?" and the custom sheet its heading, "Edit name, Heading"; nothing said dialog or alert. Compose's `AlertDialog` announced its title, but a plain `Dialog` with a pane title announced only its first button. Focus after close is reliable on iOS and not in Compose.
@@ -1214,6 +1268,8 @@ entries:
       options:
       - name: Live region on the message view
         text: Set `ViewCompat.setAccessibilityLiveRegion` to `ASSERTIVE` for an alert or `POLITE` for a status on the view whose text changes.
+      heard:
+      - 'Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack''s log, rebuilt probe: activating Save draft (Views) was followed at once by "Saved (Views)" from a polite region, and Break connection (Views) by "Connection lost (Views)" from an assertive one'
     jetpack_compose:
       fidelity: Exact
       api: '`semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`'
@@ -1262,6 +1318,8 @@ entries:
       options:
       - name: Put the text in the hint
         text: Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT".
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Info (UIKit), Button, Prices include VAT"'
     swiftui:
       fidelity: Weak
       api: '`.help()`, macOS only; use `.accessibilityHint()`'
@@ -1326,6 +1384,7 @@ entries:
       mechanism: state
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery options, Standard, Button" then "Express, Button" for `accessibilityContainerType = .semanticGroup` with a label'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Delivery options (UIKit), Standard, Button" then "Express, Button"'
       recommend: Use `accessibilityContainerType = .semanticGroup` with a label for a navigable group; merge with `shouldGroupAccessibilityChildren` only when the children are one unit.
       options:
       - name: Named group that keeps its children

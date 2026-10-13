@@ -35,12 +35,17 @@ def entry_fidelity(e):
 import re as _re
 TR = ROOT / "devicetests"
 # activation targets -> entry slug, per platform
-WEB_TARGETS = {"Show details": "aria-expanded", "Agree to terms": "aria-checked", "Bold": "aria-pressed", "Add item": "aria-live",
-    "Delete item": "aria-modal", "Send me updates": "checkbox", "Notifications": "switch", "Items": "tablist", "Open dialog": "dialog",
+WEB_TARGETS = {"Show details": "aria-expanded", "Agree to terms": "aria-checked", "Bold": "aria-pressed", "Load results": "aria-busy", "Add item": "aria-live",
+    "Delete item": "aria-modal", "Options": "aria-haspopup", "Send me updates": "checkbox", "Notifications": "switch", "Items": "tablist", "Open dialog": "dialog",
     "Open alert dialog": "dialog", "Save draft": "alert", "Break connection": "alert", "Toggle filters": "aria-controls"}
-IOS_TARGETS = dict(WEB_TARGETS, **{"Announce (UIKit)": "aria-live", "Send me updates (Toggle)": "checkbox", "Edit": "menu",
-    "Options (system Menu)": "aria-haspopup", "Summary": "tablist"})
-AND_TARGETS = dict(WEB_TARGETS, **{"Send me updates (Views)": "checkbox", "Edit": "menu", "B": "aria-pressed"})
+IOS_TARGETS = dict(WEB_TARGETS, **{"Show details (UIKit)": "aria-expanded", "Agree to terms (UIKit)": "aria-checked", "Agree to terms (UIKit, before iOS 17)": "aria-checked",
+    "Bold (UIKit)": "aria-pressed", "Validate": "aria-invalid", "Add item (UIKit)": "aria-live", "Delete item (UIKit)": "aria-modal", "Options (UIKit)": "aria-haspopup",
+    "Announce (UIKit)": "aria-live", "Send me updates (Toggle)": "checkbox", "Send me updates (UIKit)": "checkbox", "Edit": "menu", "Edit (UIKit)": "menu",
+    "Options (system Menu)": "aria-haspopup", "Open alert dialog (UIKit)": "dialog", "Break connection (UIKit)": "alert", "Summary": "tablist", "Sent": "aria-selected", "Express": "radio"})
+AND_TARGETS = dict(WEB_TARGETS, **{"Show details (announces the change)": "aria-expanded", "Show details (Views)": "aria-expanded", "Show details (Views, announces the change)": "aria-expanded",
+    "Agree to terms (Views, custom)": "aria-checked", "Validate": "aria-invalid", "Add item (Views)": "aria-live", "Delete item (Views)": "aria-modal", "Options (Views)": "aria-haspopup",
+    "Send me updates (Views)": "checkbox", "Edit": "menu", "Edit (Views)": "menu", "Open dialog (Views)": "dialog", "Save draft (Views)": "alert", "Break connection (Views)": "alert",
+    "Inbox (Views)": "aria-selected", "B": "aria-pressed"})
 SOURCES = {"web": "Safari on macOS, VoiceOver, 11 Oct 2026", "ios": "iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026",
     "android": "Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026"}
 
@@ -143,7 +148,7 @@ def _android_text(l):
 def load_android():
     d = TR / "android-compose" / "transcripts"
     walk = {}
-    for name in ["pixel9a-talkback17-walk-04-21.txt", "pixel9a-talkback17-walk-22-44.txt"]:
+    for name in ["pixel9a-talkback17-walk-01-21.txt", "pixel9a-talkback17-walk-04-21.txt", "pixel9a-talkback17-walk-22-44.txt"]:
         f = d / name
         if not f.exists():
             continue
@@ -157,7 +162,7 @@ def load_android():
                     raw.append(t)
         def head(l):
             return int(l[len("MARK section "):]) if l.startswith("MARK section ") else None
-        lo = 4 if "04-21" in name else 22
+        lo = 1 if "01-21" in name else (4 if "04-21" in name else 22)
         for k, v in sorted(_split_sections(raw, head).items()):
             if k >= lo and k not in walk:
                 walk[k] = _dedupe([x for x in v if not x.startswith("MARK ")])

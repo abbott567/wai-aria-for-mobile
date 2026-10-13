@@ -16,9 +16,9 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Button that opens a picker, with a menu for the announcement.** Make the trigger a button that presents the list. Attach a `UIMenu` for the "pop-up button" announcement, or set `accessibilityHint` to "Opens a list". Make each option a button with the `.selected` trait on the chosen one.
+**Button with the value in its label, and a hint.** Make the trigger a button whose label carries the field name and the current value, for example "Country: United Kingdom", and set `accessibilityHint` to "Opens a list". A `UIMenu` on the button gives the behaviour but is not announced: VoiceOver read it as "Country: United Kingdom, button". Make each option a button with the `.selected` trait on the chosen one.
 
-Docs: [UIMenu](https://developer.apple.com/documentation/uikit/uimenu), [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint), [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
+Docs: [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint), [UIMenu](https://developer.apple.com/documentation/uikit/uimenu), [UIAccessibilityTraits.selected](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected)
 
 #### SwiftUI
 
@@ -103,28 +103,29 @@ end of 28. combobox, listbox, option region
 
 ```
 28. combobox slash listbox slash option, Heading
-Picker with menu style
 Country, United Kingdom, Button, Pop-up button, Double-tap to activate the picker
+Country: United Kingdom (UlKit), Button
 ```
 
 **Android (Compose and Views)** (Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026)
 
 ```
 28. combobox / listbox / option. Heading
-Compose: ExposedDropdownMenuBox, Role.DropdownList. Views: Spinner class name
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 United Kingdom. Edit box. Country. Drop-down menu
 (hint) Double-tap to change.
-COUNTRY (VIEWS, SPINNER CLASS). Drop-down menu
+Country (Views). Drop-down menu
 ```
 
 ### Notes from listening
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Country: United Kingdom (UIKit), Button" for a `UIButton` with a `UIMenu` of options, no pop-up wording
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Country, United Kingdom, Button, Pop-up button, Double-tap to activate the picker" for a `Picker` with `.menu` style
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Sort order, drop down list" then "Double-tap to change" for a button whose node class name was set to `android.widget.Spinner`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Country (Views, Spinner class), drop-down menu" with the hint "Double-tap to change"; TalkBack 17 says drop-down menu where 15 said drop down list
+- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Country (Views), drop-down menu" for a `Spinner` widget
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "United Kingdom, edit box, Country, drop-down menu" for an `ExposedDropdownMenuBox`
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "United Kingdom Country pop-up button"
 

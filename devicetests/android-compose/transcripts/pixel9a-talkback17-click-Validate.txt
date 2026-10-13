@@ -1,0 +1,24 @@
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 1. aria-label. Heading
+MARK click start target="validate" clicks=1
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= 3. aria-describedby. Heading
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= collapsed. Collapsed. Show details (announces the change). Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. INBOX (VIEWS). Button
+MARK focus "Validate" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Validate. Button
+MARK click "Validate"
+MARK refocus elsewhere
+MARK focus "INBOX (VIEWS)" class=android.widget.Button
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= selected. INBOX (VIEWS). Button
+MARK refocus target
+MARK focus "Validate" class=android.view.View
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= Validate. Button
+MARK click end
+EVENT_SPEAK_HINT:  ttsOutput= Double-tap to activate.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+TYPE_VIEW_ACCESSIBILITY_FOCUSED:  ttsOutput= App Tester

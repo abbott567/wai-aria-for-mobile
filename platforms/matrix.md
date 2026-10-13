@@ -11,7 +11,7 @@ Every per-platform fidelity rating on one page, generated from `data/`. The last
 | `aria-describedby` | Partial | Partial | Weak | Weak | Partial | Partial | **Weak** |
 | `aria-hidden` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
 | `aria-expanded` | Partial | Partial | Partial | Partial | Partial | None | **None** |
-| `aria-checked` | Partial | Partial | Exact | Partial | Partial | Weak | **Weak** |
+| `aria-checked` | Partial | Partial | Exact | Exact | Partial | Weak | **Weak** |
 | `aria-selected` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
 | `aria-pressed` | Partial | Partial | Partial | Partial | Partial | Partial | **Partial** |
 | `aria-disabled` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
@@ -22,7 +22,7 @@ Every per-platform fidelity rating on one page, generated from `data/`. The last
 | `aria-modal` | Exact | Exact | Weak | Weak | Weak | Weak | **Weak** |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | Partial | Exact | Exact | Partial | Partial | **Partial** |
 | `aria-haspopup` | Weak | Weak | Weak | Weak | Weak | Weak | **Weak** |
-| `aria-level` (with `role="heading"`) | Partial | Partial | Partial | Partial | Partial | Partial | **Partial** |
+| `aria-level` (with `role="heading"`) | Partial | Exact | Partial | Partial | Partial | Partial | **Partial** |
 | `aria-posinset` / `aria-setsize` | None | None | Exact | Exact | None | Weak | **None** |
 | `aria-required` | None | None | None | None | None | None | **None** |
 | `aria-roledescription` | None | None | Exact | None | None | None | **None** |
@@ -34,7 +34,7 @@ Every per-platform fidelity rating on one page, generated from `data/`. The last
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `button` | Exact | Exact | Exact | Exact | Exact | Exact | **Exact** |
 | `link` | Exact | Exact | Partial | Weak | Exact | Partial | **Weak** |
-| `checkbox` | Partial | Partial | Exact | Partial | Partial | Weak | **Weak** |
+| `checkbox` | Partial | Partial | Exact | Exact | Partial | Weak | **Weak** |
 | `radio` / `radiogroup` | Weak | Weak | Exact | Exact | Partial | Partial | **Weak** |
 | `switch` | Partial | Exact | Exact | Exact | Exact | Exact | **Partial** |
 | `textbox` / `searchbox` | Exact | Exact | Partial | Partial | Exact | Partial | **Partial** |

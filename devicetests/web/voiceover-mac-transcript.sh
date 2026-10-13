@@ -27,8 +27,9 @@ delay 1
 APPLESCRIPT
 phrase() { osascript -e 'tell application "VoiceOver" to get content of last phrase' 2>/dev/null; }
 move() { osascript -e 'tell application "VoiceOver" to tell vo cursor to move right' 2>/dev/null; sleep 0.9; }
-# Get the VO cursor into the web content: jump to the first item of the page.
+# Get the VO cursor onto the page: step right until the page's own heading is reached (the cursor may start in Safari's toolbar).
 osascript -e 'tell application "VoiceOver" to tell vo cursor to move into' 2>/dev/null || true; sleep 1
+i=0; while [ $i -lt 60 ]; do i=$((i+1)); p=$(phrase); case "$p" in *"ARIA reference examples"*) break;; esac; move; done
 case "$mode" in
   walk)
     max=${1:-600}; last=""; same=0; i=0
@@ -46,7 +47,7 @@ case "$mode" in
       case "$(printf '%s' "$p" | tr 'A-Z' 'a-z')" in
         "$target"*)
           echo "focused: $p"; n=0
-          while [ $n -lt $presses ]; do n=$((n+1)); osascript -e 'tell application "VoiceOver" to tell vo cursor to perform action' 2>/dev/null; sleep 1.5; echo "after press $n: $(phrase)"; done
+          while [ $n -lt $presses ]; do n=$((n+1)); osascript -e 'tell application "VoiceOver" to tell vo cursor to perform action' 2>/dev/null; sleep 3; echo "after press $n: $(phrase)"; done
           osascript -e 'tell application "VoiceOver" to tell vo cursor to move left' 2>/dev/null; sleep 0.9
           osascript -e 'tell application "VoiceOver" to tell vo cursor to move right' 2>/dev/null; sleep 0.9
           echo "refocus: $(phrase)"; exit 0;;
