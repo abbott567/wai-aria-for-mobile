@@ -2,15 +2,16 @@
 """Record what a screen reader says for one entry, and save it in that entry's recordings folder.
 
 Runs the platform's raw recorder, tidies its output into the lines the evidence page prints, and writes
-maintaining/entries/NN-name/recordings/<platform>-walk.txt or <platform>-press-....txt with a header
+maintaining/entries/<name>/recordings/<platform>-walk.txt or <platform>-press-....txt with a header
 giving the device, the date and the method. Then run `python3 maintaining/build.py` to rebuild the pages.
+The entry is given by its name, the same as its folder under maintaining/entries.
 
-  python3 maintaining/probes/record.py android walk 13
-  python3 maintaining/probes/record.py android press 13 views "Add item" [presses] [nth]
-  python3 maintaining/probes/record.py web walk 13
-  python3 maintaining/probes/record.py web press 13 "Add item" [presses]
-  python3 maintaining/probes/record.py ios walk 13 --tunnel HOST PORT
-  python3 maintaining/probes/record.py ios press 13 uikit "Add item" [presses] [nth] --tunnel HOST PORT
+  python3 maintaining/probes/record.py android walk aria-live
+  python3 maintaining/probes/record.py android press aria-live views "Add item" [presses] [nth]
+  python3 maintaining/probes/record.py web walk aria-live
+  python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
+  python3 maintaining/probes/record.py ios walk aria-live --tunnel HOST PORT
+  python3 maintaining/probes/record.py ios press aria-live uikit "Add item" [presses] [nth] --tunnel HOST PORT
 
 A walk focuses every element on the entry's screen in turn. A press focuses one control, activates it
 `presses` times, moves away and comes back. On the phones the control is found under its framework's
@@ -159,15 +160,17 @@ def ios_press(raw, entry):
 
 
 def web_walk(raw, entry):
-    start = next((i for i, l in enumerate(raw) if re.match(rf"heading level 2 {entry}\. ", l)), None)
+    # With one entry on the page, the first level 2 heading is the entry's own; it runs to the end of its region.
+    start = next((i for i, l in enumerate(raw) if l.startswith("heading level 2 ")), None)
     if start is None:
         return []
+    name = raw[start][len("heading level 2 "):]
     out = []
     for l in raw[start:]:
         if "End of reference page" in l:
             break
         out.append(l)
-        if re.match(rf"end of {entry}\. .* region$", l):
+        if l == f"end of {name} region":
             break
     return dedupe(out)
 
@@ -196,10 +199,11 @@ def main():
         tunnel, args = args[i + 1:i + 3], args[:i]
     if len(args) < 3 or args[0] not in ("android", "ios", "web") or args[1] not in ("walk", "press"):
         sys.exit(__doc__)
-    platform, kind, entry, rest = args[0], args[1], int(args[2]), args[3:]
-    folders = list(ENTRIES.glob(f"{entry:02d}-*"))
-    if len(folders) != 1:
-        sys.exit(f"no entry numbered {entry} under {ENTRIES}")
+    platform, kind, entry, rest = args[0], args[1], args[2], args[3:]
+    folder = ENTRIES / entry
+    if not (folder / "entry.yaml").exists():
+        near = sorted(d.name for d in ENTRIES.iterdir() if d.is_dir() and entry.lower() in d.name)
+        sys.exit(f"no entry named {entry!r} under {ENTRIES}" + (f"; did you mean {', '.join(near)}?" if near else "; the names are the folder names there"))
     framework = None
     if kind == "press":
         if platform != "web":
@@ -211,16 +215,16 @@ def main():
     label, extra = (rest[0], rest[1:]) if kind == "press" else (None, rest)
 
     if platform == "android":
-        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", str(entry)] if kind == "walk" else ["click", str(entry), framework, label] + extra)
+        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", entry] if kind == "walk" else ["click", entry, framework, label] + extra)
     elif platform == "web":
-        cmd = [str(HERE / "web" / "voiceover-mac-transcript.sh")] + (["walk", str(entry)] if kind == "walk" else ["activate", str(entry), label] + extra)
+        cmd = [str(HERE / "web" / "voiceover-mac-transcript.sh")] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
     else:
         if not tunnel or len(tunnel) != 2:
             sys.exit("ios needs --tunnel HOST PORT, from `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native`")
-        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", str(entry)] if kind == "walk" else ["activate", str(entry), framework, label] + extra)
+        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", entry] if kind == "walk" else ["activate", entry, framework, label] + extra)
 
     where = device(platform)
-    print(f"recording entry {entry} on {where} ...", file=sys.stderr)
+    print(f"recording {entry} on {where} ...", file=sys.stderr)
     raw = subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()
     lines = TIDY[platform, kind](raw, entry)
     if not lines:
@@ -235,7 +239,7 @@ def main():
         nth = extra[1] if len(extra) > 1 and extra[1] != "1" else None
         name = f"{platform}-press-" + "-".join(x for x in (framework, slug, nth) if x) + ".txt"
         header.append("# target: " + (f"{FRAMEWORKS[platform][framework]}: " if framework else "") + label + (f" (number {nth})" if nth else ""))
-    out = folders[0] / "recordings" / name
+    out = folder / "recordings" / name
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(header + lines) + "\n")
     print("\n".join(lines))

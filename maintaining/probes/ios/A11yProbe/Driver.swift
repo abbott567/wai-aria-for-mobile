@@ -4,10 +4,10 @@ import os
 
 /// Drives VoiceOver from inside the app, for the caption-panel recordings.
 /// Launch arguments:
-///   --entry N                                      open entry N's screen
-///   --walk N                                       open entry N and focus every element on its screen in turn
-///   --activate N FRAMEWORK "label prefix" [count] [nth]
-///                                                  open entry N, focus the element under that framework's heading whose
+///   --entry NAME                                   open that entry's screen, for example --entry aria-live
+///   --walk NAME                                    open the entry and focus every element on its screen in turn
+///   --activate NAME FRAMEWORK "label prefix" [count] [nth]
+///                                                  open the entry, focus the element under that framework's heading whose
 ///                                                  label starts with the prefix (the nth such, default 1), then activate
 ///                                                  it like a double tap, count times
 /// FRAMEWORK is SwiftUI or UIKit. Progress goes to the system log under subsystem "a11yprobe", which the Mac
@@ -27,7 +27,7 @@ enum Driver {
     static var entryToOpen: Int? {
         let args = CommandLine.arguments
         guard let i = args.firstIndex(where: { ["--entry", "--walk", "--activate"].contains($0) }), i + 1 < args.count else { return nil }
-        return Int(args[i + 1])
+        return (stateEntries + roleEntries).first { $0.name == args[i + 1] }?.id
     }
 
     static func startIfRequested() {
@@ -118,7 +118,7 @@ enum Driver {
         var lastY: CGFloat = -1   // only move forward down the page; adjusted when we scroll
         var scrolled: CGFloat = 0
         var scrollView: UIScrollView? { window.flatMap { findScroll($0) } }
-        mark("walk start \(entryToOpen ?? 0)")
+        mark("walk start \((stateEntries + roleEntries).first { $0.id == entryToOpen }?.name ?? "home")")
         /// The next element not yet visited. `margin` keeps clear of the Caption Panel at the foot of the screen.
         func nextElement(margin: CGFloat) -> NSObject? {
             for e in elements() {

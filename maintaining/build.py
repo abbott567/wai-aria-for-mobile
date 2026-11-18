@@ -4,7 +4,7 @@
 Usage: python3 maintaining/build.py          write the generated pages
        python3 maintaining/build.py --check  exit 1 if a page is out of date or a link is broken
 
-The source of truth is one folder per entry, maintaining/entries/NN-slug/. Its entry.yaml holds the guidance,
+The source of truth is one folder per entry, maintaining/entries/<name>/. Its entry.yaml holds the guidance,
 the ratings and the listening notes; its recordings/ folder holds what the screen readers said by machine.
 
 What this writes: index.md, entries/, evidence/ and cheat-sheets/ at the repo root, and maintaining/STATUS.md.
@@ -49,12 +49,15 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 # ---- small helpers ----------------------------------------------------------------------------------
 
 def entry_key(e):
-    """The one key for an entry everywhere: number and slug, as in 13-aria-live."""
-    return f"{e['number']:02d}-{e['slug']}"
+    """The one key for an entry everywhere: its short name, as in aria-live.
+
+    Each entry also has a `number`. It sets the order the entries appear in and nothing else; it is never shown.
+    """
+    return e["slug"]
 
 
 def title(e):
-    return f"{e['number']}. {e['name']}"
+    return e["name"]
 
 
 def anchor(label):
@@ -152,7 +155,7 @@ def render_index(docs):
     """The one index: every entry with its number and a rating per framework."""
     sheets = ", ".join(f"[{label}](cheat-sheets/{key.replace('_', '-')}.md)" for key, label in PLATFORMS)
     out = [banner("the entry.yaml files under maintaining/entries/"), "", "# Index", "",
-           "Every entry, with the number it has in the probe apps and a rating for each framework. The ratings are Exact, Similar, Workaround and None, and the [README](README.md#the-four-ratings) says what each one means. Each row links to the page with the text to paste into a ticket.", "",
+           "Every entry, in the order it appears in the probe apps, with a rating for each framework. The ratings are Exact, Similar, Workaround and None, and the [README](README.md#the-four-ratings) says what each one means. Each row links to the page with the text to paste into a ticket.", "",
            f"If the team is on one framework, its cheat sheet lists every entry's rating and API on one page: {sheets}.", ""]
     for doc in docs:
         cells = [[p["rating"] for p in e["platforms"].values()] for e in doc["entries"]]
@@ -161,10 +164,10 @@ def render_index(docs):
         out += [f"## {doc['title']}", "", f"{len(cells)} entries. {exact} are Exact on every framework; {none} have at least one framework rated None.", ""]
         if doc.get("intro"):
             out += [doc["intro"].rstrip("\n"), ""]
-        out += ["| # | ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        out += ["| ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |", "| --- | --- | --- | --- | --- | --- |"]
         for e in doc["entries"]:
             r = lambda k: e["platforms"][k]["rating"]
-            out.append(f"| {e['number']} | [{e['name']}](entries/{entry_key(e)}.md) | {e.get('web', '')} | {r('uikit')} / {r('swiftui')} | {r('android_views')} / {r('jetpack_compose')} | {r('react_native')} | {r('flutter')} |")
+            out.append(f"| [{e['name']}](entries/{entry_key(e)}.md) | {e.get('web', '')} | {r('uikit')} / {r('swiftui')} | {r('android_views')} / {r('jetpack_compose')} | {r('react_native')} | {r('flutter')} |")
         out.append("")
     out += footer("index.md", "To change a row, edit its `entry.yaml` under [maintaining/entries/](/maintaining/entries/).")
     return "\n".join(out).rstrip("\n") + "\n"
@@ -262,10 +265,10 @@ def render_cheat_sheet(key, label, docs):
     out = [banner("the entry.yaml files under maintaining/entries/"), "", f"# {label} cheat sheet", "",
            f"Every entry's rating and API for {label}. The ratings are explained in the [README](../README.md#the-four-ratings). Each row links to the entry's page, which has the text to paste into a ticket.", ""]
     for doc in docs:
-        out += [f"## {doc['title']}", "", f"| # | ARIA | Rating | {label} |", "| --- | --- | --- | --- |"]
+        out += [f"## {doc['title']}", "", f"| ARIA | Rating | {label} |", "| --- | --- | --- |"]
         for e in doc["entries"]:
             p = e["platforms"][key]
-            out.append(f"| {e['number']} | [{e['name']}](../entries/{entry_key(e)}.md#{anchor(label)}) | {p['rating']} | {p['api']} |")
+            out.append(f"| [{e['name']}](../entries/{entry_key(e)}.md#{anchor(label)}) | {p['rating']} | {p['api']} |")
         out.append("")
     out += footer(f"cheat-sheets/{key.replace('_', '-')}.md", "To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](/maintaining/entries/).")
     return "\n".join(out).rstrip("\n") + "\n"
@@ -302,7 +305,7 @@ def review_state(e, key):
 def render_status(docs, open_items):
     """What has been reviewed by ear, what is waiting on a listen, and what comes next."""
     entries = [e for doc in docs for e in doc["entries"]]
-    short = lambda e: f"{e['number']} {e['slug']}"
+    short = lambda e: e["slug"]
     out = [banner("the reviewed and to_hear fields in the entry.yaml files, or open_items in maintaining/index.yaml,"), "", "# Status", "",
            "What has been reviewed by ear, what is waiting on a listen, and what comes next. How to do a review and how to report it is in [reviewing.md](reviewing.md).", "",
            "## At a glance", "",
@@ -339,13 +342,13 @@ def render_status(docs, open_items):
             out.append(f"- **{device}, {col}:** " + ", ".join(names))
     out += ["",
             "## Every cell", "",
-            "| # | ARIA | " + " | ".join(col for _, _, col, _ in REVIEWABLE) + " |", "| --- | --- |" + " --- |" * len(REVIEWABLE)]
+            "| ARIA | " + " | ".join(col for _, _, col, _ in REVIEWABLE) + " |", "| --- |" + " --- |" * len(REVIEWABLE)]
     for e in entries:
         cells = []
         for key, _, _, _ in REVIEWABLE:
             state = review_state(e, key)
             cells.append(f"Reviewed {fmt_date(review_cell(e, key)['reviewed'])}" if state == "Reviewed" else state)
-        out.append(f"| {e['number']} | [{e['slug']}](../entries/{entry_key(e)}.md) | " + " | ".join(cells) + " |")
+        out.append(f"| [{e['slug']}](../entries/{entry_key(e)}.md) | " + " | ".join(cells) + " |")
     out += ["", "## Other open items", ""] + [f"- {item}" for item in open_items] + [""]
     out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
     return "\n".join(out)
@@ -367,7 +370,7 @@ def probe_mismatches(docs):
         bad.append("the iOS app's entry list (States.swift, Roles.swift) does not match the data")
     if registry(android) != want:
         bad.append("the Android app's entry list (Entries.kt) does not match the data")
-    if [int(n) for n in re.findall(r'<section data-entry="(\d+)"', web)] != [n for n, _ in want]:
+    if [(int(n), name) for n, name in re.findall(r'<section data-entry="(\d+)" data-name="([^"]+)"', web)] != want:
         bad.append("the web reference's sections (index.html) do not match the data")
     def without(src, pattern, marker):      # the entries whose screen says a framework has no component
         blocks = re.split(pattern, src)
@@ -406,7 +409,7 @@ def data_problems(path, e):
         if field not in (e or {}):
             return [f"{where}: the `{field}` line is missing"]
     if path.parent.name != entry_key(e):
-        bad.append(f"{where}: the folder should be named {entry_key(e)}, from the file's number and slug")
+        bad.append(f"{where}: the folder should be named {entry_key(e)}, the same as the file's `slug` line")
     is_date = lambda d: isinstance(d, datetime.date)
     def notes(owner, records):
         for i, h in enumerate(records or [], start=1):
@@ -436,7 +439,7 @@ def load_docs():
     if not problems:
         numbers = sorted(e["number"] for _, e in loaded)
         if numbers != list(range(1, len(numbers) + 1)):
-            problems.append("the entries' numbers must run from 1 upward with none missing or repeated")
+            problems.append("the entries' `number` lines, which set their order, must run from 1 upward with none missing or repeated")
     if problems:
         sys.exit("The data has a mistake in it, so nothing was built:\n- " + "\n- ".join(problems) + f"\nExamples of each kind of edit are in {HOW_TO}.")
     entries = sorted((e for _, e in loaded), key=lambda e: e["number"])

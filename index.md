@@ -2,7 +2,7 @@
 
 # Index
 
-Every entry, with the number it has in the probe apps and a rating for each framework. The ratings are Exact, Similar, Workaround and None, and the [README](README.md#the-four-ratings) says what each one means. Each row links to the page with the text to paste into a ticket.
+Every entry, in the order it appears in the probe apps, with a rating for each framework. The ratings are Exact, Similar, Workaround and None, and the [README](README.md#the-four-ratings) says what each one means. Each row links to the page with the text to paste into a ticket.
 
 If the team is on one framework, its cheat sheet lists every entry's rating and API on one page: [UIKit](cheat-sheets/uikit.md), [SwiftUI](cheat-sheets/swiftui.md), [Android Views](cheat-sheets/android-views.md), [Jetpack Compose](cheat-sheets/jetpack-compose.md), [React Native](cheat-sheets/react-native.md), [Flutter](cheat-sheets/flutter.md).
 
@@ -10,29 +10,29 @@ If the team is on one framework, its cheat sheet lists every entry's rating and 
 
 21 entries. 4 are Exact on every framework; 6 have at least one framework rated None.
 
-| # | ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | [`aria-label`](entries/01-aria-label.md) | Gives an element a name that replaces its content. A screen reader says the name and the role. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 2 | [`aria-labelledby`](entries/02-aria-labelledby.md) | Names an element from the text of another element, such as a visible label beside a field. | Workaround / Exact | Exact / None | None | None |
-| 3 | [`aria-describedby`](entries/03-aria-describedby.md) | Attaches extra text to an element, read after its name and role: help text, a hint, or a note. | Similar / Similar | Workaround / Workaround | Similar | Similar |
-| 4 | [`aria-hidden`](entries/04-aria-hidden.md) | Removes decoration from the screen reader entirely. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 5 | [`aria-expanded`](entries/05-aria-expanded.md) | Tells the user whether a disclosure or menu button is open, and announces the change when it opens. | Similar / Similar | Similar / Similar | Similar | None |
-| 6 | [`aria-checked`](entries/06-aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Similar / Similar | Exact / Exact | Similar | Workaround |
-| 7 | [`aria-selected`](entries/07-aria-selected.md) | Marks the selected item in a set such as tabs or options. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 8 | [`aria-pressed`](entries/08-aria-pressed.md) | Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox. | Similar / Similar | Similar / Similar | Similar | Similar |
-| 9 | [`aria-disabled`](entries/09-aria-disabled.md) | Marks a control as disabled while leaving it in the reading order. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 10 | [`aria-current`](entries/10-aria-current.md) | Marks the current item in a set, such as the current page in navigation, with a word for what kind of current it is. | Similar / Similar | Similar / Similar | Similar | Similar |
-| 11 | [`aria-busy`](entries/11-aria-busy.md) | Marks a region as loading so a screen reader can wait or say busy. | Workaround / Workaround | Workaround / Workaround | Similar | Workaround |
-| 12 | [`aria-invalid` + `aria-errormessage`](entries/12-aria-invalid.md) | Marks a field as invalid and, with aria-errormessage, links the error text to it. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
-| 13 | [`aria-live` (+ `aria-atomic`, `aria-relevant`)](entries/13-aria-live.md) | A region whose changes are announced without moving focus, politely or assertively. | Exact / Exact | Exact / Exact | Workaround | Workaround |
-| 14 | [`aria-modal`](entries/14-aria-modal.md) | Keeps the screen reader inside a dialog so the page behind it cannot be reached. | Exact / Exact | Workaround / Workaround | Workaround | Workaround |
-| 15 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](entries/15-aria-valuenow.md) | The current, minimum and maximum value of a slider or similar, with optional text for the value. | Similar / Similar | Exact / Exact | Similar | Similar |
-| 16 | [`aria-haspopup`](entries/16-aria-haspopup.md) | Tells the user that activating the control opens a menu, list or dialog. | Workaround / Workaround | Workaround / Workaround | Workaround | Workaround |
-| 17 | [`aria-level` (with `role="heading"`)](entries/17-aria-level.md) | The level of a heading, so headings read as a hierarchy. | Similar / Exact | Similar / Similar | Similar | Similar |
-| 18 | [`aria-posinset` / `aria-setsize`](entries/18-aria-posinset.md) | An item's position in a set and the size of the set, such as 2 of 10. | None / None | Exact / Exact | None | Workaround |
-| 19 | [`aria-required`](entries/19-aria-required.md) | Marks a field as required. | None / None | None / None | None | None |
-| 20 | [`aria-roledescription`](entries/20-aria-roledescription.md) | Replaces the role word with a custom one, such as slide instead of region. | None / None | Exact / None | None | None |
-| 21 | [`aria-controls` / `aria-owns` / `aria-flowto`](entries/21-aria-controls.md) | Says that one element controls another, such as a button and the panel it opens; also owns and flowto for other relationships. | Workaround / Workaround | Workaround / Workaround | None | Workaround |
+| ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |
+| --- | --- | --- | --- | --- | --- |
+| [`aria-label`](entries/aria-label.md) | Gives an element a name that replaces its content. A screen reader says the name and the role. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`aria-labelledby`](entries/aria-labelledby.md) | Names an element from the text of another element, such as a visible label beside a field. | Workaround / Exact | Exact / None | None | None |
+| [`aria-describedby`](entries/aria-describedby.md) | Attaches extra text to an element, read after its name and role: help text, a hint, or a note. | Similar / Similar | Workaround / Workaround | Similar | Similar |
+| [`aria-hidden`](entries/aria-hidden.md) | Removes decoration from the screen reader entirely. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`aria-expanded`](entries/aria-expanded.md) | Tells the user whether a disclosure or menu button is open, and announces the change when it opens. | Similar / Similar | Similar / Similar | Similar | None |
+| [`aria-checked`](entries/aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Similar / Similar | Exact / Exact | Similar | Workaround |
+| [`aria-selected`](entries/aria-selected.md) | Marks the selected item in a set such as tabs or options. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`aria-pressed`](entries/aria-pressed.md) | Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox. | Similar / Similar | Similar / Similar | Similar | Similar |
+| [`aria-disabled`](entries/aria-disabled.md) | Marks a control as disabled while leaving it in the reading order. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`aria-current`](entries/aria-current.md) | Marks the current item in a set, such as the current page in navigation, with a word for what kind of current it is. | Similar / Similar | Similar / Similar | Similar | Similar |
+| [`aria-busy`](entries/aria-busy.md) | Marks a region as loading so a screen reader can wait or say busy. | Workaround / Workaround | Workaround / Workaround | Similar | Workaround |
+| [`aria-invalid` + `aria-errormessage`](entries/aria-invalid.md) | Marks a field as invalid and, with aria-errormessage, links the error text to it. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
+| [`aria-live` (+ `aria-atomic`, `aria-relevant`)](entries/aria-live.md) | A region whose changes are announced without moving focus, politely or assertively. | Exact / Exact | Exact / Exact | Workaround | Workaround |
+| [`aria-modal`](entries/aria-modal.md) | Keeps the screen reader inside a dialog so the page behind it cannot be reached. | Exact / Exact | Workaround / Workaround | Workaround | Workaround |
+| [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](entries/aria-valuenow.md) | The current, minimum and maximum value of a slider or similar, with optional text for the value. | Similar / Similar | Exact / Exact | Similar | Similar |
+| [`aria-haspopup`](entries/aria-haspopup.md) | Tells the user that activating the control opens a menu, list or dialog. | Workaround / Workaround | Workaround / Workaround | Workaround | Workaround |
+| [`aria-level` (with `role="heading"`)](entries/aria-level.md) | The level of a heading, so headings read as a hierarchy. | Similar / Exact | Similar / Similar | Similar | Similar |
+| [`aria-posinset` / `aria-setsize`](entries/aria-posinset.md) | An item's position in a set and the size of the set, such as 2 of 10. | None / None | Exact / Exact | None | Workaround |
+| [`aria-required`](entries/aria-required.md) | Marks a field as required. | None / None | None / None | None | None |
+| [`aria-roledescription`](entries/aria-roledescription.md) | Replaces the role word with a custom one, such as slide instead of region. | None / None | Exact / None | None | None |
+| [`aria-controls` / `aria-owns` / `aria-flowto`](entries/aria-controls.md) | Says that one element controls another, such as a button and the panel it opens; also owns and flowto for other relationships. | Workaround / Workaround | Workaround / Workaround | None | Workaround |
 
 ## Roles
 
@@ -49,31 +49,31 @@ How each platform carries a role:
 - **React Native** has `role` (web names, newer) and `accessibilityRole` (RN names, older). Both are closed sets: `role` accepts the full WAI-ARIA role list, `accessibilityRole` a list of 39 platform-flavoured names. On iOS only button, link, image, header, search, adjustable, switch, tab bar, text, summary, keyboard key and progress bar produce a UIKit trait. RN speaks a further set of roles as value text on iOS (checkbox, radio, tab, tablist, menu, combobox, spinbutton, alert, toolbar and a few more), and every other role does nothing there. The trait table is keyed by the old names, so `role="slider"` and `role="searchbox"` get no iOS trait where `accessibilityRole="adjustable"` and `"search"` do. The `role` value is given first where the two differ.
 - **Flutter** has the most ARIA-shaped vocabulary of any platform here: a `SemanticsRole` enum of 33 values (tabs, tables, menus, dialogs, landmarks, tooltip, status, alert) plus flag properties (`button`, `link`, `header`, `image`, `textField`, `slider`, `checked`, `toggled`). But on 25 September 2026 the iOS bridge ignored `SemanticsRole` entirely and the Android bridge used it for six roles (progress bar, combo box, menu, list, radio group, menu item). That Android mapping is recent: a progress-bar mapping landed in the engine in March 2026 and the rest on 16 June 2026, so older engines ignore roles on Android too; a slider role was added and reverted in September 2026. Everything else the screen reader hears comes from the flags. The Flutter line gives the Dart API, then what each bridge makes of it.
 
-| # | ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |
-| --- | --- | --- | --- | --- | --- | --- |
-| 22 | [`button`](entries/22-button.md) | A control that performs an action when activated. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 23 | [`link`](entries/23-link.md) | A control that navigates somewhere. | Exact / Exact | Similar / Workaround | Exact | Similar |
-| 24 | [`checkbox`](entries/24-checkbox.md) | A control with a checked, unchecked or mixed state. | Similar / Similar | Exact / Exact | Similar | Workaround |
-| 25 | [`radio` / `radiogroup`](entries/25-radio.md) | One choice from a set, inside a named group. | Workaround / Workaround | Exact / Exact | Similar | Similar |
-| 26 | [`switch`](entries/26-switch.md) | An on/off control. | Similar / Exact | Exact / Exact | Exact | Exact |
-| 27 | [`textbox` / `searchbox`](entries/27-textbox.md) | A text field, or a search field when the purpose is search. | Exact / Exact | Similar / Similar | Exact | Similar |
-| 28 | [`combobox` / `listbox` / `option`](entries/28-combobox.md) | A select control: a button that opens a list of options, one of which is chosen. | Workaround / Similar | Similar / Similar | Similar | Workaround |
-| 29 | [`slider`](entries/29-slider.md) | A control for choosing a value in a range by moving along it. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 30 | [`spinbutton`](entries/30-spinbutton.md) | A numeric field stepped up and down with buttons or keys. | Similar / Similar | Workaround / Similar | Similar | Workaround |
-| 31 | [`progressbar`](entries/31-progressbar.md) | Shows how far a task has got, or that it is running with no known end. | Similar / Similar | Exact / Exact | Similar | Similar |
-| 32 | [`heading`](entries/32-heading.md) | A heading, used to navigate the page by structure. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 33 | [`img`](entries/33-img.md) | An image with a text description, or marked decorative. | Exact / Exact | Exact / Exact | Exact | Exact |
-| 34 | [`list` / `listitem`](entries/34-list.md) | A list of items, announced with its size and each item's position. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
-| 35 | [`table` / `grid` / `row` / `cell`](entries/35-table.md) | A table whose cells are read with their row and column headers. | Workaround / Workaround | Similar / Similar | Workaround | Workaround |
-| 36 | [`tablist` / `tab` / `tabpanel`](entries/36-tablist.md) | A set of tabs, the selected one shown with its panel. | Similar / Similar | Similar / Similar | Similar | Workaround |
-| 37 | [`menu` / `menuitem`](entries/37-menu.md) | A menu of commands, each a menu item. | Workaround / Workaround | Workaround / Similar | Similar | Workaround |
-| 38 | [`dialog` / `alertdialog`](entries/38-dialog.md) | A dialog, or an alert dialog that needs a response. | Similar / Similar | Similar / Similar | Similar | Workaround |
-| 39 | [`alert` / `status`](entries/39-alert.md) | A message announced at once (alert) or when convenient (status), without moving focus. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
-| 40 | [`tooltip`](entries/40-tooltip.md) | Extra text shown on hover or focus and read as the control's description. | Workaround / Workaround | Similar / Workaround | Workaround | Similar |
-| 41 | [`group` / `region`](entries/41-group.md) | A named group of related controls, or a named region of the page. | Similar / Similar | Similar / Similar | Similar | Similar |
-| 42 | [`banner` / `navigation` / `main` / `contentinfo`](entries/42-landmarks.md) | Page regions a screen reader can jump between: banner, navigation, main, content info. | None / None | Workaround / Workaround | None | None |
-| 43 | [`separator`](entries/43-separator.md) | A divider between sections. | None / None | None / None | None | None |
-| 44 | [`presentation` / `none`](entries/44-presentation.md) | Removes an element's role while keeping its content. | Exact / Exact | Exact / Exact | Exact | Exact |
+| ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |
+| --- | --- | --- | --- | --- | --- |
+| [`button`](entries/button.md) | A control that performs an action when activated. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`link`](entries/link.md) | A control that navigates somewhere. | Exact / Exact | Similar / Workaround | Exact | Similar |
+| [`checkbox`](entries/checkbox.md) | A control with a checked, unchecked or mixed state. | Similar / Similar | Exact / Exact | Similar | Workaround |
+| [`radio` / `radiogroup`](entries/radio.md) | One choice from a set, inside a named group. | Workaround / Workaround | Exact / Exact | Similar | Similar |
+| [`switch`](entries/switch.md) | An on/off control. | Similar / Exact | Exact / Exact | Exact | Exact |
+| [`textbox` / `searchbox`](entries/textbox.md) | A text field, or a search field when the purpose is search. | Exact / Exact | Similar / Similar | Exact | Similar |
+| [`combobox` / `listbox` / `option`](entries/combobox.md) | A select control: a button that opens a list of options, one of which is chosen. | Workaround / Similar | Similar / Similar | Similar | Workaround |
+| [`slider`](entries/slider.md) | A control for choosing a value in a range by moving along it. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`spinbutton`](entries/spinbutton.md) | A numeric field stepped up and down with buttons or keys. | Similar / Similar | Workaround / Similar | Similar | Workaround |
+| [`progressbar`](entries/progressbar.md) | Shows how far a task has got, or that it is running with no known end. | Similar / Similar | Exact / Exact | Similar | Similar |
+| [`heading`](entries/heading.md) | A heading, used to navigate the page by structure. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`img`](entries/img.md) | An image with a text description, or marked decorative. | Exact / Exact | Exact / Exact | Exact | Exact |
+| [`list` / `listitem`](entries/list.md) | A list of items, announced with its size and each item's position. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
+| [`table` / `grid` / `row` / `cell`](entries/table.md) | A table whose cells are read with their row and column headers. | Workaround / Workaround | Similar / Similar | Workaround | Workaround |
+| [`tablist` / `tab` / `tabpanel`](entries/tablist.md) | A set of tabs, the selected one shown with its panel. | Similar / Similar | Similar / Similar | Similar | Workaround |
+| [`menu` / `menuitem`](entries/menu.md) | A menu of commands, each a menu item. | Workaround / Workaround | Workaround / Similar | Similar | Workaround |
+| [`dialog` / `alertdialog`](entries/dialog.md) | A dialog, or an alert dialog that needs a response. | Similar / Similar | Similar / Similar | Similar | Workaround |
+| [`alert` / `status`](entries/alert.md) | A message announced at once (alert) or when convenient (status), without moving focus. | Workaround / Workaround | Exact / Exact | Workaround | Workaround |
+| [`tooltip`](entries/tooltip.md) | Extra text shown on hover or focus and read as the control's description. | Workaround / Workaround | Similar / Workaround | Workaround | Similar |
+| [`group` / `region`](entries/group.md) | A named group of related controls, or a named region of the page. | Similar / Similar | Similar / Similar | Similar | Similar |
+| [`banner` / `navigation` / `main` / `contentinfo`](entries/landmarks.md) | Page regions a screen reader can jump between: banner, navigation, main, content info. | None / None | Workaround / Workaround | None | None |
+| [`separator`](entries/separator.md) | A divider between sections. | None / None | None / None | None | None |
+| [`presentation` / `none`](entries/presentation.md) | Removes an element's role while keeping its content. | Exact / Exact | Exact / Exact | Exact | Exact |
 
 ---
 

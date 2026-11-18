@@ -4,11 +4,11 @@ The short version: **do not edit the pages. Edit the row's data file, then rebui
 
 The pages in `entries/`, `evidence/` and `cheat-sheets/`, and `index.md` and `STATUS.md`, are built by a script. If you edit one of them, your change is wiped out the next time the script runs. Every one of those pages says so in its last line, with a link to the file to edit instead.
 
-You can always skip all of this and tell Claude what you want in plain words, such as "row 16 UIKit should be Similar". This page is for when you want to do it yourself.
+You can always skip all of this and tell Claude what you want in plain words, such as "aria-haspopup on UIKit should be Similar". This page is for when you want to do it yourself.
 
 ## The three steps
 
-1. **Open the row's data file.** Each row has one. For row 16 it is `maintaining/entries/16-aria-haspopup/entry.yaml`. The folder name is the row's number and name.
+1. **Open the row's data file.** Each row has one, in a folder with the row's name. For `aria-haspopup` it is `maintaining/entries/aria-haspopup/entry.yaml`.
 2. **Change the line** and save.
 3. **Rebuild.** In VS Code choose Terminal, then New Terminal, and run:
 
@@ -23,7 +23,7 @@ It should answer `wrote 96 pages`. Now open the row's page under `entries/` and 
 Everything about a row is in its one file. It is plain text, read top to bottom:
 
 ```
-number: 16
+number: 16                    <- its place in the order; never shown
 kind: state
 name: '`aria-haspopup`'
 platforms:
@@ -54,11 +54,11 @@ The six framework blocks are `uikit`, `swiftui`, `android_views`, `jetpack_compo
 
 ## Worked examples
 
-The lines below are from row 16 as it stood on 18 November 2026. Yours may read a little differently by now. The shape is the same.
+The lines below are from `aria-haspopup` as it stood on 18 November 2026. Yours may read a little differently by now. The shape is the same.
 
 ### Change a rating
 
-To move UIKit on row 16 from Workaround to Similar, find the `uikit:` block and change one word.
+To move UIKit on `aria-haspopup` from Workaround to Similar, find the `uikit:` block and change one word.
 
 Before:
 
@@ -78,7 +78,7 @@ Rebuild. The row's page, the index and the UIKit cheat sheet all change together
 
 ### Reword the advice
 
-Each paragraph of advice is an option, with a `name` and a `text`. To reword the second UIKit paragraph on row 16, change its `text` line.
+Each paragraph of advice is an option, with a `name` and a `text`. To reword the second UIKit paragraph on `aria-haspopup`, change its `text` line.
 
 Before:
 
@@ -204,4 +204,4 @@ These are written by hand, so edit them like any document:
 
 - **An example in an app.** The code is under `maintaining/probes/`, and the app has to be rebuilt and reinstalled. Ask Claude.
 - **A recording.** Never edit one. Record it again, as [README.md](README.md#recording-by-machine) describes.
-- **A new row.** It needs a data file and a screen in all three apps under the same number. Ask Claude.
+- **A new row.** It needs a data file and a screen in all three apps under the same name. Ask Claude.

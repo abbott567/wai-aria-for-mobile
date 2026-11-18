@@ -6,57 +6,57 @@ Every entry's rating and API for UIKit. The ratings are explained in the [README
 
 ## States and properties
 
-| # | ARIA | Rating | UIKit |
-| --- | --- | --- | --- |
-| 1 | [`aria-label`](../entries/01-aria-label.md#uikit) | Exact | `accessibilityLabel` |
-| 2 | [`aria-labelledby`](../entries/02-aria-labelledby.md#uikit) | Workaround | none; concatenate into `accessibilityLabel` |
-| 3 | [`aria-describedby`](../entries/03-aria-describedby.md#uikit) | Similar | `accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match |
-| 4 | [`aria-hidden`](../entries/04-aria-hidden.md#uikit) | Exact | `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree |
-| 5 | [`aria-expanded`](../entries/05-aria-expanded.md#uikit) | Similar | `accessibilityValue = "Expanded"` / `"Collapsed"` |
-| 6 | [`aria-checked`](../entries/06-aria-checked.md#uikit) | Similar | `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` |
-| 7 | [`aria-selected`](../entries/07-aria-selected.md#uikit) | Exact | `.selected` trait |
-| 8 | [`aria-pressed`](../entries/08-aria-pressed.md#uikit) | Similar | `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` |
-| 9 | [`aria-disabled`](../entries/09-aria-disabled.md#uikit) | Exact | `.notEnabled` trait; `isEnabled = false` on controls |
-| 10 | [`aria-current`](../entries/10-aria-current.md#uikit) | Similar | `.selected` trait for the current tab or page; otherwise value text |
-| 11 | [`aria-busy`](../entries/11-aria-busy.md#uikit) | Workaround | none; `.updatesFrequently` trait or an announcement |
-| 12 | [`aria-invalid` + `aria-errormessage`](../entries/12-aria-invalid.md#uikit) | Workaround | none; put the error in the label, value or hint |
-| 13 | [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/13-aria-live.md#uikit) | Exact | `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite |
-| 14 | [`aria-modal`](../entries/14-aria-modal.md#uikit) | Exact | `accessibilityViewIsModal = true` |
-| 15 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/15-aria-valuenow.md#uikit) | Similar | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` |
-| 16 | [`aria-haspopup`](../entries/16-aria-haspopup.md#uikit) | Workaround | none; say it in `accessibilityHint` |
-| 17 | [`aria-level` (with `role="heading"`)](../entries/17-aria-level.md#uikit) | Similar | `.header` trait, no level |
-| 18 | [`aria-posinset` / `aria-setsize`](../entries/18-aria-posinset.md#uikit) | None | none |
-| 19 | [`aria-required`](../entries/19-aria-required.md#uikit) | None | none; add to the label |
-| 20 | [`aria-roledescription`](../entries/20-aria-roledescription.md#uikit) | None | none |
-| 21 | [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/21-aria-controls.md#uikit) | Workaround | none; `accessibilityElements` sets reading order |
+| ARIA | Rating | UIKit |
+| --- | --- | --- |
+| [`aria-label`](../entries/aria-label.md#uikit) | Exact | `accessibilityLabel` |
+| [`aria-labelledby`](../entries/aria-labelledby.md#uikit) | Workaround | none; concatenate into `accessibilityLabel` |
+| [`aria-describedby`](../entries/aria-describedby.md#uikit) | Similar | `accessibilityHint` (value); `AXCustomContent` through `accessibilityCustomContent` is the closer match |
+| [`aria-hidden`](../entries/aria-hidden.md#uikit) | Exact | `isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree |
+| [`aria-expanded`](../entries/aria-expanded.md#uikit) | Similar | `accessibilityValue = "Expanded"` / `"Collapsed"` |
+| [`aria-checked`](../entries/aria-checked.md#uikit) | Similar | `.toggleButton` trait + `accessibilityValue` (iOS 17+); before that, value text `"checked"` |
+| [`aria-selected`](../entries/aria-selected.md#uikit) | Exact | `.selected` trait |
+| [`aria-pressed`](../entries/aria-pressed.md#uikit) | Similar | `.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected` |
+| [`aria-disabled`](../entries/aria-disabled.md#uikit) | Exact | `.notEnabled` trait; `isEnabled = false` on controls |
+| [`aria-current`](../entries/aria-current.md#uikit) | Similar | `.selected` trait for the current tab or page; otherwise value text |
+| [`aria-busy`](../entries/aria-busy.md#uikit) | Workaround | none; `.updatesFrequently` trait or an announcement |
+| [`aria-invalid` + `aria-errormessage`](../entries/aria-invalid.md#uikit) | Workaround | none; put the error in the label, value or hint |
+| [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/aria-live.md#uikit) | Exact | `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite |
+| [`aria-modal`](../entries/aria-modal.md#uikit) | Exact | `accessibilityViewIsModal = true` |
+| [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/aria-valuenow.md#uikit) | Similar | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` |
+| [`aria-haspopup`](../entries/aria-haspopup.md#uikit) | Workaround | none; say it in `accessibilityHint` |
+| [`aria-level` (with `role="heading"`)](../entries/aria-level.md#uikit) | Similar | `.header` trait, no level |
+| [`aria-posinset` / `aria-setsize`](../entries/aria-posinset.md#uikit) | None | none |
+| [`aria-required`](../entries/aria-required.md#uikit) | None | none; add to the label |
+| [`aria-roledescription`](../entries/aria-roledescription.md#uikit) | None | none |
+| [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/aria-controls.md#uikit) | Workaround | none; `accessibilityElements` sets reading order |
 
 ## Roles
 
-| # | ARIA | Rating | UIKit |
-| --- | --- | --- | --- |
-| 22 | [`button`](../entries/22-button.md#uikit) | Exact | `.button` trait; `UIButton` sets it |
-| 23 | [`link`](../entries/23-link.md#uikit) | Exact | `.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links |
-| 24 | [`checkbox`](../entries/24-checkbox.md#uikit) | Similar | none as a trait; `.toggleButton` + value (iOS 17+), or `.button` + value `"checked"` |
-| 25 | [`radio` / `radiogroup`](../entries/25-radio.md#uikit) | Workaround | none; `.button` + `.selected` trait, group via `accessibilityContainerType` or a label prefix |
-| 26 | [`switch`](../entries/26-switch.md#uikit) | Similar | `UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+) |
-| 27 | [`textbox` / `searchbox`](../entries/27-textbox.md#uikit) | Exact | `UITextField` / `UITextView` announce "text field"; `.searchField` trait for search |
-| 28 | [`combobox` / `listbox` / `option`](../entries/28-combobox.md#uikit) | Workaround | none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint |
-| 29 | [`slider`](../entries/29-slider.md#uikit) | Exact | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it |
-| 30 | [`spinbutton`](../entries/30-spinbutton.md#uikit) | Similar | `.adjustable` trait; `UIStepper` |
-| 31 | [`progressbar`](../entries/31-progressbar.md#uikit) | Similar | `UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom |
-| 32 | [`heading`](../entries/32-heading.md#uikit) | Exact | `.header` trait |
-| 33 | [`img`](../entries/33-img.md#uikit) | Exact | `.image` trait; `UIImageView` sets it |
-| 34 | [`list` / `listitem`](../entries/34-list.md#uikit) | Workaround | none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list" |
-| 35 | [`table` / `grid` / `row` / `cell`](../entries/35-table.md#uikit) | Workaround | none; `UICollectionView` container |
-| 36 | [`tablist` / `tab` / `tabpanel`](../entries/36-tablist.md#uikit) | Similar | `.tabBar` trait on any element that represents an ordered list of tabs (iOS 10+); `UITabBar` items announce "tab, 1 of 3" + `.selected` |
-| 37 | [`menu` / `menuitem`](../entries/37-menu.md#uikit) | Workaround | `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group |
-| 38 | [`dialog` / `alertdialog`](../entries/38-dialog.md#uikit) | Similar | `UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification |
-| 39 | [`alert` / `status`](../entries/39-alert.md#uikit) | Workaround | none; `UIAccessibility.post(notification: .announcement)` |
-| 40 | [`tooltip`](../entries/40-tooltip.md#uikit) | Workaround | none; `UIToolTipInteraction` (iOS 15+, iPadOS pointer only); use `accessibilityHint` |
-| 41 | [`group` / `region`](../entries/41-group.md#uikit) | Similar | `accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren` |
-| 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#uikit) | None | none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation |
-| 43 | [`separator`](../entries/43-separator.md#uikit) | None | none; VoiceOver skips `UIView` dividers with no label |
-| 44 | [`presentation` / `none`](../entries/44-presentation.md#uikit) | Exact | `isAccessibilityElement = false` |
+| ARIA | Rating | UIKit |
+| --- | --- | --- |
+| [`button`](../entries/button.md#uikit) | Exact | `.button` trait; `UIButton` sets it |
+| [`link`](../entries/link.md#uikit) | Exact | `.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links |
+| [`checkbox`](../entries/checkbox.md#uikit) | Similar | none as a trait; `.toggleButton` + value (iOS 17+), or `.button` + value `"checked"` |
+| [`radio` / `radiogroup`](../entries/radio.md#uikit) | Workaround | none; `.button` + `.selected` trait, group via `accessibilityContainerType` or a label prefix |
+| [`switch`](../entries/switch.md#uikit) | Similar | `UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+) |
+| [`textbox` / `searchbox`](../entries/textbox.md#uikit) | Exact | `UITextField` / `UITextView` announce "text field"; `.searchField` trait for search |
+| [`combobox` / `listbox` / `option`](../entries/combobox.md#uikit) | Workaround | none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint |
+| [`slider`](../entries/slider.md#uikit) | Exact | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it |
+| [`spinbutton`](../entries/spinbutton.md#uikit) | Similar | `.adjustable` trait; `UIStepper` |
+| [`progressbar`](../entries/progressbar.md#uikit) | Similar | `UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom |
+| [`heading`](../entries/heading.md#uikit) | Exact | `.header` trait |
+| [`img`](../entries/img.md#uikit) | Exact | `.image` trait; `UIImageView` sets it |
+| [`list` / `listitem`](../entries/list.md#uikit) | Workaround | none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list" |
+| [`table` / `grid` / `row` / `cell`](../entries/table.md#uikit) | Workaround | none; `UICollectionView` container |
+| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#uikit) | Similar | `.tabBar` trait on any element that represents an ordered list of tabs (iOS 10+); `UITabBar` items announce "tab, 1 of 3" + `.selected` |
+| [`menu` / `menuitem`](../entries/menu.md#uikit) | Workaround | `UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group |
+| [`dialog` / `alertdialog`](../entries/dialog.md#uikit) | Similar | `UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification |
+| [`alert` / `status`](../entries/alert.md#uikit) | Workaround | none; `UIAccessibility.post(notification: .announcement)` |
+| [`tooltip`](../entries/tooltip.md#uikit) | Workaround | none; `UIToolTipInteraction` (iOS 15+, iPadOS pointer only); use `accessibilityHint` |
+| [`group` / `region`](../entries/group.md#uikit) | Similar | `accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren` |
+| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#uikit) | None | none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation |
+| [`separator`](../entries/separator.md#uikit) | None | none; VoiceOver skips `UIView` dividers with no label |
+| [`presentation` / `none`](../entries/presentation.md#uikit) | Exact | `isAccessibilityElement = false` |
 
 ---
 

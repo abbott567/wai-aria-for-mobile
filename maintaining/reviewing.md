@@ -21,8 +21,8 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 ## Finding your way around the apps
 
-- **The home screen lists the 44 entries by number and name**, under two headings: States and properties, and Roles. The numbers match the [index](../index.md).
-- **Each entry has its own screen.** Its title is the number and name, such as "13 aria-live".
+- **The home screen lists the 44 entries by name**, under two headings: States and properties, and Roles. They are in the same order as the [index](../index.md).
+- **Each entry has its own screen.** Its title is the entry's name, such as "aria-live".
 - **Each framework has its own heading on that screen.** On the iPhone they are SwiftUI and UIKit. On the Pixel they are Jetpack Compose and Android Views. The components under a heading are built with that framework.
 - **A caption above a component says which option it is**, where the entry page gives a framework more than one option. For example "Hint only" or "Custom content". Each caption matches one option paragraph on the entry page.
 - **A note such as "No UIKit component yet" under a heading** means the app has nothing to listen to for that framework on that entry. [STATUS.md](STATUS.md) lists these under "No component in the app".
@@ -51,19 +51,19 @@ After any double tap, keep your finger off the screen for three seconds before y
 
 ## What to report
 
-One line per component per step. Give the entry number, the framework, the component's label, its caption if it has one, the step, the words as the caption panel showed them, and your verdict. Say "nothing" when nothing was spoken. Say how long you waited if you waited.
+One line per component per step. Give the entry's name, the framework, the component's label, its caption if it has one, the step, the words as the caption panel showed them, and your verdict. Say "nothing" when nothing was spoken. Say how long you waited if you waited.
 
 ```
-14 UIKit "Delete item": after double tap: "Delete this item? alert". Swiped on: "Cancel, button". Verdict: stands
-6 Views "Agree to terms" (Custom): on focus: "not ticked, Agree to terms, tick box". After double tap: "ticked". Verdict: stands
-30 UIKit "Quantity": on focus: "Quantity, 2, Increment, button". Next element: "Decrement, button". Swipe up: nothing. Verdict: rating wrong, propose Workaround; two buttons is not an adjustable element
-3 UIKit "Open report" (Custom content): on focus: "Open report, button". Swipe down: "Note, Opens in a new window". Verdict: quote wrong, the hint arrives only on swipe down
+aria-modal UIKit "Delete item": after double tap: "Delete this item? alert". Swiped on: "Cancel, button". Verdict: stands
+aria-checked Views "Agree to terms" (Custom view): on focus: "not ticked, Agree to terms, tick box". After double tap: "ticked". Verdict: stands
+spinbutton UIKit "Quantity": on focus: "Quantity, 2, Increment, button". Next element: "Decrement, button". Swipe up: nothing. Verdict: rating wrong, propose Workaround; two buttons is not an adjustable element
+aria-describedby UIKit "Open report" (Custom content): on focus: "Open report, button". Swipe down: "Note, Opens in a new window". Verdict: quote wrong, the hint arrives only on swipe down
 ```
 
 Rules that make the report usable:
 
 - Quote the words, do not paraphrase. Keep the screen reader's punctuation and capitalisation as the caption shows them.
-- Name the framework and the label, so the line can be matched to the code and to the option paragraph.
+- Name the entry, the framework and the label, so the line can be matched to the code and to the option paragraph.
 - Separate "on focus", "after double tap", "swiped on" and "swipe up" into their own clauses, because the page quotes them separately.
 - Where you propose a rating, use the four words: Exact, Similar, Workaround, None.
 - Send a batch per entry or per device, whichever is less typing. Partial batches are fine.

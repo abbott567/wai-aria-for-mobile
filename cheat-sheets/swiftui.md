@@ -6,57 +6,57 @@ Every entry's rating and API for SwiftUI. The ratings are explained in the [READ
 
 ## States and properties
 
-| # | ARIA | Rating | SwiftUI |
-| --- | --- | --- | --- |
-| 1 | [`aria-label`](../entries/01-aria-label.md#swiftui) | Exact | `.accessibilityLabel()` |
-| 2 | [`aria-labelledby`](../entries/02-aria-labelledby.md#swiftui) | Exact | `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label |
-| 3 | [`aria-describedby`](../entries/03-aria-describedby.md#swiftui) | Similar | `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` |
-| 4 | [`aria-hidden`](../entries/04-aria-hidden.md#swiftui) | Exact | `.accessibilityHidden(true)` |
-| 5 | [`aria-expanded`](../entries/05-aria-expanded.md#swiftui) | Similar | `.accessibilityValue("Expanded")` |
-| 6 | [`aria-checked`](../entries/06-aria-checked.md#swiftui) | Similar | `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively |
-| 7 | [`aria-selected`](../entries/07-aria-selected.md#swiftui) | Exact | `.accessibilityAddTraits(.isSelected)` |
-| 8 | [`aria-pressed`](../entries/08-aria-pressed.md#swiftui) | Similar | `.isToggle` trait + value (iOS 17+) |
-| 9 | [`aria-disabled`](../entries/09-aria-disabled.md#swiftui) | Exact | `.disabled(true)`, which also blocks input; SwiftUI's trait set has no not-enabled trait |
-| 10 | [`aria-current`](../entries/10-aria-current.md#swiftui) | Similar | `.isSelected` trait or value |
-| 11 | [`aria-busy`](../entries/11-aria-busy.md#swiftui) | Workaround | none; `.updatesFrequently` trait or an announcement |
-| 12 | [`aria-invalid` + `aria-errormessage`](../entries/12-aria-invalid.md#swiftui) | Workaround | none; show a `Text` and post an announcement of the error |
-| 13 | [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/13-aria-live.md#swiftui) | Exact | `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that |
-| 14 | [`aria-modal`](../entries/14-aria-modal.md#swiftui) | Exact | `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already |
-| 15 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/15-aria-valuenow.md#swiftui) | Similar | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` |
-| 16 | [`aria-haspopup`](../entries/16-aria-haspopup.md#swiftui) | Workaround | none; hint |
-| 17 | [`aria-level` (with `role="heading"`)](../entries/17-aria-level.md#swiftui) | Exact | `.accessibilityAddTraits(.isHeader)` together with `.accessibilityHeading(.h2)`; either alone falls short |
-| 18 | [`aria-posinset` / `aria-setsize`](../entries/18-aria-posinset.md#swiftui) | None | none |
-| 19 | [`aria-required`](../entries/19-aria-required.md#swiftui) | None | none |
-| 20 | [`aria-roledescription`](../entries/20-aria-roledescription.md#swiftui) | None | none |
-| 21 | [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/21-aria-controls.md#swiftui) | Workaround | `.accessibilitySortPriority()` |
+| ARIA | Rating | SwiftUI |
+| --- | --- | --- |
+| [`aria-label`](../entries/aria-label.md#swiftui) | Exact | `.accessibilityLabel()` |
+| [`aria-labelledby`](../entries/aria-labelledby.md#swiftui) | Exact | `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label |
+| [`aria-describedby`](../entries/aria-describedby.md#swiftui) | Similar | `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` |
+| [`aria-hidden`](../entries/aria-hidden.md#swiftui) | Exact | `.accessibilityHidden(true)` |
+| [`aria-expanded`](../entries/aria-expanded.md#swiftui) | Similar | `.accessibilityValue("Expanded")` |
+| [`aria-checked`](../entries/aria-checked.md#swiftui) | Similar | `.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively |
+| [`aria-selected`](../entries/aria-selected.md#swiftui) | Exact | `.accessibilityAddTraits(.isSelected)` |
+| [`aria-pressed`](../entries/aria-pressed.md#swiftui) | Similar | `.isToggle` trait + value (iOS 17+) |
+| [`aria-disabled`](../entries/aria-disabled.md#swiftui) | Exact | `.disabled(true)`, which also blocks input; SwiftUI's trait set has no not-enabled trait |
+| [`aria-current`](../entries/aria-current.md#swiftui) | Similar | `.isSelected` trait or value |
+| [`aria-busy`](../entries/aria-busy.md#swiftui) | Workaround | none; `.updatesFrequently` trait or an announcement |
+| [`aria-invalid` + `aria-errormessage`](../entries/aria-invalid.md#swiftui) | Workaround | none; show a `Text` and post an announcement of the error |
+| [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/aria-live.md#swiftui) | Exact | `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that |
+| [`aria-modal`](../entries/aria-modal.md#swiftui) | Exact | `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already |
+| [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/aria-valuenow.md#swiftui) | Similar | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` |
+| [`aria-haspopup`](../entries/aria-haspopup.md#swiftui) | Workaround | none; hint |
+| [`aria-level` (with `role="heading"`)](../entries/aria-level.md#swiftui) | Exact | `.accessibilityAddTraits(.isHeader)` together with `.accessibilityHeading(.h2)`; either alone falls short |
+| [`aria-posinset` / `aria-setsize`](../entries/aria-posinset.md#swiftui) | None | none |
+| [`aria-required`](../entries/aria-required.md#swiftui) | None | none |
+| [`aria-roledescription`](../entries/aria-roledescription.md#swiftui) | None | none |
+| [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/aria-controls.md#swiftui) | Workaround | `.accessibilitySortPriority()` |
 
 ## Roles
 
-| # | ARIA | Rating | SwiftUI |
-| --- | --- | --- | --- |
-| 22 | [`button`](../entries/22-button.md#swiftui) | Exact | `Button`; `.accessibilityAddTraits(.isButton)` on anything else |
-| 23 | [`link`](../entries/23-link.md#swiftui) | Exact | `Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links |
-| 24 | [`checkbox`](../entries/24-checkbox.md#swiftui) | Similar | `Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS |
-| 25 | [`radio` / `radiogroup`](../entries/25-radio.md#swiftui) | Workaround | `Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS |
-| 26 | [`switch`](../entries/26-switch.md#swiftui) | Exact | `Toggle` |
-| 27 | [`textbox` / `searchbox`](../entries/27-textbox.md#swiftui) | Exact | `TextField`; `.searchable()` for search; `.isSearchField` trait |
-| 28 | [`combobox` / `listbox` / `option`](../entries/28-combobox.md#swiftui) | Similar | `Picker` with `.menu` style announces "pop-up button" |
-| 29 | [`slider`](../entries/29-slider.md#swiftui) | Exact | `Slider`; `.accessibilityAdjustableAction {}` on anything else |
-| 30 | [`spinbutton`](../entries/30-spinbutton.md#swiftui) | Similar | `Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable |
-| 31 | [`progressbar`](../entries/31-progressbar.md#swiftui) | Similar | `ProgressView`, spoken as label and value with no role word |
-| 32 | [`heading`](../entries/32-heading.md#swiftui) | Exact | `.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)` |
-| 33 | [`img`](../entries/33-img.md#swiftui) | Exact | `Image`; `.accessibilityAddTraits(.isImage)` |
-| 34 | [`list` / `listitem`](../entries/34-list.md#swiftui) | Workaround | `List` |
-| 35 | [`table` / `grid` / `row` / `cell`](../entries/35-table.md#swiftui) | Workaround | `Table` on macOS only; `Grid` has no semantics |
-| 36 | [`tablist` / `tab` / `tabpanel`](../entries/36-tablist.md#swiftui) | Similar | `TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children |
-| 37 | [`menu` / `menuitem`](../entries/37-menu.md#swiftui) | Workaround | `Menu`; no trait for custom |
-| 38 | [`dialog` / `alertdialog`](../entries/38-dialog.md#swiftui) | Similar | `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view |
-| 39 | [`alert` / `status`](../entries/39-alert.md#swiftui) | Workaround | `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status |
-| 40 | [`tooltip`](../entries/40-tooltip.md#swiftui) | Workaround | `.help()`, macOS only; use `.accessibilityHint()` |
-| 41 | [`group` / `region`](../entries/41-group.md#swiftui) | Similar | `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way |
-| 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#swiftui) | None | none |
-| 43 | [`separator`](../entries/43-separator.md#swiftui) | None | `Divider` is hidden from VoiceOver |
-| 44 | [`presentation` / `none`](../entries/44-presentation.md#swiftui) | Exact | `.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)` |
+| ARIA | Rating | SwiftUI |
+| --- | --- | --- |
+| [`button`](../entries/button.md#swiftui) | Exact | `Button`; `.accessibilityAddTraits(.isButton)` on anything else |
+| [`link`](../entries/link.md#swiftui) | Exact | `Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links |
+| [`checkbox`](../entries/checkbox.md#swiftui) | Similar | `Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS |
+| [`radio` / `radiogroup`](../entries/radio.md#swiftui) | Workaround | `Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS |
+| [`switch`](../entries/switch.md#swiftui) | Exact | `Toggle` |
+| [`textbox` / `searchbox`](../entries/textbox.md#swiftui) | Exact | `TextField`; `.searchable()` for search; `.isSearchField` trait |
+| [`combobox` / `listbox` / `option`](../entries/combobox.md#swiftui) | Similar | `Picker` with `.menu` style announces "pop-up button" |
+| [`slider`](../entries/slider.md#swiftui) | Exact | `Slider`; `.accessibilityAdjustableAction {}` on anything else |
+| [`spinbutton`](../entries/spinbutton.md#swiftui) | Similar | `Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable |
+| [`progressbar`](../entries/progressbar.md#swiftui) | Similar | `ProgressView`, spoken as label and value with no role word |
+| [`heading`](../entries/heading.md#swiftui) | Exact | `.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)` |
+| [`img`](../entries/img.md#swiftui) | Exact | `Image`; `.accessibilityAddTraits(.isImage)` |
+| [`list` / `listitem`](../entries/list.md#swiftui) | Workaround | `List` |
+| [`table` / `grid` / `row` / `cell`](../entries/table.md#swiftui) | Workaround | `Table` on macOS only; `Grid` has no semantics |
+| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#swiftui) | Similar | `TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children |
+| [`menu` / `menuitem`](../entries/menu.md#swiftui) | Workaround | `Menu`; no trait for custom |
+| [`dialog` / `alertdialog`](../entries/dialog.md#swiftui) | Similar | `.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view |
+| [`alert` / `status`](../entries/alert.md#swiftui) | Workaround | `AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status |
+| [`tooltip`](../entries/tooltip.md#swiftui) | Workaround | `.help()`, macOS only; use `.accessibilityHint()` |
+| [`group` / `region`](../entries/group.md#swiftui) | Similar | `.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way |
+| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#swiftui) | None | none |
+| [`separator`](../entries/separator.md#swiftui) | None | `Divider` is hidden from VoiceOver |
+| [`presentation` / `none`](../entries/presentation.md#swiftui) | Exact | `.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)` |
 
 ---
 

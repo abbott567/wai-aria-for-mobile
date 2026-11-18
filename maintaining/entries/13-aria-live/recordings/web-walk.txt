@@ -1,8 +1,0 @@
-# device: Safari on macOS 27.2.1, VoiceOver
-# date: 2026-11-18
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 13. aria-live
-A button that updates a polite live region.
-Add item button
-0 items in basket
-end of 13. aria-live region

@@ -8,6 +8,7 @@ This is the raw output; maintaining/probes/record.py runs it and saves the clean
 
 Needs: VoiceOver on with Caption Panel on, the probe app installed, the tunnel running
 (pymobiledevice3 remote start-tunnel --native), and tools/ocr built from tools/ocr.swift.
+ENTRY is the entry's name, for example aria-live.
 Usage: voiceover-transcript.py HOST PORT walk ENTRY
        voiceover-transcript.py HOST PORT activate ENTRY swiftui|uikit "label prefix" [presses] [nth]
 """

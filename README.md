@@ -6,7 +6,7 @@ Every ARIA state, property and role that comes up in mobile work has a page here
 
 ## How to use it
 
-1. Start from the web term you would reach for. [index.md](index.md) lists every entry with its number and a rating for each framework.
+1. Start from the web term you would reach for. [index.md](index.md) lists every entry with a rating for each framework.
 2. Open the entry's page under [entries/](entries/) and find the framework the team is on under **What to ask for**. The first word under each framework is its rating, which sets the expectation.
 3. Below that, each option is a paragraph written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one paragraph they are alternatives, and the first is the usual choice.
 4. Where the rating is Workaround or None, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
@@ -14,7 +14,7 @@ Every ARIA state, property and role that comes up in mobile work has a page here
 
 If the whole team is on one framework, the [cheat sheets](cheat-sheets/) list every entry's rating and API for that framework on one page.
 
-Every entry has a number, such as 13 for `aria-live`. The number is the same on its page, its evidence page and its screen in the probe apps.
+Every entry goes by its ARIA name, such as `aria-live`. The name is the same on its page, its evidence page and its screen in the probe apps.
 
 ## The four ratings
 
@@ -45,7 +45,7 @@ Every framework on every page carries one of four ratings. They answer one quest
 
 ## Where the recordings come from
 
-The probe apps implement exactly what the pages recommend, one numbered screen per entry, and where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
+The probe apps implement exactly what the pages recommend, one screen per entry, and where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
 
 Two frameworks are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.
 

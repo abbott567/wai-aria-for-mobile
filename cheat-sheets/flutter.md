@@ -6,57 +6,57 @@ Every entry's rating and API for Flutter. The ratings are explained in the [READ
 
 ## States and properties
 
-| # | ARIA | Rating | Flutter |
-| --- | --- | --- | --- |
-| 1 | [`aria-label`](../entries/01-aria-label.md#flutter) | Exact | `Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription` |
-| 2 | [`aria-labelledby`](../entries/02-aria-labelledby.md#flutter) | None | none; no element reference exists, `traversalParentIdentifier` is reading order |
-| 3 | [`aria-describedby`](../entries/03-aria-describedby.md#flutter) | Similar | `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android |
-| 4 | [`aria-hidden`](../entries/04-aria-hidden.md#flutter) | Exact | `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag |
-| 5 | [`aria-expanded`](../entries/05-aria-expanded.md#flutter) | None | `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it |
-| 6 | [`aria-checked`](../entries/06-aria-checked.md#flutter) | Workaround | `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio |
-| 7 | [`aria-selected`](../entries/07-aria-selected.md#flutter) | Exact | `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` |
-| 8 | [`aria-pressed`](../entries/08-aria-pressed.md#flutter) | Similar | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy |
-| 9 | [`aria-disabled`](../entries/09-aria-disabled.md#flutter) | Exact | `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` |
-| 10 | [`aria-current`](../entries/10-aria-current.md#flutter) | Similar | `Semantics(selected:)` |
-| 11 | [`aria-busy`](../entries/11-aria-busy.md#flutter) | Workaround | none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it |
-| 12 | [`aria-invalid` + `aria-errormessage`](../entries/12-aria-invalid.md#flutter) | Workaround | `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it |
-| 13 | [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/13-aria-live.md#flutter) | Workaround | `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android) |
-| 14 | [`aria-modal`](../entries/14-aria-modal.md#flutter) | Workaround | `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route |
-| 15 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/15-aria-valuenow.md#flutter) | Similar | `Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info |
-| 16 | [`aria-haspopup`](../entries/16-aria-haspopup.md#flutter) | Workaround | none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS |
-| 17 | [`aria-level` (with `role="heading"`)](../entries/17-aria-level.md#flutter) | Similar | `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web |
-| 18 | [`aria-posinset` / `aria-setsize`](../entries/18-aria-posinset.md#flutter) | Workaround | none explicit; the Android bridge sets collection info on scrollables itself |
-| 19 | [`aria-required`](../entries/19-aria-required.md#flutter) | None | `Semantics(isRequired:)` exists but neither mobile bridge reads it |
-| 20 | [`aria-roledescription`](../entries/20-aria-roledescription.md#flutter) | None | none |
-| 21 | [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/21-aria-controls.md#flutter) | Workaround | `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order |
+| ARIA | Rating | Flutter |
+| --- | --- | --- |
+| [`aria-label`](../entries/aria-label.md#flutter) | Exact | `Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription` |
+| [`aria-labelledby`](../entries/aria-labelledby.md#flutter) | None | none; no element reference exists, `traversalParentIdentifier` is reading order |
+| [`aria-describedby`](../entries/aria-describedby.md#flutter) | Similar | `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android |
+| [`aria-hidden`](../entries/aria-hidden.md#flutter) | Exact | `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag |
+| [`aria-expanded`](../entries/aria-expanded.md#flutter) | None | `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it |
+| [`aria-checked`](../entries/aria-checked.md#flutter) | Workaround | `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio |
+| [`aria-selected`](../entries/aria-selected.md#flutter) | Exact | `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` |
+| [`aria-pressed`](../entries/aria-pressed.md#flutter) | Similar | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy |
+| [`aria-disabled`](../entries/aria-disabled.md#flutter) | Exact | `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` |
+| [`aria-current`](../entries/aria-current.md#flutter) | Similar | `Semantics(selected:)` |
+| [`aria-busy`](../entries/aria-busy.md#flutter) | Workaround | none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it |
+| [`aria-invalid` + `aria-errormessage`](../entries/aria-invalid.md#flutter) | Workaround | `validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it |
+| [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/aria-live.md#flutter) | Workaround | `Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android) |
+| [`aria-modal`](../entries/aria-modal.md#flutter) | Workaround | `BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route |
+| [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/aria-valuenow.md#flutter) | Similar | `Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info |
+| [`aria-haspopup`](../entries/aria-haspopup.md#flutter) | Workaround | none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS |
+| [`aria-level` (with `role="heading"`)](../entries/aria-level.md#flutter) | Similar | `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web |
+| [`aria-posinset` / `aria-setsize`](../entries/aria-posinset.md#flutter) | Workaround | none explicit; the Android bridge sets collection info on scrollables itself |
+| [`aria-required`](../entries/aria-required.md#flutter) | None | `Semantics(isRequired:)` exists but neither mobile bridge reads it |
+| [`aria-roledescription`](../entries/aria-roledescription.md#flutter) | None | none |
+| [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/aria-controls.md#flutter) | Workaround | `controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order |
 
 ## Roles
 
-| # | ARIA | Rating | Flutter |
-| --- | --- | --- | --- |
-| 22 | [`button`](../entries/22-button.md#flutter) | Exact | `Semantics(button: true)`; iOS `.button`, Android `Button` class |
-| 23 | [`link`](../entries/23-link.md#flutter) | Similar | `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set |
-| 24 | [`checkbox`](../entries/24-checkbox.md#flutter) | Workaround | `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role |
-| 25 | [`radio` / `radiogroup`](../entries/25-radio.md#flutter) | Similar | `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group |
-| 26 | [`switch`](../entries/26-switch.md#flutter) | Exact | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch |
-| 27 | [`textbox` / `searchbox`](../entries/27-textbox.md#flutter) | Similar | `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait |
-| 28 | [`combobox` / `listbox` / `option`](../entries/28-combobox.md#flutter) | Workaround | `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing |
-| 29 | [`slider`](../entries/29-slider.md#flutter) | Exact | `Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar` |
-| 30 | [`spinbutton`](../entries/30-spinbutton.md#flutter) | Workaround | `SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery |
-| 31 | [`progressbar`](../entries/31-progressbar.md#flutter) | Similar | `SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only |
-| 32 | [`heading`](../entries/32-heading.md#flutter) | Exact | `Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()` |
-| 33 | [`img`](../entries/33-img.md#flutter) | Exact | `Semantics(image: true)`; iOS `.image`, Android `ImageView` class |
-| 34 | [`list` / `listitem`](../entries/34-list.md#flutter) | Workaround | `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing |
-| 35 | [`table` / `grid` / `row` / `cell`](../entries/35-table.md#flutter) | Workaround | `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them |
-| 36 | [`tablist` / `tab` / `tabpanel`](../entries/36-tablist.md#flutter) | Workaround | `SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab |
-| 37 | [`menu` / `menuitem`](../entries/37-menu.md#flutter) | Workaround | `SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing |
-| 38 | [`dialog` / `alertdialog`](../entries/38-dialog.md#flutter) | Workaround | `SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name |
-| 39 | [`alert` / `status`](../entries/39-alert.md#flutter) | Workaround | `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()` |
-| 40 | [`tooltip`](../entries/40-tooltip.md#flutter) | Similar | `Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+) |
-| 41 | [`group` / `region`](../entries/41-group.md#flutter) | Similar | `MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web |
-| 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#flutter) | None | `SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them |
-| 43 | [`separator`](../entries/43-separator.md#flutter) | None | none |
-| 44 | [`presentation` / `none`](../entries/44-presentation.md#flutter) | Exact | `ExcludeSemantics`; `BlockSemantics` for overlays |
+| ARIA | Rating | Flutter |
+| --- | --- | --- |
+| [`button`](../entries/button.md#flutter) | Exact | `Semantics(button: true)`; iOS `.button`, Android `Button` class |
+| [`link`](../entries/link.md#flutter) | Similar | `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set |
+| [`checkbox`](../entries/checkbox.md#flutter) | Workaround | `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role |
+| [`radio` / `radiogroup`](../entries/radio.md#flutter) | Similar | `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group |
+| [`switch`](../entries/switch.md#flutter) | Exact | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch |
+| [`textbox` / `searchbox`](../entries/textbox.md#flutter) | Similar | `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait |
+| [`combobox` / `listbox` / `option`](../entries/combobox.md#flutter) | Workaround | `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing |
+| [`slider`](../entries/slider.md#flutter) | Exact | `Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar` |
+| [`spinbutton`](../entries/spinbutton.md#flutter) | Workaround | `SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery |
+| [`progressbar`](../entries/progressbar.md#flutter) | Similar | `SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only |
+| [`heading`](../entries/heading.md#flutter) | Exact | `Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()` |
+| [`img`](../entries/img.md#flutter) | Exact | `Semantics(image: true)`; iOS `.image`, Android `ImageView` class |
+| [`list` / `listitem`](../entries/list.md#flutter) | Workaround | `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing |
+| [`table` / `grid` / `row` / `cell`](../entries/table.md#flutter) | Workaround | `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them |
+| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#flutter) | Workaround | `SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab |
+| [`menu` / `menuitem`](../entries/menu.md#flutter) | Workaround | `SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing |
+| [`dialog` / `alertdialog`](../entries/dialog.md#flutter) | Workaround | `SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name |
+| [`alert` / `status`](../entries/alert.md#flutter) | Workaround | `SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()` |
+| [`tooltip`](../entries/tooltip.md#flutter) | Similar | `Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+) |
+| [`group` / `region`](../entries/group.md#flutter) | Similar | `MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web |
+| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#flutter) | None | `SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them |
+| [`separator`](../entries/separator.md#flutter) | None | none |
+| [`presentation` / `none`](../entries/presentation.md#flutter) | Exact | `ExcludeSemantics`; `BlockSemantics` for overlays |
 
 ---
 

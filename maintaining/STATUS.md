@@ -19,24 +19,24 @@ React Native and Flutter have no probe app, so their 88 ratings are not counted 
 
 Each of these is waiting on one specific listen.
 
-1. **3 aria-describedby, UIKit.** Focus the "Open report" button under the caption "Custom content for text that must be heard", using a finger. Write down what is spoken on focus, then swipe down once and write down whether "Opens in a new window" arrives then. The page says this wording is unverified. [Page](../entries/03-aria-describedby.md#uikit).
-2. **5 aria-expanded, SwiftUI.** Double tap "Show details", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/05-aria-expanded.md#swiftui).
-3. **6 aria-checked, SwiftUI.** Double tap "Agree to terms", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/06-aria-checked.md#swiftui).
-4. **8 aria-pressed, SwiftUI.** Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/08-aria-pressed.md#swiftui).
-5. **16 aria-haspopup, UIKit.** The "Options" button under the caption "Say it in the hint" now opens an action sheet. Double tap it and write down what is spoken when the sheet appears and how its items read. [Page](../entries/16-aria-haspopup.md#uikit).
-6. **24 checkbox, SwiftUI.** Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/24-checkbox.md#swiftui).
-7. **26 switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/26-switch.md#swiftui).
-8. **38 dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../entries/38-dialog.md#uikit).
-9. **39 alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../entries/39-alert.md#uikit).
-10. **40 tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/40-tooltip.md#uikit).
-11. **40 tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/40-tooltip.md#swiftui).
+1. **aria-describedby, UIKit.** Focus the "Open report" button under the caption "Custom content for text that must be heard", using a finger. Write down what is spoken on focus, then swipe down once and write down whether "Opens in a new window" arrives then. The page says this wording is unverified. [Page](../entries/aria-describedby.md#uikit).
+2. **aria-expanded, SwiftUI.** Double tap "Show details", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/aria-expanded.md#swiftui).
+3. **aria-checked, SwiftUI.** Double tap "Agree to terms", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/aria-checked.md#swiftui).
+4. **aria-pressed, SwiftUI.** Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/aria-pressed.md#swiftui).
+5. **aria-haspopup, UIKit.** The "Options" button under the caption "Say it in the hint" now opens an action sheet. Double tap it and write down what is spoken when the sheet appears and how its items read. [Page](../entries/aria-haspopup.md#uikit).
+6. **checkbox, SwiftUI.** Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/checkbox.md#swiftui).
+7. **switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/switch.md#swiftui).
+8. **dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../entries/dialog.md#uikit).
+9. **alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../entries/alert.md#uikit).
+10. **tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#uikit).
+11. **tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#swiftui).
 
 ## Next on the Pixel
 
 Each of these is waiting on one specific listen.
 
-1. **25 radio, Views.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/25-radio.md#android-views).
-2. **25 radio, Compose.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/25-radio.md#jetpack-compose).
+1. **radio, Views.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#android-views).
+2. **radio, Compose.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#jetpack-compose).
 
 ## Next on the Mac
 
@@ -46,9 +46,9 @@ Nothing is waiting on a specific listen.
 
 These cells have a machine recording but no listening note. Walk them and say what you hear, even when it matches the page.
 
-- **iPhone, SwiftUI:** 42 landmarks
-- **Pixel, Views:** 4 aria-hidden, 12 aria-invalid, 19 aria-required, 35 table, 44 presentation
-- **Pixel, Compose:** 21 aria-controls, 40 tooltip, 42 landmarks
+- **iPhone, SwiftUI:** landmarks
+- **Pixel, Views:** aria-hidden, aria-invalid, aria-required, table, presentation
+- **Pixel, Compose:** aria-controls, tooltip, landmarks
 
 ## After that
 
@@ -58,57 +58,57 @@ Every cell still marked Not yet needs the confirmation pass: walk the entry's sc
 
 The probe app has nothing to listen to for these cells: the entry's screen shows the framework's heading with a note under it. On most of them the page asks for the same thing as the other framework, such as putting the word in the label. Each needs a decision: build the component, or accept that the other framework's result stands for both.
 
-- **iPhone, UIKit:** 11 aria-busy, 18 aria-posinset, 19 aria-required, 20 aria-roledescription, 21 aria-controls, 34 list, 35 table, 42 landmarks, 43 separator, 44 presentation
-- **Pixel, Views:** 10 aria-current, 11 aria-busy, 42 landmarks, 43 separator
+- **iPhone, UIKit:** aria-busy, aria-posinset, aria-required, aria-roledescription, aria-controls, list, table, landmarks, separator, presentation
+- **Pixel, Views:** aria-current, aria-busy, landmarks, separator
 
 ## Every cell
 
-| # | ARIA | UIKit | SwiftUI | Views | Compose | Web |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | [aria-label](../entries/01-aria-label.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 2 | [aria-labelledby](../entries/02-aria-labelledby.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 3 | [aria-describedby](../entries/03-aria-describedby.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| 4 | [aria-hidden](../entries/04-aria-hidden.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
-| 5 | [aria-expanded](../entries/05-aria-expanded.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| 6 | [aria-checked](../entries/06-aria-checked.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| 7 | [aria-selected](../entries/07-aria-selected.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 8 | [aria-pressed](../entries/08-aria-pressed.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| 9 | [aria-disabled](../entries/09-aria-disabled.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 10 | [aria-current](../entries/10-aria-current.md) | Not yet | Not yet | No component | Not yet | Not yet |
-| 11 | [aria-busy](../entries/11-aria-busy.md) | No component | Not yet | No component | Not yet | Not yet |
-| 12 | [aria-invalid](../entries/12-aria-invalid.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
-| 13 | [aria-live](../entries/13-aria-live.md) | Reviewed 18 Nov 2026 | Reviewed 18 Nov 2026 | Not yet | Not yet | Not yet |
-| 14 | [aria-modal](../entries/14-aria-modal.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 15 | [aria-valuenow](../entries/15-aria-valuenow.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 16 | [aria-haspopup](../entries/16-aria-haspopup.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| 17 | [aria-level](../entries/17-aria-level.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 18 | [aria-posinset](../entries/18-aria-posinset.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| 19 | [aria-required](../entries/19-aria-required.md) | No component | Not yet | No quote yet | Not yet | Not yet |
-| 20 | [aria-roledescription](../entries/20-aria-roledescription.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| 21 | [aria-controls](../entries/21-aria-controls.md) | No component | Not yet | Not yet | No quote yet | Not yet |
-| 22 | [button](../entries/22-button.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 23 | [link](../entries/23-link.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 24 | [checkbox](../entries/24-checkbox.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| 25 | [radio](../entries/25-radio.md) | Not yet | Not yet | To hear | To hear | Not yet |
-| 26 | [switch](../entries/26-switch.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| 27 | [textbox](../entries/27-textbox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 28 | [combobox](../entries/28-combobox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 29 | [slider](../entries/29-slider.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 30 | [spinbutton](../entries/30-spinbutton.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 31 | [progressbar](../entries/31-progressbar.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 32 | [heading](../entries/32-heading.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 33 | [img](../entries/33-img.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 34 | [list](../entries/34-list.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| 35 | [table](../entries/35-table.md) | No component | Not yet | No quote yet | Not yet | Not yet |
-| 36 | [tablist](../entries/36-tablist.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 37 | [menu](../entries/37-menu.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 38 | [dialog](../entries/38-dialog.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| 39 | [alert](../entries/39-alert.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| 40 | [tooltip](../entries/40-tooltip.md) | To hear | To hear | Not yet | No quote yet | Not yet |
-| 41 | [group](../entries/41-group.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| 42 | [landmarks](../entries/42-landmarks.md) | No component | No quote yet | No component | No quote yet | Not yet |
-| 43 | [separator](../entries/43-separator.md) | No component | Not yet | No component | Not yet | Not yet |
-| 44 | [presentation](../entries/44-presentation.md) | No component | Not yet | No quote yet | Not yet | Not yet |
+| ARIA | UIKit | SwiftUI | Views | Compose | Web |
+| --- | --- | --- | --- | --- | --- |
+| [aria-label](../entries/aria-label.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-labelledby](../entries/aria-labelledby.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-describedby](../entries/aria-describedby.md) | To hear | Not yet | Not yet | Not yet | Not yet |
+| [aria-hidden](../entries/aria-hidden.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
+| [aria-expanded](../entries/aria-expanded.md) | Not yet | To hear | Not yet | Not yet | Not yet |
+| [aria-checked](../entries/aria-checked.md) | Not yet | To hear | Not yet | Not yet | Not yet |
+| [aria-selected](../entries/aria-selected.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-pressed](../entries/aria-pressed.md) | Not yet | To hear | Not yet | Not yet | Not yet |
+| [aria-disabled](../entries/aria-disabled.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-current](../entries/aria-current.md) | Not yet | Not yet | No component | Not yet | Not yet |
+| [aria-busy](../entries/aria-busy.md) | No component | Not yet | No component | Not yet | Not yet |
+| [aria-invalid](../entries/aria-invalid.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
+| [aria-live](../entries/aria-live.md) | Reviewed 18 Nov 2026 | Reviewed 18 Nov 2026 | Not yet | Not yet | Not yet |
+| [aria-modal](../entries/aria-modal.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-valuenow](../entries/aria-valuenow.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-haspopup](../entries/aria-haspopup.md) | To hear | Not yet | Not yet | Not yet | Not yet |
+| [aria-level](../entries/aria-level.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [aria-posinset](../entries/aria-posinset.md) | No component | Not yet | Not yet | Not yet | Not yet |
+| [aria-required](../entries/aria-required.md) | No component | Not yet | No quote yet | Not yet | Not yet |
+| [aria-roledescription](../entries/aria-roledescription.md) | No component | Not yet | Not yet | Not yet | Not yet |
+| [aria-controls](../entries/aria-controls.md) | No component | Not yet | Not yet | No quote yet | Not yet |
+| [button](../entries/button.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [link](../entries/link.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [checkbox](../entries/checkbox.md) | Not yet | To hear | Not yet | Not yet | Not yet |
+| [radio](../entries/radio.md) | Not yet | Not yet | To hear | To hear | Not yet |
+| [switch](../entries/switch.md) | Not yet | To hear | Not yet | Not yet | Not yet |
+| [textbox](../entries/textbox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [combobox](../entries/combobox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [slider](../entries/slider.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [spinbutton](../entries/spinbutton.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [progressbar](../entries/progressbar.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [heading](../entries/heading.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [img](../entries/img.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [list](../entries/list.md) | No component | Not yet | Not yet | Not yet | Not yet |
+| [table](../entries/table.md) | No component | Not yet | No quote yet | Not yet | Not yet |
+| [tablist](../entries/tablist.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [menu](../entries/menu.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [dialog](../entries/dialog.md) | To hear | Not yet | Not yet | Not yet | Not yet |
+| [alert](../entries/alert.md) | To hear | Not yet | Not yet | Not yet | Not yet |
+| [tooltip](../entries/tooltip.md) | To hear | To hear | Not yet | No quote yet | Not yet |
+| [group](../entries/group.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
+| [landmarks](../entries/landmarks.md) | No component | No quote yet | No component | No quote yet | Not yet |
+| [separator](../entries/separator.md) | No component | Not yet | No component | Not yet | Not yet |
+| [presentation](../entries/presentation.md) | No component | Not yet | No quote yet | Not yet | Not yet |
 
 ## Other open items
 

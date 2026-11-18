@@ -27,15 +27,14 @@ import kotlinx.coroutines.launch
 // The A11y probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen has one headed group per framework, Jetpack Compose and Android Views, and each group
 // implements the options the entry's page recommends for that framework and nothing else.
-// Numbers and names match maintaining/entries/NN-name; the build checks that they do.
+// Each entry's name matches its folder under maintaining/entries; the build checks that they do.
+// An entry's number only sets its place in the list. It is never shown.
 
-/** One entry of the mapping: its number, its name, and the screen that implements it. */
-class Entry(val number: Int, val name: String, val screen: @Composable () -> Unit) {
-    val title get() = "$number $name"
-}
+/** One entry of the mapping: its place in the order, its name, and the screen that implements it. */
+class Entry(val number: Int, val name: String, val screen: @Composable () -> Unit)
 
 /**
- * Shows the home list, or one entry's screen when started with the "entry" extra.
+ * Shows the home list, or one entry's screen when started with the "entry" extra set to its name.
  * Opening an entry starts this activity again with that extra, so each entry is a screen of its own
  * with its own title, and Back returns to the list.
  */
@@ -56,11 +55,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         androidx.core.content.ContextCompat.registerReceiver(this, scrollReceiver, android.content.IntentFilter(ACTION_SCROLL), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
-        val entry = (stateEntries + roleEntries).firstOrNull { it.number == intent.getIntExtra(EXTRA_ENTRY, 0) }
-        title = entry?.title ?: "A11y probe"
+        val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
+        title = entry?.name ?: "A11y probe"
         setContent {
             MaterialTheme { Surface {
-                if (entry == null) Home { n -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, n)) }
+                if (entry == null) Home { name -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, name)) }
                 else EntryScreen(entry)
             } }
         }
@@ -69,7 +68,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Home(open: (Int) -> Unit) {
+fun Home(open: (String) -> Unit) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(horizontal = 16.dp)) {
@@ -77,7 +76,7 @@ fun Home(open: (Int) -> Unit) {
         for ((heading, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {
             Text(heading, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { heading() })
             for (e in entries) {
-                Text(e.title, Modifier.fillMaxWidth().clickable(role = Role.Button) { open(e.number) }.padding(vertical = 14.dp))
+                Text(e.name, Modifier.fillMaxWidth().clickable(role = Role.Button) { open(e.name) }.padding(vertical = 14.dp))
                 HorizontalDivider()
             }
         }
@@ -89,7 +88,7 @@ fun EntryScreen(entry: Entry) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(horizontal = 16.dp)) {
-        Text(entry.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+        Text(entry.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
         entry.screen()
     }
 }

@@ -4,6 +4,7 @@
 # Output is muted for the run and restored afterwards; VoiceOver is quit at the end.
 # This is the raw output; maintaining/probes/record.py runs it and saves the cleaned recording.
 # It takes over Safari and VoiceOver for about a minute, so do not run it while using the Mac.
+# ENTRY is the entry's name, for example aria-live.
 # Usage: ./voiceover-mac-transcript.sh walk ENTRY [max_moves]
 #        ./voiceover-mac-transcript.sh activate ENTRY "phrase prefix" [presses]
 set -e
@@ -18,12 +19,13 @@ restore() { osascript -e "set volume output volume $vol"; [ "$muted" = "true" ] 
 trap restore EXIT
 # Open the page and wait until Safari is really showing it. A Safari that has only just started
 # can replace the page with its start page, so the URL is set again until it sticks.
-loaded=$(osascript <<APPLESCRIPT
+load_page() {
+  osascript <<APPLESCRIPT
 tell application "Safari"
   activate
   delay 1
   if (count of windows) = 0 then make new document
-  set URL of front document to "$PAGE"
+  set URL of front document to "$1"
   set ok to "no"
   repeat 24 times
     delay 0.5
@@ -33,13 +35,13 @@ tell application "Safari"
         exit repeat
       end if
     end try
-    set URL of front document to "$PAGE"
+    set URL of front document to "$1"
   end repeat
   return ok
 end tell
 APPLESCRIPT
-)
-[ "$loaded" = "yes" ] || { echo "Safari did not open $PAGE" >&2; exit 1; }
+}
+[ "$(load_page "$PAGE")" = "yes" ] || { echo "Safari did not open $PAGE" >&2; exit 1; }
 osascript <<APPLESCRIPT
 delay 1
 tell application "VoiceOver" to launch
@@ -49,10 +51,28 @@ delay 1
 APPLESCRIPT
 phrase() { osascript -e 'tell application "VoiceOver" to get content of last phrase' 2>/dev/null; }
 move() { osascript -e 'tell application "VoiceOver" to tell vo cursor to move right' 2>/dev/null; sleep 0.9; }
+back() { osascript -e 'tell application "VoiceOver" to tell vo cursor to move left' 2>/dev/null; sleep 0.9; }
 # Get the VO cursor into the page. It may start in Safari's toolbar, so step right until it is on the web content
-# area, then step into it. The area is spoken as the page title followed by "web content".
-i=0; while [ $i -lt 60 ]; do i=$((i+1)); p=$(phrase); case "$p" in *"web content"*) break;; esac; move; done
-osascript -e 'tell application "VoiceOver" to tell vo cursor to move into' 2>/dev/null || true; sleep 1
+# area, which is spoken as the page title followed by "web content", then step into it. Succeeds once it is inside.
+enter() {
+  i=0; while [ $i -lt 40 ]; do i=$((i+1)); p=$(phrase)
+    case "$p" in *"web content"*) break;; *"All entries"*|*"heading level"*|*"End of reference page"*) return 0;; esac
+    move
+  done
+  area=$(phrase)
+  i=0; while [ $i -lt 4 ]; do i=$((i+1)); osascript -e 'tell application "VoiceOver" to tell vo cursor to move into' 2>/dev/null || true; sleep 1; [ "$(phrase)" != "$area" ] && return 0; done
+  return 1
+}
+# A Safari that has only just started does not build the page for a screen reader until one is running, so the
+# first attempt cannot step in. Loading the page again, now that VoiceOver is up, puts that right.
+if ! enter; then
+  osascript -e 'tell application "Safari" to set URL of front document to "about:blank"' 2>/dev/null; sleep 1
+  [ "$(load_page "$PAGE")" = "yes" ] || { echo "Safari did not reopen $PAGE" >&2; exit 1; }
+  sleep 3
+  enter || { echo "VoiceOver could not step into the page" >&2; exit 1; }
+fi
+# Rewind to the first item on the page, so a walk starts from the top wherever the cursor landed.
+i=0; last=""; while [ $i -lt 30 ]; do i=$((i+1)); back; p=$(phrase); [ "$p" = "$last" ] && break; last=$p; done
 echo "$(phrase)"
 case "$mode" in
   walk)

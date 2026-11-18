@@ -1,0 +1,12 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; focus moved by the instrumentation walker
+aria-live. Heading
+Jetpack Compose. Heading
+(hint) Double-tap to activate.
+Add item. Button
+0 items in basket
+Android Views. Heading
+(hint) Double-tap to activate.
+ADD ITEM. Button
+0 items in basket

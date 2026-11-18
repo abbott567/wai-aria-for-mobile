@@ -22,18 +22,18 @@ The build needs PyYAML (`pip3 install --user pyyaml`).
 
 ## One key for everything
 
-Each entry has a number and a name, joined as in `13-aria-live`. That key finds everything about the entry:
+Each entry goes by its short name, such as `aria-live`. That name finds everything about it:
 
 | What | Where |
 | --- | --- |
-| The page a reader sees | `entries/13-aria-live.md` |
-| Its evidence page | `evidence/13-aria-live.md` |
-| Its data | `maintaining/entries/13-aria-live/entry.yaml` |
-| Its machine recordings | `maintaining/entries/13-aria-live/recordings/` |
-| Its screen in each probe app | entry 13 on the home list |
-| Its review status | row 13 in [STATUS.md](STATUS.md) |
+| The page a reader sees | `entries/aria-live.md` |
+| Its evidence page | `evidence/aria-live.md` |
+| Its data | `maintaining/entries/aria-live/entry.yaml` |
+| Its machine recordings | `maintaining/entries/aria-live/recordings/` |
+| Its screen in each probe app | "aria-live" on the home list |
+| Its review status | the aria-live row in [STATUS.md](STATUS.md) |
 
-The number is stored in the data and never changes. A new entry takes the next free number and is added to the three probe apps under the same number and name. The build fails if the apps and the data disagree.
+Each entry also has a `number` in its data file. It sets the order the entries appear in, on the index and in the apps, and which of the two groups it is listed under. It is never shown. To add an entry, give it the next free number and add it to the three probe apps under the same name. The build fails if the apps and the data disagree.
 
 ## What is in this folder
 
@@ -58,7 +58,8 @@ The number is stored in the data and never changes. A new entry takes the next f
 
 | Field | Meaning |
 | --- | --- |
-| `number`, `kind`, `slug`, `name` | The entry's number, whether it is a `state` or a `role`, its short name, and its full title |
+| `slug`, `name` | The entry's short name, which is also its folder name, and its full title |
+| `number`, `kind` | Its place in the order, and whether it is a `state` or a `role`. Neither is shown; they order and group the index and the apps' home lists |
 | `web` | What the attribute does on the web, in one sentence |
 | `summary` | The "In short" line on the page |
 | `hears` | One summary quote each for `web`, `ios` and `android`, printed as "What the user hears" |
@@ -142,25 +143,25 @@ Three things to know about the iOS build:
 Opening one entry directly, without touching the phone:
 
 ```
-xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --entry 13
-~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --ei entry 13
-open "maintaining/probes/web/index.html#13"     # in Safari; #all shows every entry on one page
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --entry aria-live
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --es entry aria-live
+open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows every entry on one page
 ```
 
 ## Recording by machine
 
-One command records one entry on one platform and saves it in the entry's folder. Run it from the repo root, then run the build.
+One command records one entry on one platform and saves it in the entry's folder. The entry is given by its name. Run it from the repo root, then run the build.
 
 ```
-python3 maintaining/probes/record.py android walk 13
-python3 maintaining/probes/record.py android press 13 views "Add item" [presses] [nth]
-python3 maintaining/probes/record.py web walk 13
-python3 maintaining/probes/record.py web press 13 "Add item" [presses]
-/usr/bin/python3 maintaining/probes/record.py ios walk 13 --tunnel HOST PORT
-/usr/bin/python3 maintaining/probes/record.py ios press 13 uikit "Add item" [presses] [nth] --tunnel HOST PORT
+python3 maintaining/probes/record.py android walk aria-live
+python3 maintaining/probes/record.py android press aria-live views "Add item" [presses] [nth]
+python3 maintaining/probes/record.py web walk aria-live
+python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
+/usr/bin/python3 maintaining/probes/record.py ios walk aria-live --tunnel HOST PORT
+/usr/bin/python3 maintaining/probes/record.py ios press aria-live uikit "Add item" [presses] [nth] --tunnel HOST PORT
 ```
 
-All three were run for entry 13 on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
+All three were run for `aria-live` on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
 - **A walk** focuses every element on the entry's screen in turn.
 - **A press** focuses one control, activates it, moves away and comes back. On the phones the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. `nth` picks between controls under one heading that share a label, counting from 1.
@@ -179,5 +180,5 @@ How the iOS recorder works, and what to make of its output:
 To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits:
 
 ```
-xcrun devicectl device process launch --console --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --walk 13
+xcrun devicectl device process launch --console --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --walk aria-live
 ```

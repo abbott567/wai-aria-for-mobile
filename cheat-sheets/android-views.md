@@ -6,57 +6,57 @@ Every entry's rating and API for Android Views. The ratings are explained in the
 
 ## States and properties
 
-| # | ARIA | Rating | Android Views |
-| --- | --- | --- | --- |
-| 1 | [`aria-label`](../entries/01-aria-label.md#android-views) | Exact | `contentDescription` |
-| 2 | [`aria-labelledby`](../entries/02-aria-labelledby.md#android-views) | Exact | `labelFor` / `setLabeledBy()` |
-| 3 | [`aria-describedby`](../entries/03-aria-describedby.md#android-views) | Workaround | none; append to `contentDescription` |
-| 4 | [`aria-hidden`](../entries/04-aria-hidden.md#android-views) | Exact | `importantForAccessibility = no` / `noHideDescendants` |
-| 5 | [`aria-expanded`](../entries/05-aria-expanded.md#android-views) | Similar | `ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus |
-| 6 | [`aria-checked`](../entries/06-aria-checked.md#android-views) | Exact | `isCheckable` + `isChecked` on the node |
-| 7 | [`aria-selected`](../entries/07-aria-selected.md#android-views) | Exact | `isSelected` |
-| 8 | [`aria-pressed`](../entries/08-aria-pressed.md#android-views) | Similar | `isChecked` on a checkable node, or `stateDescription` |
-| 9 | [`aria-disabled`](../entries/09-aria-disabled.md#android-views) | Exact | `isEnabled = false` |
-| 10 | [`aria-current`](../entries/10-aria-current.md#android-views) | Similar | `isSelected` |
-| 11 | [`aria-busy`](../entries/11-aria-busy.md#android-views) | Workaround | none |
-| 12 | [`aria-invalid` + `aria-errormessage`](../entries/12-aria-invalid.md#android-views) | Exact | `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` |
-| 13 | [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/13-aria-live.md#android-views) | Exact | `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` |
-| 14 | [`aria-modal`](../entries/14-aria-modal.md#android-views) | Workaround | none; hide the background with `noHideDescendants` or use a `Dialog` window |
-| 15 | [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/15-aria-valuenow.md#android-views) | Exact | `setRangeInfo(RangeInfoCompat)` |
-| 16 | [`aria-haspopup`](../entries/16-aria-haspopup.md#android-views) | Workaround | `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint |
-| 17 | [`aria-level` (with `role="heading"`)](../entries/17-aria-level.md#android-views) | Similar | `setAccessibilityHeading(true)` (API 28, a compat extra before), no level |
-| 18 | [`aria-posinset` / `aria-setsize`](../entries/18-aria-posinset.md#android-views) | Exact | `setCollectionInfo()` + `setCollectionItemInfo()` |
-| 19 | [`aria-required`](../entries/19-aria-required.md#android-views) | None | none known |
-| 20 | [`aria-roledescription`](../entries/20-aria-roledescription.md#android-views) | Exact | `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API |
-| 21 | [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/21-aria-controls.md#android-views) | Workaround | `accessibilityTraversalAfter` / `Before` |
+| ARIA | Rating | Android Views |
+| --- | --- | --- |
+| [`aria-label`](../entries/aria-label.md#android-views) | Exact | `contentDescription` |
+| [`aria-labelledby`](../entries/aria-labelledby.md#android-views) | Exact | `labelFor` / `setLabeledBy()` |
+| [`aria-describedby`](../entries/aria-describedby.md#android-views) | Workaround | none; append to `contentDescription` |
+| [`aria-hidden`](../entries/aria-hidden.md#android-views) | Exact | `importantForAccessibility = no` / `noHideDescendants` |
+| [`aria-expanded`](../entries/aria-expanded.md#android-views) | Similar | `ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus |
+| [`aria-checked`](../entries/aria-checked.md#android-views) | Exact | `isCheckable` + `isChecked` on the node |
+| [`aria-selected`](../entries/aria-selected.md#android-views) | Exact | `isSelected` |
+| [`aria-pressed`](../entries/aria-pressed.md#android-views) | Similar | `isChecked` on a checkable node, or `stateDescription` |
+| [`aria-disabled`](../entries/aria-disabled.md#android-views) | Exact | `isEnabled = false` |
+| [`aria-current`](../entries/aria-current.md#android-views) | Similar | `isSelected` |
+| [`aria-busy`](../entries/aria-busy.md#android-views) | Workaround | none |
+| [`aria-invalid` + `aria-errormessage`](../entries/aria-invalid.md#android-views) | Exact | `setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error` |
+| [`aria-live` (+ `aria-atomic`, `aria-relevant`)](../entries/aria-live.md#android-views) | Exact | `setAccessibilityLiveRegion(POLITE / ASSERTIVE)` |
+| [`aria-modal`](../entries/aria-modal.md#android-views) | Workaround | none; hide the background with `noHideDescendants` or use a `Dialog` window |
+| [`aria-valuenow` / `valuemin` / `valuemax` / `valuetext`](../entries/aria-valuenow.md#android-views) | Exact | `setRangeInfo(RangeInfoCompat)` |
+| [`aria-haspopup`](../entries/aria-haspopup.md#android-views) | Workaround | `setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint |
+| [`aria-level` (with `role="heading"`)](../entries/aria-level.md#android-views) | Similar | `setAccessibilityHeading(true)` (API 28, a compat extra before), no level |
+| [`aria-posinset` / `aria-setsize`](../entries/aria-posinset.md#android-views) | Exact | `setCollectionInfo()` + `setCollectionItemInfo()` |
+| [`aria-required`](../entries/aria-required.md#android-views) | None | none known |
+| [`aria-roledescription`](../entries/aria-roledescription.md#android-views) | Exact | `setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API |
+| [`aria-controls` / `aria-owns` / `aria-flowto`](../entries/aria-controls.md#android-views) | Workaround | `accessibilityTraversalAfter` / `Before` |
 
 ## Roles
 
-| # | ARIA | Rating | Android Views |
-| --- | --- | --- | --- |
-| 22 | [`button`](../entries/22-button.md#android-views) | Exact | `className = Button::class.java.name` on the node; `Button` widget sets it |
-| 23 | [`link`](../entries/23-link.md#android-views) | Similar | none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links |
-| 24 | [`checkbox`](../entries/24-checkbox.md#android-views) | Exact | `className = CheckBox::class.java.name` + `isCheckable` + `isChecked` |
-| 25 | [`radio` / `radiogroup`](../entries/25-radio.md#android-views) | Exact | `className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group |
-| 26 | [`switch`](../entries/26-switch.md#android-views) | Exact | `className = Switch::class.java.name` + `isCheckable` + `isChecked` |
-| 27 | [`textbox` / `searchbox`](../entries/27-textbox.md#android-views) | Similar | `className = EditText::class.java.name`; `isEditable`; no search variant |
-| 28 | [`combobox` / `listbox` / `option`](../entries/28-combobox.md#android-views) | Similar | `className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list |
-| 29 | [`slider`](../entries/29-slider.md#android-views) | Exact | `className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS` |
-| 30 | [`spinbutton`](../entries/30-spinbutton.md#android-views) | Workaround | none; `NumberPicker` widget, or `setRangeInfo()` + role description |
-| 31 | [`progressbar`](../entries/31-progressbar.md#android-views) | Exact | `className = ProgressBar::class.java.name` + `setRangeInfo()` |
-| 32 | [`heading`](../entries/32-heading.md#android-views) | Exact | `setAccessibilityHeading(true)` |
-| 33 | [`img`](../entries/33-img.md#android-views) | Exact | `className = ImageView::class.java.name` |
-| 34 | [`list` / `listitem`](../entries/34-list.md#android-views) | Exact | `className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows |
-| 35 | [`table` / `grid` / `row` / `cell`](../entries/35-table.md#android-views) | Similar | `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)` |
-| 36 | [`tablist` / `tab` / `tabpanel`](../entries/36-tablist.md#android-views) | Similar | `className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected` |
-| 37 | [`menu` / `menuitem`](../entries/37-menu.md#android-views) | Workaround | `PopupMenu` widget; no class for custom menus |
-| 38 | [`dialog` / `alertdialog`](../entries/38-dialog.md#android-views) | Similar | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026) |
-| 39 | [`alert` / `status`](../entries/39-alert.md#android-views) | Exact | `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` |
-| 40 | [`tooltip`](../entries/40-tooltip.md#android-views) | Similar | `tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint |
-| 41 | [`group` / `region`](../entries/41-group.md#android-views) | Similar | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry |
-| 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#android-views) | Workaround | none; `setPaneTitle()` is the nearest thing |
-| 43 | [`separator`](../entries/43-separator.md#android-views) | None | none; dividers are `importantForAccessibility = no` |
-| 44 | [`presentation` / `none`](../entries/44-presentation.md#android-views) | Exact | `importantForAccessibility = no` |
+| ARIA | Rating | Android Views |
+| --- | --- | --- |
+| [`button`](../entries/button.md#android-views) | Exact | `className = Button::class.java.name` on the node; `Button` widget sets it |
+| [`link`](../entries/link.md#android-views) | Similar | none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links |
+| [`checkbox`](../entries/checkbox.md#android-views) | Exact | `className = CheckBox::class.java.name` + `isCheckable` + `isChecked` |
+| [`radio` / `radiogroup`](../entries/radio.md#android-views) | Exact | `className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group |
+| [`switch`](../entries/switch.md#android-views) | Exact | `className = Switch::class.java.name` + `isCheckable` + `isChecked` |
+| [`textbox` / `searchbox`](../entries/textbox.md#android-views) | Similar | `className = EditText::class.java.name`; `isEditable`; no search variant |
+| [`combobox` / `listbox` / `option`](../entries/combobox.md#android-views) | Similar | `className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list |
+| [`slider`](../entries/slider.md#android-views) | Exact | `className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS` |
+| [`spinbutton`](../entries/spinbutton.md#android-views) | Workaround | none; `NumberPicker` widget, or `setRangeInfo()` + role description |
+| [`progressbar`](../entries/progressbar.md#android-views) | Exact | `className = ProgressBar::class.java.name` + `setRangeInfo()` |
+| [`heading`](../entries/heading.md#android-views) | Exact | `setAccessibilityHeading(true)` |
+| [`img`](../entries/img.md#android-views) | Exact | `className = ImageView::class.java.name` |
+| [`list` / `listitem`](../entries/list.md#android-views) | Exact | `className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows |
+| [`table` / `grid` / `row` / `cell`](../entries/table.md#android-views) | Similar | `className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)` |
+| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#android-views) | Similar | `className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected` |
+| [`menu` / `menuitem`](../entries/menu.md#android-views) | Workaround | `PopupMenu` widget; no class for custom menus |
+| [`dialog` / `alertdialog`](../entries/dialog.md#android-views) | Similar | `AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026) |
+| [`alert` / `status`](../entries/alert.md#android-views) | Exact | `setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()` |
+| [`tooltip`](../entries/tooltip.md#android-views) | Similar | `tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint |
+| [`group` / `region`](../entries/group.md#android-views) | Similar | `setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry |
+| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#android-views) | Workaround | none; `setPaneTitle()` is the nearest thing |
+| [`separator`](../entries/separator.md#android-views) | None | none; dividers are `importantForAccessibility = no` |
+| [`presentation` / `none`](../entries/presentation.md#android-views) | Exact | `importantForAccessibility = no` |
 
 ---
 

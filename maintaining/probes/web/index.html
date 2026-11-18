@@ -25,167 +25,167 @@
 </head>
 <body>
 <h1>ARIA reference examples</h1>
-<p id="intro">Web reference for the ARIA to native mapping. Choose an entry to see it on its own. Listen to it with a screen reader, then compare with the entry of the same number in the native apps.</p>
+<p id="intro">Web reference for the ARIA to native mapping. Choose an entry to see it on its own. Listen to it with a screen reader, then compare with the entry of the same name in the native apps.</p>
 
 <h2 id="states">States and properties</h2>
 
-<section data-entry="1" aria-labelledby="s1"><h2 id="s1">1. aria-label</h2>
+<section data-entry="1" data-name="aria-label" aria-labelledby="s1"><h2 id="s1">aria-label</h2>
 <p class="what">A button whose only content is an icon, named by aria-label.</p>
 <button aria-label="Search">&#128269;</button></section>
 
-<section data-entry="2" aria-labelledby="s2"><h2 id="s2">2. aria-labelledby</h2>
+<section data-entry="2" data-name="aria-labelledby" aria-labelledby="s2"><h2 id="s2">aria-labelledby</h2>
 <p class="what">A text field named by a separate visible text node.</p>
 <div class="row"><span id="pc-label">Postcode</span><input type="text" aria-labelledby="pc-label"></div></section>
 
-<section data-entry="3" aria-labelledby="s3"><h2 id="s3">3. aria-describedby</h2>
+<section data-entry="3" data-name="aria-describedby" aria-labelledby="s3"><h2 id="s3">aria-describedby</h2>
 <p class="what">A button with a description read after its name.</p>
 <button aria-describedby="s3-desc">Open report</button> <span id="s3-desc">Opens in a new window</span></section>
 
-<section data-entry="4" aria-labelledby="s4"><h2 id="s4">4. aria-hidden</h2>
+<section data-entry="4" data-name="aria-hidden" aria-labelledby="s4"><h2 id="s4">aria-hidden</h2>
 <p class="what">A decorative star that screen readers should skip, then visible text.</p>
 <span aria-hidden="true">&#9733;</span> Featured item</section>
 
-<section data-entry="5" aria-labelledby="s5"><h2 id="s5">5. aria-expanded</h2>
+<section data-entry="5" data-name="aria-expanded" aria-labelledby="s5"><h2 id="s5">aria-expanded</h2>
 <p class="what">A disclosure button that reports expanded or collapsed.</p>
 <button aria-expanded="false" aria-controls="s5-panel" onclick="var b=this,p=document.getElementById('s5-panel'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);p.classList.toggle('hidden',o)">Show details</button>
 <div id="s5-panel" class="hidden">Delivery takes 3 to 5 days.</div></section>
 
-<section data-entry="6" aria-labelledby="s6"><h2 id="s6">6. aria-checked</h2>
+<section data-entry="6" data-name="aria-checked" aria-labelledby="s6"><h2 id="s6">aria-checked</h2>
 <p class="what">A custom checkbox that is checked, and one that is mixed.</p>
 <div class="row"><div role="checkbox" aria-checked="true" tabindex="0" data-toggle><span aria-hidden="true">&#9745;</span> Agree to terms</div></div>
 <div class="row"><div role="checkbox" aria-checked="mixed" tabindex="0"><span aria-hidden="true">&#9645;</span> Select all</div></div></section>
 
-<section data-entry="7" aria-labelledby="s7"><h2 id="s7">7. aria-selected</h2>
+<section data-entry="7" data-name="aria-selected" aria-labelledby="s7"><h2 id="s7">aria-selected</h2>
 <p class="what">Two tabs, the first selected.</p>
 <div role="tablist" class="row"><button role="tab" class="tab" aria-selected="true">Inbox</button><button role="tab" class="tab" aria-selected="false">Sent</button></div></section>
 
-<section data-entry="8" aria-labelledby="s8"><h2 id="s8">8. aria-pressed</h2>
+<section data-entry="8" data-name="aria-pressed" aria-labelledby="s8"><h2 id="s8">aria-pressed</h2>
 <p class="what">A toggle button that is pressed.</p>
 <button aria-pressed="true" data-toggle="aria-pressed">Bold</button></section>
 
-<section data-entry="9" aria-labelledby="s9"><h2 id="s9">9. aria-disabled</h2>
+<section data-entry="9" data-name="aria-disabled" aria-labelledby="s9"><h2 id="s9">aria-disabled</h2>
 <p class="what">A button that is disabled but still focusable.</p>
 <button aria-disabled="true">Submit</button></section>
 
-<section data-entry="10" aria-labelledby="s10"><h2 id="s10">10. aria-current</h2>
+<section data-entry="10" data-name="aria-current" aria-labelledby="s10"><h2 id="s10">aria-current</h2>
 <p class="what">Navigation where Home is the current page.</p>
 <nav aria-label="Site"><div class="row"><a href="#" aria-current="page">Home</a> <a href="#">Orders</a> <a href="#">Account</a></div></nav></section>
 
-<section data-entry="11" aria-labelledby="s11"><h2 id="s11">11. aria-busy</h2>
+<section data-entry="11" data-name="aria-busy" aria-labelledby="s11"><h2 id="s11">aria-busy</h2>
 <p class="what">A region marked busy while it loads.</p>
 <button onclick="var r=document.getElementById('s11-r');r.setAttribute('aria-busy','true');r.textContent='Loading results';setTimeout(function(){r.setAttribute('aria-busy','false');r.textContent='3 results loaded'},2000)">Load results</button>
 <div id="s11-r" aria-busy="false" role="region" aria-label="Results" aria-live="polite">Not started</div></section>
 
-<section data-entry="12" aria-labelledby="s12"><h2 id="s12">12. aria-invalid and aria-errormessage</h2>
+<section data-entry="12" data-name="aria-invalid" aria-labelledby="s12"><h2 id="s12">aria-invalid and aria-errormessage</h2>
 <p class="what">An email field that is invalid, with its error message linked.</p>
 <div class="row"><label for="s12-email">Email</label><input id="s12-email" type="email" value="craig@" aria-invalid="true" aria-errormessage="s12-err"></div>
 <div id="s12-err" class="error">Enter an email address in the correct format</div></section>
 
-<section data-entry="13" aria-labelledby="s13"><h2 id="s13">13. aria-live</h2>
+<section data-entry="13" data-name="aria-live" aria-labelledby="s13"><h2 id="s13">aria-live</h2>
 <p class="what">A button that updates a polite live region.</p>
 <button onclick="var n=document.getElementById('s13-count');n.dataset.n=(+n.dataset.n||0)+1;n.textContent=n.dataset.n+' items in basket'">Add item</button>
 <div id="s13-count" aria-live="polite" data-n="0">0 items in basket</div></section>
 
-<section data-entry="14" aria-labelledby="s14"><h2 id="s14">14. aria-modal</h2>
+<section data-entry="14" data-name="aria-modal" aria-labelledby="s14"><h2 id="s14">aria-modal</h2>
 <p class="what">A button that opens a modal dialog.</p>
 <button onclick="document.getElementById('s14-dlg').showModal()">Delete item</button>
 <dialog id="s14-dlg" aria-modal="true" aria-labelledby="s14-title"><h2 id="s14-title">Delete this item?</h2><p>This cannot be undone.</p><div class="row"><button onclick="this.closest('dialog').close()">Cancel</button><button onclick="this.closest('dialog').close()">Delete</button></div></dialog></section>
 
-<section data-entry="15" aria-labelledby="s15"><h2 id="s15">15. aria-valuenow, valuemin, valuemax, valuetext</h2>
+<section data-entry="15" data-name="aria-valuenow" aria-labelledby="s15"><h2 id="s15">aria-valuenow, valuemin, valuemax, valuetext</h2>
 <p class="what">A custom slider for volume at 40 of 100.</p>
 <div role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 percent" style="width:200px;height:8px;background:#ccc"><div style="width:40%;height:100%;background:#36c"></div></div></section>
 
-<section data-entry="16" aria-labelledby="s16"><h2 id="s16">16. aria-haspopup</h2>
+<section data-entry="16" data-name="aria-haspopup" aria-labelledby="s16"><h2 id="s16">aria-haspopup</h2>
 <p class="what">A button that opens a menu.</p>
 <div class="row" style="position:relative"><button id="s16-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="s16-menu" onclick="var m=document.getElementById('s16-menu'),o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);m.classList.toggle('hidden',o);if(!o)m.querySelector('[role=menuitem]').focus()">Options</button>
 <ul id="s16-menu" role="menu" aria-labelledby="s16-btn" class="hidden" style="list-style:none;margin:0;padding:4px;border:1px solid #8884"><li role="menuitem" tabindex="-1">Rename</li><li role="menuitem" tabindex="-1">Delete</li></ul></div></section>
 
-<section data-entry="17" aria-labelledby="s17"><h2 id="s17">17. aria-level</h2>
+<section data-entry="17" data-name="aria-level" aria-labelledby="s17"><h2 id="s17">aria-level</h2>
 <p class="what">A heading at level 2 made from a div.</p>
 <div role="heading" aria-level="2">Delivery</div></section>
 
-<section data-entry="18" aria-labelledby="s18"><h2 id="s18">18. aria-posinset and aria-setsize</h2>
+<section data-entry="18" data-name="aria-posinset" aria-labelledby="s18"><h2 id="s18">aria-posinset and aria-setsize</h2>
 <p class="what">A list where each item reports its position out of three.</p>
 <ul role="list"><li role="listitem" aria-posinset="1" aria-setsize="3">Apples</li><li role="listitem" aria-posinset="2" aria-setsize="3">Pears</li><li role="listitem" aria-posinset="3" aria-setsize="3">Plums</li></ul></section>
 
-<section data-entry="19" aria-labelledby="s19"><h2 id="s19">19. aria-required</h2>
+<section data-entry="19" data-name="aria-required" aria-labelledby="s19"><h2 id="s19">aria-required</h2>
 <p class="what">A required name field.</p>
 <div class="row"><label for="s19-name">Name</label><input id="s19-name" type="text" aria-required="true"></div></section>
 
-<section data-entry="20" aria-labelledby="s20"><h2 id="s20">20. aria-roledescription</h2>
+<section data-entry="20" data-name="aria-roledescription" aria-labelledby="s20"><h2 id="s20">aria-roledescription</h2>
 <p class="what">A region described as a slide.</p>
 <div role="region" aria-roledescription="slide" aria-label="Welcome" tabindex="0">Welcome to the tour</div></section>
 
-<section data-entry="21" aria-labelledby="s21"><h2 id="s21">21. aria-controls, aria-owns, aria-flowto</h2>
+<section data-entry="21" data-name="aria-controls" aria-labelledby="s21"><h2 id="s21">aria-controls, aria-owns, aria-flowto</h2>
 <p class="what">A button that controls a panel elsewhere on the page.</p>
 <button aria-controls="s21-panel" onclick="document.getElementById('s21-panel').classList.toggle('hidden')">Toggle filters</button>
 <div id="s21-panel" class="hidden">Filter panel content</div></section>
 
 <h2 id="roles">Roles</h2>
 
-<section data-entry="22" aria-labelledby="r1"><h2 id="r1">22. button</h2><button>Save</button></section>
+<section data-entry="22" data-name="button" aria-labelledby="r1"><h2 id="r1">button</h2><button>Save</button></section>
 
-<section data-entry="23" aria-labelledby="r2"><h2 id="r2">23. link</h2><p>Read the <a href="#">delivery policy</a>.</p></section>
+<section data-entry="23" data-name="link" aria-labelledby="r2"><h2 id="r2">link</h2><p>Read the <a href="#">delivery policy</a>.</p></section>
 
-<section data-entry="24" aria-labelledby="r3"><h2 id="r3">24. checkbox</h2><label><input type="checkbox" checked> Send me updates</label></section>
+<section data-entry="24" data-name="checkbox" aria-labelledby="r3"><h2 id="r3">checkbox</h2><label><input type="checkbox" checked> Send me updates</label></section>
 
-<section data-entry="25" aria-labelledby="r4"><h2 id="r4">25. radio and radiogroup</h2>
+<section data-entry="25" data-name="radio" aria-labelledby="r4"><h2 id="r4">radio and radiogroup</h2>
 <fieldset><legend>Delivery speed</legend><label><input type="radio" name="speed" checked> Standard</label> <label><input type="radio" name="speed"> Express</label></fieldset></section>
 
-<section data-entry="26" aria-labelledby="r5"><h2 id="r5">26. switch</h2><button role="switch" aria-checked="true" data-toggle>Notifications</button></section>
+<section data-entry="26" data-name="switch" aria-labelledby="r5"><h2 id="r5">switch</h2><button role="switch" aria-checked="true" data-toggle>Notifications</button></section>
 
-<section data-entry="27" aria-labelledby="r6"><h2 id="r6">27. textbox and searchbox</h2>
+<section data-entry="27" data-name="textbox" aria-labelledby="r6"><h2 id="r6">textbox and searchbox</h2>
 <div class="row"><label for="r6-t">Town</label><input id="r6-t" type="text"></div>
 <div class="row"><label for="r6-s">Search</label><input id="r6-s" type="search"></div></section>
 
-<section data-entry="28" aria-labelledby="r7"><h2 id="r7">28. combobox, listbox, option</h2>
+<section data-entry="28" data-name="combobox" aria-labelledby="r7"><h2 id="r7">combobox, listbox, option</h2>
 <div class="row"><label for="r7-c">Country</label><select id="r7-c"><option>United Kingdom</option><option>Ireland</option><option>France</option></select></div></section>
 
-<section data-entry="29" aria-labelledby="r8"><h2 id="r8">29. slider</h2><div class="row"><label for="r8-s">Brightness</label><input id="r8-s" type="range" min="0" max="100" value="60"></div></section>
+<section data-entry="29" data-name="slider" aria-labelledby="r8"><h2 id="r8">slider</h2><div class="row"><label for="r8-s">Brightness</label><input id="r8-s" type="range" min="0" max="100" value="60"></div></section>
 
-<section data-entry="30" aria-labelledby="r9"><h2 id="r9">30. spinbutton</h2><div class="row"><label for="r9-q">Quantity</label><input id="r9-q" type="number" min="1" max="10" value="2"></div></section>
+<section data-entry="30" data-name="spinbutton" aria-labelledby="r9"><h2 id="r9">spinbutton</h2><div class="row"><label for="r9-q">Quantity</label><input id="r9-q" type="number" min="1" max="10" value="2"></div></section>
 
-<section data-entry="31" aria-labelledby="r10"><h2 id="r10">31. progressbar</h2><div class="row"><label for="r10-p">Upload</label><progress id="r10-p" max="100" value="70">70%</progress></div>
+<section data-entry="31" data-name="progressbar" aria-labelledby="r10"><h2 id="r10">progressbar</h2><div class="row"><label for="r10-p">Upload</label><progress id="r10-p" max="100" value="70">70%</progress></div>
 <div class="row"><span id="r10-i">Working</span><progress aria-labelledby="r10-i"></progress></div></section>
 
-<section data-entry="32" aria-labelledby="r11"><h2 id="r11">32. heading</h2><h3>Your basket</h3></section>
+<section data-entry="32" data-name="heading" aria-labelledby="r11"><h2 id="r11">heading</h2><h3>Your basket</h3></section>
 
-<section data-entry="33" aria-labelledby="r12"><h2 id="r12">33. img</h2><img alt="A red bicycle leaning on a wall" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23c33'/%3E%3C/svg%3E"> <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23999'/%3E%3C/svg%3E"> Decorative dot before this text</section>
+<section data-entry="33" data-name="img" aria-labelledby="r12"><h2 id="r12">img</h2><img alt="A red bicycle leaning on a wall" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23c33'/%3E%3C/svg%3E"> <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23999'/%3E%3C/svg%3E"> Decorative dot before this text</section>
 
-<section data-entry="34" aria-labelledby="r13"><h2 id="r13">34. list and listitem</h2><ul><li>Apples</li><li>Pears</li><li>Plums</li></ul><ol><li>Boil water</li><li>Add tea</li></ol></section>
+<section data-entry="34" data-name="list" aria-labelledby="r13"><h2 id="r13">list and listitem</h2><ul><li>Apples</li><li>Pears</li><li>Plums</li></ul><ol><li>Boil water</li><li>Add tea</li></ol></section>
 
-<section data-entry="35" aria-labelledby="r14"><h2 id="r14">35. table, grid, row, cell</h2>
+<section data-entry="35" data-name="table" aria-labelledby="r14"><h2 id="r14">table, grid, row, cell</h2>
 <table><caption>Prices</caption><thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead><tbody><tr><th scope="row">Apples</th><td>£1.20</td></tr><tr><th scope="row">Pears</th><td>£1.50</td></tr></tbody></table></section>
 
-<section data-entry="36" aria-labelledby="r15"><h2 id="r15">36. tablist, tab, tabpanel</h2>
+<section data-entry="36" data-name="tablist" aria-labelledby="r15"><h2 id="r15">tablist, tab, tabpanel</h2>
 <div role="tablist" aria-label="Order" class="row" data-tabs><button role="tab" class="tab" aria-selected="true" aria-controls="r15-p1" id="r15-t1">Summary</button><button role="tab" class="tab" aria-selected="false" aria-controls="r15-p2" id="r15-t2" tabindex="-1">Items</button></div>
 <div role="tabpanel" id="r15-p1" aria-labelledby="r15-t1">Two items, £2.70</div><div role="tabpanel" id="r15-p2" aria-labelledby="r15-t2" class="hidden">Apples, Pears</div></section>
 
-<section data-entry="37" aria-labelledby="r16"><h2 id="r16">37. menu and menuitem</h2>
+<section data-entry="37" data-name="menu" aria-labelledby="r16"><h2 id="r16">menu and menuitem</h2>
 <div role="menubar" aria-label="Edit" class="row"><div role="menuitem" tabindex="0">Cut</div><div role="menuitem" tabindex="-1">Copy</div><div role="menuitem" tabindex="-1">Paste</div></div></section>
 
-<section data-entry="38" aria-labelledby="r17"><h2 id="r17">38. dialog and alertdialog</h2>
+<section data-entry="38" data-name="dialog" aria-labelledby="r17"><h2 id="r17">dialog and alertdialog</h2>
 <button onclick="document.getElementById('r17-d').showModal()">Open dialog</button> <button onclick="document.getElementById('r17-a').showModal()">Open alert dialog</button>
 <dialog id="r17-d" aria-labelledby="r17-dt"><h2 id="r17-dt">Edit name</h2><input aria-label="Name"><button onclick="this.closest('dialog').close()">Done</button></dialog>
 <dialog id="r17-a" role="alertdialog" aria-labelledby="r17-at"><h2 id="r17-at">Discard changes?</h2><button onclick="this.closest('dialog').close()">Keep</button><button onclick="this.closest('dialog').close()">Discard</button></dialog></section>
 
-<section data-entry="39" aria-labelledby="r18"><h2 id="r18">39. alert and status</h2>
+<section data-entry="39" data-name="alert" aria-labelledby="r18"><h2 id="r18">alert and status</h2>
 <button onclick="document.getElementById('r18-s').textContent='Saved at '+new Date().toLocaleTimeString()">Save draft</button> <button onclick="document.getElementById('r18-a').textContent='Connection lost'">Break connection</button>
 <div role="status" id="r18-s"></div><div role="alert" id="r18-a"></div></section>
 
-<section data-entry="40" aria-labelledby="r19"><h2 id="r19">40. tooltip</h2>
+<section data-entry="40" data-name="tooltip" aria-labelledby="r19"><h2 id="r19">tooltip</h2>
 <button aria-describedby="r19-tip">Info</button> <span role="tooltip" id="r19-tip">Prices include VAT</span></section>
 
-<section data-entry="41" aria-labelledby="r20"><h2 id="r20">41. group and region</h2>
+<section data-entry="41" data-name="group" aria-labelledby="r20"><h2 id="r20">group and region</h2>
 <div role="group" aria-label="Delivery options" class="row"><button>Standard</button><button>Express</button></div>
 <div role="region" aria-label="Basket summary"><p>Two items, £2.70</p></div></section>
 
-<section data-entry="42" aria-labelledby="r21"><h2 id="r21">42. banner, navigation, main, contentinfo</h2>
+<section data-entry="42" data-name="landmarks" aria-labelledby="r21"><h2 id="r21">banner, navigation, main, contentinfo</h2>
 <p class="what">Landmarks. This page has a header, nav, main and footer around it; use the rotor or landmark navigation.</p></section>
 
-<section data-entry="43" aria-labelledby="r22"><h2 id="r22">43. separator</h2><p>Before the rule</p><hr><p>After the rule</p></section>
+<section data-entry="43" data-name="separator" aria-labelledby="r22"><h2 id="r22">separator</h2><p>Before the rule</p><hr><p>After the rule</p></section>
 
-<section data-entry="44" aria-labelledby="r23"><h2 id="r23">44. presentation and none</h2>
+<section data-entry="44" data-name="presentation" aria-labelledby="r23"><h2 id="r23">presentation and none</h2>
 <ul role="presentation"><li role="presentation">Not announced as a list</li></ul>
 <img role="presentation" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3C/svg%3E"> Text after a presentational image</section>
 
@@ -205,24 +205,26 @@
   document.body.insertAdjacentHTML('afterbegin','<header role="banner"><nav aria-label="Reference"><a href="#home">All entries</a> · <a href="#all">Everything on one page</a></nav></header>');
   var h1=document.querySelector('h1'); var main=document.createElement('main'); h1.parentNode.insertBefore(main,h1); while(main.nextSibling && main.nextSibling.tagName!=='FOOTER'){ main.appendChild(main.nextSibling); }
 
-  // One entry at a time. index.html shows the list of entries, index.html#13 shows entry 13 alone,
-  // and index.html#all shows every entry on one page. Entry numbers match maintaining/entries/NN-name.
+  // One entry at a time. index.html shows the list of entries, index.html#aria-live shows that entry alone,
+  // and index.html#all shows every entry on one page. Each section's data-name matches its folder under
+  // maintaining/entries. Its data-entry number only sets the order and which group it is listed in.
   var sections=[].slice.call(document.querySelectorAll('section[data-entry]'));
   var groups=[document.getElementById('states'), document.getElementById('roles')];
   var lists=groups.map(function(h){ var ul=document.createElement('ul'); ul.className='entries'; h.insertAdjacentElement('afterend', ul); return ul; });
   sections.forEach(function(sec){
-    var n=+sec.dataset.entry, heading=sec.querySelector('h2'); heading.tabIndex=-1;
-    lists[n<=21?0:1].insertAdjacentHTML('beforeend','<li><a href="#'+n+'">'+heading.textContent+'</a></li>');
+    var heading=sec.querySelector('h2'); heading.tabIndex=-1;
+    lists[+sec.dataset.entry<=21?0:1].insertAdjacentHTML('beforeend','<li><a href="#'+sec.dataset.name+'">'+heading.textContent+'</a></li>');
     // links inside an entry are examples, not navigation
     [].forEach.call(sec.querySelectorAll('a[href="#"]'), function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); }); });
   });
   function show(moveFocus){
-    var all=location.hash==='#all', n=parseInt(location.hash.slice(1),10), one=!all && n>=1 && n<=sections.length;
-    sections.forEach(function(sec){ sec.hidden = one ? +sec.dataset.entry!==n : !all; });
+    var key=decodeURIComponent(location.hash.slice(1)), all=key==='all';
+    var chosen=all ? null : sections.filter(function(sec){ return sec.dataset.name===key; })[0], one=!!chosen;
+    sections.forEach(function(sec){ sec.hidden = one ? sec!==chosen : !all; });
     groups.forEach(function(h){ h.hidden=one; });
     lists.forEach(function(ul){ ul.hidden=one||all; });
     document.getElementById('intro').hidden=one;
-    var current=one ? sections[n-1].querySelector('h2') : null;
+    var current=one ? chosen.querySelector('h2') : null;
     document.title=(current ? current.textContent+' - ' : '')+'ARIA reference examples';
     if(moveFocus){ (current||h1).focus(); }
   }

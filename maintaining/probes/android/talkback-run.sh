@@ -1,6 +1,7 @@
 #!/bin/sh
 # Runs the TalkBack walker on the connected phone for one entry and prints what TalkBack spoke, with the markers.
 # This is the raw output; maintaining/probes/record.py runs it and saves the cleaned recording.
+# ENTRY is the entry's name, for example aria-live.
 # Usage: ./talkback-run.sh walk ENTRY
 #        ./talkback-run.sh click ENTRY compose|views "target text" [clicks] [nth]
 set -e
@@ -19,7 +20,7 @@ TB=com.google.android.marvin.talkback
 if [ "$($ADB shell settings get secure enabled_accessibility_services | tr -d '\r')" != "$TB/$TB.TalkBackService" ]; then $ADB shell settings put secure enabled_accessibility_services $TB/$TB.TalkBackService; $ADB shell settings put secure accessibility_enabled 1; sleep 5; fi
 $ADB shell input keyevent KEYCODE_WAKEUP; $ADB shell wm dismiss-keyguard >/dev/null 2>&1 || true
 $ADB shell am force-stop $APP
-$ADB shell am start -n $APP/.MainActivity --ei entry "$entry" >/dev/null
+$ADB shell am start -n $APP/.MainActivity --es entry "$entry" >/dev/null
 sleep 3
 $ADB logcat -G 64M >/dev/null 2>&1 || true
 $ADB logcat -c

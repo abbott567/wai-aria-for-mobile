@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
  * running so it announces each one. TalkBack's verbose log then holds the spoken text.
  *
  * Arguments (-e name value):
- *   entry     the entry's number; its screen is opened first
+ *   entry     the entry's name, for example aria-live; its screen is opened first
  *   mode      walk (default) | click
  *   framework compose | views (click mode): the heading the target sits under
  *   target    text of the node to focus and click (click mode), matched as a prefix, case-insensitive
@@ -96,7 +96,7 @@ class TalkBackWalker {
     @Test
     fun run() {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        val entry = args.getString("entry", "0").toInt()
+        val entry = args.getString("entry", "")
         ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ENTRY, entry).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         Thread.sleep(4000)
         // TalkBack focuses the first element when a screen opens and will not announce it again while it stays
@@ -106,7 +106,7 @@ class TalkBackWalker {
         if (args.getString("mode", "walk") == "click") click() else walk(entry)
     }
 
-    private fun walk(entry: Int) {
+    private fun walk(entry: String) {
         val seen = HashSet<String>()
         mark("walk start entry=$entry")
         var guard = 0
