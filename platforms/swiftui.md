@@ -18,7 +18,7 @@ Every entry's SwiftUI line, generated from `data/`. See `README.md` for the tags
 | `aria-current` | Partial | `.isSelected` trait or value (state / value) |
 | `aria-busy` | Weak | none; `.updatesFrequently` trait or an announcement (workaround) |
 | `aria-invalid` + `aria-errormessage` | Weak | none; show a `Text` and post an announcement of the error (workaround) |
-| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Weak | `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that (workaround) |
+| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Exact | `.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that (event) |
 | `aria-modal` | Exact | `.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already (state) |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | `.accessibilityValue()` + `.accessibilityAdjustableAction {}` (value + action) |
 | `aria-haspopup` | Weak | none; hint (workaround) |

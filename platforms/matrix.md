@@ -18,7 +18,7 @@ Every per-platform fidelity rating on one page, generated from `data/`. The last
 | `aria-current` | Partial | Partial | Partial | Partial | Partial | Partial | **Partial** |
 | `aria-busy` | Weak | Weak | Weak | Weak | Partial | Weak | **Weak** |
 | `aria-invalid` + `aria-errormessage` | Weak | Weak | Exact | Exact | Weak | Weak | **Weak** |
-| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Weak | Weak | Exact | Exact | Weak | Weak | **Weak** |
+| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Exact | Exact | Exact | Exact | Weak | Weak | **Weak** |
 | `aria-modal` | Exact | Exact | Weak | Weak | Weak | Weak | **Weak** |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | Partial | Exact | Exact | Partial | Partial | **Partial** |
 | `aria-haspopup` | Weak | Weak | Weak | Weak | Weak | Weak | **Weak** |

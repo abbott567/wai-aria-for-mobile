@@ -18,7 +18,7 @@ Every entry's UIKit line, generated from `data/`. See `README.md` for the tags a
 | `aria-current` | Partial | `.selected` trait for the current tab or page; otherwise value text (state / value) |
 | `aria-busy` | Weak | none; `.updatesFrequently` trait or an announcement (workaround) |
 | `aria-invalid` + `aria-errormessage` | Weak | none; put the error in the label, value or hint (workaround) |
-| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Weak | none; `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (workaround) |
+| `aria-live` (+ `aria-atomic`, `aria-relevant`) | Exact | `UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite (event) |
 | `aria-modal` | Exact | `accessibilityViewIsModal = true` (state) |
 | `aria-valuenow` / `valuemin` / `valuemax` / `valuetext` | Partial | `.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()` (value + action) |
 | `aria-haspopup` | Weak | none; say it in `accessibilityHint` (workaround) |

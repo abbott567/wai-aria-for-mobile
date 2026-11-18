@@ -39,14 +39,16 @@ func uiButton(_ title: String, _ action: ((UIButton) -> Void)? = nil) -> UIButto
 
 enum AnnouncementPriority { case high, low, normal }
 
-func announce(_ text: String, priority: AnnouncementPriority = .normal) {
+/// SwiftUI: post an announcement a moment after the tap. Posted synchronously inside the button's action, a
+/// low-priority announcement was lost under VoiceOver's own re-reading of the button (iOS 27.0.1, 18 Nov 2026, by ear).
+func announce(_ text: String, priority: AnnouncementPriority = .normal, after delay: TimeInterval = 1.0) {
     var s = AttributedString(text)
     switch priority {
     case .high: s.accessibilitySpeechAnnouncementPriority = .high
     case .low: s.accessibilitySpeechAnnouncementPriority = .low
     case .normal: break
     }
-    AccessibilityNotification.Announcement(s).post()
+    DispatchQueue.main.asyncAfter(deadline: .now() + delay) { AccessibilityNotification.Announcement(s).post() }
 }
 
 /// UIKit: the .adjustable trait with increment and decrement (aria-valuenow).
@@ -133,50 +135,43 @@ func postAnnouncementLater(_ text: String, polite: Bool, after delay: TimeInterv
     }
 }
 
+// The three components below each own a UIButton and a UILabel that the SwiftUI sections host as two separate
+// views. Arranged together in a vertical UIStackView inside one hosted view, VoiceOver landed on the label but
+// would not land on the button (iOS 27.0.1, 18 Nov 2026, by ear).
+
 /// UIKit: a button and a label whose text changes, announced politely (aria-live).
-final class LiveRegionView: UIStackView {
+final class LiveRegion: ObservableObject {
     private var count = 0
-    private let label = UILabel()
-    init() {
-        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
-        label.text = "0 items in basket (UIKit)"
-        addArrangedSubview(uiButton("Add item (UIKit)") { [weak self] _ in
-            guard let self else { return }
-            count += 1; label.text = "\(count) items in basket (UIKit)"
-            postAnnouncementLater(label.text ?? "", polite: true)
-        })
-        addArrangedSubview(label)
+    let label = UILabel()
+    private(set) lazy var button: UIButton = uiButton("Add item (UIKit)") { [weak self] _ in
+        guard let self else { return }
+        count += 1; label.text = "\(count) items in basket (UIKit)"
+        postAnnouncementLater(label.text ?? "", polite: true)
     }
-    required init(coder: NSCoder) { fatalError() }
+    init() { label.text = "0 items in basket (UIKit)" }
 }
 
 /// UIKit: a button that shows a message and announces it assertively (role=alert).
-final class AlertView: UIStackView {
-    private let label = UILabel()
-    init() {
-        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
-        label.isHidden = true
-        addArrangedSubview(uiButton("Break connection (UIKit)") { [weak self] _ in
-            guard let self else { return }
-            label.text = "Connection lost"; label.isHidden = false
-            postAnnouncementLater("Connection lost", polite: false)
-        })
-        addArrangedSubview(label)
+final class AlertMessage: ObservableObject {
+    @Published var shown = false
+    let label = UILabel()
+    private(set) lazy var button: UIButton = uiButton("Break connection (UIKit)") { [weak self] _ in
+        guard let self else { return }
+        label.text = "Connection lost"; shown = true
+        postAnnouncementLater("Connection lost", polite: false)
     }
-    required init(coder: NSCoder) { fatalError() }
 }
 
 /// UIKit: a button whose tooltip text is in the hint, and is also revealed on tap (role=tooltip).
-final class TooltipView: UIStackView {
-    private let label = UILabel()
-    init() {
-        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
-        label.text = "Prices include VAT"; label.isHidden = true
-        let b = uiButton("Info (UIKit)") { [weak self] _ in self?.label.isHidden.toggle() }
+final class Tooltip: ObservableObject {
+    @Published var shown = false
+    let label = UILabel()
+    private(set) lazy var button: UIButton = {
+        let b = uiButton("Info (UIKit)") { [weak self] _ in self?.shown.toggle() }
         b.accessibilityHint = "Prices include VAT"
-        addArrangedSubview(b); addArrangedSubview(label)
-    }
-    required init(coder: NSCoder) { fatalError() }
+        return b
+    }()
+    init() { label.text = "Prices include VAT" }
 }
 
 extension UIViewController { var topMost: UIViewController { presentedViewController?.topMost ?? self } }
@@ -188,6 +183,7 @@ struct StatesSections: View {
     @State private var agreed = true
     @State private var pressed = true
     @State private var basket = 0
+    @StateObject private var liveRegionUIKit = LiveRegion()
     @State private var showModal = false
     @State private var volume = 40
     @State private var showFilters = false
@@ -276,7 +272,8 @@ struct StatesSections: View {
         Section("13. aria-live") {
             Button("Add item") { basket += 1; announce("\(basket) items in basket", priority: .low) }
             Text("\(basket) items in basket")
-            UIKitView { LiveRegionView() }
+            UIKitView { liveRegionUIKit.button }
+            UIKitView { liveRegionUIKit.label }
         }
         Section("14. aria-modal") {
             Button("Delete item") { showModal = true }
@@ -338,6 +335,8 @@ struct RolesSections: View {
     @State private var showAlert = false
     @State private var showTip = false
     @State private var status = ""
+    @StateObject private var alertUIKit = AlertMessage()
+    @StateObject private var tooltipUIKit = Tooltip()
 
     var body: some View {
         Section("22. button") {
@@ -436,12 +435,14 @@ struct RolesSections: View {
             Button("Save draft") { status = "Saved"; announce("Saved", priority: .low) }
             Button("Break connection") { announce("Connection lost", priority: .high) }
             Text(status)
-            UIKitView { AlertView() }
+            UIKitView { alertUIKit.button }
+            if alertUIKit.shown { UIKitView { alertUIKit.label } }
         }
         Section("40. tooltip") {
             Button("Info") { showTip.toggle() }.accessibilityHint("Prices include VAT")
             if showTip { Text("Prices include VAT") }
-            UIKitView { TooltipView() }
+            UIKitView { tooltipUIKit.button }
+            if tooltipUIKit.shown { UIKitView { tooltipUIKit.label } }
         }
         Section("41. group / region") {
             HStack { Button("Standard") { }; Button("Express") { } }.accessibilityElement(children: .contain).accessibilityLabel("Delivery options")

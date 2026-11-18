@@ -38,6 +38,7 @@ How the files fit together, how the content was produced, and how to rerun the r
 | (action) | something the user performs |
 | (value) | free text in the value or state-description slot |
 | (ref) | a relationship to another element |
+| (event) | a notification the app posts, which the screen reader speaks without moving focus |
 | (workaround) | achievable without a dedicated API |
 | (none) | no equivalent |
 

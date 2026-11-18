@@ -98,7 +98,9 @@ iPhone, UIKit components:
 
 iPhone, UIKit components rebuilt on 13 Oct after the results above, to hear again:
 
-- [ ] 13 aria-live: "Add item (UIKit)" now updates a visible count and posts the announcement one second after the tap, queued. Expect "1 items in basket (UIKit)" to be spoken.
+- [x] 13 aria-live: "Add item (UIKit)" updates a visible count and posts the announcement one second after the tap, queued. Heard 18 Nov: VoiceOver would not land on the button at all, only on the "0 items in basket (UIKit)" label beside it. Rebuilt the same day so the button and label are hosted as two separate views. Heard again 18 Nov: on focus "Add item (UIKit), button"; after the double tap "Add item (UIKit)" then "1 items in basket (UIKit)"; the label reads the new count. Rating wrong: felt the same as the web, raised to exact.
+- [x] 13 aria-live: the SwiftUI "Add item". Heard 18 Nov: after the double tap only "Add item" was re-read and the count was not spoken. Rebuilt the same day to post the announcement one second after the tap. Heard again 18 Nov: "Add item" then "1 items in basket"; a second tap "Add item" then "2 items in basket". Rating wrong: felt the same as the web, raised to exact.
+- [ ] 39 alert and 40 tooltip: the UIKit "Break connection (UIKit)" and "Info (UIKit)" were built the same way as the row 13 button and were rebuilt with it on 18 Nov; the revealed text now appears as its own row below the button.
 - [ ] 16 aria-haspopup: "Options (UIKit, hint)" now opens an action sheet. Write down what is spoken when it appears and how its items read.
 - [ ] 39 alert: "Break connection (UIKit)" now shows "Connection lost" and posts the announcement one second after the tap, not queued. Expect "Connection lost" to be spoken.
 - [ ] 40 tooltip: "Info (UIKit)" now reveals "Prices include VAT" under the button when tapped, and so does the SwiftUI "Info". Write down whether the revealed text is spoken.
@@ -128,7 +130,7 @@ Optional, if you want the mobile web baseline rather than the desktop one:
 
 Every one of these has a walk transcript under Evidence on its entry page, but no "What the user hears" line, because the component was reached by the machine and nothing contradicted the page. Tell me what you hear for these even when it matches. The quote goes onto the page.
 
-- [ ] UIKit: 11 aria-busy, 13 aria-live, 14 aria-modal, 18 aria-posinset, 19 aria-required, 20 aria-roledescription, 21 aria-controls, 34 list, 35 table, 38 dialog, 39 alert, 42 landmarks, 43 separator, 44 presentation
+- [ ] UIKit: 11 aria-busy, 14 aria-modal, 18 aria-posinset, 19 aria-required, 20 aria-roledescription, 21 aria-controls, 34 list, 35 table, 38 dialog, 39 alert, 42 landmarks, 43 separator, 44 presentation
 - [ ] SwiftUI: 26 switch, 42 landmarks
 - [ ] Android Views: 4 aria-hidden, 10 aria-current, 11 aria-busy, 12 aria-invalid, 19 aria-required, 35 table, 42 landmarks, 43 separator, 44 presentation
 - [ ] Jetpack Compose: 21 aria-controls, 40 tooltip, 42 landmarks
@@ -191,7 +193,7 @@ One row per section. Tick a cell when you have a verdict for it. A cell marked A
 | 10 | `aria-current` | [ ] | [ ] | [ ] B | [ ] | [ ] |
 | 11 | `aria-busy` | [ ] B | [ ] | [ ] B | [ ] | [ ] |
 | 12 | `aria-invalid` | [ ] | [ ] | [ ] B | [ ] | [ ] |
-| 13 | `aria-live` | [ ] AB | [ ] | [ ] | [ ] | [ ] |
+| 13 | `aria-live` | [x] AB | [x] | [ ] | [ ] | [ ] |
 | 14 | `aria-modal` | [ ] AB | [ ] | [ ] | [ ] | [ ] |
 | 15 | `aria-valuenow` | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 16 | `aria-haspopup` | [ ] A | [ ] | [ ] | [ ] | [ ] |

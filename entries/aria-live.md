@@ -14,7 +14,7 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 #### UIKit
 
-**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
 **Announce the change.** When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus. Do not post it synchronously inside the button's action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.
 
@@ -22,13 +22,13 @@ Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uia
 
 #### SwiftUI
 
-**Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+**Works like the web.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Announce the change.** When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive.
+**Announce the change.** When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive. Do not post it synchronously inside the button's action: on iOS 27 a low-priority announcement posted there was lost under VoiceOver's own re-reading of the button. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.
 
 Docs: [AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement), [accessibilitySpeechAnnouncementPriority](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechannouncementpriority)
 
-What the user hears with VoiceOver: "1 items in basket, announced at once"
+What the user hears with VoiceOver: "Add item, then 1 items in basket a moment later, without focus moving"
 
 ### Android
 
@@ -72,7 +72,7 @@ Docs: [SemanticsProperties.liveRegion](https://api.flutter.dev/flutter/semantics
 
 ## Why
 
-Every platform announced the basket count at once after the button, without focus moving: "1 items in basket" on the web, iOS and Android. Android has real live regions in both Views and Compose, though Compose needs the content description set as well as the text to fire. iOS is imperative: the app posts an announcement, and iOS 17's priority levels are the nearest thing to polite and assertive. Flutter's Android live region is polite only.
+Every platform announced the basket count after the button, without focus moving: "1 items in basket" on the web, iOS and Android. Android has real live regions in both Views and Compose, though Compose needs the content description set as well as the text to fire. iOS is imperative: the app posts an announcement, and iOS 17's priority levels are the nearest thing to polite and assertive. On iOS the announcement has to be posted a moment after the tap: posted inside the button's action it was swallowed by VoiceOver's own re-reading of the button, in both UIKit and SwiftUI. Flutter's Android live region is polite only. By ear on 18 Nov 2026 both iOS announcements felt the same as the web region, so UIKit and SwiftUI are rated as working like the web; the entry rating stays at workaround because of React Native and Flutter.
 
 ## Evidence
 
@@ -80,7 +80,7 @@ How well each platform carries the web behaviour, rated from the recordings belo
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter | Overall |
 | --- | --- | --- | --- | --- | --- | --- |
-| Weak | Weak | Exact | Exact | Weak | Weak | **Weak** |
+| Exact | Exact | Exact | Exact | Weak | Weak | **Weak** |
 
 ## Screen reader output
 
@@ -150,7 +150,11 @@ ADD ITEM (VIEWS). Button
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: nothing spoken after a double tap on Add item (UIKit); VoiceOver clicked, and the Caption Panel showed the announcement text, but it was not voiced. The announcement was posted synchronously inside the button's action with `accessibilitySpeechQueueAnnouncement`. The probe now posts it one second after the tap; to be heard again
+- **UIKit:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, rebuilt probe: VoiceOver would not land on "Add item (UIKit)" at all, so the announcement could not be tried; the label beside it read "0 items in basket, UI Kit". The button and label were arranged in a vertical `UIStackView` inside one hosted view. The probe now hosts them as two separate views; to be heard again
+- **UIKit:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, probe rebuilt with the button and label as separate hosted views: on focus "Add item (UIKit), button"; after a double tap "Add item (UIKit)" was re-read, then "1 items in basket (UIKit)" was spoken without focus moving; a second tap gave "2 items in basket (UIKit)"; the label read the new count
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority
+- **SwiftUI:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, rebuilt probe: on focus "Add item, button"; after a double tap VoiceOver re-read "Add item" and the new count was not spoken, though the text below changed; focusing that text read "1 items in basket". The announcement was posted synchronously inside the button's action at low priority. The probe now posts it one second after the tap; to be heard again
+- **SwiftUI:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, probe rebuilt to post one second after the tap: on focus "Add item, button"; after a double tap "Add item" was re-read, then "1 items in basket" was spoken without focus moving; a second tap gave "Add item", then "2 items in basket"; focusing the text read the new count
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Add item button", then "0 items in basket" on the region itself
