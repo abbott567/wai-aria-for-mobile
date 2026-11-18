@@ -1,0 +1,7 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+18. aria-posinset slash aria-setsize, Heading
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3

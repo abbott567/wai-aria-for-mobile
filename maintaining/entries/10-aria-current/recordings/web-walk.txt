@@ -1,0 +1,11 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 10. aria-current
+Navigation where Home is the current page.
+Site navigation
+current page link Home
+link Orders
+link Account
+end of Site navigation
+end of 10. aria-current region

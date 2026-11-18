@@ -1,0 +1,9 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-11
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: B
+[focused] ticked. capital B. Tick box
+[moved away] (hint) Double-tap to toggle.
+ticked. Agree to terms (Views, custom checkable)
+[back] (hint) Double-tap to toggle.
+capital B. Tick box

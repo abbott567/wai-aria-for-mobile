@@ -1,8 +1,0 @@
-MARK activate start Open alert dialog
-MARK focus Open alert dialog
-    VoiceOver: Open alert dialog, Button
-MARK press 1
-    VoiceOver: Discard changes?
-MARK refocus
-    VoiceOver: Open alert dialog, Button
-MARK activate end

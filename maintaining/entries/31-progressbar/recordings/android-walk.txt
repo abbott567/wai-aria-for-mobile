@@ -1,0 +1,7 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+31. progressbar. Heading
+70 per cent.. Upload. Progress bar
+In progress. Working. Progress bar
+70%. Upload (Views). Progress bar

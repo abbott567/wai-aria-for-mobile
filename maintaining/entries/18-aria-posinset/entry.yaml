@@ -1,0 +1,86 @@
+number: 18
+kind: state
+name: '`aria-posinset` / `aria-setsize`'
+notes: TalkBack can announce "item 3 of 10"; VoiceOver does not announce position in custom lists.
+platforms:
+  uikit:
+    rating: None
+    no_component: true
+    api: none
+    mechanism: none
+    recommend: Nothing. Put the position in the label if it matters, or use a `UITableView`, which still does not announce position.
+    options:
+    - name: Put the position in the label
+      text: VoiceOver does not announce position in custom lists. If it matters, add it to the label, for example "Apples, 1 of 3".
+  swiftui:
+    rating: None
+    api: none
+    mechanism: none
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Apples", "Pears", "Plums", no position'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Apples, 1 of 3", "Pears, 2 of 3", "Plums, 3 of 3" with the position written into the labels'
+    recommend: Nothing native; add the position to the label where it matters.
+    options:
+    - name: Put the position in the label
+      text: Add it to the label where it matters, for example "Apples, 1 of 3".
+  android_views:
+    rating: Exact
+    api: '`setCollectionInfo()` + `setCollectionItemInfo()`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Apples (Views), 1 of 3, in list, 3 items" for `setCollectionInfo()` + `setCollectionItemInfo()`'
+    recommend: Set `setCollectionInfo()` on the container and `setCollectionItemInfo()` on each item.
+    options:
+    - name: Set collection info
+      text: Call `setCollectionInfo(CollectionInfoCompat.obtain(rows, 1, false))` on the container's node and `setCollectionItemInfo(...)` with the row index on each item. TalkBack reads "Apples, 1 of 3, in list, 3 items".
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { collectionInfo; collectionItemInfo }`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`'
+    recommend: Set `collectionInfo` on the container and `collectionItemInfo` on each item; `LazyColumn` does the container part itself.
+    options:
+    - name: Set collection info
+      text: Add `Modifier.semantics { collectionInfo = CollectionInfo(rowCount, 1) }` on the container and `collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)` on each item. `LazyColumn` sets the container part itself.
+  react_native:
+    rating: None
+    api: none
+    mechanism: none
+    recommend: Nothing; add the position to the label.
+    options:
+    - name: Put the position in the label
+      text: Add it to the label where it matters.
+  flutter:
+    rating: Workaround
+    api: none explicit; the Android bridge sets collection info on scrollables itself
+    mechanism: workaround
+    recommend: Nothing explicit; the Android bridge sets collection info on scrollables, iOS gets nothing.
+    options:
+    - name: Put the position in the label
+      text: Add it to the label where it matters; the Android bridge sets collection info on scrollables itself, iOS gets nothing.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"list 3 items", "Apples 1 of 3", "Pears 2 of 3", "Plums", "end of list"'
+slug: aria-posinset
+summary: Position in a set. Android only.
+findings: The web and Android both said "Apples, 1 of 3" with the list size; Android Views and Compose through collection info. iOS has nothing for custom lists, and the probe's three rows were read as plain text. React Native and Flutter have no explicit API, though Flutter's Android bridge sets collection info on scrollables itself.
+web: An item's position in a set and the size of the set, such as 2 of 10.
+hears:
+  web: Apples 1 of 3
+  ios: Apples, 1 of 3, with the position written into the label
+  android: Apples, 1 of 3, in list, 3 items

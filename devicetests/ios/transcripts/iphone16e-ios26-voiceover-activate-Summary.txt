@@ -1,8 +1,0 @@
-MARK activate start Summary
-MARK focus Summary
-    VoiceOver: Order, selected, Summary, Tab, 1 of 2
-MARK press 1
-    VoiceOver: Order, selected, Summary, Tab, 1 of 2
-MARK refocus
-    VoiceOver: Order, selected, Summary, Tab, 1 of 2
-MARK activate end

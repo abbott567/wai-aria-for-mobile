@@ -1,0 +1,82 @@
+number: 4
+kind: state
+name: '`aria-hidden`'
+notes: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`; Appt's current sample uses the new name.
+appt: accessibility-focusable
+platforms:
+  uikit:
+    rating: Exact
+    api: '`isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree'
+    mechanism: state
+    heard:
+    - date: 2026-09-25
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      text: 'nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped'
+    recommend: Set `isAccessibilityElement = false` on one view, or `accessibilityElementsHidden = true` on a container to hide a subtree.
+    options:
+    - name: Hide one view
+      text: Set `isAccessibilityElement = false` on the decorative view so VoiceOver skips it.
+    - name: Hide a subtree
+      text: Set `accessibilityElementsHidden = true` on the container to hide everything inside it.
+  swiftui:
+    rating: Exact
+    api: '`.accessibilityHidden(true)`'
+    mechanism: state
+    heard:
+    - date: 2026-09-25
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      text: '"Featured item"; the star with `accessibilityHidden(true)` was skipped'
+    recommend: Use `.accessibilityHidden(true)`.
+    options:
+    - name: Hide the view
+      text: Add `.accessibilityHidden(true)` to the decorative view. VoiceOver skips it and reads the next element.
+  android_views:
+    rating: Exact
+    api: '`importantForAccessibility = no` / `noHideDescendants`'
+    mechanism: state
+    recommend: Set `importantForAccessibility` to `no`, or `noHideDescendants` for a subtree.
+    options:
+    - name: Mark it not important
+      text: Set `importantForAccessibility` to `no` on the view (`noHideDescendants` for a whole subtree). TalkBack skips it.
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`'
+    mechanism: state
+    heard:
+    - date: 2026-09-25
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      text: '"Featured item"; the star with `hideFromAccessibility()` was skipped'
+    recommend: Use `semantics { hideFromAccessibility() }`, or give an `Image` a null `contentDescription`.
+    options:
+    - name: Hide the node
+      text: Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`.
+    - name: Decorative image
+      text: Pass `contentDescription = null` to the `Image` or `Icon`; it is then skipped.
+  react_native:
+    rating: Exact
+    api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
+    mechanism: state
+    recommend: Use `aria-hidden`; it maps to `accessibilityElementsHidden` on iOS and `importantForAccessibility` on Android.
+    options:
+    - name: Hide it
+      text: Add `aria-hidden` to the element. It becomes `accessibilityElementsHidden` on iOS and `importantForAccessibility="no"` on Android.
+  flutter:
+    rating: Exact
+    api: '`ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag'
+    mechanism: state
+    recommend: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on `Semantics`.'
+    options:
+    - name: Exclude it
+      text: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on its `Semantics`.'
+web_heard:
+- date: 2026-09-25
+  device: 'Safari on macOS with VoiceOver'
+  text: '"Featured item"; the star was skipped'
+slug: aria-hidden
+summary: Hiding decoration from the screen reader. Exact everywhere.
+findings: 'Every platform skipped the hidden star and read the visible text alone: "Featured item" on the web, iOS and Android. The UIKit image with `isAccessibilityElement = false` was not focusable at all. The only history here is naming: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`, and Appt''s samples use the new name.'
+web: Removes decoration from the screen reader entirely.
+hears:
+  web: Featured item, with the star skipped
+  ios: Featured item, with the star skipped
+  android: Featured item, with the star skipped

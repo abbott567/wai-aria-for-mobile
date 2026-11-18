@@ -1,3 +1,0 @@
-focused: Open dialog button
-after press 1: Name edit text
-refocus: end of main

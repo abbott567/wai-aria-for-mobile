@@ -1,0 +1,181 @@
+# Maintaining this guide
+
+How the files fit together, what the fields mean, and how to rebuild, re-record and review. Readers of the guidance do not need this folder.
+
+- What is left to do: [TODO.md](../TODO.md) in plain English, and [STATUS.md](STATUS.md) row by row
+- How to review by ear and report it: [reviewing.md](reviewing.md)
+- How the guide was made, and what moved where: [history.md](history.md)
+
+## The one rule
+
+Everything outside `maintaining/` is generated, except the root `README.md` and `TODO.md`. Inside `maintaining/`, only `STATUS.md` is generated. Every generated page opens with a comment naming the file to edit instead.
+
+To change a page, change the data and run the build from the repo root:
+
+```
+python3 maintaining/build.py           # write the pages
+python3 maintaining/build.py --check   # confirm nothing is out of date, no link is broken, and the apps match the data
+```
+
+The build needs PyYAML (`pip3 install --user pyyaml`).
+
+## One key for everything
+
+Each entry has a number and a name, joined as in `13-aria-live`. That key finds everything about the entry:
+
+| What | Where |
+| --- | --- |
+| The page a reader sees | `entries/13-aria-live.md` |
+| Its evidence page | `evidence/13-aria-live.md` |
+| Its data | `maintaining/entries/13-aria-live/entry.yaml` |
+| Its machine recordings | `maintaining/entries/13-aria-live/recordings/` |
+| Its screen in each probe app | entry 13 on the home list |
+| Its review status | row 13 in [STATUS.md](STATUS.md) |
+
+The number is stored in the data and never changes. A new entry takes the next free number and is added to the three probe apps under the same number and name. The build fails if the apps and the data disagree.
+
+## What is in this folder
+
+- `README.md` - this page
+- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new
+- `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
+- `reviewing.md` - how to do a by-ear review and how to report it
+- `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
+- `build.py` - writes `index.md`, `entries/`, `evidence/`, `cheat-sheets/` and `STATUS.md` from the data
+- `index.yaml` - the sections of `index.md`, and the open items listed at the foot of `STATUS.md`
+- `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
+- `entries/` - one folder per entry, holding its `entry.yaml` and its `recordings/`
+- `probes/` - the three probe apps and the scripts that record them
+  - `ios/` - the SwiftUI app with UIKit components, generated with xcodegen from `project.yml`
+  - `android/` - the Compose app with Android Views components, built with Gradle
+  - `web/` - the reference page in plain HTML and ARIA
+  - `record.py` - records one entry on one platform and saves it in the entry's folder
+- `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
+
+## What is in an entry.yaml
+
+| Field | Meaning |
+| --- | --- |
+| `number`, `kind`, `slug`, `name` | The entry's number, whether it is a `state` or a `role`, its short name, and its full title |
+| `web` | What the attribute does on the web, in one sentence |
+| `summary` | The "In short" line on the page |
+| `hears` | One summary quote each for `web`, `ios` and `android`, printed as "What the user hears" |
+| `findings` | The "Why" paragraph: what each screen reader said, where that differs from the web, and why the ratings fall where they do |
+| `notes` | Working notes. Not printed |
+| `appt` | The folder in the Appt code-examples repo that covers the concept. That repo has UIKit, Android Views and React Native samples only; Appt's SwiftUI and Compose samples are in `appt-samples` under the same technique names: `https://github.com/appt-org/appt-samples/tree/main/data/en/<technique>` |
+| `web_heard` | Listening notes for the web reference |
+| `platforms` | Six cells: `uikit`, `swiftui`, `android_views`, `jetpack_compose`, `react_native`, `flutter` |
+
+Each cell under `platforms` has:
+
+| Field | Meaning |
+| --- | --- |
+| `rating` | Exact, Similar, Workaround or None. The four words are defined in the root [README](../README.md#the-four-ratings). React Native and Flutter are rated at the worse of their two operating systems |
+| `options` | The ticket paragraphs, each with a `name` and `text`. The first is the usual choice |
+| `recommend` | The older one-line recommendation, used only when a cell has no options |
+| `api` | The one-line API summary printed on the cheat sheets |
+| `mechanism` | How the API carries the meaning. Kept in the data, not printed. See the tags below |
+| `heard` | Listening notes, each with a `date`, a `device`, a `method` and the `text` heard. The page shows the newest; the evidence page shows them all |
+| `reviewed` | The date Craig gave a verdict on this cell by ear |
+| `to_hear` | A specific listen that is waiting, written as an instruction. It puts the cell under "Next" in STATUS.md. Remove it when the listen is reported |
+| `no_component` | `true` where the probe app has nothing to listen to for this cell. It must match the app; the build checks |
+
+The mechanism tags:
+
+| Tag | Meaning |
+| --- | --- |
+| state | a property, trait or flag the screen reader reads |
+| action | something the user performs |
+| value | free text in the value or state-description slot |
+| ref | a relationship to another element |
+| event | a notification the app posts, which the screen reader speaks without moving focus |
+| workaround | achievable without a dedicated API |
+| none | no equivalent |
+
+A tag with a slash, such as `state / none`, means the two operating systems a framework runs on differ.
+
+## What is in a recording
+
+A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
+
+- `<platform>-walk.txt` is a walk through every element on the entry's screen. The platform is `web`, `ios` or `android`.
+- `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target.
+
+`record.py` overwrites the file of the same name. Recordings made before 18 November 2026 came from the old single-list apps, so their labels carry "(UIKit)" and "(Views)" and their press files are numbered. When an entry is recorded again, delete its older press files.
+
+## Changing a rating or a recommendation
+
+1. Edit the cell in the entry's `entry.yaml`: the `rating`, the `options`, or both. Add a `heard` record for the evidence.
+2. If a recommendation changed, change the component in each probe app that implements it. Each screen implements the options on the entry's page and nothing else, and a caption above a component is the option's `name`.
+3. Run the build, then reinstall and re-record the entry.
+
+## Rebuilding and reinstalling the probe apps
+
+Both phones must be plugged in and unlocked. The identifiers below are Craig's Pixel 9a and iPhone 16e; `adb devices` and `xcrun devicectl list devices` show the current ones.
+
+Android, from `maintaining/probes/android/`:
+
+```
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle assembleDebug assembleDebugAndroidTest
+~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+```
+
+If the Pixel shows as unauthorized, unlock it and accept the "Allow USB debugging" prompt.
+
+iOS, from `maintaining/probes/ios/`:
+
+```
+/opt/homebrew/bin/xcodegen
+xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbe -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
+xcrun devicectl device install app --device B672D7B9-BC06-58A4-994D-00837D5FA865 build/Build/Products/Debug-iphoneos/A11yProbe.app
+```
+
+Three things to know about the iOS build:
+
+- **The app stops opening after seven days.** It is signed with a personal team, whose profile lasts a week. The phone then says the app is no longer available. Rebuild and reinstall.
+- **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for uk.co.craigabbott.a11yprobe".
+- **"iOS is not installed" means the platform component is missing.** `xcrun simctl runtime list` shows nothing when it is. `xcodebuild -downloadPlatform iOS` fetches it.
+
+Opening one entry directly, without touching the phone:
+
+```
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --entry 13
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --ei entry 13
+open "maintaining/probes/web/index.html#13"     # in Safari; #all shows every entry on one page
+```
+
+## Recording by machine
+
+One command records one entry on one platform and saves it in the entry's folder. Run it from the repo root, then run the build.
+
+```
+python3 maintaining/probes/record.py android walk 13
+python3 maintaining/probes/record.py android press 13 views "Add item" [presses] [nth]
+python3 maintaining/probes/record.py web walk 13
+python3 maintaining/probes/record.py web press 13 "Add item" [presses]
+/usr/bin/python3 maintaining/probes/record.py ios walk 13 --tunnel HOST PORT
+/usr/bin/python3 maintaining/probes/record.py ios press 13 uikit "Add item" [presses] [nth] --tunnel HOST PORT
+```
+
+All three were run for entry 13 on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
+
+- **A walk** focuses every element on the entry's screen in turn.
+- **A press** focuses one control, activates it, moves away and comes back. On the phones the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. `nth` picks between controls under one heading that share a label, counting from 1.
+- **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
+- **The web** reads macOS VoiceOver's last phrase over AppleScript. "Allow VoiceOver to be controlled with AppleScript" must be on in VoiceOver Utility. The script mutes the Mac, takes over Safari and VoiceOver for about a minute, then quits VoiceOver and restores the sound. Do not run it while using the Mac. It leaves Safari open on the entry.
+- **iOS** reads VoiceOver's Caption Panel by OCR. The phone must be unlocked with VoiceOver and its Caption Panel on. It needs a tunnel, left running in another terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native` prints the HOST and PORT. The `--native` tunnel rides on the one Xcode already keeps and needs no root. Use `/usr/bin/python3` for the recorder, because that is the Python with pymobiledevice3.
+- **Quieten the phones first.** The scripts cannot set the accessibility volume below its floor.
+
+How the iOS recorder works, and what to make of its output:
+
+- **Each element gets 4.5 seconds.** The driver in the app moves VoiceOver's cursor, and the recorder screenshots the Caption Panel four seconds later, once the speech and any hint have finished. A caption caught mid-speech has one word highlighted, which OCR reads badly.
+- **Look-alike letters are corrected from the element's own label.** OCR cannot tell I from l or 0 from O in the panel's font. The driver logs each element's label, and a caption word that matches a label word apart from those letters, or apart from capitals, is given the label's spelling: "Ulkit" becomes "UIKit". Nothing else is changed.
+- **A press is made by the app, not by a finger.** A SwiftUI control is activated through the accessibility API. A UIKit control declines that, so the driver sends its touch-up action, or flips it if it is a switch. The control's own handler runs either way, so an announcement the app posts is recorded. After the press the cursor moves to another element and back, so the recording shows how the control reads in its new state.
+- **What still needs an ear:** what VoiceOver itself says at the moment of a real double tap. When the driver expanded the UIKit "Show details" button, VoiceOver said nothing, where a double tap on 13 October 2026 spoke "Expanded". Hear those by ear, following [reviewing.md](reviewing.md).
+
+To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits:
+
+```
+xcrun devicectl device process launch --console --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --walk 13
+```

@@ -1,0 +1,8 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 6. aria-checked
+A custom checkbox that is checked, and one that is mixed.
+Agree to terms ticked tickbox
+Select all mixed tickbox
+end of 6. aria-checked region

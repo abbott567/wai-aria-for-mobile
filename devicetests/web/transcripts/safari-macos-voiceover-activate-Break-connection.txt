@@ -1,3 +1,0 @@
-focused: Break connection button
-after press 1: Connection lost
-refocus: Break connection button

@@ -1,0 +1,18 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+30. spinbutton. Heading
+(hint) 'Swipe up' or 'Swipe down' to adjust
+2. Slider
+Quantity
+(hint) Double-tap to activate.
+Dash. Button
+2
+(hint) Double-tap to activate.
++. Button
+(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to activate.. Double-tap and hold to long press.
+1. Button
+(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+2. Edit box
+(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to activate.. Double-tap and hold to long press.
+3. Button

@@ -1,0 +1,69 @@
+number: 42
+kind: role
+name: '`banner` / `navigation` / `main` / `contentinfo`'
+notes: Mobile screen readers have no landmark rotor. Use headings for the same navigation benefit.
+appt: screen-skip
+platforms:
+  uikit:
+    rating: None
+    no_component: true
+    api: none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation
+    mechanism: none
+    recommend: Nothing; use headings to give the same navigation.
+    options:
+    - name: Use headings instead
+      text: There are no landmarks on iOS. Give each major region a heading with the `.header` trait so users can jump between them.
+  swiftui:
+    rating: None
+    api: none
+    mechanism: none
+    recommend: Nothing; use headings.
+    options:
+    - name: Use headings instead
+      text: Give each major region a heading with `.accessibilityAddTraits(.isHeader)`.
+  android_views:
+    rating: Workaround
+    no_component: true
+    api: none; `setPaneTitle()` is the nearest thing
+    mechanism: workaround
+    recommend: A pane title on a major region is the nearest thing; otherwise headings.
+    options:
+    - name: Use headings, and a pane title for a major region
+      text: Give each major region a heading with `setAccessibilityHeading`; `setAccessibilityPaneTitle` on a region is announced once when it appears.
+  jetpack_compose:
+    rating: Workaround
+    api: none; `paneTitle`
+    mechanism: workaround
+    recommend: '`paneTitle` on a major region; otherwise headings.'
+    options:
+    - name: Use headings, and a pane title for a major region
+      text: Give each major region a `heading()`; `paneTitle` is announced once when the region appears.
+  react_native:
+    rating: None
+    api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS'
+    mechanism: state / none
+    recommend: The landmark roles are accepted and do nothing on iOS; use headings.
+    options:
+    - name: Use headings instead
+      text: The landmark roles are accepted and do nothing on iOS; use `role="heading"` on each region's title.
+  flutter:
+    rating: None
+    api: '`SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them'
+    mechanism: none
+    recommend: The landmark roles reach only the web; use headings.
+    options:
+    - name: Use headings instead
+      text: 'The landmark roles reach only the web; give each region `header: true`.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"end of main", "content information" at the foot of the page; the landmarks are reachable by the rotor'
+slug: landmarks
+summary: Landmarks. Web only.
+findings: The web page's landmarks are reachable through the rotor and announced on entry and exit. No mobile screen reader has landmarks, and every native line is either nothing or a pane title. Headings are the mobile substitute.
+web: 'Page regions a screen reader can jump between: banner, navigation, main, content info.'
+hears:
+  web: content information, on reaching the footer
+  ios: nothing
+  android: nothing

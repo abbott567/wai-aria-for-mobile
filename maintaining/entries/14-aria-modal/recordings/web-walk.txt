@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 14. aria-modal
+A button that opens a modal dialog.
+Delete item button
+end of 14. aria-modal region

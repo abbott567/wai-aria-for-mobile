@@ -1,8 +1,0 @@
-MARK activate start Open dialog
-MARK focus Open dialog
-    VoiceOver: Open dialog, Button
-MARK press 1
-    VoiceOver: Edit name, Heading
-MARK refocus
-    VoiceOver: Open dialog, Button
-MARK activate end

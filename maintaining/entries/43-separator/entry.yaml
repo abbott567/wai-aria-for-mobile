@@ -1,0 +1,78 @@
+number: 43
+kind: role
+name: '`separator`'
+notes: A visual divider should stay hidden; no platform announces one.
+platforms:
+  uikit:
+    rating: None
+    no_component: true
+    api: none; VoiceOver skips `UIView` dividers with no label
+    mechanism: none
+    recommend: Nothing; keep dividers out of the accessibility tree.
+    options:
+    - name: Keep it out of the tree
+      text: Nothing to ask for. Make sure the divider has `isAccessibilityElement = false`.
+  swiftui:
+    rating: None
+    api: '`Divider` is hidden from VoiceOver'
+    mechanism: none
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Before the rule" then "After the rule"; the `Divider` was silent'
+    recommend: Nothing; `Divider` is already hidden.
+    options:
+    - name: Nothing to ask for
+      text: '`Divider` is already hidden from VoiceOver.'
+  android_views:
+    rating: None
+    no_component: true
+    api: none; dividers are `importantForAccessibility = no`
+    mechanism: none
+    recommend: Nothing; mark decorative dividers not important for accessibility.
+    options:
+    - name: Keep it out of the tree
+      text: Mark decorative dividers `importantForAccessibility = no`.
+  jetpack_compose:
+    rating: None
+    api: '`HorizontalDivider` has no semantics'
+    mechanism: none
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Before the rule" then "After the rule"; the `HorizontalDivider` was silent'
+    recommend: Nothing; `HorizontalDivider` has no semantics.
+    options:
+    - name: Nothing to ask for
+      text: '`HorizontalDivider` has no semantics.'
+  react_native:
+    rating: None
+    api: '`role="separator"` accepted, no `accessibilityRole` value'
+    mechanism: none
+    recommend: Nothing; `role="separator"` is accepted and silent.
+    options:
+    - name: Nothing to ask for
+      text: '`role="separator"` is accepted and silent.'
+  flutter:
+    rating: None
+    api: none
+    mechanism: none
+    recommend: Nothing.
+    options:
+    - name: Nothing to ask for
+      text: Dividers have no semantics.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Before the rule", "horizontal separator", "After the rule"'
+slug: separator
+summary: A separator. Web only, and that is fine.
+findings: The web says "horizontal separator". Every native divider was silent, which matches the usual intent of a visual rule.
+web: A divider between sections.
+hears:
+  web: horizontal separator
+  ios: nothing
+  android: nothing

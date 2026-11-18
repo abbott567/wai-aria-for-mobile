@@ -1,3 +1,0 @@
-focused: Send me updates ticked tickbox
-after press 1: unticked Send me updates tickbox
-refocus: Send me updates unticked tickbox

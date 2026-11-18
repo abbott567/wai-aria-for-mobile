@@ -1,8 +1,0 @@
-MARK activate start Send me updates (UIKit)
-MARK focus Send me updates (UIKit)
-    VoiceOver: Send me updates (UlKit), Switch button checked, Double-tap to toggle setting.
-MARK press 1
-    VoiceOver: Send me updates (UlKit), Switch button checked,, Double-tap to toggle setting.
-MARK refocus
-    VoiceOver: Send me updates (UlKit), Switch button checked,, Double-tap to toggle setting.
-MARK activate end

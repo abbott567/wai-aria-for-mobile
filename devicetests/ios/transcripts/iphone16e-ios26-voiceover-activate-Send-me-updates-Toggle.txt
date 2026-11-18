@@ -1,8 +1,0 @@
-MARK activate start Send me updates (Toggle)
-MARK focus Send me updates (Toggle)
-    VoiceOver: Send me updates (Toggle), Switch button, on, Double-tap to toggle setting.
-MARK press 1
-    VoiceOver: Send me updates (Toggle), Switch button, on,, Double-tap to toggle setting.
-MARK refocus
-    VoiceOver: Send me updates (Toggle), Switch button, on,, Double-tap to toggle setting.
-MARK activate end

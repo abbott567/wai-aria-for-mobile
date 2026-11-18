@@ -6,13 +6,24 @@ Every ARIA state, property and role that comes up in mobile work has a page here
 
 ## How to use it
 
-1. Start from the web term you would reach for. [quick-reference.md](quick-reference.md) lists every entry with a yes, differently, workaround or no for each platform.
-2. Open the entry's page under [entries/](entries/) and find the framework the team is on under **What to ask for**. The first line under each framework sets the expectation on a four-step scale: works like the web; works like the web, with differences; possible only as a workaround; no equivalent.
+1. Start from the web term you would reach for. [index.md](index.md) lists every entry with its number and a rating for each framework.
+2. Open the entry's page under [entries/](entries/) and find the framework the team is on under **What to ask for**. The first word under each framework is its rating, which sets the expectation.
 3. Below that, each option is a paragraph written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one paragraph they are alternatives, and the first is the usual choice.
-4. Where the answer is a workaround or no equivalent, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
-5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the recorded screen reader output.
+4. Where the rating is Workaround or None, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
+5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the latest thing each screen reader said. Each page links to its evidence page under [evidence/](evidence/), which has every recording and every listening note.
 
-The two indexes, [states-and-properties.md](states-and-properties.md) and [roles.md](roles.md), list the entries with a one-line verdict each.
+If the whole team is on one framework, the [cheat sheets](cheat-sheets/) list every entry's rating and API for that framework on one page.
+
+Every entry has a number, such as 13 for `aria-live`. The number is the same on its page, its evidence page and its screen in the probe apps.
+
+## The four ratings
+
+Every framework on every page carries one of four ratings. They answer one question: can the web behaviour be asked for here?
+
+- **Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+- **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
+- **Workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+- **None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
 
 ## Five things to know before asking
 
@@ -34,6 +45,10 @@ The two indexes, [states-and-properties.md](states-and-properties.md) and [roles
 
 ## Where the recordings come from
 
-The probe apps implement exactly what the pages recommend, one numbered section per entry, and were rebuilt to that standard on 13 October 2026, then recorded again; where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a running Android 17 and TalkBack 17; VoiceOver's caption panel on an iPhone 16e running iOS 26; and macOS VoiceOver in Safari for the web reference. The probe apps and the scripts that drive the screen readers are in `devicetests/`, and the transcripts are printed in full on each page under Evidence. How to rerun them, and how the pages are built, is in [MAINTAINING.md](MAINTAINING.md).
+The probe apps implement exactly what the pages recommend, one numbered screen per entry, and where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
 
-Two columns are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.
+Two frameworks are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.
+
+## Maintaining this guide
+
+Everything outside [maintaining/](maintaining/) is generated from the data inside it, except this page and [TODO.md](TODO.md). Start at [maintaining/README.md](maintaining/README.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [maintaining/STATUS.md](maintaining/STATUS.md) row by row.

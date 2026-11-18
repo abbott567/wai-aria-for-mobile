@@ -1,0 +1,87 @@
+number: 32
+kind: role
+name: '`heading`'
+notes: Levels are covered in the `aria-level` entry; only SwiftUI has them.
+appt: screen-headers
+platforms:
+  uikit:
+    rating: Exact
+    api: '`.header` trait'
+    mechanism: state
+    recommend: Add the `.header` trait.
+    options:
+    - name: Add the header trait
+      text: Add the `.header` trait. VoiceOver reads "Your basket, heading".
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Your basket (UIKit), Heading"'
+  swiftui:
+    rating: Exact
+    api: '`.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Your basket, Heading."'
+    recommend: Add `.accessibilityAddTraits(.isHeader)`.
+    options:
+    - name: Add the header trait
+      text: Add `.accessibilityAddTraits(.isHeader)`.
+  android_views:
+    rating: Exact
+    api: '`setAccessibilityHeading(true)`'
+    mechanism: state
+    recommend: Call `ViewCompat.setAccessibilityHeading(view, true)`.
+    options:
+    - name: Mark it a heading
+      text: Call `ViewCompat.setAccessibilityHeading(view, true)`.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"Your basket (Views), heading"'
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { heading() }`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Your basket, heading"'
+    recommend: Use `semantics { heading() }`.
+    options:
+    - name: Mark it a heading
+      text: Add `Modifier.semantics { heading() }`.
+  react_native:
+    rating: Exact
+    api: '`role="heading"` / `accessibilityRole="header"`'
+    mechanism: state
+    recommend: Use `role="heading"` or `accessibilityRole="header"`.
+    options:
+    - name: Heading role
+      text: Set `role="heading"` or `accessibilityRole="header"`.
+  flutter:
+    rating: Exact
+    api: '`Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()`'
+    mechanism: state
+    recommend: 'Set `header: true`.'
+    options:
+    - name: Set header
+      text: 'Pass `header: true` to `Semantics`.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"heading level 3 Your basket"'
+slug: heading
+summary: A heading. Exact everywhere, without levels.
+findings: The web says "heading level 3 Your basket". Every platform said "heading" and no level. See the heading level entry for the SwiftUI level modifier, which on its own did not make a heading.
+web: A heading, used to navigate the page by structure.
+hears:
+  web: heading level 3 Your basket
+  ios: Your basket, Heading
+  android: Your basket, heading

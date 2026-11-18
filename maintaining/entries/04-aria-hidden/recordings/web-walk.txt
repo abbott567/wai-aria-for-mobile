@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 4. aria-hidden
+A decorative star that screen readers should skip, then visible text.
+ Featured item
+end of 4. aria-hidden region

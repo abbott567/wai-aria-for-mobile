@@ -1,0 +1,6 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 32. heading
+heading level 3 Your basket
+end of 32. heading region

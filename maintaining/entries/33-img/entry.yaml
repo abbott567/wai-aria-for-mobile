@@ -1,0 +1,87 @@
+number: 33
+kind: role
+name: '`img`'
+notes: 'Decorative images: iOS `isAccessibilityElement = false`, Compose `contentDescription = null`, RN omit the role and label.'
+appt: accessibility-role
+platforms:
+  uikit:
+    rating: Exact
+    api: '`.image` trait; `UIImageView` sets it'
+    mechanism: state
+    recommend: Use `UIImageView` with a label; set `isAccessibilityElement = false` on decoration.
+    options:
+    - name: Image with a label
+      text: Use `UIImageView` with an `accessibilityLabel`; VoiceOver reads the description and "image". For decoration set `isAccessibilityElement = false`.
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"A red bicycle leaning on a wall (UIKit), , Image"'
+  swiftui:
+    rating: Exact
+    api: '`Image`; `.accessibilityAddTraits(.isImage)`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"A red bicycle leaning on a wall, , Image"; the decorative dot was silent'
+    recommend: Use `Image` with `.accessibilityLabel()`; `.accessibilityHidden(true)` on decoration.
+    options:
+    - name: Image with a label
+      text: Use `Image` with `.accessibilityLabel(...)`; add `.accessibilityHidden(true)` to decoration.
+  android_views:
+    rating: Exact
+    api: '`className = ImageView::class.java.name`'
+    mechanism: state
+    recommend: Use `ImageView` with a content description; `importantForAccessibility = no` on decoration.
+    options:
+    - name: Image with a content description
+      text: Use `ImageView` with a `contentDescription`; set `importantForAccessibility = no` on decoration.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"A red bicycle leaning on a wall (Views), image" for an `ImageView`'
+  jetpack_compose:
+    rating: Exact
+    api: '`Image(contentDescription = ...)` or `semantics { role = Role.Image }`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"A red bicycle leaning on a wall, image" for `Role.Image`'
+    recommend: Use `Image(contentDescription = ...)`; pass null for decoration.
+    options:
+    - name: Image with a content description
+      text: Pass `contentDescription` to `Image`; pass null for decoration.
+  react_native:
+    rating: Exact
+    api: '`role="img"` / `accessibilityRole="image"`'
+    mechanism: state
+    recommend: Use `role="img"` or `accessibilityRole="image"` with a label; omit both on decoration.
+    options:
+    - name: Image role with a label
+      text: Set `role="img"` (or `accessibilityRole="image"`) with an `accessibilityLabel`; omit both on decoration.
+  flutter:
+    rating: Exact
+    api: '`Semantics(image: true)`; iOS `.image`, Android `ImageView` class'
+    mechanism: state
+    recommend: 'Set `image: true` with a `label:`; `ExcludeSemantics` for decoration.'
+    options:
+    - name: Set image with a label
+      text: 'Pass `image: true` and `label:` to `Semantics`; wrap decoration in `ExcludeSemantics`.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"A red bicycle leaning on a wall image"; the decorative image was silent'
+slug: img
+summary: An image. Exact everywhere.
+findings: Every platform said the description and "image", and skipped the decorative one.
+web: An image with a text description, or marked decorative.
+hears:
+  web: A red bicycle leaning on a wall image
+  ios: A red bicycle leaning on a wall, Image
+  android: A red bicycle leaning on a wall, image

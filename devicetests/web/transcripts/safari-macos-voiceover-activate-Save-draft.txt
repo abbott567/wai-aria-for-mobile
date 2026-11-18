@@ -1,3 +1,0 @@
-focused: Save draft button
-after press 1: Saved at 17:22:18
-refocus: Save draft button

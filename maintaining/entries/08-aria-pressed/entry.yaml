@@ -1,0 +1,100 @@
+number: 8
+kind: state
+name: '`aria-pressed`'
+notes: No native platform separates pressed from checked; both land on the toggle machinery.
+appt: accessibility-state
+platforms:
+  uikit:
+    rating: Similar
+    api: '`.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected`'
+    mechanism: state
+    recommend: Use the `.toggleButton` trait (iOS 17) with a value of "On" or "Off". Before iOS 17, the `.selected` trait.
+    options:
+    - name: Toggle button trait with On and Off
+      text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "On" or "Off". VoiceOver reads "Bold, switch button, on". Before iOS 17, use the `.selected` trait for the pressed state.
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Bold (UIKit), Switch button, On, Double-tap to toggle setting." for the `.toggleButton` trait with a value'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'after a double tap "Off", then "On", the value alone'
+  swiftui:
+    rating: Similar
+    to_hear: 'Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
+    api: '`.isToggle` trait + value (iOS 17+)'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Bold, Switch button, On, Double-tap to toggle setting." for `.isToggle` + value'
+    recommend: Add `.isToggle` and bind the value to "On" or "Off".
+    options:
+    - name: Toggle trait with On and Off
+      text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isOn ? "On" : "Off")`. VoiceOver reads "Bold, switch button, on".'
+  android_views:
+    rating: Similar
+    api: '`isChecked` on a checkable node, or `stateDescription`'
+    mechanism: state / value
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Bold on, switch" for a `ToggleButton` widget'
+    recommend: Use `ToggleButton`, or `isChecked` on a checkable node; TalkBack calls it a switch.
+    options:
+    - name: Use ToggleButton
+      text: Use a `ToggleButton` widget, or set `isCheckable` and `isChecked` on a custom node. TalkBack reads "Bold on, switch".
+  jetpack_compose:
+    rating: Similar
+    api: '`Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3''s `IconToggleButton` uses'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"ticked, capital B, tick box" for Material 3''s `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"On, B, Bold, switch" for `toggleable(role = Switch)`; on toggle "Bold off" at once; on return "Bold off, switch"'
+    recommend: Use `toggleable(role = Role.Switch)` rather than the checkbox role, since the switch role announces its change and the checkbox role does not.
+    options:
+    - name: Toggleable with the switch role
+      text: Use `Modifier.toggleable(value = isOn, role = Role.Switch, onValueChange = ...)`. TalkBack reads "On, Bold, switch" and announces "Off" when toggled. Prefer this to `Role.Checkbox`, whose unchecked state and change are silent on TalkBack 17.
+  react_native:
+    rating: Similar
+    api: '`accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}`'
+    mechanism: state
+    recommend: Use `accessibilityRole="togglebutton"` with `accessibilityState={{ checked }}`.
+    options:
+    - name: Toggle button role with a checked state
+      text: 'Set `accessibilityRole="togglebutton"` and `accessibilityState={{ checked: isOn }}`.'
+  flutter:
+    rating: Similar
+    api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy'
+    mechanism: state
+    recommend: Set `toggled:`; Android makes it a switch and iOS uses a native switch proxy, which is the clearest of the options.
+    options:
+    - name: Set toggled
+      text: Pass `toggled:` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Bold selected toggle button"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: '"Bold selected toggle button"; after activation "Bold toggle button"'
+slug: aria-pressed
+summary: A toggle button. Every platform folds it into checked or switch machinery.
+findings: The web says "Bold selected toggle button". iOS says "Bold, Switch button, On"; Compose's icon toggle is "ticked, capital B, tick box" and goes silent when off; the Views `ToggleButton` is "Bold on, switch". Nothing native says pressed, so the user hears a checkbox or a switch where the web has a toggle button.
+web: Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox.
+hears:
+  web: Bold selected toggle button
+  ios: Bold, Switch button, On
+  android: On, Bold, switch; Bold off announced on toggle (Compose with the switch role)

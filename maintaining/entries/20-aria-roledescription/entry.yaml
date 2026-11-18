@@ -1,0 +1,81 @@
+number: 20
+kind: state
+name: '`aria-roledescription`'
+platforms:
+  uikit:
+    rating: None
+    no_component: true
+    api: none
+    mechanism: none
+    recommend: Put the word in the label or value. Traits are a closed set.
+    options:
+    - name: Put the word in the label
+      text: Traits are a closed set, so add the word to the label or value, for example "Welcome, slide".
+  swiftui:
+    rating: None
+    api: none
+    mechanism: none
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Welcome, slide", the word coming from the label'
+    recommend: Same as UIKit.
+    options:
+    - name: Put the word in the label
+      text: Add it to the label or value.
+  android_views:
+    rating: Exact
+    api: '`setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Welcome to the tour (Views), Slide" for `setRoleDescription("Slide")`'
+    recommend: Use `AccessibilityNodeInfoCompat.setRoleDescription()`.
+    options:
+    - name: Set a role description
+      text: Call `setRoleDescription("Slide")` on the node through an accessibility delegate. TalkBack reads "Welcome to the tour, slide".
+  jetpack_compose:
+    rating: None
+    api: none; there is no role-description semantics property and `Role` is a closed set
+    mechanism: none
+    recommend: Put the word in the content description; there is no role-description semantic.
+    options:
+    - name: Put the word in the content description
+      text: There is no role-description semantic; add the word to the content description.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"Welcome to the tour, slide" with the word in the content description'
+  react_native:
+    rating: None
+    api: none; `role` and `accessibilityRole` are both closed sets
+    mechanism: none
+    recommend: Put the word in the label; both role props are closed sets.
+    options:
+    - name: Put the word in the label
+      text: Both role props are closed sets; add it to the label.
+  flutter:
+    rating: None
+    api: none
+    mechanism: none
+    recommend: Put the word in the label.
+    options:
+    - name: Put the word in the label
+      text: Add it to the label.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"'
+slug: aria-roledescription
+summary: A custom role word. Android Views only.
+findings: 'The web says "Welcome slide". Android Views'' role description was spoken as a real role, "Welcome to the tour, Slide". Nothing else has one: the other platforms'' role sets are closed, and the probe put the word in the label, which iOS read as "Welcome, slide".'
+web: Replaces the role word with a custom one, such as slide instead of region.
+hears:
+  web: Welcome slide
+  ios: Welcome, slide, from the label
+  android: Welcome to the tour, Slide

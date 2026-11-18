@@ -1,8 +1,0 @@
-MARK activate start Save draft
-MARK focus Save draft
-    VoiceOver: Save draft, Button
-MARK press 1
-    VoiceOver: Saved
-MARK refocus
-    VoiceOver: Saved
-MARK activate end

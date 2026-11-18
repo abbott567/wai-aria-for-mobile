@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 24. checkbox
+Send me updates ticked tickbox
+ Send me updates
+end of 24. checkbox region

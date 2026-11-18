@@ -1,0 +1,9 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 20. aria-roledescription
+A region described as a slide.
+Welcome slide
+Welcome to the tour
+end of Welcome slide
+end of 20. aria-roledescription region

@@ -1,0 +1,9 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Break connection (Views)
+[focused] BREAK CONNECTION (VIEWS). Button
+[activated] Connection lost (Views)=5
+[moved away] 36. tablist / tab / tabpanel. Heading
+[back] (hint) Double-tap to activate.
+BREAK CONNECTION (VIEWS). Button

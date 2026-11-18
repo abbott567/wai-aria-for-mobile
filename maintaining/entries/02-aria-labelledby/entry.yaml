@@ -1,0 +1,85 @@
+number: 2
+kind: state
+name: '`aria-labelledby`'
+notes: 'UIKit has no label reference, so you build the label string yourself. SwiftUI''s labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views'' `labelFor` and the web.'
+appt: accessibility-label
+platforms:
+  uikit:
+    rating: Workaround
+    api: none; concatenate into `accessibilityLabel`
+    mechanism: workaround
+    heard:
+    - date: 2026-09-25
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      text: '"Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`'
+    recommend: Write the label text into the field's `accessibilityLabel` yourself. There is no reference to another element.
+    options:
+    - name: Write the label into the field
+      text: There is no reference between elements in UIKit, so set the field's `accessibilityLabel` to the text of the visible label, for example "Postcode". VoiceOver then reads "Postcode, text field". Keep the two in sync if the label text can change.
+  swiftui:
+    rating: Exact
+    api: '`.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label'
+    mechanism: ref
+    heard:
+    - date: 2026-09-25
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      text: '"Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"'
+    recommend: Pair the label and the field with `.accessibilityLabeledPair(role:id:in:)`; VoiceOver then names the field from the label. `LabeledContent` does the same for a label and input in a form.
+    options:
+    - name: Pair the label with the field
+      text: 'Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. VoiceOver names the field from the label, "Postcode, text field".'
+    - name: Use LabeledContent
+      text: In a form, `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work.
+  android_views:
+    rating: Exact
+    api: '`labelFor` / `setLabeledBy()`'
+    mechanism: ref
+    heard:
+    - date: 2026-09-25
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      text: '"Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`'
+    recommend: Set `labelFor` on the label view, or `setLabeledBy()` on the node. TalkBack names the field "Edit box for Postcode".
+    options:
+    - name: Set labelFor
+      text: On the label `TextView`, set `labelFor` to the id of the field (or call `setLabeledBy()` on the field's node). TalkBack reads the field as "Postcode, edit box for Postcode".
+  jetpack_compose:
+    rating: None
+    api: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue
+    mechanism: none
+    recommend: 'Put the label text in the field itself: `TextField(label = ...)`, or a `contentDescription`. Nothing links two composables.'
+    options:
+    - name: Put the label in the field
+      text: Compose has no way to link two composables, so pass the visible label text as the field's own `label` parameter, `TextField(label = { Text("Postcode") })`, or set `contentDescription` on the field. TalkBack reads "Edit box, Postcode".
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"Edit box, Postcode" for `TextField(label = ...)`'
+  react_native:
+    rating: None
+    api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
+    mechanism: ref / none
+    recommend: Use `aria-labelledby` with a `nativeID` for Android, and give the field an `accessibilityLabel` as well so iOS is covered.
+    options:
+    - name: Label by id on Android, label text on iOS
+      text: Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too.
+  flutter:
+    rating: None
+    api: none; no element reference exists, `traversalParentIdentifier` is reading order
+    mechanism: none
+    recommend: Give the field its own `label:`. There is no element reference; `traversalParentIdentifier` is reading order, not naming.
+    options:
+    - name: Put the label in the field
+      text: Give the field its own `Semantics(label:)` with the visible label's text. There is no element reference in Flutter's mobile bridges.
+web_heard:
+- date: 2026-09-25
+  device: 'Safari on macOS with VoiceOver'
+  text: '"Postcode, Postcode, edit text"'
+slug: aria-labelledby
+summary: Naming one element from another. Real on Android Views and SwiftUI, absent on Compose, React Native's iOS side and Flutter.
+findings: 'The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple''s documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. UIKit has no reference at all, so the label text has to be written into the field''s own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native''s prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.'
+web: Names an element from the text of another element, such as a visible label beside a field.
+hears:
+  web: Postcode edit text
+  ios: Postcode, Text field
+  android: Edit box for Postcode

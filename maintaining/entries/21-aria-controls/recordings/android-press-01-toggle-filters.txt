@@ -1,0 +1,8 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Toggle filters
+[focused] Toggle filters. Button
+[moved away] 18. aria-posinset / aria-setsize. Heading
+[back] (hint) Double-tap to activate.
+Toggle filters. Button

@@ -1,8 +1,0 @@
-MARK activate start Validate
-MARK focus Validate
-    VoiceOver: Validate, Button
-MARK press 1
-    VoiceOver: A11y probe, Heading.
-MARK refocus
-    VoiceOver: A11y probe, Heading
-MARK activate end

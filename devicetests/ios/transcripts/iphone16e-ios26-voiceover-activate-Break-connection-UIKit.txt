@@ -1,8 +1,0 @@
-MARK activate start Break connection (UIKit)
-MARK focus Break connection (UIKit)
-    VoiceOver: Break connection (UlKit), Button
-MARK press 1
-    VoiceOver: Break connection (UlKit), Button
-MARK refocus
-    VoiceOver: Break connection (UlKit), Button
-MARK activate end

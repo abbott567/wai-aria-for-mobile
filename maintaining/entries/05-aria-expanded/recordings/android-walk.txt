@@ -1,0 +1,12 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+5. aria-expanded. Heading
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed. Show details (announces the change). Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. SHOW DETAILS (VIEWS). Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button

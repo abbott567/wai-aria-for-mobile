@@ -1,8 +1,0 @@
-MARK activate start Agree to terms (UIKit, before iOS 17)
-MARK focus Agree to terms (UIKit, before iOS 17)
-    VoiceOver: Agree to terms (UlKit, before iOS 17), checked, Button
-MARK press 1
-    VoiceOver: Agree to terms (UlKit, before iOS 17), checked, Button
-MARK refocus
-    VoiceOver: Agree to terms (UlKit, before iOS 17), checked, Button
-MARK activate end

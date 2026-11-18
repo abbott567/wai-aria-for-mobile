@@ -1,0 +1,11 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+18. aria-posinset / aria-setsize. Heading
+Apples. 1 of 3. In list. 3 items
+Pears. 2 of 3
+15. aria-valuenow / valuemin / valuemax / valuetext. Heading. Out of list
+Plums. 3 of 3. In list. 3 items
+Apples (Views). 1 of 3. In list. 3 items
+Pears (Views). 2 of 3
+Plums (Views). 3 of 3

@@ -1,8 +1,0 @@
-MARK activate start Options (UIKit)
-MARK focus Options (UIKit)
-    VoiceOver: Options (UlKit), Button
-MARK press 1
-    VoiceOver: Options (UlKit), Button
-MARK refocus
-    VoiceOver: Options (UlKit), Button
-MARK activate end

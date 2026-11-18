@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 8. aria-pressed
+A toggle button that is pressed.
+Bold selected toggle button
+end of 8. aria-pressed region

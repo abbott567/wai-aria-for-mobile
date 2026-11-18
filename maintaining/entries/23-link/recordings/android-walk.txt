@@ -1,0 +1,19 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+23. link. Heading
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Read the delivery policy.
+22. button. Heading
+(hint) Double-tap to activate.
+Save. Button
+(hint) Double-tap to activate.
+Save (custom). Button
+(hint) Double-tap to activate.
+SAVE (VIEWS). Button
+(hint) Double-tap to activate.
+Delivery policy. Button
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Read the delivery policy (Views).
+(hint) Double-tap to activate.
+DELIVERY POLICY (VIEWS). Link

@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 9. aria-disabled
+A button that is disabled but still focusable.
+Submit dimmed button
+end of 9. aria-disabled region

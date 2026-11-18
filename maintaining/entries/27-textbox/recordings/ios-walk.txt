@@ -1,0 +1,9 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+27. textbox slash searchbox, Heading
+Town, Text field, Double-tap to edit.
+Search, Search field, Double-tap to edit.
+Town (UlKit), Text field, Double-tap to edit.
+A11y probe, Heading.
+Search (UlKit), Search field, Double-tap to edit.

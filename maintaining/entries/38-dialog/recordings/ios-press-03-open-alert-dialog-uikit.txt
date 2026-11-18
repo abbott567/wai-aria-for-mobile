@@ -1,0 +1,7 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
+# target: Open alert dialog (UIKit)
+[focused] Open alert dialog (UlKit), Button
+[activated] Open alert dialog (UlKit), Button
+[moved away and back] Open alert dialog (UlKit), Button

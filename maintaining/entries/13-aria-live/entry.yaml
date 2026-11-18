@@ -1,0 +1,109 @@
+number: 13
+kind: state
+name: '`aria-live` (+ `aria-atomic`, `aria-relevant`)'
+notes: 'Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt''s workaround sets `contentDescription` to the same string.'
+appt: accessibility-live-region
+platforms:
+  uikit:
+    rating: Exact
+    reviewed: 2026-11-18
+    api: '`UIAccessibility.post(notification: .announcement)`; `accessibilitySpeechQueueAnnouncement` for polite'
+    mechanism: event
+    recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` when the content changes; use a queued announcement attribute for polite behaviour.'
+    options:
+    - name: Announce the change
+      text: 'When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus. Do not post it synchronously inside the button''s action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.'
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'nothing spoken after a double tap on Add item (UIKit); VoiceOver clicked, and the Caption Panel showed the announcement text, but it was not voiced. The announcement was posted synchronously inside the button''s action with `accessibilitySpeechQueueAnnouncement`. The probe now posts it one second after the tap; to be heard again'
+    - date: 2026-11-18
+      device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'VoiceOver would not land on "Add item (UIKit)" at all, so the announcement could not be tried; the label beside it read "0 items in basket, UI Kit". The button and label were arranged in a vertical `UIStackView` inside one hosted view. The probe now hosts them as two separate views; to be heard again'
+    - date: 2026-11-18
+      device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+      method: 'by ear with the Caption Panel, probe rebuilt with the button and label as separate hosted views'
+      text: 'on focus "Add item (UIKit), button"; after a double tap "Add item (UIKit)" was re-read, then "1 items in basket (UIKit)" was spoken without focus moving; a second tap gave "2 items in basket (UIKit)"; the label read the new count'
+  swiftui:
+    rating: Exact
+    reviewed: 2026-11-18
+    api: '`.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that'
+    mechanism: event
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: 'activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority'
+    - date: 2026-11-18
+      device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'on focus "Add item, button"; after a double tap VoiceOver re-read "Add item" and the new count was not spoken, though the text below changed; focusing that text read "1 items in basket". The announcement was posted synchronously inside the button''s action at low priority. The probe now posts it one second after the tap; to be heard again'
+    - date: 2026-11-18
+      device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+      method: 'by ear with the Caption Panel, probe rebuilt to post one second after the tap'
+      text: 'on focus "Add item, button"; after a double tap "Add item" was re-read, then "1 items in basket" was spoken without focus moving; a second tap gave "Add item", then "2 items in basket"; focusing the text read the new count'
+    recommend: Post `AccessibilityNotification.Announcement` on change, with `accessibilitySpeechAnnouncementPriority` `.low` for polite and `.high` for assertive.
+    options:
+    - name: Announce the change
+      text: 'When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive. Do not post it synchronously inside the button''s action: on iOS 27 a low-priority announcement posted there was lost under VoiceOver''s own re-reading of the button. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.'
+  android_views:
+    rating: Exact
+    api: '`setAccessibilityLiveRegion(POLITE / ASSERTIVE)`'
+    mechanism: state
+    recommend: Set `setAccessibilityLiveRegion(POLITE)` or `ASSERTIVE` on the view whose text changes.
+    options:
+    - name: Make the view a live region
+      text: Call `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` (or `ASSERTIVE`) on the view whose text changes. TalkBack announces each change without moving focus.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: 'activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`'
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { liveRegion = LiveRegionMode.Polite }`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: 'focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround'
+    recommend: Add `semantics { liveRegion = LiveRegionMode.Polite }` and set `contentDescription` to the same text, otherwise a text change alone does not announce.
+    options:
+    - name: Make the composable a live region
+      text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` to the `Text`, with the content description set to the same string, because a text change on its own does not trigger the announcement. Use `LiveRegionMode.Assertive` to interrupt.
+  react_native:
+    rating: Workaround
+    api: '`aria-live` / `accessibilityLiveRegion`, Android only'
+    mechanism: state / none
+    recommend: Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS.
+    options:
+    - name: Live region on Android, announcement on iOS
+      text: Add `accessibilityLiveRegion="polite"` (or `"assertive"`) to the view for Android, and call `AccessibilityInfo.announceForAccessibility(text)` when the content changes for iOS.
+  flutter:
+    rating: Workaround
+    api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android)'
+    mechanism: state / workaround
+    recommend: 'Set `liveRegion: true` on the `Semantics`; Android gets a polite region, iOS gets an announcement on label change. Use `SemanticsService.sendAnnouncement` for one-off messages.'
+    options:
+    - name: Mark it a live region
+      text: 'Pass `liveRegion: true` to the `Semantics`; Android gets a polite region and iOS an announcement when the label changes. For a one-off message use `SemanticsService.sendAnnouncement`.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Add item button", then "0 items in basket" on the region itself'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: 'after activating Add item, "1 items in basket" at once'
+slug: aria-live
+summary: Announcing a change without moving focus. Real regions on Android; announcements on iOS.
+findings: 'Every platform announced the basket count after the button, without focus moving: "1 items in basket" on the web, iOS and Android. Android has real live regions in both Views and Compose, though Compose needs the content description set as well as the text to fire. iOS is imperative: the app posts an announcement, and iOS 17''s priority levels are the nearest thing to polite and assertive. On iOS the announcement has to be posted a moment after the tap: posted inside the button''s action it was swallowed by VoiceOver''s own re-reading of the button, in both UIKit and SwiftUI. Flutter''s Android live region is polite only. By ear on 18 Nov 2026 both iOS announcements felt the same as the web region, so UIKit and SwiftUI are rated as working like the web; the entry rating stays at workaround because of React Native and Flutter.'
+web: A region whose changes are announced without moving focus, politely or assertively.
+hears:
+  web: 1 items in basket, announced at once
+  ios: Add item, then 1 items in basket a moment later, without focus moving
+  android: 1 items in basket, announced at once

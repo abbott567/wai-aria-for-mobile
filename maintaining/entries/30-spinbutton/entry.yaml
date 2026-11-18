@@ -1,0 +1,91 @@
+number: 30
+kind: role
+name: '`spinbutton`'
+notes: Native platforms fold spinbutton into the same adjustable idiom as slider.
+appt: accessibility-value
+platforms:
+  uikit:
+    rating: Similar
+    api: '`.adjustable` trait; `UIStepper`'
+    mechanism: state + action
+    recommend: Use `UIStepper`, or the `.adjustable` trait on a custom view so the value can be swiped.
+    options:
+    - name: One adjustable element
+      text: Make the control one element with the `.adjustable` trait, an `accessibilityValue` of the number, and `accessibilityIncrement()` / `accessibilityDecrement()`, so VoiceOver reads "Quantity, 2, adjustable" and the value can be swiped. `UIStepper` works but VoiceOver reads it as two buttons, "Quantity, decrement, button" and "Quantity, increment, button".
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Quantity (UIKit), Decrement, Button" and "Quantity (UIKit), Increment, Button" for a `UIStepper`'
+  swiftui:
+    rating: Similar
+    api: '`Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable'
+    mechanism: state + action
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Quantity: 2, Decrement 2, Button" and "Quantity: 2, Increment 2, Button" for a `Stepper`; VoiceOver exposes it as two buttons, not an adjustable'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Quantity 2, adjustable, Swipe up or down with one finger to adjust the value." for a custom element with `.accessibilityAdjustableAction`'
+    recommend: '`Stepper` works but is heard as two buttons. For a single adjustable element use `.accessibilityAdjustableAction {}`.'
+    options:
+    - name: Use Stepper, or one adjustable element
+      text: '`Stepper` works but VoiceOver reads it as two buttons, "Quantity: 2, increment, button". For a single element add `.accessibilityValue("2")` and `.accessibilityAdjustableAction {}` to the control.'
+  android_views:
+    rating: Workaround
+    api: none; `NumberPicker` widget, or `setRangeInfo()` + role description
+    mechanism: workaround
+    recommend: Use `NumberPicker`, or range info plus a role description on a custom node.
+    options:
+    - name: Use NumberPicker
+      text: Use `NumberPicker`, accepting that TalkBack reads it as three elements, a decrement button, an edit box with the value and an increment button. For a single adjustable element, set `rangeInfo` on a custom node with `ACTION_SET_PROGRESS` handled, which TalkBack reads as a slider.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"1, button", "2, edit box", "3, button" for a `NumberPicker`'
+  jetpack_compose:
+    rating: Similar
+    api: '`Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`'
+    mechanism: state + action
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"2, slider" for a row with `Role.ValuePicker`, then its parts "Quantity", "Dash, button", "2", "+, button"; the value picker role is spoken as slider'
+    recommend: Use `progressSemantics` with `setProgress`; the value picker role is spoken as slider.
+    options:
+    - name: Progress semantics with setProgress
+      text: Add `Modifier.progressSemantics(value, range, steps)` and `semantics { setProgress { ...; true } }`; TalkBack reads it as a slider. The value picker role is also spoken as slider.
+  react_native:
+    rating: Similar
+    api: '`role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait'
+    mechanism: state / value
+    recommend: Use `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+    options:
+    - name: Adjustable role
+      text: Set `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+  flutter:
+    rating: Workaround
+    api: '`SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery'
+    mechanism: workaround
+    recommend: Use the slider machinery; the spin button role reaches only the web.
+    options:
+    - name: Use the slider machinery
+      text: Pass `value:` with `onIncrease` and `onDecrease`; the spin button role reaches only the web.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"2 Insertion at beginning of text. Quantity incrementable number field"'
+slug: spinbutton
+summary: A numeric stepper. Two buttons on iOS, a slider on Compose, a number field on the web.
+findings: The web says "Quantity incrementable number field". SwiftUI's `Stepper` was exposed as separate "Decrement" and "Increment" buttons, not an adjustable. Compose's value picker role was announced as "slider". Nothing says spin button.
+web: A numeric field stepped up and down with buttons or keys.
+hears:
+  web: Quantity incrementable number field
+  ios: 'Quantity: 2, Increment 2, Button, as two buttons'
+  android: 2, slider

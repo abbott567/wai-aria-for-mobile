@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
+# target: Open alert dialog
+[focused] Open alert dialog button
+[activated] Keep button Discard changes? web alert dialogue
+[moved away and back] Keep button

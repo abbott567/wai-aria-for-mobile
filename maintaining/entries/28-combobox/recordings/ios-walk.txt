@@ -1,0 +1,6 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+28. combobox slash listbox slash option, Heading
+Country, United Kingdom, Button, Pop-up button, Double-tap to activate the picker
+Country: United Kingdom (UlKit), Button

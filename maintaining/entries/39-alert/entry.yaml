@@ -1,0 +1,92 @@
+number: 39
+kind: role
+name: '`alert` / `status`'
+notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
+appt: accessibility-announcement
+platforms:
+  uikit:
+    rating: Workaround
+    to_hear: '"Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken.'
+    api: 'none; `UIAccessibility.post(notification: .announcement)`'
+    mechanism: workaround
+    recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` with the message.'
+    options:
+    - name: Post an announcement
+      text: 'Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus. Do not post it synchronously inside the button''s action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the message is on screen, a moment after the tap.'
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'nothing spoken after a double tap on Break connection (UIKit); the Caption Panel showed "Connection lost" but it was not voiced, for a plain `.announcement` posted synchronously inside the button''s action. The probe now shows the text and posts the announcement one second after the tap; to be heard again'
+  swiftui:
+    rating: Workaround
+    api: '`AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status'
+    mechanism: workaround
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: 'activating Save draft was followed at once by "Saved" (low priority) and Break connection by "Connection lost" (high priority)'
+    recommend: Post `AccessibilityNotification.Announcement`, `.high` priority for an alert and `.low` for a status.
+    options:
+    - name: Post an announcement with a priority
+      text: Post `AccessibilityNotification.Announcement(message).post()`, with `accessibilitySpeechAnnouncementPriority = .high` on the `AttributedString` for an alert and `.low` for a status.
+  android_views:
+    rating: Exact
+    api: '`setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()`'
+    mechanism: state
+    recommend: Set `setAccessibilityLiveRegion(ASSERTIVE)` for an alert and `POLITE` for a status on the view whose text changes.
+    options:
+    - name: Live region on the message view
+      text: Set `ViewCompat.setAccessibilityLiveRegion` to `ASSERTIVE` for an alert or `POLITE` for a status on the view whose text changes.
+    heard:
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: 'activating Save draft (Views) was followed at once by "Saved (Views)" from a polite region, and Break connection (Views) by "Connection lost (Views)" from an assertive one'
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: 'clicking Save draft was followed at once by "Saved at 13728" from the Polite region, and Break connection by "Connection lost" from the Assertive one'
+    recommend: Use `semantics { liveRegion = LiveRegionMode.Assertive }` or `.Polite`, with `contentDescription` set to the same text.
+    options:
+    - name: Live region on the message text
+      text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Assertive }` (or `.Polite`) with `contentDescription` set to the same text.
+  react_native:
+    rating: Workaround
+    api: '`role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
+    mechanism: state / workaround
+    recommend: Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS.
+    options:
+    - name: Live region on Android, announcement on iOS
+      text: Set `accessibilityLiveRegion` on the message view for Android and call `AccessibilityInfo.announceForAccessibility` for iOS.
+  flutter:
+    rating: Workaround
+    api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()`'
+    mechanism: workaround
+    recommend: 'Set `liveRegion: true` for a polite region, or `SemanticsService.sendAnnouncement` for a one-off.'
+    options:
+    - name: Live region or announcement
+      text: 'Pass `liveRegion: true` for a polite region, or call `SemanticsService.sendAnnouncement` for a one-off message.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Save draft button", "Break connection button"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: 'after Save draft, "Saved at 17:53:03" at once from the status role; after Break connection, "Connection lost" from the alert role'
+slug: alert
+summary: Alerts and status messages. Live regions on Android, announcements on iOS.
+findings: 'Every platform announced the new message at once: "Saved" and "Connection lost" on the web, iOS and Android. Android has polite and assertive live regions; iOS has announcements with a priority level; nothing says alert or status as a role.'
+web: A message announced at once (alert) or when convenient (status), without moving focus.
+hears:
+  web: Connection lost, announced at once
+  ios: Connection lost, announced at once
+  android: Connection lost, announced at once

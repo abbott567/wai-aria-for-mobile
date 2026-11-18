@@ -1,0 +1,8 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 2. aria-labelledby
+A text field named by a separate visible text node.
+Postcode
+Postcode edit text
+end of 2. aria-labelledby region

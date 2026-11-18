@@ -1,0 +1,6 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+15. aria-valuenow slash valuemin slash valuemax slash valuetext, Heading
+Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adjust the value.

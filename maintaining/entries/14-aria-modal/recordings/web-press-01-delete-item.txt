@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-11
+# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
+# target: Delete item
+[focused] Delete item button
+[activated] Delete this item? web dialogue with 4 items Cancel button
+[moved away and back] Cancel button

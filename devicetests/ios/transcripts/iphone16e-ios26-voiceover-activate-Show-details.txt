@@ -1,8 +1,0 @@
-MARK activate start Show details
-MARK focus Show details
-    VoiceOver: Show details Collapsed, Button
-MARK press 1
-    VoiceOver: A11y probe, Heading.
-MARK refocus
-    VoiceOver: A11y probe, Heading
-MARK activate end

@@ -1,0 +1,12 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Bold
+[focused] Bold on. Switch
+[activated] Bold off
+BOLD OFF=5
+Bold off=5
+[moved away] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+collapsed. Collapsed. Show details (announces the change). Button
+[back] (hint) Double-tap to toggle.
+Bold off. Switch

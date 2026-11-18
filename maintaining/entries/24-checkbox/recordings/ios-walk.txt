@@ -1,0 +1,7 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+24. checkbox, Heading
+Send me updates (Toggle), Switch button, on, Double-tap to toggle setting.
+Send me updates, Switch button, checked, Double-tap to toggle setting.
+Send me updates (UlKit), Switch button checked, Double-tap to toggle setting.

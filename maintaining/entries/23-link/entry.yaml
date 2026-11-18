@@ -1,0 +1,101 @@
+number: 23
+kind: role
+name: '`link`'
+notes: Android has no link role for a standalone view. TalkBack announces "link" only for spans inside text.
+appt: accessibility-link
+platforms:
+  uikit:
+    rating: Exact
+    api: '`.link` trait; `UITextView` with `dataDetectorTypes` exposes inline links'
+    mechanism: state
+    recommend: Use the `.link` trait on a standalone link, or a `UITextView` with data detectors for links inside text.
+    options:
+    - name: Use the link trait
+      text: Add the `.link` trait to a standalone link. VoiceOver reads "Delivery policy, link". For links inside text use a `UITextView` with data detectors.
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Delivery policy (UIKit), Link" for the `.link` trait'
+  swiftui:
+    rating: Exact
+    api: '`Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Delivery policy, Button, Link" for a `Link` view, both traits spoken; "Read the, delivery policy, Link, ." for a markdown link in `Text`, the link being its own element'
+    recommend: Use `Link`, or add `.isLink` to a custom element. Expect VoiceOver to say "Button, Link" for `Link`.
+    options:
+    - name: Use Link
+      text: Use `Link`; VoiceOver reads it as "button, link". For a link inside text, a markdown link in `Text` becomes its own element read as "link".
+    - name: Custom element
+      text: Add `.accessibilityAddTraits(.isLink)` to a custom tappable element.
+  android_views:
+    rating: Similar
+    api: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links
+    mechanism: value
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"Delivery policy (Views), link" for a button with `setRoleDescription("Link")`'
+    recommend: For inline links use a `URLSpan` in a `TextView`; for a standalone link there is no role, so set a role description of "Link" or say it in the text.
+    options:
+    - name: Inline links with URLSpan
+      text: For a link inside text use a `URLSpan` in a `TextView`; TalkBack offers "double-tap to open link".
+    - name: Standalone link
+      text: There is no link role for a standalone view. Call `setRoleDescription("Link")` on the node through a delegate, or make the label say where it goes.
+  jetpack_compose:
+    rating: Workaround
+    api: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+)
+    mechanism: state / none
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Read the delivery policy." with the hint "Double-tap to open link" for a `LinkAnnotation.Url`; no link role is spoken, the hint carries it'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"Delivery policy, button" for a standalone `Button`'
+    recommend: For inline links use `LinkAnnotation.Url` in an `AnnotatedString`. For a standalone link nothing exists; the hint is the only cue, so consider a button whose label says where it goes.
+    options:
+    - name: Inline links with LinkAnnotation
+      text: For a link inside text use `LinkAnnotation.Url` in an `AnnotatedString`; TalkBack offers "double-tap to open link" but speaks no link role.
+    - name: Standalone link
+      text: There is no link role in Compose. Use a `Button` whose label says where it goes, for example "Delivery policy", and accept it is read as a button.
+  react_native:
+    rating: Exact
+    api: '`role="link"` / `accessibilityRole="link"`'
+    mechanism: state
+    recommend: Use `role="link"` or `accessibilityRole="link"`.
+    options:
+    - name: Link role
+      text: Set `role="link"` (or `accessibilityRole="link"`).
+  flutter:
+    rating: Similar
+    api: '`Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set'
+    mechanism: state
+    recommend: 'Set `link: true` with `linkUrl:`; iOS gets the link trait, Android a URL span.'
+    options:
+    - name: Set link with a URL
+      text: 'Pass `link: true` and `linkUrl:` to `Semantics`; iOS gets the link trait and Android a URL span.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Read the", "link delivery policy", "."'
+slug: link
+summary: A link. Exact on iOS and React Native; inline only on Android.
+findings: 'The web says "link delivery policy". A SwiftUI `Link` was read with both traits, "Delivery policy, Button, Link", and a markdown link inside text became its own element. Android has no link role for a standalone view at all: inline links in text, whether a Compose link annotation or a Views URL span, were read as plain text with the hint "Double-tap to open link" carrying the meaning, and no role word.'
+web: A control that navigates somewhere.
+hears:
+  web: link delivery policy
+  ios: Delivery policy, Button, Link
+  android: Delivery policy, link (Views, with a role description); Read the delivery policy with a double-tap-to-open-link hint (inline)

@@ -1,0 +1,8 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 23. link
+Read the 
+link delivery policy
+.
+end of 23. link region

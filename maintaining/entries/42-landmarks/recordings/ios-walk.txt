@@ -1,0 +1,5 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+navigation slash main slash contentinfo, Heading 42. banner slash
+Landmarks have no equivalent; use headings., Heading

@@ -1,0 +1,8 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+12. aria-invalid + aria-errormessage. Heading
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+craig@. Edit box. Email
+(hint) Double-tap to activate.
+Validate. Button

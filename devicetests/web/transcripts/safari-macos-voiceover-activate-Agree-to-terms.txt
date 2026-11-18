@@ -1,3 +1,0 @@
-focused: Agree to terms ticked tickbox
-after press 1: unticked Agree to terms tickbox
-refocus: Agree to terms unticked tickbox

@@ -1,8 +1,0 @@
-MARK activate start Announce (UIKit)
-MARK focus Announce (UIKit)
-    VoiceOver: Announce (UlKit), Button
-MARK press 1
-    VoiceOver: Announce (UlKit), Button
-MARK refocus
-    VoiceOver: Announce (UlKit), Button
-MARK activate end

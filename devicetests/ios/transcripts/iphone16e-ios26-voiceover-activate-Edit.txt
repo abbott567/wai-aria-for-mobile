@@ -1,8 +1,0 @@
-MARK activate start Edit
-MARK focus Edit
-    VoiceOver: Edit, Button, Pop-up button, Double-tap to activate the picker
-MARK press 1
-    VoiceOver: Cut, Button
-MARK refocus
-    VoiceOver: Edit, Button, Pop-up button, Double-tap to activate the picker
-MARK activate end

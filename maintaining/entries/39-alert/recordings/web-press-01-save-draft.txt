@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
+# target: Save draft
+[focused] Save draft button
+[activated] Saved at 17:22:18
+[moved away and back] Save draft button

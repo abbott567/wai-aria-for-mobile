@@ -1,0 +1,108 @@
+number: 5
+kind: state
+name: '`aria-expanded`'
+notes: No iOS trait exists, but the value string sounds the same as the web. On Android 17 with TalkBack 17 the expand and collapse actions alone are announced as a collapsed or expanded state on focus, but a change is not announced at all, only a beep. Adding `stateDescription` announces the change immediately, at the cost of the state being spoken twice on focus ("Collapsed, collapsed"). Neither form gives both, which is why Android stays Similar. Older TalkBack versions unverified.
+appt: accessibility-state
+platforms:
+  uikit:
+    rating: Similar
+    api: '`accessibilityValue = "Expanded"` / `"Collapsed"`'
+    mechanism: value
+    recommend: Set `accessibilityValue` to "Expanded" or "Collapsed" and update it when the state changes; VoiceOver announces the new value.
+    options:
+    - name: Expose the state as the value
+      text: Set the control's `accessibilityValue` to "Collapsed" or "Expanded" and update it whenever the state changes. VoiceOver reads "Show details, collapsed, button" on focus and announces the new value when it changes, which matches the web.
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Show details (UIKit), Collapsed, Button" for `accessibilityValue`'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'after a double tap "Show details (UIKit), Expanded", and on the next "Show details (UIKit), Collapsed"; the label and the new value were read together'
+  swiftui:
+    rating: Similar
+    to_hear: 'Double tap "Show details", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
+    api: '`.accessibilityValue("Expanded")`'
+    mechanism: value
+    heard:
+    - date: 2026-09-25
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      text: '"Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"'
+    recommend: Use `.accessibilityValue("Expanded")` / `"Collapsed"` bound to the state.
+    options:
+    - name: Expose the state as the value
+      text: 'Add `.accessibilityValue(isExpanded ? "Expanded" : "Collapsed")` to the button, bound to the state. VoiceOver reads "Show details, collapsed, button" and announces "expanded" when it changes.'
+  android_views:
+    rating: Similar
+    api: '`ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus'
+    mechanism: action + value
+    heard:
+    - date: 2026-10-01
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      text: '"Collapsed, collapsed, show details views, button, double tap to activate, actions available..." for a button with `ACTION_EXPAND` added and `setStateDescription("Collapsed")`. Double tap did nothing and the expand action said "action not supported" because the probe had not implemented either; fixed afterwards'
+    - date: 2026-10-01
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'after the fix'
+      text: '"Collapsed, show details views actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep until focus left and returned, then "Expanded, show details views actions only, button..."'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"collapsed, Show details (Views), button" for the expand action alone, with nothing announced on toggle and "expanded" on return; with `setStateDescription` as well, "Expanded" at once on toggle and "collapsed, collapsed" on focus'
+    recommend: Add `ACTION_EXPAND` or `ACTION_COLLAPSE` to the node and handle it in `performAccessibilityAction`. If the change itself must be announced, add `setStateDescription` as well and accept the doubled state on focus.
+    options:
+    - name: Add the expand and collapse actions
+      text: Add `ACTION_EXPAND` when collapsed and `ACTION_COLLAPSE` when expanded to the node's info (`AccessibilityActionCompat.ACTION_EXPAND`), and handle both in `performAccessibilityAction`. TalkBack reads the state on focus, "collapsed, Show details, button", and offers the action.
+    - name: Also announce the change
+      text: If the user must hear the change at the moment it happens, also call `ViewCompat.setStateDescription(view, "Expanded" or "Collapsed")` on each change. TalkBack then announces "Expanded" at once, but reads the state twice on focus, "collapsed, collapsed". Choose which matters more.
+  jetpack_compose:
+    rating: Similar
+    api: '`semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus'
+    mechanism: action + value
+    heard:
+    - date: 2026-10-01
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      text: '"Collapsed, collapsed, show details, button, double tap to activate, actions available, swipe up or swipe down and double tap to activate" with both the expand action and `stateDescription = "Collapsed"`; after activation "Expanded, expanded, show details, button..."; then "Delivery takes 3 to 5 days". The state was spoken once by TalkBack from the action and once from the description'
+    - date: 2026-10-01
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'second pass'
+      text: 'actions only, "Collapsed, show details, actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep, no announcement, until focus left and returned, then "Expanded, show details, actions only, button...". Actions plus stateDescription, "Collapsed, collapsed, show details, actions plus state description, button..."; on activation "Expanded" at once; on return "Expanded, expanded, ..."'
+    recommend: Use `semantics { expand {} }` and `collapse {}` bound to the state. Add `stateDescription` only if the change must be announced; it doubles the state on focus.
+    options:
+    - name: Add the expand and collapse actions
+      text: Add `Modifier.semantics { if (expanded) collapse { ...; true } else expand { ...; true } }` to the control. TalkBack reads "collapsed, Show details, button" on focus and offers the action, but a change made by activating the control is only a beep.
+    - name: Also announce the change
+      text: If the change must be announced at once, add `stateDescription = if (expanded) "Expanded" else "Collapsed"` to the same semantics block. TalkBack then says "Expanded" on activation, at the cost of "collapsed, collapsed" on focus.
+  react_native:
+    rating: Similar
+    api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string'
+    mechanism: state / value
+    recommend: Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" or "collapsed" to the value string.
+    options:
+    - name: Set the expanded state
+      text: 'Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions; on iOS React Native appends "expanded" or "collapsed" to the value string.'
+  flutter:
+    rating: None
+    api: '`Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it'
+    mechanism: action / none
+    recommend: Set `expanded:` with `onExpand` and `onCollapse`. Only Android hears it, and only as actions below API 36; on iOS nothing is conveyed, so put the state in the label.
+    options:
+    - name: Set expanded, and put it in the label for iOS
+      text: Pass `expanded:` with `onExpand` and `onCollapse` to `Semantics`. Only Android hears it, as actions; the iOS bridge ignores it entirely, so also put "collapsed" or "expanded" in the `value:` so VoiceOver has something to read.
+web_heard:
+- date: 2026-10-01
+  device: 'Safari on macOS with VoiceOver'
+  text: '"Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: '"Show details collapsed button"; after activation "Show details expanded button" at once'
+slug: aria-expanded
+summary: A control that reports expanded or collapsed. Value text on iOS, actions on Android, nothing on Flutter's iOS side.
+findings: 'The web says "Show details, collapsed, button" and announces the change at once. iOS has no trait, but a value string sounds identical: "Show details, Collapsed, Button", then "Show details, expanded" on activation. Android models the state as expand and collapse actions, and TalkBack 17 does speak "collapsed" from the actions alone on focus, but a change is only a beep. Adding a state description makes the change audible at the cost of "Collapsed, collapsed" on focus. Neither Android form gives both at once, which is why it stays Similar. Flutter''s iOS bridge ignores the expanded flag entirely.'
+web: Tells the user whether a disclosure or menu button is open, and announces the change when it opens.
+hears:
+  web: Show details collapsed button, then expanded on activation
+  ios: Show details, Collapsed, Button, then Show details, expanded
+  android: collapsed, Show details, button, then only a beep on activation

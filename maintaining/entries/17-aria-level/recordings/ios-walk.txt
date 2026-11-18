@@ -1,0 +1,6 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+17. aria-level, Heading.
+Delivery, Heading level 2
+Returns (UlKit), Heading

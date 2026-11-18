@@ -1,0 +1,93 @@
+number: 9
+kind: state
+name: '`aria-disabled`'
+notes: Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
+appt: accessibility-state
+platforms:
+  uikit:
+    rating: Exact
+    api: '`.notEnabled` trait; `isEnabled = false` on controls'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Submit, Button" for a `UIButton` with `isEnabled = false` inside a SwiftUI wrapper, with no "dimmed"; whether the wrapper dropped the trait is untested'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Submit (UIKit), Button" for a `UIButton` with `isEnabled = false`, no "dimmed"; "Submit (UIKit, custom), dimmed, Button" for a label with the `.notEnabled` trait'
+    recommend: Set `isEnabled = false` on controls, or add the `.notEnabled` trait to a custom element.
+    options:
+    - name: Disable the control
+      text: Set `isEnabled = false` on the control and also add the `.notEnabled` trait to its `accessibilityTraits`. On iOS 26 a disabled `UIButton` hosted in SwiftUI was read as "Submit, button" with no "dimmed", while an element carrying the trait was read "Submit, dimmed, button".
+    - name: Custom element
+      text: For a custom element that is not a control, add the `.notEnabled` trait.
+  swiftui:
+    rating: Exact
+    api: '`.disabled(true)`, which also blocks input; SwiftUI''s trait set has no not-enabled trait'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Submit, dimmed, Button" for `.disabled(true)`'
+    recommend: Use `.disabled(true)`; it both blocks input and marks the element dimmed. There is no accessibility-only trait.
+    options:
+    - name: Disable the view
+      text: Add `.disabled(true)`. VoiceOver reads "Submit, dimmed, button". This also blocks input; there is no accessibility-only form.
+  android_views:
+    rating: Exact
+    api: '`isEnabled = false`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Submit (Views), button, disabled"'
+    recommend: Set `isEnabled = false`.
+    options:
+    - name: Disable the view
+      text: Set `isEnabled = false`. TalkBack reads "Submit, button, disabled" and keeps it focusable.
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { disabled() }`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Submit, button, disabled" for `enabled = false`; "Submit (semantics disabled), disabled" for a text with `semantics { disabled() }`'
+    recommend: Pass `enabled = false` to controls, or `semantics { disabled() }` on anything else.
+    options:
+    - name: Disable the control
+      text: Pass `enabled = false` to the control, or add `Modifier.semantics { disabled() }` to a non-control. TalkBack reads "disabled" after the role.
+  react_native:
+    rating: Exact
+    api: '`aria-disabled` / `accessibilityState={{ disabled }}`'
+    mechanism: state
+    recommend: Use `aria-disabled` or `accessibilityState={{ disabled }}`.
+    options:
+    - name: Set the disabled state
+      text: 'Add `aria-disabled` (or `accessibilityState={{ disabled: true }}`).'
+  flutter:
+    rating: Exact
+    api: '`Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)`'
+    mechanism: state
+    recommend: 'Set `enabled: false` on `Semantics`.'
+    options:
+    - name: Set enabled false
+      text: 'Pass `enabled: false` to `Semantics`.'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Submit dimmed button"'
+slug: aria-disabled
+summary: A disabled control that stays in the reading order. Exact everywhere, with one UIKit question.
+findings: The web says "Submit dimmed button", SwiftUI "Submit, dimmed, Button", Android "Submit, button, disabled" for a disabled button and also for a plain text with the disabled semantic. The UIKit button wrapped in SwiftUI was read without "dimmed", which may be the wrapper dropping the trait; it is flagged in the entry rather than counted against UIKit.
+web: Marks a control as disabled while leaving it in the reading order.
+hears:
+  web: Submit dimmed button
+  ios: Submit, dimmed, Button
+  android: Submit, button, disabled

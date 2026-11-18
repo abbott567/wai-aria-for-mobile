@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 33. img
+A red bicycle leaning on a wall image
+ Decorative dot before this text
+end of 33. img region

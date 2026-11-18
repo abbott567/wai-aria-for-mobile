@@ -1,0 +1,8 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+10. aria-current, Heading.
+selected, Home, Link
+Orders, Link
+Account, Link
+selected, Home (UlKit), Link

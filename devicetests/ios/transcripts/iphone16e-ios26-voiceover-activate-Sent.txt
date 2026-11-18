@@ -1,8 +1,0 @@
-MARK activate start Sent
-MARK focus Sent
-    VoiceOver: Sent, Button
-MARK press 1
-    VoiceOver: Sent, Button
-MARK refocus
-    VoiceOver: selected, Sent, Button
-MARK activate end

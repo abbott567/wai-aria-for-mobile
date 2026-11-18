@@ -1,0 +1,7 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Options (Views)
+[focused] OPTIONS (VIEWS). Drop-down menu
+[activated] (hint) Double-tap to activate.
+Rename. 1 of 2. In list. 2 items

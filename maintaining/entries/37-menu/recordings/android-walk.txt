@@ -1,0 +1,8 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+37. menu / menuitem. Heading. Out of list
+(hint) Double-tap to activate.
+Edit. Drop-down menu
+(hint) Double-tap to activate.
+EDIT (VIEWS). Button

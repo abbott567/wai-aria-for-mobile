@@ -1,0 +1,9 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 27. textbox and searchbox
+Town
+Town edit text
+Search
+search text field blank
+end of 27. textbox and searchbox region

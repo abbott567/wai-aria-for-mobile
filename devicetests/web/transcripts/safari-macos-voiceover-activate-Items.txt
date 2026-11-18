@@ -1,3 +1,0 @@
-focused: Items tab, 2 of 2
-after press 1: Items selected tab, 2 of 2
-refocus: Items selected tab, 2 of 2

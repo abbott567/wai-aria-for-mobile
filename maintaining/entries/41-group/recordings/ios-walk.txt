@@ -1,0 +1,9 @@
+# device: iPhone 16e, iOS 26.0, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+41. group slash region, Heading
+Delivery options, Standard, Button
+Express, Button
+Two items,,, £2.70
+Delivery options (UlKit), Standard, Button
+Express, Button

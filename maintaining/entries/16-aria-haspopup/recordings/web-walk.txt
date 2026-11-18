@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+heading level 2 16. aria-haspopup
+A button that opens a menu.
+Options menu pop-up button
+end of 16. aria-haspopup region

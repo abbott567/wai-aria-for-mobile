@@ -1,8 +1,0 @@
-MARK activate start Express
-MARK focus Express
-    VoiceOver: Delivery speed, Express, Button
-MARK press 1
-    VoiceOver: Delivery speed, Express, Button
-MARK refocus
-    VoiceOver: Button selected, Express,
-MARK activate end

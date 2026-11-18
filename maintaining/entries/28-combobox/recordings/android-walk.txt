@@ -1,0 +1,8 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+28. combobox / listbox / option. Heading
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+United Kingdom. Edit box. Country. Drop-down menu
+(hint) Double-tap to change.
+Country (Views). Drop-down menu

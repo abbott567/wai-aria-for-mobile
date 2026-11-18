@@ -1,8 +1,0 @@
-MARK activate start Options (system Menu)
-MARK focus Options (system Menu)
-    VoiceOver: Options (system Menu), Button, Pop-up button, Double-tap to activate the picker
-MARK press 1
-    VoiceOver: Rename, Button
-MARK refocus
-    VoiceOver: Options (system Menu), Button, Pop-up button, Double-tap to activate the picker
-MARK activate end

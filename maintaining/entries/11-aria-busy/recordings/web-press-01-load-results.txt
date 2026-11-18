@@ -1,0 +1,7 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
+# target: Load results
+[focused] Load results button
+[activated] 3 results loaded
+[moved away and back] Load results button

@@ -1,0 +1,11 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Items (Views)
+[focused] Items (Views). Tab. 2 of 2. In list. 2 items
+[activated] ITEMS (VIEWS)
+Items (Views)
+selected
+[moved away] (hint) Double-tap to activate.
+Apples (Views). 1 of 3. In list. 3 items
+[back] selected. ITEMS (VIEWS). 2 of 2. In list. 2 items

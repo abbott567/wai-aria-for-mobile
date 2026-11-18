@@ -1,0 +1,110 @@
+number: 24
+kind: role
+name: '`checkbox`'
+notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
+appt: accessibility-state
+platforms:
+  uikit:
+    rating: Similar
+    api: none as a trait; `.toggleButton` + value (iOS 17+), or `.button` + value `"checked"`
+    mechanism: state / value
+    recommend: Use the `.toggleButton` trait (iOS 17) with a value of "checked" or "unchecked". VoiceOver will call it a switch button.
+    options:
+    - name: Toggle button trait with a value
+      text: On iOS 17 and later add the `.toggleButton` trait and set `accessibilityValue` to "checked" or "unchecked". VoiceOver reads "Send me updates, switch button, checked"; it never says checkbox.
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Send me updates (UIKit), Switch button, checked"'
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'by ear with the Caption Panel, rebuilt probe'
+      text: 'after a double tap "Unchecked", then "Checked", the value alone'
+  swiftui:
+    rating: Similar
+    to_hear: 'Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
+    api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
+    mechanism: state / value
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"Send me updates (Toggle), Switch button, on, Double-tap to toggle setting." for `Toggle`; "Send me updates, Switch button, checked, Double-tap to toggle setting." for `.isToggle` + value'
+    recommend: Use `Toggle` for a real control, or `.isToggle` plus a value on a custom one. Neither sounds like a checkbox.
+    options:
+    - name: Use Toggle
+      text: Use `Toggle`; VoiceOver reads "switch button, on".
+    - name: Custom control
+      text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(checked ? "checked" : "unchecked")`.'
+  android_views:
+    rating: Exact
+    api: '`className = CheckBox::class.java.name` + `isCheckable` + `isChecked`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"ticked, Send me updates (Views), tick box" for a `CheckBox` widget; a click was followed at once by "not ticked"; on return "not ticked, Send me updates (Views), tick box"'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: 'a custom checkable node with the `CheckBox` class name and a state description announced "not ticked" on toggle'
+    recommend: Use the `CheckBox` widget, or give a custom node the `CheckBox` class name.
+    options:
+    - name: Use CheckBox
+      text: Use the `CheckBox` widget. TalkBack reads "ticked, Send me updates, tick box" and says "not ticked" at once when toggled.
+    - name: Custom view
+      text: For a custom view, set the node's class name to `android.widget.CheckBox` with `isCheckable` and `isChecked` through a delegate, and call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked; the class name alone left the unchecked state silent. The `CheckBox` widget needs none of this.
+  jetpack_compose:
+    rating: Exact
+    api: '`Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"ticked, Send me updates, tick box" for `toggleable(role = Checkbox)`; a click said nothing; on return "Send me updates, tick box" with no state'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"ticked, Send me updates, tick box" with a state description; on toggle "not ticked" at once; on return "not ticked, Send me updates, tick box"'
+    recommend: Use `toggleable(role = Role.Checkbox)`, and add a `stateDescription` for the unchecked state, since TalkBack 17 is silent for it. Or embed a Views `CheckBox` where the state matters.
+    options:
+    - name: Checkbox role plus a state description
+      text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack then reads "ticked, Send me updates, tick box", announces "not ticked" at the moment it is toggled, and reads the state on return, the same as the web. Without the state description TalkBack 17 is silent for the unchecked state.
+    - name: Embed a Views CheckBox
+      text: Where the state matters most, wrap a `CheckBox` in `AndroidView` to get the native announcements.
+  react_native:
+    rating: Similar
+    api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
+    mechanism: state / value
+    recommend: Use `role="checkbox"` with `accessibilityState={{ checked }}`; iOS speaks "checkbox" as value text.
+    options:
+    - name: Checkbox role with a checked state
+      text: Set `role="checkbox"` and `accessibilityState={{ checked }}`. iOS reads "checkbox" and the state as value text.
+  flutter:
+    rating: Workaround
+    api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role'
+    mechanism: state / value
+    recommend: Set `checked:`; Android makes a `CheckBox`. On iOS supply a `value:` as well, since the bridge's "1" and "0" are read literally.
+    options:
+    - name: Set checked, and a value for iOS
+      text: 'Pass `checked:` to `Semantics`, and `value: "checked"` or `"unchecked"` so VoiceOver does not read the bridge''s "1" or "0".'
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Send me updates ticked tickbox"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: '"Send me updates ticked tickbox"; after activation "unticked Send me updates tickbox" at once'
+slug: checkbox
+summary: A checkbox. Exact in Android Views and, with a state description, in Compose; a switch on iOS.
+findings: 'The web says "ticked tickbox" and "unticked" on toggle. The Android `CheckBox` matched it. iOS has no checkbox role: `Toggle` and the toggle trait are both spoken as "switch button" with "on" or "checked". Compose''s checkbox role on its own is the weak one: "ticked" when checked, nothing when unchecked, a beep on toggle. With a state description for both states it matched the web: "not ticked" announced at once on toggle and read on return.'
+web: A control with a checked, unchecked or mixed state.
+hears:
+  web: Send me updates ticked tickbox
+  ios: Send me updates, Switch button, on
+  android: ticked, Send me updates, tick box

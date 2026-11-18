@@ -1,0 +1,86 @@
+number: 12
+kind: state
+name: '`aria-invalid` + `aria-errormessage`'
+notes: Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
+appt: input-errors
+platforms:
+  uikit:
+    rating: Workaround
+    api: none; put the error in the label, value or hint
+    mechanism: workaround
+    recommend: Put the error in `accessibilityValue` or the label and post an announcement when it appears.
+    options:
+    - name: Put the error in the value and announce it
+      text: Set the field's `accessibilityValue` to the entered text followed by "invalid" and the message, for example "craig@, invalid, enter an email address in the correct format", and post an announcement of the message when it appears. VoiceOver reads the value before "text field".
+    heard:
+    - date: 2026-10-13
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel, rebuilt probe'
+      text: '"Email (UIKit), craig@, invalid, enter an email address in the correct format, Text field" with the error in `accessibilityValue`'
+  swiftui:
+    rating: Workaround
+    api: none; show a `Text` and post an announcement of the error
+    mechanism: workaround
+    heard:
+    - date: 2026-10-11
+      device: 'iPhone 16e, iOS 26.0, VoiceOver'
+      method: 'from the Caption Panel via the in-app driver'
+      text: '"craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`'
+    recommend: 'Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance.'
+    options:
+    - name: Put the error in the value and announce it
+      text: Add `.accessibilityValue("\(text), invalid, \(message)")` to the field while it is invalid, and post `AccessibilityNotification.Announcement(message).post()` when the error appears.
+  android_views:
+    rating: Exact
+    api: '`setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`'
+    mechanism: state
+    recommend: Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both.
+    options:
+    - name: Set the error on the field
+      text: Call `setError(message)` on the `EditText`, or set `error` on a `TextInputLayout`, and set `isContentInvalid = true` on the node through a delegate. TalkBack reads the error with the field.
+  jetpack_compose:
+    rating: Exact
+    api: '`semantics { error("...") }` + `TextField(isError = true)`'
+    mechanism: state
+    heard:
+    - date: 2026-10-11
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log via the walker'
+      text: '"Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first'
+    - date: 2026-10-13
+      device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+      method: 'from TalkBack''s log, rebuilt probe'
+      text: '"craig@, edit box, Email" before validation; activating Validate announced nothing; on focus afterwards "Error: Enter an email address in the correct format, craig@, edit box"'
+    recommend: Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws.
+    options:
+    - name: Mark the field as an error
+      text: 'Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin''s `error()`, which throws. The error is read when the field is focused; it is not announced at the moment it appears, so if that matters also show the message in a polite live region or announce it.'
+  react_native:
+    rating: Workaround
+    api: none; no error-message prop exists in the current docs or types
+    mechanism: workaround
+    recommend: Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`.
+    options:
+    - name: Put the error in the label and announce it
+      text: Include the message in the field's `accessibilityLabel` or `accessibilityValue` while invalid, and call `AccessibilityInfo.announceForAccessibility(message)` when it appears. React Native has no error prop.
+  flutter:
+    rating: Workaround
+    api: '`validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it'
+    mechanism: workaround
+    recommend: Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it.
+    options:
+    - name: Put the error in the label and announce it
+      text: Include the message in the field's `label:` or `value:` while invalid and announce it with `SemanticsService.sendAnnouncement`. The `validationResult` property is ignored by both mobile bridges.
+web_heard:
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item'
+slug: aria-invalid
+summary: An invalid field with an error. Native on Android, by value on iOS, missing in React Native.
+findings: 'The web says "invalid data email field" and reads the linked message as the next item. Android is first class: Compose read "Error: Enter an email address in the correct format, craig@, edit box, Email" with the error first. iOS has no invalid state, so the error written into the value gave "craig at, invalid, enter an email address in the correct format, Text field", which is complete if hand-made. React Native has no error prop in current docs or types.'
+web: Marks a field as invalid and, with aria-errormessage, links the error text to it.
+hears:
+  web: Email invalid data email field, then the message
+  ios: craig at, invalid, enter an email address in the correct format, Text field
+  android: 'Error: Enter an email address in the correct format, craig@, edit box'

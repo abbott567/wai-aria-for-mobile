@@ -1,0 +1,7 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+40. tooltip. Heading
+(hint) Double-tap and hold to show tooltip.
+(hint) Double-tap to activate.
+INFO (VIEWS). Button. Prices include VAT

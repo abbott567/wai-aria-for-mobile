@@ -1,0 +1,12 @@
+# device: Pixel 9a, Android 17, TalkBack 17.0.1
+# date: 2026-10-13
+# method: TalkBack's own log; focus moved by the instrumentation walker
+38. dialog / alertdialog. Heading
+(hint) Double-tap to activate.
+Open dialog. Button
+(hint) Double-tap to activate.
+Open alert dialog. Button
+36. tablist / tab / tabpanel. Heading
+Summary
+(hint) Double-tap to activate.
+OPEN DIALOG (VIEWS). Button
