@@ -16,7 +16,7 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Announce the change.** When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus.
+**Announce the change.** When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus. Do not post it synchronously inside the button's action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.
 
 Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement), [NSAttributedString.Key.accessibilitySpeechQueueAnnouncement](https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechqueueannouncement)
 
@@ -149,6 +149,7 @@ ADD ITEM (VIEWS). Button
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: nothing spoken after a double tap on Add item (UIKit); VoiceOver clicked, and the Caption Panel showed the announcement text, but it was not voiced. The announcement was posted synchronously inside the button's action with `accessibilitySpeechQueueAnnouncement`. The probe now posts it one second after the tap; to be heard again
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround

@@ -16,7 +16,7 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Put the text in the hint.** Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT".
+**Put the text in the hint.** Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT" on focus. The hint is spoken on focus only; double tapping the button says nothing more, so if the text matters after activation, show it on screen as well.
 
 Docs: [accessibilityHint](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
 
@@ -117,6 +117,7 @@ INFO (VIEWS). Button. Prices include VAT
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Info (UIKit), Button, Prices include VAT"
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on Info (UIKit) the button label was re-read and nothing else; the hint plays on focus only. The probe now also reveals the text on tap
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Info, Button, Prices include VAT" for a hint
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Info (Views), button, Prices include VAT" with the hint "Double-tap and hold to show tooltip" for `tooltipText`; the tooltip text is spoken after the role
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Info Prices include VAT button", then "Prices include VAT" as its own item

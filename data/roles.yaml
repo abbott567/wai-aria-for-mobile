@@ -172,6 +172,7 @@ entries:
         text: On iOS 17 and later add the `.toggleButton` trait and set `accessibilityValue` to "checked" or "unchecked". VoiceOver reads "Send me updates, switch button, checked"; it never says checkbox.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Send me updates (UIKit), Switch button, checked"'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap "Unchecked", then "Checked", the value alone'
     swiftui:
       fidelity: Partial
       api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
@@ -321,6 +322,7 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting." for a `UISwitch`'
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting."'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on the `UISwitch` "Off", then "On"'
       recommend: Use `UISwitch`. A custom view can only be a toggle button.
       options:
       - name: Use UISwitch
@@ -1032,6 +1034,7 @@ entries:
         text: Use `UITabBar`, or put the tab buttons in a container with the `.tabBar` trait and the `.selected` trait on the current one. VoiceOver reads "selected, Summary, tab, 1 of 2". Give the panel a heading; there is no panel role.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons in a container with the `.tabBar` trait'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on the Items tab "Selected, Items, tab, 2 of 2"'
     swiftui:
       fidelity: Partial
       api: '`TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children'
@@ -1104,6 +1107,7 @@ entries:
         text: Attach a `UIMenu` to the button for the behaviour. VoiceOver read the button as "Edit, button" with no pop-up wording, unlike a SwiftUI `Menu`, so add `accessibilityHint` "Opens a menu"; once open, the items are read as buttons.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Edit (UIKit), Button" for a `UIButton` with a `UIMenu`, no pop-up wording'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on Edit (UIKit) the `UIMenu` items read "Cut, button", "Copy, button", "Paste, button"'
     swiftui:
       fidelity: Weak
       api: '`Menu`; no trait for custom'
@@ -1178,6 +1182,8 @@ entries:
         text: Use `UIAlertController`; VoiceOver announces the title.
       - name: Custom dialog
         text: For a custom dialog set `accessibilityViewIsModal = true` and post `.screenChanged` with its heading so VoiceOver announces it.
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: when the `UIAlertController` appeared "Discard changes?" was read first; swiping on gave "This cannot be undone." and the two actions as "button". The probe''s actions were Cancel and Delete at the time; they are now Keep and Discard to match the web'
     swiftui:
       fidelity: Partial
       api: '`.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view'
@@ -1249,7 +1255,9 @@ entries:
       recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` with the message.'
       options:
       - name: Post an announcement
-        text: 'Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus.'
+        text: 'Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus. Do not post it synchronously inside the button''s action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the message is on screen, a moment after the tap.'
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: nothing spoken after a double tap on Break connection (UIKit); the Caption Panel showed "Connection lost" but it was not voiced, for a plain `.announcement` posted synchronously inside the button''s action. The probe now shows the text and posts the announcement one second after the tap; to be heard again'
     swiftui:
       fidelity: Weak
       api: '`AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status'
@@ -1317,9 +1325,10 @@ entries:
       recommend: Put the text in `accessibilityHint`.
       options:
       - name: Put the text in the hint
-        text: Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT".
+        text: Set `accessibilityHint` to the tooltip text. VoiceOver reads "Info, button, Prices include VAT" on focus. The hint is spoken on focus only; double tapping the button says nothing more, so if the text matters after activation, show it on screen as well.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Info (UIKit), Button, Prices include VAT"'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on Info (UIKit) the button label was re-read and nothing else; the hint plays on focus only. The probe now also reveals the text on tap'
     swiftui:
       fidelity: Weak
       api: '`.help()`, macOS only; use `.accessibilityHint()`'

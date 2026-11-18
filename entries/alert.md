@@ -16,7 +16,7 @@ Each option below is written to be pasted into a ticket for the developer. Where
 
 **Possible only as a workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Post an announcement.** Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus.
+**Post an announcement.** Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus. Do not post it synchronously inside the button's action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the message is on screen, a moment after the tap.
 
 Docs: [UIAccessibility.post](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [UIAccessibility.Notification.announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement)
 
@@ -167,6 +167,7 @@ BREAK CONNECTION (VIEWS). Button
 
 Earlier results by ear and from the emulator, with the device and date.
 
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: nothing spoken after a double tap on Break connection (UIKit); the Caption Panel showed "Connection lost" but it was not voiced, for a plain `.announcement` posted synchronously inside the button's action. The probe now shows the text and posts the announcement one second after the tap; to be heard again
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Save draft was followed at once by "Saved" (low priority) and Break connection by "Connection lost" (high priority)
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Save draft (Views) was followed at once by "Saved (Views)" from a polite region, and Break connection (Views) by "Connection lost (Views)" from an assertive one
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Save draft was followed at once by "Saved at 13728" from the Polite region, and Break connection by "Connection lost" from the Assertive one

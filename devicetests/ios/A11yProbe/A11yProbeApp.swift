@@ -110,10 +110,73 @@ final class InvalidTextField: UITextField {
     required init?(coder: NSCoder) { fatalError() }
 }
 
-func presentAlert(from view: UIView, title: String) {
+func presentAlert(from view: UIView, title: String, cancel: String = "Cancel", confirm: String = "Delete") {
     let alert = UIAlertController(title: title, message: "This cannot be undone.", preferredStyle: .alert)
-    alert.addAction(UIAlertAction(title: "Cancel", style: .cancel)); alert.addAction(UIAlertAction(title: "Delete", style: .destructive))
+    alert.addAction(UIAlertAction(title: cancel, style: .cancel)); alert.addAction(UIAlertAction(title: confirm, style: .destructive))
     view.window?.rootViewController?.topMost.present(alert, animated: true)
+}
+
+/// UIKit: a custom popup for aria-haspopup, as an action sheet.
+func presentSheet(from view: UIView, actions: [String]) {
+    let sheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+    actions.forEach { sheet.addAction(UIAlertAction(title: $0, style: .default)) }
+    sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+    view.window?.rootViewController?.topMost.present(sheet, animated: true)
+}
+
+/// UIKit: post an announcement a moment after the tap. Posted synchronously inside the button's action, the
+/// announcement reached VoiceOver's Caption Panel but was never spoken (iOS 26, 13 Oct 2026, by ear).
+func postAnnouncementLater(_ text: String, polite: Bool, after delay: TimeInterval = 1.0) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+        let s = NSAttributedString(string: text, attributes: polite ? [.accessibilitySpeechQueueAnnouncement: true] : [:])
+        UIAccessibility.post(notification: .announcement, argument: s)
+    }
+}
+
+/// UIKit: a button and a label whose text changes, announced politely (aria-live).
+final class LiveRegionView: UIStackView {
+    private var count = 0
+    private let label = UILabel()
+    init() {
+        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
+        label.text = "0 items in basket (UIKit)"
+        addArrangedSubview(uiButton("Add item (UIKit)") { [weak self] _ in
+            guard let self else { return }
+            count += 1; label.text = "\(count) items in basket (UIKit)"
+            postAnnouncementLater(label.text ?? "", polite: true)
+        })
+        addArrangedSubview(label)
+    }
+    required init(coder: NSCoder) { fatalError() }
+}
+
+/// UIKit: a button that shows a message and announces it assertively (role=alert).
+final class AlertView: UIStackView {
+    private let label = UILabel()
+    init() {
+        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
+        label.isHidden = true
+        addArrangedSubview(uiButton("Break connection (UIKit)") { [weak self] _ in
+            guard let self else { return }
+            label.text = "Connection lost"; label.isHidden = false
+            postAnnouncementLater("Connection lost", polite: false)
+        })
+        addArrangedSubview(label)
+    }
+    required init(coder: NSCoder) { fatalError() }
+}
+
+/// UIKit: a button whose tooltip text is in the hint, and is also revealed on tap (role=tooltip).
+final class TooltipView: UIStackView {
+    private let label = UILabel()
+    init() {
+        super.init(frame: .zero); axis = .vertical; alignment = .leading; spacing = 4
+        label.text = "Prices include VAT"; label.isHidden = true
+        let b = uiButton("Info (UIKit)") { [weak self] _ in self?.label.isHidden.toggle() }
+        b.accessibilityHint = "Prices include VAT"
+        addArrangedSubview(b); addArrangedSubview(label)
+    }
+    required init(coder: NSCoder) { fatalError() }
 }
 
 extension UIViewController { var topMost: UIViewController { presentedViewController?.topMost ?? self } }
@@ -213,7 +276,7 @@ struct StatesSections: View {
         Section("13. aria-live") {
             Button("Add item") { basket += 1; announce("\(basket) items in basket", priority: .low) }
             Text("\(basket) items in basket")
-            UIKitView { uiButton("Add item (UIKit)") { _ in UIAccessibility.post(notification: .announcement, argument: NSAttributedString(string: "Item added", attributes: [.accessibilitySpeechQueueAnnouncement: true])) } }
+            UIKitView { LiveRegionView() }
         }
         Section("14. aria-modal") {
             Button("Delete item") { showModal = true }
@@ -237,7 +300,7 @@ struct StatesSections: View {
             Menu("Options") { Button("Rename") { }; Button("Delete") { } }
             Button("Options (hint)") { }.accessibilityHint("Opens a menu")
             UIKitView { let b = uiButton("Options (UIKit)"); b.menu = UIMenu(children: [UIAction(title: "Rename") { _ in }, UIAction(title: "Delete") { _ in }]); b.showsMenuAsPrimaryAction = true; return b }
-            UIKitView { let b = uiButton("Options (UIKit, hint)"); b.accessibilityHint = "Opens a menu"; return b }
+            UIKitView { let b = uiButton("Options (UIKit, hint)") { b in presentSheet(from: b, actions: ["Rename", "Delete"]) }; b.accessibilityHint = "Opens a menu"; return b }
         }
         Section("17. aria-level") {
             Text("Delivery").font(.title3).accessibilityAddTraits(.isHeader).accessibilityHeading(.h2)
@@ -273,6 +336,7 @@ struct RolesSections: View {
     @State private var tab = 0
     @State private var showDialog = false
     @State private var showAlert = false
+    @State private var showTip = false
     @State private var status = ""
 
     var body: some View {
@@ -366,17 +430,18 @@ struct RolesSections: View {
                 .sheet(isPresented: $showDialog) { VStack { Text("Edit name").font(.headline).accessibilityAddTraits(.isHeader); Button("Done") { showDialog = false } }.padding() }
             Button("Open alert dialog") { showAlert = true }
                 .alert("Discard changes?", isPresented: $showAlert) { Button("Keep", role: .cancel) { }; Button("Discard", role: .destructive) { } }
-            UIKitView { uiButton("Open alert dialog (UIKit)") { b in presentAlert(from: b, title: "Discard changes?") } }
+            UIKitView { uiButton("Open alert dialog (UIKit)") { b in presentAlert(from: b, title: "Discard changes?", cancel: "Keep", confirm: "Discard") } }
         }
         Section("39. alert / status") {
             Button("Save draft") { status = "Saved"; announce("Saved", priority: .low) }
             Button("Break connection") { announce("Connection lost", priority: .high) }
             Text(status)
-            UIKitView { uiButton("Break connection (UIKit)") { _ in UIAccessibility.post(notification: .announcement, argument: "Connection lost") } }
+            UIKitView { AlertView() }
         }
         Section("40. tooltip") {
-            Button("Info") { }.accessibilityHint("Prices include VAT")
-            UIKitView { let b = uiButton("Info (UIKit)"); b.accessibilityHint = "Prices include VAT"; return b }
+            Button("Info") { showTip.toggle() }.accessibilityHint("Prices include VAT")
+            if showTip { Text("Prices include VAT") }
+            UIKitView { TooltipView() }
         }
         Section("41. group / region") {
             HStack { Button("Standard") { }; Button("Express") { } }.accessibilityElement(children: .contain).accessibilityLabel("Delivery options")

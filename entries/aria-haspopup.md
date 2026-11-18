@@ -152,6 +152,7 @@ Rename. 1 of 2. In list. 2 items
 Earlier results by ear and from the emulator, with the device and date.
 
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Options (UIKit), Button" for a `UIButton` with a `UIMenu` and `showsMenuAsPrimaryAction`, no pop-up wording; "Options (UIKit, hint), Button, Opens a menu" with the hint
+- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on Options (UIKit) the `UIMenu` opened and its items read "Rename, button", "Delete, button", "Dismiss context menu, button"; nothing called it a menu. Options (UIKit, hint) had no action at the time and only re-read its label; the probe now opens an action sheet from it
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Options (system Menu), Button, Pop-up button, Double-tap to activate the picker" for a `Menu`; "Options (custom, hint), Button, Opens a menu" for a button with a hint
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the system `Menu` moved the cursor to "Rename, Button"
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button

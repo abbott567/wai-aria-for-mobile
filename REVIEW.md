@@ -96,6 +96,14 @@ iPhone, UIKit components:
 - [x] 40 tooltip: "Info (UIKit)"
   - !Didn't launch a tooltip, just reannounced the button label
 
+iPhone, UIKit components rebuilt on 13 Oct after the results above, to hear again:
+
+- [ ] 13 aria-live: "Add item (UIKit)" now updates a visible count and posts the announcement one second after the tap, queued. Expect "1 items in basket (UIKit)" to be spoken.
+- [ ] 16 aria-haspopup: "Options (UIKit, hint)" now opens an action sheet. Write down what is spoken when it appears and how its items read.
+- [ ] 39 alert: "Break connection (UIKit)" now shows "Connection lost" and posts the announcement one second after the tap, not queued. Expect "Connection lost" to be spoken.
+- [ ] 40 tooltip: "Info (UIKit)" now reveals "Prices include VAT" under the button when tapped, and so does the SwiftUI "Info". Write down whether the revealed text is spoken.
+- [ ] 38 dialog: "Open alert dialog (UIKit)" now has Keep and Discard buttons, as on the web. Only worth a listen if you want the exact words on the page.
+
 iPhone, SwiftUI components whose change announcement is still from the ear transcripts of 25 Sep:
 
 - [ ] 5 aria-expanded: "Show details"

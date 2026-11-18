@@ -308,6 +308,7 @@ entries:
         text: Set the control's `accessibilityValue` to "Collapsed" or "Expanded" and update it whenever the state changes. VoiceOver reads "Show details, collapsed, button" on focus and announces the new value when it changes, which matches the web.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Show details (UIKit), Collapsed, Button" for `accessibilityValue`'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap "Show details (UIKit), Expanded", and on the next "Show details (UIKit), Collapsed"; the label and the new value were read together'
     swiftui:
       fidelity: Partial
       api: '`.accessibilityValue("Expanded")`'
@@ -383,6 +384,7 @@ entries:
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Agree to terms, switch button, checked, double tap to toggle setting" for the `.toggleButton` trait + value; activation said "Checked" and the value never changed because the probe had no handler, fixed afterwards, after which activation said "Unchecked"'
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Agree to terms (UIKit, before iOS 17), checked, Button" for the `.button` trait with a value'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on the `.toggleButton` control "Unchecked", then "Checked", the value alone; for the `.button` trait with a value "Agree to terms (UIKit, before iOS 17), Unchecked", then "Agree to terms (UIKit, before iOS 17), Checked", label and value together'
       recommend: On iOS 17 and later use the `.toggleButton` trait with a value of "checked" or "unchecked". Before that, a button with the value text.
       options:
       - name: Toggle button trait with a value
@@ -541,6 +543,7 @@ entries:
         text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "On" or "Off". VoiceOver reads "Bold, switch button, on". Before iOS 17, use the `.selected` trait for the pressed state.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Bold (UIKit), Switch button, On, Double-tap to toggle setting." for the `.toggleButton` trait with a value'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap "Off", then "On", the value alone'
     swiftui:
       fidelity: Partial
       api: '`.isToggle` trait + value (iOS 17+)'
@@ -887,7 +890,9 @@ entries:
       recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` when the content changes; use a queued announcement attribute for polite behaviour.'
       options:
       - name: Announce the change
-        text: 'When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus.'
+        text: 'When the content changes, post `UIAccessibility.post(notification: .announcement, argument: newText)`. For polite behaviour, pass an `NSAttributedString` with `accessibilitySpeechQueueAnnouncement: true` so it waits for current speech. VoiceOver announces the text without moving focus. Do not post it synchronously inside the button''s action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.'
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: nothing spoken after a double tap on Add item (UIKit); VoiceOver clicked, and the Caption Panel showed the announcement text, but it was not voiced. The announcement was posted synchronously inside the button''s action with `accessibilitySpeechQueueAnnouncement`. The probe now posts it one second after the tap; to be heard again'
     swiftui:
       fidelity: Weak
       api: '`.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that'
@@ -957,6 +962,8 @@ entries:
       options:
       - name: Mark the overlay modal and move focus
         text: 'On a custom overlay set `accessibilityViewIsModal = true` so VoiceOver ignores everything behind it, and post `UIAccessibility.post(notification: .screenChanged, argument: firstElement)` so focus lands inside. System alerts and sheets do this already.'
+      heard:
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: when the `UIAlertController` appeared "Delete this item?" was read first; swiping on gave "This cannot be undone.", "Cancel, button", "Delete, button"'
     swiftui:
       fidelity: Exact
       api: '`.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already'
@@ -1110,6 +1117,7 @@ entries:
         text: For a custom popup, set `accessibilityHint` to "Opens a menu". VoiceOver reads it after the role.
       heard:
       - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Options (UIKit), Button" for a `UIButton` with a `UIMenu` and `showsMenuAsPrimaryAction`, no pop-up wording; "Options (UIKit, hint), Button, Opens a menu" with the hint'
+      - 'iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, by ear with the Caption Panel, rebuilt probe: after a double tap on Options (UIKit) the `UIMenu` opened and its items read "Rename, button", "Delete, button", "Dismiss context menu, button"; nothing called it a menu. Options (UIKit, hint) had no action at the time and only re-read its label; the probe now opens an action sheet from it'
     swiftui:
       fidelity: Weak
       api: none; hint
