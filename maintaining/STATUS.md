@@ -6,14 +6,14 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 ## At a glance
 
-| | iPhone: UIKit | iPhone: SwiftUI | Pixel: Views | Pixel: Compose | Mac: Web | Total |
-| --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 1 | 1 | 0 | 0 | 0 | 2 |
-| To hear | 5 | 6 | 1 | 1 | 0 | 13 |
-| Not yet reviewed | 28 | 37 | 39 | 43 | 44 | 191 |
-| No component in the app | 10 | 0 | 4 | 0 | 0 | 14 |
+| | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Reviewed | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| To hear | 5 | 6 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 13 |
+| Not yet reviewed | 28 | 37 | 44 | 44 | 39 | 43 | 44 | 44 | 44 | 367 |
+| No component in the app | 10 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 14 |
 
-React Native and Flutter have no probe app, so their 88 ratings are not counted here.
+React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
 
 ## Next on the iPhone
 
@@ -47,8 +47,12 @@ Nothing is waiting on a specific listen.
 These cells have a machine recording but no listening note. Walk them and say what you hear, even when it matches the page.
 
 - **iPhone, SwiftUI:** landmarks
+- **iPhone, React Native:** all 44
+- **iPhone, Flutter:** aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-expanded, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, checkbox, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
 - **Pixel, Views:** aria-hidden, aria-invalid, aria-required, table, presentation
 - **Pixel, Compose:** aria-controls, tooltip, landmarks
+- **Pixel, React Native:** all 44
+- **Pixel, Flutter:** all 44
 
 ## After that
 
@@ -63,61 +67,63 @@ The probe app has nothing to listen to for these cells: the entry's screen shows
 
 ## Every cell
 
-| ARIA | UIKit | SwiftUI | Views | Compose | Web |
-| --- | --- | --- | --- | --- | --- |
-| [aria-label](../entries/aria-label.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-labelledby](../entries/aria-labelledby.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-describedby](../entries/aria-describedby.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| [aria-hidden](../entries/aria-hidden.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
-| [aria-expanded](../entries/aria-expanded.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| [aria-checked](../entries/aria-checked.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| [aria-selected](../entries/aria-selected.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-pressed](../entries/aria-pressed.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| [aria-disabled](../entries/aria-disabled.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-current](../entries/aria-current.md) | Not yet | Not yet | No component | Not yet | Not yet |
-| [aria-busy](../entries/aria-busy.md) | No component | Not yet | No component | Not yet | Not yet |
-| [aria-invalid](../entries/aria-invalid.md) | Not yet | Not yet | No quote yet | Not yet | Not yet |
-| [aria-live](../entries/aria-live.md) | Reviewed 18 Nov 2026 | Reviewed 18 Nov 2026 | Not yet | Not yet | Not yet |
-| [aria-modal](../entries/aria-modal.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-valuenow](../entries/aria-valuenow.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-haspopup](../entries/aria-haspopup.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| [aria-level](../entries/aria-level.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [aria-posinset](../entries/aria-posinset.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| [aria-required](../entries/aria-required.md) | No component | Not yet | No quote yet | Not yet | Not yet |
-| [aria-roledescription](../entries/aria-roledescription.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| [aria-controls](../entries/aria-controls.md) | No component | Not yet | Not yet | No quote yet | Not yet |
-| [button](../entries/button.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [link](../entries/link.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [checkbox](../entries/checkbox.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| [radio](../entries/radio.md) | Not yet | Not yet | To hear | To hear | Not yet |
-| [switch](../entries/switch.md) | Not yet | To hear | Not yet | Not yet | Not yet |
-| [textbox](../entries/textbox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [combobox](../entries/combobox.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [slider](../entries/slider.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [spinbutton](../entries/spinbutton.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [progressbar](../entries/progressbar.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [heading](../entries/heading.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [img](../entries/img.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [list](../entries/list.md) | No component | Not yet | Not yet | Not yet | Not yet |
-| [table](../entries/table.md) | No component | Not yet | No quote yet | Not yet | Not yet |
-| [tablist](../entries/tablist.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [menu](../entries/menu.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [dialog](../entries/dialog.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| [alert](../entries/alert.md) | To hear | Not yet | Not yet | Not yet | Not yet |
-| [tooltip](../entries/tooltip.md) | To hear | To hear | Not yet | No quote yet | Not yet |
-| [group](../entries/group.md) | Not yet | Not yet | Not yet | Not yet | Not yet |
-| [landmarks](../entries/landmarks.md) | No component | No quote yet | No component | No quote yet | Not yet |
-| [separator](../entries/separator.md) | No component | Not yet | No component | Not yet | Not yet |
-| [presentation](../entries/presentation.md) | No component | Not yet | No quote yet | Not yet | Not yet |
+| ARIA | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [aria-label](../entries/aria-label.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-labelledby](../entries/aria-labelledby.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-describedby](../entries/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-hidden](../entries/aria-hidden.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-expanded](../entries/aria-expanded.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-checked](../entries/aria-checked.md) | Not yet | To hear | No quote yet | Not yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-selected](../entries/aria-selected.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-pressed](../entries/aria-pressed.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-disabled](../entries/aria-disabled.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-current](../entries/aria-current.md) | Not yet | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-busy](../entries/aria-busy.md) | No component | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-invalid](../entries/aria-invalid.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-live](../entries/aria-live.md) | Reviewed 18 Nov 2026 | Reviewed 18 Nov 2026 | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-modal](../entries/aria-modal.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-valuenow](../entries/aria-valuenow.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-haspopup](../entries/aria-haspopup.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-level](../entries/aria-level.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-posinset](../entries/aria-posinset.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-required](../entries/aria-required.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-roledescription](../entries/aria-roledescription.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-controls](../entries/aria-controls.md) | No component | Not yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
+| [button](../entries/button.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [link](../entries/link.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [checkbox](../entries/checkbox.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [radio](../entries/radio.md) | Not yet | Not yet | No quote yet | No quote yet | To hear | To hear | No quote yet | No quote yet | Not yet |
+| [switch](../entries/switch.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [textbox](../entries/textbox.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [combobox](../entries/combobox.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [slider](../entries/slider.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [spinbutton](../entries/spinbutton.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [progressbar](../entries/progressbar.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [heading](../entries/heading.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [img](../entries/img.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [list](../entries/list.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [table](../entries/table.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [tablist](../entries/tablist.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [menu](../entries/menu.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [dialog](../entries/dialog.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [alert](../entries/alert.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [tooltip](../entries/tooltip.md) | To hear | To hear | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
+| [group](../entries/group.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [landmarks](../entries/landmarks.md) | No component | No quote yet | No quote yet | No quote yet | No component | No quote yet | No quote yet | No quote yet | Not yet |
+| [separator](../entries/separator.md) | No component | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
+| [presentation](../entries/presentation.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 
 ## Other open items
 
-- React Native and Flutter have no probe app, so their 88 ratings rest on documentation and source. Decide whether to build an Expo app and a Flutter app with the same 44 screens.
-- Re-record each entry by machine as it is reviewed. Recordings made before 18 November 2026 come from the old single-list apps, so their labels still carry "(UIKit)" and "(Views)".
+- The React Native and Flutter ratings were written from documentation and source. Their probe apps exist since 18 November 2026, but only aria-live has been recorded in them. Record all 44 entries in both apps on both phones, then review them.
+- The iPhone holds only three apps signed with a free developer account, and one slot is taken by another app of Craig's. So only one of the React Native and Flutter probes can be on the iPhone at a time; maintaining/probes/install.py swaps them. A paid developer account, or removing the other app, would lift this.
+- React Native and Flutter each have one rating per entry, set at the worse of the two phones. Now that both phones can be heard, decide whether to give each phone its own rating.
+- Re-record each entry in the native apps and the web reference. Recordings made before 18 November 2026 come from the old single-list apps, so their labels still carry "(UIKit)" and "(Views)". Only aria-live has been redone.
 - Optional: walk the web reference in Safari on the iPhone with VoiceOver for a mobile web baseline, and report only where the words differ from the macOS quote.
 - The published copy of the web reference is older than the one in maintaining/probes/web. Republish it if it is still being shared.
 - A website built from the same data, with a framework filter, when someone other than the author needs one.
 
 ---
 
-*This page is generated, so do not edit it here. It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` under [maintaining/entries/](../maintaining/entries/), and from `open_items` in [maintaining/index.yaml](../maintaining/index.yaml). Edit those. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` (for React Native and Flutter, `reviewed_ios`, `to_hear_android` and so on) under [maintaining/entries/](../maintaining/entries/), and from `open_items` in [maintaining/index.yaml](../maintaining/index.yaml). Edit those. Then rebuild. [How to change things](../maintaining/changing-things.md).*

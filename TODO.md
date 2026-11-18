@@ -4,22 +4,23 @@ The plain-English list of what is left, in the order to do it. Tick things off a
 
 This page is written by hand and Claude keeps it up to date as you report results. The full tracker, with every row and every framework, is [maintaining/STATUS.md](maintaining/STATUS.md).
 
-Written 18 November 2026.
+Last updated 18 November 2026.
 
-## 1. Check the new setup
+## 1. Check the two new apps
 
-Do this once. It is about whether the reorganised repo and apps make sense to you.
+React Native and Flutter now have test apps of their own, built on 18 November 2026. Until then their ratings came only from reading documentation.
 
-- [x] **Open the app on the iPhone.** You should see a list of 44 names, such as aria-label and aria-live. Tap one. It opens on its own screen, with a SwiftUI heading and a UIKit heading.
-- [x] **Open the app on the Pixel.** Same list. Each screen has a Jetpack Compose heading and an Android Views heading.
-- [x] **Try to find everything about aria-haspopup without asking Claude.** Its page, its evidence, its screen in the app, where you would change its wording, and whether it has been reviewed. Start from the [README](README.md). If you get stuck, that is a fault in the layout, so say where.
-- [x] **Commit, if you are happy.** Everything is on a branch called `restructure` and nothing is committed. If something feels wrong, say what before committing.
+- [ ] **Open "A11y probe RN" on the Pixel**, and "A11y probe Flutter" beside it. Each has the same list of 44 names. There are no SwiftUI or Compose headings inside, because the whole app is the one framework.
+- [ ] **Open "A11y probe RN" on the iPhone.** The Flutter one is not on the iPhone right now. See the first decision in section 5 for why.
+- [ ] **Commit, if you are happy.** The two new apps and everything that goes with them are uncommitted on the `restructure` branch.
 
 ## 2. Listen on the iPhone
 
 Turn on VoiceOver and the Caption Panel first. After each double tap, wait three seconds before you swipe.
 
-The iPhone app stops opening on **25 November**. Ask Claude to reinstall it if you come back to this after then.
+The iPhone apps stop opening on **25 November**. Ask Claude to reinstall them if you come back to this after then.
+
+Everything in this section is in the app called "A11y probe", the one with SwiftUI and UIKit headings.
 
 Each item names the screen to open, then the heading to look under.
 
@@ -45,7 +46,7 @@ And one that needs a finger:
 
 ## 3. Listen on the Pixel
 
-Turn on TalkBack and its on-screen speech output first.
+Turn on TalkBack and its on-screen speech output first. These are in the app called "A11y probe".
 
 - [ ] **radio, under Jetpack Compose.** Double tap "Express". Is "selected" spoken? Is "Standard" then read as "not selected"?
 - [ ] **radio, under Android Views.** The same.
@@ -62,20 +63,28 @@ These have a machine recording but nobody has listened to them. Swipe through ea
 
 Nothing to listen to here. Tell Claude what you want.
 
+- [ ] **The iPhone only has room for two of the three test apps.** Apple allows three apps from a free developer account, and your Tesco storybook app has one of the slots. Claude has not touched it. Three ways forward:
+  - leave it, and ask Claude to swap between the React Native and Flutter apps when you need the other one. It takes seconds.
+  - remove the storybook app from the iPhone, so all three fit.
+  - use a paid Apple developer account. That also ends the weekly reinstalling.
 - [ ] **Fourteen empty spots in the apps.** On these screens the app shows a heading with "No component yet" under it, because that framework's example was never built. Should Claude build them, or is the other framework's result enough?
   - iPhone, under UIKit: aria-busy, aria-posinset, aria-required, aria-roledescription, aria-controls, list, table, landmarks, separator and presentation.
   - Pixel, under Android Views: aria-current, aria-busy, landmarks and separator.
-- [ ] **Record all 44 again by machine.** Only aria-live has been recorded on the new apps. The other 43 still show October's recordings, with the old "(UIKit)" and "(Views)" labels. Claude can redo them all. It needs both phones plugged in and unlocked with their screen readers on, and it takes over this Mac's Safari for a while. Say when.
-- [ ] **React Native and Flutter.** There are no test apps for them, so their 88 ratings come from reading documentation. Do you want apps built?
+- [ ] **Record all 44 by machine, in every app.** Only aria-live has been recorded so far. In the two original apps the other 43 still show October's recordings, with the old "(UIKit)" and "(Views)" labels. In the React Native and Flutter apps the other 43 have no recording at all. Claude can do the lot. It needs both phones plugged in and unlocked with their screen readers on, it takes over this Mac's Safari for a while, and it will take a few hours. Say when.
+- [ ] **One rating or two for React Native and Flutter?** Each has a single rating per screen, set at whichever phone does worse. Now that both phones can be tested, would you rather see a rating for each phone?
 - [ ] **The public copy of the web examples** is now out of date. Should it be republished?
 
 ## 6. The full walk-through
 
 The last and biggest job. Do it after everything above.
 
-- [ ] **All 44 screens on the iPhone**, both headings on every screen.
-- [ ] **All 44 screens on the Pixel**, both headings on every screen.
+- [ ] **All 44 screens in "A11y probe" on the iPhone**, both headings on every screen.
+- [ ] **All 44 screens in "A11y probe" on the Pixel**, both headings on every screen.
+- [ ] **All 44 screens in "A11y probe RN"**, on the iPhone and on the Pixel.
+- [ ] **All 44 screens in "A11y probe Flutter"**, on the iPhone and on the Pixel.
 - [ ] **All 44 on the Mac**, in the web examples with VoiceOver.
+
+It is best done after the machine recording in section 5, because the recordings will show where to listen hardest.
 
 Only report what is wrong. If a screen sounds like its page says, move on.
 
@@ -87,6 +96,9 @@ One line for each thing you tried. Give the screen's name, the heading it was un
 aria-haspopup UIKit "Options" (Say it in the hint): after double tap: "Alert, Rename, button". Verdict: stands
 alert UIKit "Break connection": after double tap: nothing. Verdict: component broken
 aria-expanded SwiftUI "Show details": after double tap: "Expanded". Swiped back: "Show details, Expanded, button". Verdict: stands
+aria-live Flutter iPhone "Add item": after double tap: "1 items in basket". Verdict: stands
 ```
+
+For React Native and Flutter, say which phone, because the same app can behave differently on each.
 
 Short is fine. `radio Compose "Express": stands` is enough when it matches. Send a few at a time. The longer guide is [maintaining/reviewing.md](maintaining/reviewing.md).

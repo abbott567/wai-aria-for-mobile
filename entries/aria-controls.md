@@ -83,8 +83,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: activating Toggle filters was followed by "Filter panel content", VoiceOver's cursor moved to the panel by `AccessibilityFocusState`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Toggle filters (Views), button"; the panel, placed after the button with `accessibilityTraversalAfter`, appeared silently on activation
 - **Jetpack Compose:** no listening note yet. The machine recording is on the evidence page.
-- **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
-- **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
+- **React Native:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter:** no listening note yet. The machine recording is on the evidence page.
 
 Source: [Appt accessibility-order](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-order). Back to the [index](../index.md).
 

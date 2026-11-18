@@ -85,8 +85,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **SwiftUI:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, probe rebuilt to post one second after the tap: on focus "Add item, button"; after a double tap "Add item" was re-read, then "1 items in basket" was spoken without focus moving; a second tap gave "Add item", then "2 items in basket"; focusing the text read the new count
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround
-- **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
-- **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
+- **React Native:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter:** no listening note yet. The machine recording is on the evidence page.
 
 Source: [Appt accessibility-live-region](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-live-region). Back to the [index](../index.md).
 

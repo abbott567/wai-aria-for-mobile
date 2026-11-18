@@ -85,8 +85,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "3 items, Heading." then "Apples", "Pears", "Plums" with the count in a heading above the list
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Apples (Views), 1 of 3, in list, 3 items" for a `ListView`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3"
-- **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
-- **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
+- **React Native:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter:** no listening note yet. The machine recording is on the evidence page.
 
 Source: [Appt element-position](https://github.com/appt-org/accessibility-code-examples/tree/main/element-position). Back to the [index](../index.md).
 

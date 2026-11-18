@@ -50,7 +50,7 @@ hears:                        <- the "What the user hears" lines
   android: ...
 ```
 
-The six framework blocks are `uikit`, `swiftui`, `android_views`, `jetpack_compose`, `react_native` and `flutter`. Every field is explained in [README.md](README.md#what-is-in-an-entryyaml).
+The six framework blocks are `uikit`, `swiftui`, `android_views`, `jetpack_compose`, `react_native` and `flutter`. The last two run on both phones, so their review lines say which phone: `reviewed_ios`, `reviewed_android`, `to_hear_ios` and `to_hear_android`. Every field is explained in [README.md](README.md#what-is-in-an-entryyaml).
 
 ## Worked examples
 
@@ -202,6 +202,6 @@ These are written by hand, so edit them like any document:
 
 ## What needs more than an edit
 
-- **An example in an app.** The code is under `maintaining/probes/`, and the app has to be rebuilt and reinstalled. Ask Claude.
+- **An example in an app.** The code is under `maintaining/probes/`, and the app has to be rebuilt and reinstalled. There are four apps and a web page, so a change to the advice for one framework means a change to that framework's app. Ask Claude.
 - **A recording.** Never edit one. Record it again, as [README.md](README.md#recording-by-machine) describes.
-- **A new row.** It needs a data file and a screen in all three apps under the same name. Ask Claude.
+- **A new row.** It needs a data file, and a screen in the web page and all four apps under the same name. Ask Claude.

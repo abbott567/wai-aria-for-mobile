@@ -93,8 +93,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Town, Text field, Double-tap to edit."; "Search, Search field, Double-tap to edit." for the `.isSearchField` trait
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Town (Views), edit box" and "Search (Views), edit box"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Edit box, Town" and "Edit box, Search"; nothing marks the search field
-- **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
-- **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
+- **React Native:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter:** no listening note yet. The machine recording is on the evidence page.
 
 Source: [Appt input-label](https://github.com/appt-org/accessibility-code-examples/tree/main/input-label). Back to the [index](../index.md).
 

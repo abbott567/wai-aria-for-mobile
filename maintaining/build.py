@@ -33,7 +33,6 @@ OS_GROUPS = [("iOS", [("uikit", "UIKit"), ("swiftui", "SwiftUI")], "ios", "Voice
              ("Android", [("android_views", "Android Views"), ("jetpack_compose", "Jetpack Compose")], "android", "TalkBack"),
              ("React Native", [("react_native", "React Native")], None, None),
              ("Flutter", [("flutter", "Flutter")], None, None)]
-NO_PROBE = {"react_native", "flutter"}   # rated from source; no probe app to listen to
 
 # The one scale, best to worst. These four words are used everywhere: data, pages, status and review reports.
 SCALE = ["Exact", "Similar", "Workaround", "None"]
@@ -112,7 +111,7 @@ def read_recording(path):
 
 
 def recordings(e, platform):
-    """(walk or None, [activation runs]) for one platform: web, ios or android."""
+    """(walk or None, [activation runs]) for one platform: one of the keys of REC_LABELS."""
     d = HERE / "entries" / entry_key(e) / "recordings"
     walk = d / f"{platform}-walk.txt"
     return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob(f"{platform}-press-*.txt"))]
@@ -213,8 +212,6 @@ def render_entry(e):
         h = latest(e["platforms"][k].get("heard"))
         if h:
             out.append(f"- **{label}:** {heard_line(h)}")
-        elif k in NO_PROBE:
-            out.append(f"- **{label}:** not recorded. There is no probe app for this framework, so the rating rests on its source.")
         elif e["platforms"][k].get("no_component"):
             out.append(f"- **{label}:** nothing to listen to yet. The probe app has no {label} component for this entry.")
         else:
@@ -226,7 +223,9 @@ def render_entry(e):
     return "\n".join(out)
 
 
-REC_LABELS = {"web": "Web reference", "ios": "iOS: SwiftUI and UIKit", "android": "Android: Compose and Views"}
+REC_LABELS = {"web": "Web reference", "ios": "iOS: SwiftUI and UIKit", "android": "Android: Compose and Views",
+              "rn-ios": "React Native on iOS", "rn-android": "React Native on Android",
+              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android"}
 
 
 def render_evidence(e):
@@ -237,7 +236,7 @@ def render_evidence(e):
            "## Recordings", "",
            "Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
-    for platform in ["web", "ios", "android"]:
+    for platform in REC_LABELS:
         walk, presses = recordings(e, platform)
         runs = ([("Walking through the entry", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         if not runs:
@@ -276,23 +275,35 @@ def render_cheat_sheet(key, label, docs):
 
 # ---- review status ----------------------------------------------------------------------------------
 
-# the cells a person can listen to: key, device, column heading, anchor on the entry page
-REVIEWABLE = [("uikit", "iPhone", "UIKit", "uikit"), ("swiftui", "iPhone", "SwiftUI", "swiftui"),
-              ("android_views", "Pixel", "Views", "android-views"), ("jetpack_compose", "Pixel", "Compose", "jetpack-compose"),
-              ("web", "Mac", "Web", None)]
+# The cells a person can listen to: framework key, device, column heading, anchor on the entry page, and for the
+# two frameworks that run on both phones, which phone's review fields to read.
+REVIEWABLE = [("uikit", "iPhone", "UIKit", "uikit", None), ("swiftui", "iPhone", "SwiftUI", "swiftui", None),
+              ("react_native", "iPhone", "React Native", "react-native", "ios"), ("flutter", "iPhone", "Flutter", "flutter", "ios"),
+              ("android_views", "Pixel", "Views", "android-views", None), ("jetpack_compose", "Pixel", "Compose", "jetpack-compose", None),
+              ("react_native", "Pixel", "React Native", "react-native", "android"), ("flutter", "Pixel", "Flutter", "flutter", "android"),
+              ("web", "Mac", "Web", None, None)]
 
 
-def review_cell(e, key):
-    """The review fields of one cell. The web reference keeps its fields on the entry itself."""
+def review_cell(e, key, device=None, phone=None):
+    """The review fields of one cell on one device.
+
+    The web reference keeps its fields on the entry itself. React Native and Flutter have one cell but two phones,
+    so their fields carry the phone: reviewed_ios, to_hear_android and so on, and only the listening notes taken on
+    that device count.
+    """
     if key == "web":
         return {"reviewed": e.get("web_reviewed"), "to_hear": e.get("web_to_hear"), "heard": e.get("web_heard")}
-    return e["platforms"][key]
+    c = e["platforms"][key]
+    if not phone:
+        return c
+    return {"reviewed": c.get(f"reviewed_{phone}"), "to_hear": c.get(f"to_hear_{phone}"), "no_component": c.get("no_component"),
+            "heard": [h for h in c.get("heard") or [] if h["device"].startswith(device)]}
 
 
-def review_state(e, key):
+def review_state(e, key, device=None, phone=None):
     """One of: 'No component' (the app has nothing to listen to), 'To hear' (a specific listen is waiting),
     'Reviewed', 'No quote yet', 'Not yet'."""
-    c = review_cell(e, key)
+    c = review_cell(e, key, device, phone)
     if c.get("no_component"):
         return "No component"
     if c.get("to_hear"):
@@ -309,48 +320,48 @@ def render_status(docs, open_items):
     out = [banner("the reviewed and to_hear fields in the entry.yaml files, or open_items in maintaining/index.yaml,"), "", "# Status", "",
            "What has been reviewed by ear, what is waiting on a listen, and what comes next. How to do a review and how to report it is in [reviewing.md](reviewing.md).", "",
            "## At a glance", "",
-           "| | " + " | ".join(f"{device}: {col}" for _, device, col, _ in REVIEWABLE) + " | Total |", "| --- |" + " --- |" * (len(REVIEWABLE) + 1)]
-    states = {key: [review_state(e, key) for e in entries] for key, _, _, _ in REVIEWABLE}
+           "| | " + " | ".join(f"{device}: {col}" for _, device, col, _, _ in REVIEWABLE) + " | Total |", "| --- |" + " --- |" * (len(REVIEWABLE) + 1)]
+    states = {(key, device): [review_state(e, key, device, phone) for e in entries] for key, device, _, _, phone in REVIEWABLE}
     for label, match in (("Reviewed", ("Reviewed",)), ("To hear", ("To hear",)), ("Not yet reviewed", ("Not yet", "No quote yet")), ("No component in the app", ("No component",))):
-        counts = [sum(s in match for s in states[key]) for key, _, _, _ in REVIEWABLE]
+        counts = [sum(s in match for s in states[key, device]) for key, device, _, _, _ in REVIEWABLE]
         out.append(f"| {label} | " + " | ".join(str(c) for c in counts) + f" | {sum(counts)} |")
-    out += ["", f"React Native and Flutter have no probe app, so their {2 * len(entries)} ratings are not counted here.", ""]
+    out += ["", "React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.", ""]
     for device in ("iPhone", "Pixel", "Mac"):
         out += [f"## Next on the {device}", ""]
-        items = [(e, key, col, anc) for e in entries for key, d, col, anc in REVIEWABLE if d == device and review_state(e, key) == "To hear"]
+        items = [(e, key, col, anc, phone) for e in entries for key, d, col, anc, phone in REVIEWABLE if d == device and review_state(e, key, d, phone) == "To hear"]
         if not items:
             out += ["Nothing is waiting on a specific listen.", ""]
             continue
         out += ["Each of these is waiting on one specific listen.", ""]
-        for n, (e, key, col, anc) in enumerate(items, start=1):
+        for n, (e, key, col, anc, phone) in enumerate(items, start=1):
             link = f"../entries/{entry_key(e)}.md" + (f"#{anc}" if anc else "")
-            out.append(f"{n}. **{short(e)}, {col}.** {review_cell(e, key)['to_hear']} [Page]({link}).")
+            out.append(f"{n}. **{short(e)}, {col}.** {review_cell(e, key, device, phone)['to_hear']} [Page]({link}).")
         out.append("")
     out += ["## No quote yet", "",
             "These cells have a machine recording but no listening note. Walk them and say what you hear, even when it matches the page.", ""]
-    for key, device, col, _ in REVIEWABLE:
-        names = [short(e) for e in entries if review_state(e, key) == "No quote yet"]
+    for key, device, col, _, phone in REVIEWABLE:
+        names = [short(e) for e in entries if review_state(e, key, device, phone) == "No quote yet"]
         if names:
-            out.append(f"- **{device}, {col}:** " + ", ".join(names))
+            out.append(f"- **{device}, {col}:** " + (f"all {len(names)}" if len(names) == len(entries) else ", ".join(names)))
     out += ["", "## After that", "",
             "Every cell still marked Not yet needs the confirmation pass: walk the entry's screen and report only what is wrong.", "",
             "## No component in the app", "",
             "The probe app has nothing to listen to for these cells: the entry's screen shows the framework's heading with a note under it. On most of them the page asks for the same thing as the other framework, such as putting the word in the label. Each needs a decision: build the component, or accept that the other framework's result stands for both.", ""]
-    for key, device, col, _ in REVIEWABLE:
-        names = [short(e) for e in entries if review_state(e, key) == "No component"]
+    for key, device, col, _, phone in REVIEWABLE:
+        names = [short(e) for e in entries if review_state(e, key, device, phone) == "No component"]
         if names:
             out.append(f"- **{device}, {col}:** " + ", ".join(names))
     out += ["",
             "## Every cell", "",
-            "| ARIA | " + " | ".join(col for _, _, col, _ in REVIEWABLE) + " |", "| --- |" + " --- |" * len(REVIEWABLE)]
+            "| ARIA | " + " | ".join(f"{device}: {col}" for _, device, col, _, _ in REVIEWABLE) + " |", "| --- |" + " --- |" * len(REVIEWABLE)]
     for e in entries:
         cells = []
-        for key, _, _, _ in REVIEWABLE:
-            state = review_state(e, key)
-            cells.append(f"Reviewed {fmt_date(review_cell(e, key)['reviewed'])}" if state == "Reviewed" else state)
+        for key, device, _, _, phone in REVIEWABLE:
+            state = review_state(e, key, device, phone)
+            cells.append(f"Reviewed {fmt_date(review_cell(e, key, device, phone)['reviewed'])}" if state == "Reviewed" else state)
         out.append(f"| [{e['slug']}](../entries/{entry_key(e)}.md) | " + " | ".join(cells) + " |")
     out += ["", "## Other open items", ""] + [f"- {item}" for item in open_items] + [""]
-    out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
+    out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` (for React Native and Flutter, `reviewed_ios`, `to_hear_android` and so on) under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
     return "\n".join(out)
 
 
@@ -364,12 +375,18 @@ def probe_mismatches(docs):
     ios = "".join(p.read_text() for p in sorted((probes / "ios" / "A11yProbe").glob("*.swift")))
     android = "".join(p.read_text() for p in sorted((probes / "android" / "app" / "src" / "main").rglob("*.kt")))
     web = (probes / "web" / "index.html").read_text()
-    registry = lambda src: sorted((int(n), name) for n, name in re.findall(r'Entry\((\d+), "([^"]+)"\)', src))
+    rn = (probes / "react-native" / "entries.tsx").read_text() if (probes / "react-native" / "entries.tsx").exists() else None
+    fl = (probes / "flutter" / "lib" / "entries.dart").read_text() if (probes / "flutter" / "lib" / "entries.dart").exists() else None
+    registry = lambda src: sorted((int(n), name) for n, name in re.findall(r"""\b[Ee]ntry\((\d+), ["']([^"']+)["']""", src))
     bad = []
     if registry(ios) != want:
         bad.append("the iOS app's entry list (States.swift, Roles.swift) does not match the data")
     if registry(android) != want:
         bad.append("the Android app's entry list (Entries.kt) does not match the data")
+    if rn is not None and registry(rn) != want:
+        bad.append("the React Native app's entry list (entries.tsx) does not match the data")
+    if fl is not None and registry(fl) != want:
+        bad.append("the Flutter app's entry list (entries.dart) does not match the data")
     if [(int(n), name) for n, name in re.findall(r'<section data-entry="(\d+)" data-name="([^"]+)"', web)] != want:
         bad.append("the web reference's sections (index.html) do not match the data")
     def without(src, pattern, marker):      # the entries whose screen says a framework has no component
@@ -422,8 +439,9 @@ def data_problems(path, e):
             bad.append(f"{where}: the {label} block (`{k}:`) is missing"); continue
         if c.get("rating") not in SCALE:
             bad.append(f"{where}: the {label} rating is {c.get('rating')!r}. It must be one of {', '.join(SCALE)}, spelt exactly like that")
-        if "reviewed" in c and not is_date(c["reviewed"]):
-            bad.append(f"{where}: the {label} `reviewed` line must be a date such as 2026-11-18")
+        for field in ("reviewed", "reviewed_ios", "reviewed_android"):
+            if field in c and not is_date(c[field]):
+                bad.append(f"{where}: the {label} `{field}` line must be a date such as 2026-11-18")
         for i, o in enumerate(c.get("options") or [], start=1):
             if not isinstance(o, dict) or not o.get("name") or not o.get("text"):
                 bad.append(f"{where}: option {i} under {label} needs a `name` and a `text`")

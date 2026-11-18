@@ -45,9 +45,9 @@ Every framework on every page carries one of four ratings. They answer one quest
 
 ## Where the recordings come from
 
-The probe apps implement exactly what the pages recommend, one screen per entry, and where a recording contradicted a page, the page changed. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
+The probe apps implement exactly what the pages recommend, one screen per entry, and where a recording contradicted a page, the page changed. There are four apps: a native one for each phone, which shows that phone's two frameworks side by side, and one each for React Native and Flutter, which run on both phones. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
 
-Two frameworks are not yet recorded: React Native and Flutter rest on reading the frameworks' source and have no probe app. Their lines say what the source shows reaches each operating system.
+The React Native and Flutter lines were written from the frameworks' documentation and source, and say what the source shows reaches each operating system. Their probe apps were built on 18 November 2026, so most of those lines have not yet been checked on a device. An entry's evidence page shows whether its React Native and Flutter recordings exist yet.
 
 ## Maintaining this guide
 

@@ -33,7 +33,7 @@ Each entry goes by its short name, such as `aria-live`. That name finds everythi
 | Its screen in each probe app | "aria-live" on the home list |
 | Its review status | the aria-live row in [STATUS.md](STATUS.md) |
 
-Each entry also has a `number` in its data file. It sets the order the entries appear in, on the index and in the apps, and which of the two groups it is listed under. It is never shown. To add an entry, give it the next free number and add it to the three probe apps under the same name. The build fails if the apps and the data disagree.
+Each entry also has a `number` in its data file. It sets the order the entries appear in, on the index and in the apps, and which of the two groups it is listed under. It is never shown. To add an entry, give it the next free number and add it to the web reference and the four probe apps under the same name. The build fails if the apps and the data disagree.
 
 ## What is in this folder
 
@@ -47,11 +47,15 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 - `index.yaml` - the sections of `index.md`, and the open items listed at the foot of `STATUS.md`
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
 - `entries/` - one folder per entry, holding its `entry.yaml` and its `recordings/`
-- `probes/` - the three probe apps and the scripts that record them
-  - `ios/` - the SwiftUI app with UIKit components, generated with xcodegen from `project.yml`
-  - `android/` - the Compose app with Android Views components, built with Gradle
+- `probes/` - the probe apps and the scripts that record them
+  - `ios/` - the native iPhone app: SwiftUI with UIKit components, generated with xcodegen from `project.yml`
+  - `android/` - the native Pixel app: Compose with Android Views components, built with Gradle
+  - `react-native/` - the React Native app, which runs on both phones. The 44 screens are in `entries.tsx`
+  - `flutter/` - the Flutter app, which runs on both phones. The 44 screens are in `lib/entries.dart`
   - `web/` - the reference page in plain HTML and ARIA
+  - `shared/` - the recorder's driver for the React Native and Flutter iPhone apps, and the script that copies it into them
   - `record.py` - records one entry on one platform and saves it in the entry's folder
+  - `install.py` - installs the built apps on the phones, and swaps apps on the iPhone
 - `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
 
 ## What is in an entry.yaml
@@ -81,6 +85,7 @@ Each cell under `platforms` has:
 | `heard` | Listening notes, each with a `date`, a `device`, a `method` and the `text` heard. The page shows the newest; the evidence page shows them all |
 | `reviewed` | The date Craig gave a verdict on this cell by ear |
 | `to_hear` | A specific listen that is waiting, written as an instruction. It puts the cell under "Next" in STATUS.md. Remove it when the listen is reported |
+| `reviewed_ios`, `reviewed_android`, `to_hear_ios`, `to_hear_android` | The same two fields for `react_native` and `flutter`, which run on both phones and so are reviewed twice |
 | `no_component` | `true` where the probe app has nothing to listen to for this cell. It must match the app; the build checks |
 
 The mechanism tags:
@@ -140,12 +145,46 @@ Three things to know about the iOS build:
 - **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for uk.co.craigabbott.a11yprobe".
 - **"iOS is not installed" means the platform component is missing.** `xcrun simctl runtime list` shows nothing when it is. `xcodebuild -downloadPlatform iOS` fetches it.
 
+React Native, from `maintaining/probes/react-native/`. The first build of each takes several minutes:
+
+```
+npm install
+cd ios && LANG=en_US.UTF-8 pod install && cd ..
+(cd ios && xcodebuild -workspace A11yProbeRN.xcworkspace -scheme A11yProbeRN -configuration Release -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build)
+(cd android && JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk ./gradlew assembleRelease)
+```
+
+Flutter, from `maintaining/probes/flutter/`:
+
+```
+flutter build ios --release
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk flutter build apk --release
+```
+
+Both are release builds, so the app carries its own code and runs with the phone unplugged. `pod install` fails without the `LANG` setting. CocoaPods and Flutter were installed with Homebrew on 18 November 2026.
+
+Installing what has been built, from the repo root:
+
+```
+python3 maintaining/probes/install.py android all
+python3 maintaining/probes/install.py ios native
+python3 maintaining/probes/install.py ios rn          # or: ios flutter
+```
+
+**The iPhone holds only two of the three probe apps at once.** Apple allows three apps signed with a free developer account on a device, and another app of Craig's has one of the slots. The native probe stays, and installing the React Native probe removes the Flutter one, or the other way round. A paid developer account would lift the limit, and the seven-day expiry with it.
+
+The React Native and Flutter iPhone apps each carry a copy of the recorder's driver, `shared/ProbeDriver.swift`. After editing it, run `python3 maintaining/probes/shared/copy-driver.py` and rebuild both.
+
 Opening one entry directly, without touching the phone:
 
 ```
 xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --entry aria-live
 ~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --es entry aria-live
 open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows every entry on one page
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.rn -- -entry aria-live
+~/Library/Android/sdk/platform-tools/adb shell am start -a android.intent.action.VIEW -n uk.co.craigabbott.a11yprobe.rn/com.a11yprobern.MainActivity -d a11yprobe://aria-live
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.flutter -- -entry aria-live
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.flutter/uk.co.craigabbott.a11yprobe.a11yprobe_flutter.MainActivity --es entry aria-live
 ```
 
 ## Recording by machine
@@ -159,12 +198,18 @@ python3 maintaining/probes/record.py web walk aria-live
 python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
 /usr/bin/python3 maintaining/probes/record.py ios walk aria-live --tunnel HOST PORT
 /usr/bin/python3 maintaining/probes/record.py ios press aria-live uikit "Add item" [presses] [nth] --tunnel HOST PORT
+python3 maintaining/probes/record.py rn-android walk aria-live
+python3 maintaining/probes/record.py flutter-android press aria-live "Add item" [presses] [nth]
+/usr/bin/python3 maintaining/probes/record.py rn-ios walk aria-live --tunnel HOST PORT
+/usr/bin/python3 maintaining/probes/record.py flutter-ios press aria-live "Add item" [presses] [nth] --tunnel HOST PORT
 ```
 
-All three were run for `aria-live` on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
+The platforms are `web`, `ios` and `android` for the web reference and the native apps, and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android` for the other two. All seven were run for `aria-live` on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
 - **A walk** focuses every element on the entry's screen in turn. The Back button at the top of the screen is left out, because it is not part of the entry.
-- **A press** focuses one control, activates it, moves away and comes back. On the phones the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. `nth` picks between controls under one heading that share a label, counting from 1.
+- **A press** focuses one control, activates it, moves away and comes back. In the native apps the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. The React Native and Flutter apps have no headings, so none is given. `nth` picks between controls that share a label, counting from 1.
+- **The Pixel recorder lives in the native app's test APK** but can walk any app, so the native app must be installed even when recording React Native or Flutter.
+- **On the iPhone, the app being recorded must be installed**, and only one of React Native and Flutter can be. The recorder says so if it is not.
 - **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
 - **The web** reads macOS VoiceOver's last phrase over AppleScript. "Allow VoiceOver to be controlled with AppleScript" must be on in VoiceOver Utility. The script mutes the Mac, takes over Safari and VoiceOver for about a minute, then quits VoiceOver and restores the sound. Do not run it while using the Mac. It leaves Safari open on the entry.
 - **iOS** reads VoiceOver's Caption Panel by OCR. The phone must be unlocked with VoiceOver and its Caption Panel on. It needs a tunnel, left running in another terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native` prints the HOST and PORT. The `--native` tunnel rides on the one Xcode already keeps and needs no root. Use `/usr/bin/python3` for the recorder, because that is the Python with pymobiledevice3.
@@ -174,7 +219,7 @@ How the iOS recorder works, and what to make of its output:
 
 - **Each element gets 4.5 seconds.** The driver in the app moves VoiceOver's cursor, and the recorder screenshots the Caption Panel four seconds later, once the speech and any hint have finished. A caption caught mid-speech has one word highlighted, which OCR reads badly.
 - **Look-alike letters are corrected from the element's own label.** OCR cannot tell I from l or 0 from O in the panel's font. The driver logs each element's label, and a caption word that matches a label word apart from those letters, or apart from capitals, is given the label's spelling: "Ulkit" becomes "UIKit". Nothing else is changed.
-- **A press is made by the app, not by a finger.** A SwiftUI control is activated through the accessibility API. A UIKit control declines that, so the driver sends its touch-up action, or flips it if it is a switch. The control's own handler runs either way, so an announcement the app posts is recorded. After the press the cursor moves to another element and back, so the recording shows how the control reads in its new state.
+- **A press is made by the app, not by a finger.** A SwiftUI or Flutter control is activated through the accessibility API. A UIKit control declines that, so the driver sends its touch-up action, or flips it if it is a switch. A React Native control declines it too, so when the recorder launches that app each control also answers the accessibility call; nothing a person hears changes. The control's own handler runs either way, so an announcement the app posts is recorded. After the press the cursor moves to another element and back, so the recording shows how the control reads in its new state.
 - **What still needs an ear:** what VoiceOver itself says at the moment of a real double tap. When the driver expanded the UIKit "Show details" button, VoiceOver said nothing, where a double tap on 13 October 2026 spoke "Expanded". Hear those by ear, following [reviewing.md](reviewing.md).
 
 To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits:

@@ -89,8 +89,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Search (Views), button" for an `ImageButton` with a `contentDescription`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`
-- **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
-- **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
+- **React Native:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter:** no listening note yet. The machine recording is on the evidence page.
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).
 

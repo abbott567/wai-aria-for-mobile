@@ -96,3 +96,10 @@ The repo was rearranged so that a person can find their way around it. The guida
 - **Status.** `TODO.md` and the tier lists and tracker in `REVIEW.md` were replaced by the generated `STATUS.md`. The rest of `REVIEW.md` became `reviewing.md`, `MAINTAINING.md` became `maintaining/README.md`, and the closed parts of `TODO.md` became this page.
 - **Probes.** `devicetests/` became `maintaining/probes/`, and `android-compose/` became `android/`. The apps changed from one list of 44 numbered sections to a home list of names with one screen per entry, and the "(UIKit)" and "(Views)" label suffixes gave way to a heading per framework.
 - **Deleted.** The first Views-only Android probe, `voiceover-walk.py`, `voiceover-caption-walk.py`, the inspector walk transcript and the raw transcript files. All of them are in the git history: commit `7d51aa8` is the last one with the old layout.
+
+## React Native and Flutter probes, 18 November 2026
+
+Until this date the React Native and Flutter lines rested on documentation and source alone. Two more probe apps were built, one in React Native 0.88 and one in Flutter 3.50, each with the same 44 screens and each running on both phones. Every screen implements the options its entry's page gives for that framework. The native apps were left as they were, with two framework headings each, because the iPhone holds only three apps from a free developer account.
+
+The recorders were extended to both apps on both phones, and `aria-live` was recorded in all of them the same day. On Android both frameworks announced the new basket count from a live region. On the iPhone both announced it too, when the recorder activated the button.
+

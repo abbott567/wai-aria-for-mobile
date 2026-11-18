@@ -19,8 +19,10 @@ sections:
 
 # Open items that are not a listen on one cell. Shown at the foot of STATUS.md. Delete a line when it is done.
 open_items:
-- 'React Native and Flutter have no probe app, so their 88 ratings rest on documentation and source. Decide whether to build an Expo app and a Flutter app with the same 44 screens.'
-- 'Re-record each entry by machine as it is reviewed. Recordings made before 18 November 2026 come from the old single-list apps, so their labels still carry "(UIKit)" and "(Views)".'
+- 'The React Native and Flutter ratings were written from documentation and source. Their probe apps exist since 18 November 2026, but only aria-live has been recorded in them. Record all 44 entries in both apps on both phones, then review them.'
+- 'The iPhone holds only three apps signed with a free developer account, and one slot is taken by another app of Craig''s. So only one of the React Native and Flutter probes can be on the iPhone at a time; maintaining/probes/install.py swaps them. A paid developer account, or removing the other app, would lift this.'
+- 'React Native and Flutter each have one rating per entry, set at the worse of the two phones. Now that both phones can be heard, decide whether to give each phone its own rating.'
+- 'Re-record each entry in the native apps and the web reference. Recordings made before 18 November 2026 come from the old single-list apps, so their labels still carry "(UIKit)" and "(Views)". Only aria-live has been redone.'
 - 'Optional: walk the web reference in Safari on the iPhone with VoiceOver for a mobile web baseline, and report only where the words differ from the macOS quote.'
 - 'The published copy of the web reference is older than the one in maintaining/probes/web. Republish it if it is still being shared.'
 - 'A website built from the same data, with a framework filter, when someone other than the author needs one.'

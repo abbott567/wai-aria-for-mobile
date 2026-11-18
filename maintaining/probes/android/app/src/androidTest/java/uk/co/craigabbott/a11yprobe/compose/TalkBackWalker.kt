@@ -14,8 +14,14 @@ import org.junit.runner.RunWith
  * Drives TalkBack by moving accessibility focus node by node with UiAutomation, leaving TalkBack
  * running so it announces each one. TalkBack's verbose log then holds the spoken text.
  *
+ * It lives in the native probe's test APK but can walk any app on the phone, which is how the React Native and
+ * Flutter probes are recorded: UiAutomation sees whatever window is in front.
+ *
  * Arguments (-e name value):
- *   entry     the entry's name, for example aria-live; its screen is opened first
+ *   app       the package of the app to walk; the default is the native probe. (Not called "package", because the
+ *             test runner takes that to mean which tests to run.) For any other app, talkback-run.sh has already
+ *             opened the entry's screen, and there are no framework headings to look under
+ *   entry     the entry's name, for example aria-live; in the native probe its screen is opened first
  *   mode      walk (default) | click
  *   framework compose | views (click mode): the heading the target sits under
  *   target    text of the node to focus and click (click mode), matched as a prefix, case-insensitive
@@ -28,7 +34,11 @@ class TalkBackWalker {
     private val args = InstrumentationRegistry.getArguments()
     private val automation: UiAutomation =
         InstrumentationRegistry.getInstrumentation().getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
-    private val frameworks = listOf("Jetpack Compose", "Android Views")   // in the order they appear on every screen
+    private val ownPackage = InstrumentationRegistry.getInstrumentation().targetContext.packageName
+    private val native = args.getString("app", ownPackage) == ownPackage
+    /** The native probe's two framework headings, in the order they appear on every screen. Other apps have none. */
+    private val frameworks = if (native) listOf("Jetpack Compose", "Android Views") else emptyList()
+    private var scrolled = 0     // how far another app's screen has been scrolled, worked out from what moved
 
     private fun mark(s: String) = Log.i(tag, "MARK $s")
     /** The node's own text or description, else the text of its descendants joined, as a merged Compose node exposes it. */
@@ -61,7 +71,12 @@ class TalkBackWalker {
 
     private fun collect(n: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>) {
         if (n == null || isBack(n)) return      // skipping the button skips the icon inside it too
-        if (speakable(n)) { out.add(n); if (n.isClickable || n.isCheckable || n.isEditable) return }
+        if (speakable(n)) {
+            out.add(n)
+            if (n.isClickable || n.isCheckable || n.isEditable) return
+            // In React Native and Flutter a focusable node speaks for everything inside it, so stop there.
+            if (!native && (n.isFocusable || n.isScreenReaderFocusable)) return
+        }
         for (i in 0 until n.childCount) collect(n.getChild(i), out)
     }
 
@@ -74,7 +89,8 @@ class TalkBackWalker {
     /** Label, class and place on the page. The place matters because both frameworks can carry the same label. */
     private fun key(n: AccessibilityNodeInfo): String {
         val r = Rect(); n.getBoundsInScreen(r)
-        return "${label(n)}|${n.className}|${(r.top + (MainActivity.scrollState?.value ?: 0)) / 24}"
+        val offset = if (native) MainActivity.scrollState?.value ?: 0 else scrolled
+        return "${label(n)}|${n.className}|${(r.top + offset) / 24}|${if (native) 0 else r.left / 24}"
     }
 
     private var lastVisibleKeys: Set<String> = emptySet()
@@ -84,10 +100,31 @@ class TalkBackWalker {
         val keys = nodes.filter { fullyVisible(it) }.map { label(it) + "|" + it.className }.toSet()
         if (keys == lastVisibleKeys && keys.isNotEmpty()) return false
         lastVisibleKeys = keys
-        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        ctx.sendBroadcast(Intent(MainActivity.ACTION_SCROLL).setPackage(ctx.packageName).putExtra("dy", 1000))
+        if (native) {
+            val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+            ctx.sendBroadcast(Intent(MainActivity.ACTION_SCROLL).setPackage(ctx.packageName).putExtra("dy", 1000))
+            Thread.sleep(1500)
+            return true
+        }
+        // Another app: ask its scrolling container to scroll, then see how far a node that is still on screen moved.
+        fun tops(list: List<AccessibilityNodeInfo>) = list.groupBy { label(it) + "|" + it.className }.filter { it.value.size == 1 }
+            .mapValues { Rect().also { r -> it.value[0].getBoundsInScreen(r) }.top }
+        val before = tops(nodes)
+        val container = scrollable(automation.rootInActiveWindow) ?: return false
+        if (!container.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) return false
         Thread.sleep(1500)
+        val after = ArrayList<AccessibilityNodeInfo>().also { collect(automation.rootInActiveWindow, it) }
+        val moved = tops(after).entries.firstNotNullOfOrNull { (k, top) -> before[k]?.let { it - top } } ?: 0
+        if (moved == 0) return false
+        scrolled += moved
         return true
+    }
+
+    private fun scrollable(n: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+        if (n == null) return null
+        if (n.isScrollable) return n
+        for (i in 0 until n.childCount) scrollable(n.getChild(i))?.let { return it }
+        return null
     }
 
     private fun focus(n: AccessibilityNodeInfo, settle: Long = 1800) {
@@ -100,7 +137,7 @@ class TalkBackWalker {
     fun run() {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         val entry = args.getString("entry", "")
-        ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ENTRY, entry).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        if (native) ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ENTRY, entry).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         Thread.sleep(4000)
         // TalkBack focuses the first element when a screen opens and will not announce it again while it stays
         // focused. On an entry's screen that element is the Back button, which the walker leaves out, so nothing is
@@ -131,7 +168,7 @@ class TalkBackWalker {
     }
 
     private fun click() {
-        val wanted = if (args.getString("framework", "compose").lowercase().startsWith("v")) frameworks[1] else frameworks[0]
+        val wanted = if (frameworks.isEmpty()) "" else if (args.getString("framework", "compose").lowercase().startsWith("v")) frameworks[1] else frameworks[0]
         val target = args.getString("target", "").lowercase()
         val clicks = args.getString("clicks", "1").toInt()
         val nth = args.getString("nth", "1").toInt()
@@ -143,7 +180,7 @@ class TalkBackWalker {
             val nodes = ArrayList<AccessibilityNodeInfo>(); collect(root, nodes)
             // Which framework the top of this pass belongs to: the headings always come in the same order.
             val heads = nodes.mapNotNull { frameworkHeading(it) }
-            var current = when { frameworks[0] in heads -> ""; frameworks[1] in heads -> frameworks[0]; else -> lastHeading }
+            var current = when { frameworks.isEmpty() -> ""; frameworks[0] in heads -> ""; frameworks[1] in heads -> frameworks[0]; else -> lastHeading }
             var matches = 0
             var hit: AccessibilityNodeInfo? = null
             for (n in nodes) {

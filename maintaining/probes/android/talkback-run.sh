@@ -2,17 +2,27 @@
 # Runs the TalkBack walker on the connected phone for one entry and prints what TalkBack spoke, with the markers.
 # This is the raw output; maintaining/probes/record.py runs it and saves the cleaned recording.
 # ENTRY is the entry's name, for example aria-live.
+# PROBE says which app: native (the default), rn or flutter. The walker itself is in the native probe's test APK,
+# so that app must be installed whichever one is being recorded.
 # Usage: ./talkback-run.sh walk ENTRY
 #        ./talkback-run.sh click ENTRY compose|views "target text" [clicks] [nth]
+#        PROBE=rn ./talkback-run.sh click ENTRY any "target text" [clicks] [nth]
 set -e
 ADB=${ADB:-$HOME/Library/Android/sdk/platform-tools/adb}
 APP=uk.co.craigabbott.a11yprobe.compose
+PROBE=${PROBE:-native}
+case "$PROBE" in
+  native)  TARGET=$APP;;
+  rn)      TARGET=uk.co.craigabbott.a11yprobe.rn;;
+  flutter) TARGET=uk.co.craigabbott.a11yprobe.flutter;;
+  *) echo "PROBE must be native, rn or flutter"; exit 1;;
+esac
 usage() { echo "usage: $0 walk ENTRY | click ENTRY compose|views \"target\" [clicks] [nth]"; exit 1; }
 [ $# -ge 2 ] || usage
 mode=$1; entry=$2; shift 2
 case "$mode" in
-  walk)  extra="-e mode walk -e entry $entry";;
-  click) [ $# -ge 2 ] || usage; extra="-e mode click -e entry $entry -e framework $1 -e target '$2' -e clicks ${3:-1} -e nth ${4:-1}";;
+  walk)  extra="-e app $TARGET -e mode walk -e entry $entry";;
+  click) [ $# -ge 2 ] || usage; extra="-e app $TARGET -e mode click -e entry $entry -e framework $1 -e target '$2' -e clicks ${3:-1} -e nth ${4:-1}";;
   *) usage;;
 esac
 $ADB shell svc power stayon usb >/dev/null 2>&1 || true
@@ -20,8 +30,13 @@ TB=com.google.android.marvin.talkback
 if [ "$($ADB shell settings get secure enabled_accessibility_services | tr -d '\r')" != "$TB/$TB.TalkBackService" ]; then $ADB shell settings put secure enabled_accessibility_services $TB/$TB.TalkBackService; $ADB shell settings put secure accessibility_enabled 1; sleep 5; fi
 $ADB shell input keyevent KEYCODE_WAKEUP; $ADB shell wm dismiss-keyguard >/dev/null 2>&1 || true
 $ADB shell am force-stop $APP
-$ADB shell am start -n $APP/.MainActivity --es entry "$entry" >/dev/null
-sleep 3
+[ "$TARGET" = "$APP" ] || $ADB shell am force-stop $TARGET
+case "$PROBE" in
+  native)  $ADB shell am start -n $APP/.MainActivity --es entry "$entry" >/dev/null;;
+  rn)      $ADB shell am start -a android.intent.action.VIEW -n $TARGET/com.a11yprobern.MainActivity -d "a11yprobe://$entry" >/dev/null;;
+  flutter) $ADB shell am start -n $TARGET/uk.co.craigabbott.a11yprobe.a11yprobe_flutter.MainActivity --es entry "$entry" >/dev/null;;
+esac
+sleep 5
 $ADB logcat -G 64M >/dev/null 2>&1 || true
 $ADB logcat -c
 raw=$(mktemp)

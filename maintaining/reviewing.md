@@ -6,7 +6,8 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 ## Set up once
 
-- **iPhone 16e:** the A11y probe app is installed. **Pixel 9a:** the A11y probe app is installed. If either is missing, or the iPhone says the app is no longer available, ask Claude to rebuild and reinstall it. The iPhone app stops opening seven days after it was installed, so expect to ask at the start of each testing week.
+- **Both phones have the probe apps.** There are three: "A11y probe" for the phone's own two frameworks, "A11y probe RN" for React Native and "A11y probe Flutter" for Flutter. If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
+- **The iPhone can hold only two of the three at once.** Apple allows three apps from a free developer account, and another app of yours has one of the slots. "A11y probe" stays put. Ask Claude to swap between the React Native and Flutter ones, or run `python3 maintaining/probes/install.py ios rn` or `ios flutter`. The Pixel holds all three.
 - **Mac:** open `maintaining/probes/web/index.html` in Safari. This is the web reference, with the same 44 entries as the two apps.
 - **Turn on the on-screen captions** so you can copy words exactly instead of remembering them:
   - iPhone: Settings, Accessibility, VoiceOver, Caption Panel.
@@ -23,7 +24,8 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 - **The home screen lists the 44 entries by name**, under two headings: States and properties, and Roles. They are in the same order as the [index](../index.md).
 - **Each entry has its own screen.** Its title is the entry's name, such as "aria-live". A Back button at the top left returns to the list, in both apps.
-- **Each framework has its own heading on that screen.** On the iPhone they are SwiftUI and UIKit. On the Pixel they are Jetpack Compose and Android Views. The components under a heading are built with that framework.
+- **In "A11y probe", each framework has its own heading on that screen.** On the iPhone they are SwiftUI and UIKit. On the Pixel they are Jetpack Compose and Android Views. The components under a heading are built with that framework.
+- **In the React Native and Flutter apps there are no framework headings.** The whole app is the one framework.
 - **A caption above a component says which option it is**, where the entry page gives a framework more than one option. For example "Hint only" or "Custom content". Each caption matches one option paragraph on the entry page.
 - **A note such as "No UIKit component yet" under a heading** means the app has nothing to listen to for that framework on that entry. [STATUS.md](STATUS.md) lists these under "No component in the app".
 - **The web reference works the same way**: a list of entries, and one entry on screen at a time.
@@ -51,13 +53,14 @@ After any double tap, keep your finger off the screen for three seconds before y
 
 ## What to report
 
-One line per component per step. Give the entry's name, the framework, the component's label, its caption if it has one, the step, the words as the caption panel showed them, and your verdict. Say "nothing" when nothing was spoken. Say how long you waited if you waited.
+One line per component per step. Give the entry's name, the framework, the phone if the framework is React Native or Flutter, the component's label, its caption if it has one, the step, the words as the caption panel showed them, and your verdict. Say "nothing" when nothing was spoken. Say how long you waited if you waited.
 
 ```
 aria-modal UIKit "Delete item": after double tap: "Delete this item? alert". Swiped on: "Cancel, button". Verdict: stands
 aria-checked Views "Agree to terms" (Custom view): on focus: "not ticked, Agree to terms, tick box". After double tap: "ticked". Verdict: stands
 spinbutton UIKit "Quantity": on focus: "Quantity, 2, Increment, button". Next element: "Decrement, button". Swipe up: nothing. Verdict: rating wrong, propose Workaround; two buttons is not an adjustable element
 aria-describedby UIKit "Open report" (Custom content): on focus: "Open report, button". Swipe down: "Note, Opens in a new window". Verdict: quote wrong, the hint arrives only on swipe down
+aria-live Flutter iPhone "Add item": after double tap: "1 items in basket". Verdict: stands
 ```
 
 Rules that make the report usable:

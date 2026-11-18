@@ -12,10 +12,18 @@ The entry is given by its name, the same as its folder under maintaining/entries
   python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
   python3 maintaining/probes/record.py ios walk aria-live --tunnel HOST PORT
   python3 maintaining/probes/record.py ios press aria-live uikit "Add item" [presses] [nth] --tunnel HOST PORT
+  python3 maintaining/probes/record.py rn-android walk aria-live
+  python3 maintaining/probes/record.py flutter-android press aria-live "Add item" [presses] [nth]
+  python3 maintaining/probes/record.py rn-ios walk aria-live --tunnel HOST PORT
+  python3 maintaining/probes/record.py flutter-ios press aria-live "Add item" [presses] [nth] --tunnel HOST PORT
+
+The platforms are web, ios and android for the native probes, and rn-ios, rn-android, flutter-ios and
+flutter-android for the React Native and Flutter probes.
 
 A walk focuses every element on the entry's screen in turn. A press focuses one control, activates it
-`presses` times, moves away and comes back. On the phones the control is found under its framework's
-heading (swiftui or uikit; compose or views); `nth` picks between controls that share a label.
+`presses` times, moves away and comes back. In the native apps the control is found under its framework's
+heading (swiftui or uikit; compose or views). The React Native and Flutter apps have one framework each, so
+no heading is given. `nth` picks between controls that share a label.
 
 Before recording: the phone or Mac needs its screen reader's captions on (see reviewing.md), and the
 phones should be turned down, because the screen reader speaks. The web recorder takes over Safari and
@@ -24,6 +32,7 @@ terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native
 and needs no root. Run this script with the Python that has pymobiledevice3, which is /usr/bin/python3.
 """
 import datetime
+import os
 import re
 import subprocess
 import sys
@@ -34,6 +43,9 @@ ENTRIES = HERE.parent / "entries"
 ADB = str(Path.home() / "Library/Android/sdk/platform-tools/adb")
 IPHONE = "B672D7B9-BC06-58A4-994D-00837D5FA865"
 FRAMEWORKS = {"ios": {"swiftui": "SwiftUI", "uikit": "UIKit"}, "android": {"compose": "Jetpack Compose", "views": "Android Views"}}
+# platform -> (which phone's recorder, which probe app)
+PLATFORMS = {"web": ("web", None), "ios": ("ios", "native"), "android": ("android", "native"),
+             "rn-ios": ("ios", "rn"), "rn-android": ("android", "rn"), "flutter-ios": ("ios", "flutter"), "flutter-android": ("android", "flutter")}
 METHODS = {
     ("web", "walk"): "VoiceOver's last phrase, read over AppleScript as the cursor moved",
     ("web", "press"): "VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action",
@@ -149,7 +161,10 @@ def ios_said(raw):
 
 
 def ios_walk(raw, entry):
-    return dedupe([caption for _, caption in ios_said(between(raw, "MARK walk start", "MARK walk end"))])
+    said = [caption for _, caption in ios_said(between(raw, "MARK walk start", "MARK walk end"))]
+    if said:   # VoiceOver can say the app's name as it opens, in front of the first element
+        said[0] = re.sub(r"^A11y probe( RN| Flutter)?, ", "", said[0])
+    return dedupe(said)
 
 
 def ios_press(raw, entry):
@@ -197,16 +212,17 @@ def main():
     if "--tunnel" in args:
         i = args.index("--tunnel")
         tunnel, args = args[i + 1:i + 3], args[:i]
-    if len(args) < 3 or args[0] not in ("android", "ios", "web") or args[1] not in ("walk", "press"):
+    if len(args) < 3 or args[0] not in PLATFORMS or args[1] not in ("walk", "press"):
         sys.exit(__doc__)
-    platform, kind, entry, rest = args[0], args[1], args[2], args[3:]
+    name, kind, entry, rest = args[0], args[1], args[2], args[3:]     # name is what the recording file is called after
+    platform, probe = PLATFORMS[name]                                # platform is the phone's recorder: web, ios or android
     folder = ENTRIES / entry
     if not (folder / "entry.yaml").exists():
         near = sorted(d.name for d in ENTRIES.iterdir() if d.is_dir() and entry.lower() in d.name)
         sys.exit(f"no entry named {entry!r} under {ENTRIES}" + (f"; did you mean {', '.join(near)}?" if near else "; the names are the folder names there"))
     framework = None
     if kind == "press":
-        if platform != "web":
+        if probe == "native":
             if not rest or rest[0].lower() not in FRAMEWORKS[platform]:
                 sys.exit(f"press on {platform} needs a framework: " + " or ".join(FRAMEWORKS[platform]))
             framework, rest = rest[0].lower(), rest[1:]
@@ -214,18 +230,22 @@ def main():
             sys.exit("press needs the label of the control")
     label, extra = (rest[0], rest[1:]) if kind == "press" else (None, rest)
 
+    env = dict(os.environ, PROBE=probe or "native")
     if platform == "android":
-        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", entry] if kind == "walk" else ["click", entry, framework, label] + extra)
+        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", entry] if kind == "walk" else ["click", entry, framework or "any", label] + extra)
     elif platform == "web":
         cmd = [str(HERE / "web" / "voiceover-mac-transcript.sh")] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
     else:
         if not tunnel or len(tunnel) != 2:
             sys.exit("ios needs --tunnel HOST PORT, from `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native`")
-        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", entry] if kind == "walk" else ["activate", entry, framework, label] + extra)
+        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", entry] if kind == "walk" else ["activate", entry] + ([framework] if framework else []) + [label] + extra)
 
     where = device(platform)
     print(f"recording {entry} on {where} ...", file=sys.stderr)
-    raw = subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()
+    done = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    raw = done.stdout.splitlines()
+    if done.returncode != 0 and not raw:
+        sys.exit(done.stderr.strip()[-600:] or "the recorder failed")
     lines = TIDY[platform, kind](raw, entry)
     if not lines:
         print("\n".join(raw[-25:]), file=sys.stderr)
@@ -233,13 +253,13 @@ def main():
 
     header = [f"# device: {where}", f"# date: {datetime.date.today().isoformat()}", f"# method: {METHODS[platform, kind]}"]
     if kind == "walk":
-        name = f"{platform}-walk.txt"
+        file = f"{name}-walk.txt"
     else:
         slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]", "-", label.lower())).strip("-")
         nth = extra[1] if len(extra) > 1 and extra[1] != "1" else None
-        name = f"{platform}-press-" + "-".join(x for x in (framework, slug, nth) if x) + ".txt"
+        file = f"{name}-press-" + "-".join(x for x in (framework, slug, nth) if x) + ".txt"
         header.append("# target: " + (f"{FRAMEWORKS[platform][framework]}: " if framework else "") + label + (f" (number {nth})" if nth else ""))
-    out = folder / "recordings" / name
+    out = folder / "recordings" / file
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(header + lines) + "\n")
     print("\n".join(lines))

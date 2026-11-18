@@ -94,6 +94,85 @@ Add item. Button
 ADD ITEM. Button
 ```
 
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-live, Heading
+Add item, Button
+0 items in basket
+```
+
+**Activating "Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-live. Heading
+(hint) Double-tap to activate.
+Add item. Button
+0 items in basket
+```
+
+**Activating "Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Add item. Button
+[activated] 1 items in basket=5
+1 items in basket
+[moved away] aria-live. Heading
+[back] (hint) Double-tap to activate.
+Add item. Button
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-live
+Add item, Button
+0 items in basket
+```
+
+**Activating "Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-live
+(hint) Double-tap to activate.
+Add item. Button
+0 items in basket
+```
+
+**Activating "Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Add item. Button
+[activated] 1 items in basket
+[moved away] aria-live
+[back] (hint) Double-tap to activate.
+Add item. Button
+```
+
 ## Listening log
 
 - **UIKit:** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026, by ear with the Caption Panel, probe rebuilt with the button and label as separate hosted views: on focus "Add item (UIKit), button"; after a double tap "Add item (UIKit)" was re-read, then "1 items in basket (UIKit)" was spoken without focus moving; a second tap gave "2 items in basket (UIKit)"; the label read the new count
