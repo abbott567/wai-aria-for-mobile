@@ -10,10 +10,10 @@ Written 18 November 2026.
 
 Do this once. It is about whether the reorganised repo and apps make sense to you.
 
-- [ ] **Open the app on the iPhone.** You should see a list of 44 names, such as aria-label and aria-live. Tap one. It opens on its own screen, with a SwiftUI heading and a UIKit heading.
-- [ ] **Open the app on the Pixel.** Same list. Each screen has a Jetpack Compose heading and an Android Views heading.
-- [ ] **Try to find everything about aria-haspopup without asking Claude.** Its page, its evidence, its screen in the app, where you would change its wording, and whether it has been reviewed. Start from the [README](README.md). If you get stuck, that is a fault in the layout, so say where.
-- [ ] **Commit, if you are happy.** Everything is on a branch called `restructure` and nothing is committed. If something feels wrong, say what before committing.
+- [x] **Open the app on the iPhone.** You should see a list of 44 names, such as aria-label and aria-live. Tap one. It opens on its own screen, with a SwiftUI heading and a UIKit heading.
+- [x] **Open the app on the Pixel.** Same list. Each screen has a Jetpack Compose heading and an Android Views heading.
+- [x] **Try to find everything about aria-haspopup without asking Claude.** Its page, its evidence, its screen in the app, where you would change its wording, and whether it has been reviewed. Start from the [README](README.md). If you get stuck, that is a fault in the layout, so say where.
+- [x] **Commit, if you are happy.** Everything is on a branch called `restructure` and nothing is committed. If something feels wrong, say what before committing.
 
 ## 2. Listen on the iPhone
 
