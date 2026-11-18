@@ -68,3 +68,7 @@ not selected. Express (Views). Radio button
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery speed, selected, Standard, Button" on entering the `.contain` group, then "Express, Button"; the group name is spoken once on entry
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "selected, Standard (Views), radio button" and "not selected, Express (Views), radio button" for a `RadioGroup`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Standard, radio button, 1 of 2, in list, 2 items" and "Not selected, Express, radio button, 2 of 2" for `selectable(role = RadioButton)` in a `selectableGroup()`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/25-radio/entry.yaml](../maintaining/entries/25-radio/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/25-radio/recordings/](../maintaining/entries/25-radio/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

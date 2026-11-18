@@ -95,3 +95,7 @@ Rename. 1 of 2. In list. 2 items
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Options (system Menu), Button, Pop-up button, Double-tap to activate the picker" for a `Menu`; "Options (custom, hint), Button, Opens a menu" for a button with a hint
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Options, button" for the trigger of a `DropdownMenu`
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/16-aria-haspopup/entry.yaml](../maintaining/entries/16-aria-haspopup/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/16-aria-haspopup/recordings/](../maintaining/entries/16-aria-haspopup/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

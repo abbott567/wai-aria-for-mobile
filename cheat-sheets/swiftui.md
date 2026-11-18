@@ -57,3 +57,7 @@ Every entry's rating and API for SwiftUI. The ratings are explained in the [READ
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#swiftui) | None | none |
 | 43 | [`separator`](../entries/43-separator.md#swiftui) | None | `Divider` is hidden from VoiceOver |
 | 44 | [`presentation` / `none`](../entries/44-presentation.md#swiftui) | Exact | `.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)` |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](../maintaining/entries/). Then rebuild. [How to change things](../maintaining/changing-things.md).*

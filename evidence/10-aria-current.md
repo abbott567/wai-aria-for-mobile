@@ -54,3 +54,7 @@ selected. INBOX (VIEWS). Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "current page link Home", then "link Orders", "link Account", inside "Site navigation"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "selected, Home, Link", then "Orders, Link", "Account, Link"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Home, button", "Not selected, Orders, button" for `semantics { role = Role.Button; selected }`; a selected button is told apart from the others, but nothing says page
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/10-aria-current/entry.yaml](../maintaining/entries/10-aria-current/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/10-aria-current/recordings/](../maintaining/entries/10-aria-current/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

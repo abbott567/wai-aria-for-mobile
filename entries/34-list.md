@@ -88,6 +88,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 - **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 
+Source: [Appt element-position](https://github.com/appt-org/accessibility-code-examples/tree/main/element-position). Back to the [index](../index.md).
+
 ---
 
-Source: [Appt element-position](https://github.com/appt-org/accessibility-code-examples/tree/main/element-position). Back to the [index](../index.md).
+*This page is generated, so do not edit it here. To change it, edit [maintaining/entries/34-list/entry.yaml](../maintaining/entries/34-list/entry.yaml). Then rebuild. [How to change things](../maintaining/changing-things.md).*

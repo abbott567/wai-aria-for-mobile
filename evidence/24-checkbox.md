@@ -107,3 +107,7 @@ not ticked. Send me updates (Views). Tick box
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Send me updates (Toggle), Switch button, on, Double-tap to toggle setting." for `Toggle`; "Send me updates, Switch button, checked, Double-tap to toggle setting." for `.isToggle` + value
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ticked, Send me updates (Views), tick box" for a `CheckBox` widget; a click was followed at once by "not ticked"; on return "not ticked, Send me updates (Views), tick box"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ticked, Send me updates, tick box" for `toggleable(role = Checkbox)`; a click said nothing; on return "Send me updates, tick box" with no state
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/24-checkbox/entry.yaml](../maintaining/entries/24-checkbox/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/24-checkbox/recordings/](../maintaining/entries/24-checkbox/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

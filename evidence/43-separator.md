@@ -45,3 +45,7 @@ After the rule
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Before the rule", "horizontal separator", "After the rule"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Before the rule" then "After the rule"; the `Divider` was silent
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Before the rule" then "After the rule"; the `HorizontalDivider` was silent
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/43-separator/entry.yaml](../maintaining/entries/43-separator/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/43-separator/recordings/](../maintaining/entries/43-separator/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

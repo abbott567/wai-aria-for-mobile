@@ -43,3 +43,7 @@ none, Heading 44. presentation slash
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Not announced as a list", "Text after a presentational image"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Text after a presentational image"; the hidden image was silent
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Text after a presentational image"; the glyph under `clearAndSetSemantics {}` was silent
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/44-presentation/entry.yaml](../maintaining/entries/44-presentation/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/44-presentation/recordings/](../maintaining/entries/44-presentation/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

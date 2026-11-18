@@ -51,4 +51,4 @@ Two frameworks are not yet recorded: React Native and Flutter rest on reading th
 
 ## Maintaining this guide
 
-Everything outside [maintaining/](maintaining/) is generated from the data inside it, except this page and [TODO.md](TODO.md). Start at [maintaining/README.md](maintaining/README.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [maintaining/STATUS.md](maintaining/STATUS.md) row by row.
+Everything outside [maintaining/](maintaining/) is generated from the data inside it, except this page and [TODO.md](TODO.md). Start at [maintaining/README.md](maintaining/README.md). To change a rating or some wording, follow [maintaining/changing-things.md](maintaining/changing-things.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [maintaining/STATUS.md](maintaining/STATUS.md) row by row.

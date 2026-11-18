@@ -52,3 +52,7 @@ Edit box for Postcode (Views)
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/02-aria-labelledby/entry.yaml](../maintaining/entries/02-aria-labelledby/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/02-aria-labelledby/recordings/](../maintaining/entries/02-aria-labelledby/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

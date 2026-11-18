@@ -100,3 +100,7 @@ capital B. Tick box
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Bold, Switch button, On, Double-tap to toggle setting." for `.isToggle` + value
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Bold on, switch" for a `ToggleButton` widget
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ticked, capital B, tick box" for Material 3's `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/08-aria-pressed/entry.yaml](../maintaining/entries/08-aria-pressed/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/08-aria-pressed/recordings/](../maintaining/entries/08-aria-pressed/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

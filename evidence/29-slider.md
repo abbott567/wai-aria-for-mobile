@@ -48,3 +48,7 @@ Brightness, 60 per cent, adjustable,, Swipe up or down with one finger to adjust
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Brightness, 60 per cent, adjustable, Swipe up or down with one finger to adjust the value."
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "60%, Brightness (Views), slider"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "60 per cent, Brightness, slider" with "Swipe up or swipe down to adjust"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/29-slider/entry.yaml](../maintaining/entries/29-slider/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/29-slider/recordings/](../maintaining/entries/29-slider/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -88,6 +88,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 - **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 
+Source: [Appt input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors). Back to the [index](../index.md).
+
 ---
 
-Source: [Appt input-errors](https://github.com/appt-org/accessibility-code-examples/tree/main/input-errors). Back to the [index](../index.md).
+*This page is generated, so do not edit it here. To change it, edit [maintaining/entries/12-aria-invalid/entry.yaml](../maintaining/entries/12-aria-invalid/entry.yaml). Then rebuild. [How to change things](../maintaining/changing-things.md).*

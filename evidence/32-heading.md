@@ -45,3 +45,7 @@ Your basket (Views). Heading
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "heading level 3 Your basket"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Your basket, Heading."
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Your basket, heading"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/32-heading/entry.yaml](../maintaining/entries/32-heading/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/32-heading/recordings/](../maintaining/entries/32-heading/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -57,3 +57,7 @@ Every entry's rating and API for Jetpack Compose. The ratings are explained in t
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#jetpack-compose) | Workaround | none; `paneTitle` |
 | 43 | [`separator`](../entries/43-separator.md#jetpack-compose) | None | `HorizontalDivider` has no semantics |
 | 44 | [`presentation` / `none`](../entries/44-presentation.md#jetpack-compose) | Exact | `clearAndSetSemantics {}` on a container to drop its own semantics |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](../maintaining/entries/). Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -48,3 +48,7 @@ Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adju
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value."
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "40.0 per cent, Volume, progress bar" for a `TextView` given only `setRangeInfo()`; range info alone makes TalkBack call it a progress bar
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "40 percent, Volume, slider" with the hint "Swipe up or swipe down to adjust" for `progressSemantics` + `setProgress`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/15-aria-valuenow/entry.yaml](../maintaining/entries/15-aria-valuenow/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/15-aria-valuenow/recordings/](../maintaining/entries/15-aria-valuenow/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

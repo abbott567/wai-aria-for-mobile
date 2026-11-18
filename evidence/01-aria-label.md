@@ -46,3 +46,7 @@ Search (Views). Button
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/01-aria-label/entry.yaml](../maintaining/entries/01-aria-label/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/01-aria-label/recordings/](../maintaining/entries/01-aria-label/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

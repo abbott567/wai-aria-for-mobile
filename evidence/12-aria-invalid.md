@@ -69,3 +69,7 @@ Validate. Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "craig@ Insertion at beginning of text. Email invalid data email field", then "Enter an email address in the correct format" as the next item
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "craig at, invalid, enter an email address in the correct format, Text field, Double-tap to edit." with the error written into `accessibilityValue`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/12-aria-invalid/entry.yaml](../maintaining/entries/12-aria-invalid/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/12-aria-invalid/recordings/](../maintaining/entries/12-aria-invalid/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

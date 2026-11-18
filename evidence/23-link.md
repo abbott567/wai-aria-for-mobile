@@ -63,3 +63,7 @@ DELIVERY POLICY (VIEWS). Link
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery policy, Button, Link" for a `Link` view, both traits spoken; "Read the, delivery policy, Link, ." for a markdown link in `Text`, the link being its own element
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Read the delivery policy." with the hint "Double-tap to open link" for a `LinkAnnotation.Url`; no link role is spoken, the hint carries it
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/23-link/entry.yaml](../maintaining/entries/23-link/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/23-link/recordings/](../maintaining/entries/23-link/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

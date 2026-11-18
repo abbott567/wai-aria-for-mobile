@@ -47,3 +47,7 @@ Returns (Views). Heading
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Delivery" with no heading word at all for `.accessibilityHeading(.h2)` on its own; "Returns, Heading." for `.isHeader`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Returns (Views heading), heading"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Delivery, heading"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/17-aria-level/entry.yaml](../maintaining/entries/17-aria-level/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/17-aria-level/recordings/](../maintaining/entries/17-aria-level/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

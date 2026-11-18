@@ -2,13 +2,14 @@
 
 How the files fit together, what the fields mean, and how to rebuild, re-record and review. Readers of the guidance do not need this folder.
 
+- How to change something, with worked examples: [changing-things.md](changing-things.md)
 - What is left to do: [TODO.md](../TODO.md) in plain English, and [STATUS.md](STATUS.md) row by row
 - How to review by ear and report it: [reviewing.md](reviewing.md)
 - How the guide was made, and what moved where: [history.md](history.md)
 
 ## The one rule
 
-Everything outside `maintaining/` is generated, except the root `README.md` and `TODO.md`. Inside `maintaining/`, only `STATUS.md` is generated. Every generated page opens with a comment naming the file to edit instead.
+Everything outside `maintaining/` is generated, except the root `README.md` and `TODO.md`. Inside `maintaining/`, only `STATUS.md` is generated. Every generated page says so in its last line, with a link to the file to edit instead.
 
 To change a page, change the data and run the build from the repo root:
 
@@ -37,6 +38,7 @@ The number is stored in the data and never changes. A new entry takes the next f
 ## What is in this folder
 
 - `README.md` - this page
+- `changing-things.md` - how to change a rating, the advice, a quote or a listening note, step by step
 - `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
@@ -105,9 +107,9 @@ A recording is a text file in an entry's `recordings/` folder. It starts with he
 
 ## Changing a rating or a recommendation
 
-1. Edit the cell in the entry's `entry.yaml`: the `rating`, the `options`, or both. Add a `heard` record for the evidence.
-2. If a recommendation changed, change the component in each probe app that implements it. Each screen implements the options on the entry's page and nothing else, and a caption above a component is the option's `name`.
-3. Run the build, then reinstall and re-record the entry.
+The steps, with worked examples and what to do when the build complains, are in [changing-things.md](changing-things.md). In short: edit the cell in the row's `entry.yaml`, add a `heard` record for the evidence, and run the build.
+
+If a recommendation changed, change the component in each probe app that implements it. Each screen implements the options on the row's page and nothing else, and a caption above a component is the option's `name`. Then reinstall and re-record the row.
 
 ## Rebuilding and reinstalling the probe apps
 

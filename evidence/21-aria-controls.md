@@ -75,3 +75,7 @@ Toggle filters. Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: after activating Toggle filters, nothing was spoken; the controlled panel appeared silently
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Toggle filters button"; the controlled panel was hidden
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Toggle filters, Button"; the panel was hidden so sort priority had nothing to reorder
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/21-aria-controls/entry.yaml](../maintaining/entries/21-aria-controls/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/21-aria-controls/recordings/](../maintaining/entries/21-aria-controls/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

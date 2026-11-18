@@ -69,3 +69,7 @@ INBOX (VIEWS). Button
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 1 Oct 2026: "Selected, inbox, button" and "Sent, button" for `.isSelected` on the first of two buttons; static in the probe
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox views, button, out of list, double tap to activate" for a `Button` with `isSelected = true`; "out of list" marked leaving the Compose group above it; static in the probe
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Selected, inbox, tab 1 of 2" and "Sent, tab 2 of 2, double tap to activate" for `selectable(role = Tab)` inside `selectableGroup()`; static in the probe
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/07-aria-selected/entry.yaml](../maintaining/entries/07-aria-selected/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/07-aria-selected/recordings/](../maintaining/entries/07-aria-selected/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

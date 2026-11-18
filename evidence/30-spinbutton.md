@@ -62,3 +62,7 @@ Dash. Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "2 Insertion at beginning of text. Quantity incrementable number field"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Quantity: 2, Decrement 2, Button" and "Quantity: 2, Increment 2, Button" for a `Stepper`; VoiceOver exposes it as two buttons, not an adjustable
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "2, slider" for a row with `Role.ValuePicker`, then its parts "Quantity", "Dash, button", "2", "+, button"; the value picker role is spoken as slider
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/30-spinbutton/entry.yaml](../maintaining/entries/30-spinbutton/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/30-spinbutton/recordings/](../maintaining/entries/30-spinbutton/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

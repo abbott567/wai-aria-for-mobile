@@ -57,3 +57,7 @@ Every entry's rating and API for Android Views. The ratings are explained in the
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#android-views) | Workaround | none; `setPaneTitle()` is the nearest thing |
 | 43 | [`separator`](../entries/43-separator.md#android-views) | None | none; dividers are `importantForAccessibility = no` |
 | 44 | [`presentation` / `none`](../entries/44-presentation.md#android-views) | Exact | `importantForAccessibility = no` |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](../maintaining/entries/). Then rebuild. [How to change things](../maintaining/changing-things.md).*

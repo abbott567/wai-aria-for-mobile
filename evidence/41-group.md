@@ -66,3 +66,7 @@ EXPRESS. Button
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Standard, button", "Express, button" inside a row with `isTraversalGroup` and a `contentDescription`, the group name never spoken; "Two items, . £2.70" as one element for `mergeDescendants`; "Region with paneTitle" with the title unspoken on focus
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Combined name" and nothing more for a label and `TextField` under `.accessibilityElement(children: .combine)` in a `List`; the field could not be reached
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Standard, button" and "Express, button" inside a `ViewGroup` with `contentDescription` "Delivery options"; the group was never mentioned
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/41-group/entry.yaml](../maintaining/entries/41-group/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/41-group/recordings/](../maintaining/entries/41-group/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

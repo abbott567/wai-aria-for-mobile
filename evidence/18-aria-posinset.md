@@ -56,3 +56,7 @@ Plums (Views). 3 of 3
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", no position
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples (Views), 1 of 3, in list, 3 items" for `setCollectionInfo()` + `setCollectionItemInfo()`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/18-aria-posinset/entry.yaml](../maintaining/entries/18-aria-posinset/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/18-aria-posinset/recordings/](../maintaining/entries/18-aria-posinset/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

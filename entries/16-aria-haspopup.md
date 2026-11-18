@@ -96,6 +96,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 - **Flutter:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 
+Back to the [index](../index.md).
+
 ---
 
-Back to the [index](../index.md).
+*This page is generated, so do not edit it here. To change it, edit [maintaining/entries/16-aria-haspopup/entry.yaml](../maintaining/entries/16-aria-haspopup/entry.yaml). Then rebuild. [How to change things](../maintaining/changing-things.md).*

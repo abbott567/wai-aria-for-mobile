@@ -50,3 +50,7 @@ Open report, opens in a new window. Button
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Open report, opens in a new window, button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Open report, hint, button, opens in a new window" with `accessibilityHint`, the hint after the role and a pause; "Open report, custom content, note, opens in a new window, button" with `accessibilityCustomContent("Note", ..., importance: .high)`, inline before the role. The words "hint" and "custom content" were part of the buttons' own labels
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Open report, opens in a new window, open report, button, double tap to activate" for a button with the hint appended to `contentDescription`; the description was spoken, then the child text again
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/03-aria-describedby/entry.yaml](../maintaining/entries/03-aria-describedby/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/03-aria-describedby/recordings/](../maintaining/entries/03-aria-describedby/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

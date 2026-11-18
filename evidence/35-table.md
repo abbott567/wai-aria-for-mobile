@@ -59,3 +59,7 @@ Pears. Row 3. Column 1
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Prices table 2 columns, 3 rows", "Item column 1 of 2", "row 2 of 3 Item Apples column 1 of 2", "Price £1.20 column 2 of 2"; the header is read with each cell
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Prices, Item" on entering the `.contain` grid, then "Price", "Apples", "£1.20", "Pears", "£1.50" with no row, column or header
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns", "Price, column 2", "Apples, row 2, column 1", "£1.20, column 2"; position yes, header association no
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/35-table/entry.yaml](../maintaining/entries/35-table/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/35-table/recordings/](../maintaining/entries/35-table/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

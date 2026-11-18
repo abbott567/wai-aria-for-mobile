@@ -104,6 +104,8 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **React Native:** not recorded. There is no probe app for this framework, so the rating rests on its source.
 - **Flutter:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
 
+Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).
+
 ---
 
-Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).
+*This page is generated, so do not edit it here. To change it, edit [maintaining/entries/06-aria-checked/entry.yaml](../maintaining/entries/06-aria-checked/entry.yaml). Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -81,3 +81,7 @@ Load results. Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Loading results website region busy"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Loading results"; the `.updatesFrequently` trait added nothing audible
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Loading results", nothing more
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/11-aria-busy/entry.yaml](../maintaining/entries/11-aria-busy/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/11-aria-busy/recordings/](../maintaining/entries/11-aria-busy/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

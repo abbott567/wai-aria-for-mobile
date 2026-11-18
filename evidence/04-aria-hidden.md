@@ -42,3 +42,7 @@ Featured item
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Featured item"; the star with `accessibilityHidden(true)` was skipped
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Featured item"; the star with `hideFromAccessibility()` was skipped
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/04-aria-hidden/entry.yaml](../maintaining/entries/04-aria-hidden/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/04-aria-hidden/recordings/](../maintaining/entries/04-aria-hidden/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -75,3 +75,7 @@ Off. Notifications. Switch
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Notifications (UIKit), Switch button, on, Double-tap to toggle setting." for a `UISwitch`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "ON, Notifications (Views), switch" for a `Switch` widget
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "On, Notifications, switch" for `toggleable(role = Switch)`; a click was followed at once by "Off"; on return "Off, Notifications, switch"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/26-switch/entry.yaml](../maintaining/entries/26-switch/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/26-switch/recordings/](../maintaining/entries/26-switch/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

@@ -48,3 +48,7 @@ SUBMIT (VIEWS). Button. disabled
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Submit, dimmed, Button" for `.disabled(true)`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit (Views), button, disabled"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Submit, button, disabled" for `enabled = false`; "Submit (semantics disabled), disabled" for a text with `semantics { disabled() }`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/09-aria-disabled/entry.yaml](../maintaining/entries/09-aria-disabled/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/09-aria-disabled/recordings/](../maintaining/entries/09-aria-disabled/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

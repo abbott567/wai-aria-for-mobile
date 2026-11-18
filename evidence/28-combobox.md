@@ -50,3 +50,7 @@ Country (Views). Drop-down menu
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Country (Views, Spinner class), drop-down menu" with the hint "Double-tap to change"; TalkBack 17 says drop-down menu where 15 said drop down list
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "United Kingdom, edit box, Country, drop-down menu" for an `ExposedDropdownMenuBox`
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Sort order, drop down list" then "Double-tap to change" for a button whose node class name was set to `android.widget.Spinner`
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/28-combobox/entry.yaml](../maintaining/entries/28-combobox/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/28-combobox/recordings/](../maintaining/entries/28-combobox/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

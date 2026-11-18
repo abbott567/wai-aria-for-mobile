@@ -56,3 +56,7 @@ Pears (Views). 2 of 3. In list. 3 items
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "list 3 items", "Apples 1 of 3" ... "end of list"; the ordered list as "list 2 items", "1. Boil water 1 of 2", "2. Add tea 2 of 2"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Apples", "Pears", "Plums", nothing about a list
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/34-list/entry.yaml](../maintaining/entries/34-list/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/34-list/recordings/](../maintaining/entries/34-list/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

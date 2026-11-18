@@ -106,3 +106,7 @@ ADD ITEM. Button
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Add item button", then "0 items in basket" on the region itself
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: focusing the region read "0 items in basket"; clicking Add item was followed at once by "1 items in basket" with no focus change, for `liveRegion = Polite` plus the `contentDescription` workaround
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/13-aria-live/entry.yaml](../maintaining/entries/13-aria-live/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/13-aria-live/recordings/](../maintaining/entries/13-aria-live/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

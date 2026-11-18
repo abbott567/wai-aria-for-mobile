@@ -114,3 +114,7 @@ not ticked. Agree to terms (Views, custom). Tick box
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, views, custom checkable, double tap to toggle" for a `TextView` whose node was made checkable and checked through a delegate; a double tap gave only a beep because the probe's click event carried no checked flag, fixed afterwards
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 1 Oct 2026: "Ticked, agree to terms, tickbox, double tap to toggle" for `toggleable(role = Checkbox)`; on toggle only a muted beep; on return "Agree to terms, tickbox, double tap to toggle" with no unticked state spoken. Mixed: "Partially ticked, select all mixed, tickbox, double tap to toggle" for `triStateToggleable(Indeterminate)`, unchanged on activation by design
 - **Flutter:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/06-aria-checked/entry.yaml](../maintaining/entries/06-aria-checked/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/06-aria-checked/recordings/](../maintaining/entries/06-aria-checked/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

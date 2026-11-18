@@ -57,3 +57,7 @@ Every entry's rating and API for UIKit. The ratings are explained in the [README
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#uikit) | None | none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation |
 | 43 | [`separator`](../entries/43-separator.md#uikit) | None | none; VoiceOver skips `UIView` dividers with no label |
 | 44 | [`presentation` / `none`](../entries/44-presentation.md#uikit) | Exact | `isAccessibilityElement = false` |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](../maintaining/entries/). Then rebuild. [How to change things](../maintaining/changing-things.md).*

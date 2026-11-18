@@ -117,3 +117,7 @@ The probe app has nothing to listen to for these cells: the entry's screen shows
 - Optional: walk the web reference in Safari on the iPhone with VoiceOver for a mobile web baseline, and report only where the words differ from the macOS quote.
 - The published copy of the web reference is older than the one in maintaining/probes/web. Republish it if it is still being shared.
 - A website built from the same data, with a framework filter, when someone other than the author needs one.
+
+---
+
+*This page is generated, so do not edit it here. It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` under [maintaining/entries/](../maintaining/entries/), and from `open_items` in [maintaining/index.yaml](../maintaining/index.yaml). Edit those. Then rebuild. [How to change things](../maintaining/changing-things.md).*

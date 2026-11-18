@@ -46,3 +46,7 @@ Name (required) (Views). Edit box
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Name required edit text"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Name (required), Text field, Double-tap to edit."
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Edit box, Name (required)"; the word comes only from the label
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/19-aria-required/entry.yaml](../maintaining/entries/19-aria-required/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/19-aria-required/recordings/](../maintaining/entries/19-aria-required/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

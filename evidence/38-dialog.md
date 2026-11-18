@@ -119,3 +119,7 @@ DONE. Button
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating Open dialog was followed by "Edit name, Heading", the sheet's heading; Open alert dialog by "Discard changes?", the alert title; nothing said dialog or alert
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: clicking Open alert dialog was followed by "Discard changes?", the `AlertDialog` title; clicking Open dialog, a plain `Dialog` whose content had `paneTitle = "Edit name"`, was followed only by "Done, button", the pane title unspoken
 - **Android Views:** Android 15 emulator, TalkBack 15.0, 25 Sep 2026: "Dynamic pane" once, when a pane with `setAccessibilityPaneTitle` became visible; nothing when focus moved into it; nothing for a pane present at launch
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/38-dialog/entry.yaml](../maintaining/entries/38-dialog/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/38-dialog/recordings/](../maintaining/entries/38-dialog/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

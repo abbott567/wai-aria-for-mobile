@@ -74,3 +74,7 @@ How each platform carries a role:
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](entries/42-landmarks.md) | Page regions a screen reader can jump between: banner, navigation, main, content info. | None / None | Workaround / Workaround | None | None |
 | 43 | [`separator`](entries/43-separator.md) | A divider between sections. | None / None | None / None | None | None |
 | 44 | [`presentation` / `none`](entries/44-presentation.md) | Removes an element's role while keeping its content. | Exact / Exact | Exact / Exact | Exact | Exact |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit its `entry.yaml` under [maintaining/entries/](maintaining/entries/). Then rebuild. [How to change things](maintaining/changing-things.md).*

@@ -110,3 +110,7 @@ Apples (Views). 1 of 3. In list. 3 items
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: activating the Items tab announced nothing at once; on return it read "selected, Items, Tab, 2 of 2"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Order, selected, Summary, Tab, 1 of 2" and "Items, Tab, 2 of 2" for buttons inside a `.contain` container with the `.isTabBar` trait; the panel text was "Two items, £2.70" with no role
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "selected, Summary, tab, 1 of 2, in list, 2 items", "Items, tab, 2 of 2" for a `TabRow`; clicking Items was followed by "Items" then "selected"; the panel text was "Two items, £2.70, out of list" with no panel role
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/36-tablist/entry.yaml](../maintaining/entries/36-tablist/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/36-tablist/recordings/](../maintaining/entries/36-tablist/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

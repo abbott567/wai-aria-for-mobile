@@ -57,3 +57,7 @@ Every entry's rating and API for React Native. The ratings are explained in the 
 | 42 | [`banner` / `navigation` / `main` / `contentinfo`](../entries/42-landmarks.md#react-native) | None | `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS |
 | 43 | [`separator`](../entries/43-separator.md#react-native) | None | `role="separator"` accepted, no `accessibilityRole` value |
 | 44 | [`presentation` / `none`](../entries/44-presentation.md#react-native) | Exact | `role="none"` / `accessibilityRole="none"`; `accessible={false}` |
+
+---
+
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](../maintaining/entries/). Then rebuild. [How to change things](../maintaining/changing-things.md).*

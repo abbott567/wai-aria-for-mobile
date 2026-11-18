@@ -52,3 +52,7 @@ In progress. Working. Progress bar
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Upload, 70 per cent" and, indeterminate, "Working."; no role word at all
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "70%, Upload (Views), progress bar"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "70 per cent, Upload, progress bar"; indeterminate "In progress, Working, progress bar"
+
+---
+
+*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/31-progressbar/entry.yaml](../maintaining/entries/31-progressbar/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/31-progressbar/recordings/](../maintaining/entries/31-progressbar/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
