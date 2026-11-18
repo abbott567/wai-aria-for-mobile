@@ -22,7 +22,7 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 ## Finding your way around the apps
 
 - **The home screen lists the 44 entries by name**, under two headings: States and properties, and Roles. They are in the same order as the [index](../index.md).
-- **Each entry has its own screen.** Its title is the entry's name, such as "aria-live".
+- **Each entry has its own screen.** Its title is the entry's name, such as "aria-live". A Back button at the top left returns to the list, in both apps.
 - **Each framework has its own heading on that screen.** On the iPhone they are SwiftUI and UIKit. On the Pixel they are Jetpack Compose and Android Views. The components under a heading are built with that framework.
 - **A caption above a component says which option it is**, where the entry page gives a framework more than one option. For example "Hint only" or "Custom content". Each caption matches one option paragraph on the entry page.
 - **A note such as "No UIKit component yet" under a heading** means the app has nothing to listen to for that framework on that entry. [STATUS.md](STATUS.md) lists these under "No component in the app".

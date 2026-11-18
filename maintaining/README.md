@@ -163,7 +163,7 @@ python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
 
 All three were run for `aria-live` on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
-- **A walk** focuses every element on the entry's screen in turn.
+- **A walk** focuses every element on the entry's screen in turn. The Back button at the top of the screen is left out, because it is not part of the entry.
 - **A press** focuses one control, activates it, moves away and comes back. On the phones the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. `nth` picks between controls under one heading that share a label, counting from 1.
 - **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
 - **The web** reads macOS VoiceOver's last phrase over AppleScript. "Allow VoiceOver to be controlled with AppleScript" must be on in VoiceOver Utility. The script mutes the Mac, takes over Safari and VoiceOver for about a minute, then quits VoiceOver and restores the sound. Do not run it while using the Mac. It leaves Safari open on the entry.

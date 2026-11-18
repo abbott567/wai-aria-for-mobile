@@ -49,6 +49,9 @@ class TalkBackWalker {
     /** The framework a node is the heading for, if it is one of the screen's two framework headings. */
     private fun frameworkHeading(n: AccessibilityNodeInfo): String? = if (n.isHeading) frameworks.firstOrNull { it == label(n) } else null
 
+    /** The Back button at the top of every entry's screen. It is not part of the entry, so it and its icon are left out. */
+    private fun isBack(n: AccessibilityNodeInfo) = n.isClickable && label(n) == BACK_LABEL
+
     /** Nodes TalkBack would stop on: visible, and either actionable or carrying their own text. */
     private fun speakable(n: AccessibilityNodeInfo): Boolean {
         if (!n.isVisibleToUser) return false
@@ -57,7 +60,7 @@ class TalkBackWalker {
     }
 
     private fun collect(n: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>) {
-        if (n == null) return
+        if (n == null || isBack(n)) return      // skipping the button skips the icon inside it too
         if (speakable(n)) { out.add(n); if (n.isClickable || n.isCheckable || n.isEditable) return }
         for (i in 0 until n.childCount) collect(n.getChild(i), out)
     }
@@ -100,9 +103,12 @@ class TalkBackWalker {
         ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ENTRY, entry).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         Thread.sleep(4000)
         // TalkBack focuses the first element when a screen opens and will not announce it again while it stays
-        // focused, so clear that focus first. Then every element is announced when the walker reaches it.
-        automation.rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS)
-        Thread.sleep(1000)
+        // focused. On an entry's screen that element is the Back button, which the walker leaves out, so nothing is
+        // lost. If it is anything else, clear the focus so the element is announced when the walker reaches it.
+        // Clearing it on the Back button would only make TalkBack focus and announce the button again.
+        automation.rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let {
+            if (!isBack(it)) { it.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS); Thread.sleep(1000) }
+        }
         if (args.getString("mode", "walk") == "click") click() else walk(entry)
     }
 

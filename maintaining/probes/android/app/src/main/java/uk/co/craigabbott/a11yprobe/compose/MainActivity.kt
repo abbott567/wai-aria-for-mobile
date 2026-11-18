@@ -10,8 +10,11 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -60,7 +63,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme { Surface {
                 if (entry == null) Home { name -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, name)) }
-                else EntryScreen(entry)
+                else EntryScreen(entry, back = { finish() })
             } }
         }
     }
@@ -84,14 +87,21 @@ fun Home(open: (String) -> Unit) {
 }
 
 @Composable
-fun EntryScreen(entry: Entry) {
+fun EntryScreen(entry: Entry, back: () -> Unit) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
-    Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(horizontal = 16.dp)) {
-        Text(entry.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
-        entry.screen()
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        // A bar that stays put while the entry scrolls: Back to the list, then the entry's name as the screen's heading.
+        Row(Modifier.fillMaxWidth().padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = BACK_LABEL) }
+            Text(entry.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+        }
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp)) { entry.screen() }
     }
 }
+
+/** What the Back button at the top of an entry's screen is called. The recorder leaves that button out. */
+const val BACK_LABEL = "Back"
 
 /** One framework's components on an entry's screen, under a heading that names the framework. */
 @Composable
