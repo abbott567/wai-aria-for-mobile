@@ -99,7 +99,15 @@ The repo was rearranged so that a person can find their way around it. The guida
 
 ## React Native and Flutter probes, 18 November 2026
 
-Until this date the React Native and Flutter lines rested on documentation and source alone. Two more probe apps were built, one in React Native 0.88 and one in Flutter 3.50, each with the same 44 screens and each running on both phones. Every screen implements the options its entry's page gives for that framework. The native apps were left as they were, with two framework headings each, because the iPhone holds only three apps from a free developer account.
+Until this date the React Native and Flutter lines rested on documentation and source alone. Two more probe apps were built, one in React Native 0.88 and one in Flutter 3.50, each with the same 44 screens and each running on both phones. Every screen implements the options its entry's page gives for that framework. The native apps were left as they were that morning, with two framework headings each; they were split later the same day, as the next section says.
 
 The recorders were extended to both apps on both phones, and `aria-live` was recorded in all of them the same day. On Android both frameworks announced the new basket count from a live region. On the iPhone both announced it too, when the recorder activated the button.
+
+## One app per framework, 18 November 2026
+
+The two original apps each showed two frameworks on one screen: UIKit views hosted inside a SwiftUI list, and Android Views hosted inside a Compose column. That hosting could change what a screen reader did. On the aria-live screen it had left a UIKit button that VoiceOver could not reach. So each was split in two, making six apps: SwiftUI, UIKit, Compose, Views, React Native and Flutter. The UIKit app is UIKit throughout, with a table view for its list and a view controller for each entry, and the Views app is a plain activity with the platform's action bar and widgets.
+
+Splitting also filled the gaps. Ten UIKit screens and four Views screens had no example before, because nothing had been built for them; each now implements what its page asks for. A few examples changed to match their pages more closely: the UIKit spinbutton is one adjustable element where it had been a stepper, and the UIKit menu buttons and combobox carry the hints their pages ask for.
+
+All four iPhone apps now share one recorder driver, and the Pixel's walker reads every app in screen order. The Views app's page had been starting underneath its action bar, which hid the first line of each screen; that was found from a recording and fixed.
 

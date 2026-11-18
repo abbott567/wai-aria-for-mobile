@@ -3,17 +3,35 @@ options:
   bundleIdPrefix: uk.co.craigabbott
   deploymentTarget:
     iOS: "17.0"
+# Two apps, one per framework, so that nothing in the SwiftUI app is UIKit and nothing in the UIKit app is SwiftUI.
+# Both compile the shared recorder driver.
 targets:
-  A11yProbe:
+  A11yProbeSwiftUI:
     type: application
     platform: iOS
-    sources: [A11yProbe]
+    sources: [SwiftUI, ../shared/ProbeDriver.swift]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.swiftui
+        INFOPLIST_KEY_CFBundleDisplayName: A11y probe SwiftUI
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q48Y7VRZ99
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  A11yProbeUIKit:
+    type: application
+    platform: iOS
+    sources: [UIKit, ../shared/ProbeDriver.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.uikit
+        INFOPLIST_KEY_CFBundleDisplayName: A11y probe UIKit
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: Q48Y7VRZ99
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"

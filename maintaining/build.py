@@ -223,9 +223,13 @@ def render_entry(e):
     return "\n".join(out)
 
 
-REC_LABELS = {"web": "Web reference", "ios": "iOS: SwiftUI and UIKit", "android": "Android: Compose and Views",
+# One recording platform per app and phone. The last two are from before 18 November 2026, when each phone had
+# one app with both of its frameworks on the same screen; they stay until an entry is recorded again.
+REC_LABELS = {"web": "Web reference", "swiftui": "SwiftUI", "uikit": "UIKit", "compose": "Jetpack Compose", "views": "Android Views",
               "rn-ios": "React Native on iOS", "rn-android": "React Native on Android",
-              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android"}
+              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android",
+              "ios": "SwiftUI and UIKit together, in the earlier combined iPhone app",
+              "android": "Compose and Views together, in the earlier combined Pixel app"}
 
 
 def render_evidence(e):
@@ -346,11 +350,9 @@ def render_status(docs, open_items):
     out += ["", "## After that", "",
             "Every cell still marked Not yet needs the confirmation pass: walk the entry's screen and report only what is wrong.", "",
             "## No component in the app", "",
-            "The probe app has nothing to listen to for these cells: the entry's screen shows the framework's heading with a note under it. On most of them the page asks for the same thing as the other framework, such as putting the word in the label. Each needs a decision: build the component, or accept that the other framework's result stands for both.", ""]
-    for key, device, col, _, phone in REVIEWABLE:
-        names = [short(e) for e in entries if review_state(e, key, device, phone) == "No component"]
-        if names:
-            out.append(f"- **{device}, {col}:** " + ", ".join(names))
+            "That framework's app has nothing to listen to on these screens.", ""]
+    missing = [(device, col, [short(e) for e in entries if review_state(e, key, device, phone) == "No component"]) for key, device, col, _, phone in REVIEWABLE]
+    out += [f"- **{device}, {col}:** " + ", ".join(names) for device, col, names in missing if names] or ["None. Every framework's app has an example on every screen."]
     out += ["",
             "## Every cell", "",
             "| ARIA | " + " | ".join(f"{device}: {col}" for _, device, col, _, _ in REVIEWABLE) + " |", "| --- |" + " --- |" * len(REVIEWABLE)]
@@ -368,35 +370,18 @@ def render_status(docs, open_items):
 # ---- the probe apps must list the same entries as the data ------------------------------------------
 
 def probe_mismatches(docs):
-    """Where a probe app's list of entries, or its missing components, disagree with the data."""
-    entries = [e for doc in docs for e in doc["entries"]]
-    want = [(e["number"], e["slug"]) for e in entries]
+    """Where a probe app's list of entries disagrees with the data."""
+    want = [(e["number"], e["slug"]) for doc in docs for e in doc["entries"]]
     probes = HERE / "probes"
-    ios = "".join(p.read_text() for p in sorted((probes / "ios" / "A11yProbe").glob("*.swift")))
-    android = "".join(p.read_text() for p in sorted((probes / "android" / "app" / "src" / "main").rglob("*.kt")))
-    web = (probes / "web" / "index.html").read_text()
-    rn = (probes / "react-native" / "entries.tsx").read_text() if (probes / "react-native" / "entries.tsx").exists() else None
-    fl = (probes / "flutter" / "lib" / "entries.dart").read_text() if (probes / "flutter" / "lib" / "entries.dart").exists() else None
+    read = lambda folder, pattern: "".join(p.read_text() for p in sorted((probes / folder).rglob(pattern)) if "/build/" not in str(p))
     registry = lambda src: sorted((int(n), name) for n, name in re.findall(r"""\b[Ee]ntry\((\d+), ["']([^"']+)["']""", src))
-    bad = []
-    if registry(ios) != want:
-        bad.append("the iOS app's entry list (States.swift, Roles.swift) does not match the data")
-    if registry(android) != want:
-        bad.append("the Android app's entry list (Entries.kt) does not match the data")
-    if rn is not None and registry(rn) != want:
-        bad.append("the React Native app's entry list (entries.tsx) does not match the data")
-    if fl is not None and registry(fl) != want:
-        bad.append("the Flutter app's entry list (entries.dart) does not match the data")
+    apps = [("SwiftUI", read("ios/SwiftUI", "*.swift")), ("UIKit", read("ios/UIKit", "*.swift")),
+            ("Compose", read("android/app/src/main", "*.kt")), ("Views", read("android/views/src/main", "*.kt")),
+            ("React Native", read("react-native", "entries.tsx")), ("Flutter", read("flutter/lib", "entries.dart"))]
+    bad = [f"the {name} app's list of entries does not match the data" for name, src in apps if registry(src) != want]
+    web = (probes / "web" / "index.html").read_text()
     if [(int(n), name) for n, name in re.findall(r'<section data-entry="(\d+)" data-name="([^"]+)"', web)] != want:
         bad.append("the web reference's sections (index.html) do not match the data")
-    def without(src, pattern, marker):      # the entries whose screen says a framework has no component
-        blocks = re.split(pattern, src)
-        return sorted(int(blocks[i]) for i in range(1, len(blocks), 2) if marker in blocks[i + 1])
-    for key, label, found in (("uikit", "UIKit", without(ios, r"struct Entry(\d+): View", 'NoComponent("UIKit")')),
-                              ("android_views", "Android Views", without(android, r"@Composable fun Entry(\d+)\(\)", 'NoComponent("Android Views")'))):
-        marked = sorted(e["number"] for e in entries if e["platforms"][key].get("no_component"))
-        if found != marked:
-            bad.append(f"{label}: the app shows no component for entries {found} but the data marks no_component on {marked}")
     return bad
 
 

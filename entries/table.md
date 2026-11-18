@@ -81,7 +81,7 @@ The web reads the header with each cell: "row 2 of 3 Item Apples column 1 of 2".
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/table.md).
 
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Prices table 2 columns, 3 rows", "Item column 1 of 2", "row 2 of 3 Item Apples column 1 of 2", "Price £1.20 column 2 of 2"; the header is read with each cell
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Prices, Item" on entry, then "Price, £1.20" with the header written into the cell label
 - **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns", "Price, column 2", "Apples, row 2, column 1", "£1.20, column 2"; position yes, header association no

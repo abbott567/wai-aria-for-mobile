@@ -79,7 +79,7 @@ On the web, activating the button opened the panel silently, and the relationshi
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-controls.md).
 
 - **Web:** Safari on macOS with VoiceOver, 13 Oct 2026, activation over AppleScript, rebuilt page: after activating Toggle filters, nothing; the controlled panel appeared silently
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: activating Toggle filters was followed by "Filter panel content", VoiceOver's cursor moved to the panel by `AccessibilityFocusState`
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Toggle filters (Views), button"; the panel, placed after the button with `accessibilityTraversalAfter`, appeared silently on activation
 - **Jetpack Compose:** no listening note yet. The machine recording is on the evidence page.

@@ -33,7 +33,7 @@ Each entry goes by its short name, such as `aria-live`. That name finds everythi
 | Its screen in each probe app | "aria-live" on the home list |
 | Its review status | the aria-live row in [STATUS.md](STATUS.md) |
 
-Each entry also has a `number` in its data file. It sets the order the entries appear in, on the index and in the apps, and which of the two groups it is listed under. It is never shown. To add an entry, give it the next free number and add it to the web reference and the four probe apps under the same name. The build fails if the apps and the data disagree.
+Each entry also has a `number` in its data file. It sets the order the entries appear in, on the index and in the apps, and which of the two groups it is listed under. It is never shown. To add an entry, give it the next free number and add it to the web reference and the six probe apps under the same name. The build fails if the apps and the data disagree.
 
 ## What is in this folder
 
@@ -48,14 +48,14 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
 - `entries/` - one folder per entry, holding its `entry.yaml` and its `recordings/`
 - `probes/` - the probe apps and the scripts that record them
-  - `ios/` - the native iPhone app: SwiftUI with UIKit components, generated with xcodegen from `project.yml`
-  - `android/` - the native Pixel app: Compose with Android Views components, built with Gradle
+  - `ios/` - the two iPhone-only apps, one in SwiftUI (`SwiftUI/`) and one in UIKit (`UIKit/`), as two targets of one project generated with xcodegen from `project.yml`
+  - `android/` - the two Pixel-only apps, one in Compose (`app/`) and one in Android Views (`views/`), as two modules of one Gradle project. `app/` also holds the TalkBack walker
   - `react-native/` - the React Native app, which runs on both phones. The 44 screens are in `entries.tsx`
   - `flutter/` - the Flutter app, which runs on both phones. The 44 screens are in `lib/entries.dart`
   - `web/` - the reference page in plain HTML and ARIA
-  - `shared/` - the recorder's driver for the React Native and Flutter iPhone apps, and the script that copies it into them
+  - `shared/` - the recorder's driver for all four iPhone apps, and the script that copies it into the React Native and Flutter ones
   - `record.py` - records one entry on one platform and saves it in the entry's folder
-  - `install.py` - installs the built apps on the phones, and swaps apps on the iPhone
+  - `install.py` - installs the built apps on the phones, and makes room on the iPhone when it is full
 - `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
 
 ## What is in an entry.yaml
@@ -106,43 +106,43 @@ A tag with a slash, such as `state / none`, means the two operating systems a fr
 
 A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
 
-- `<platform>-walk.txt` is a walk through every element on the entry's screen. The platform is `web`, `ios` or `android`.
+- `<platform>-walk.txt` is a walk through every element on the entry's screen. The platforms are listed under "Recording by machine" below.
 - `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target.
 
-`record.py` overwrites the file of the same name. Recordings made before 18 November 2026 came from the old single-list apps, so their labels carry "(UIKit)" and "(Views)" and their press files are numbered. When an entry is recorded again, delete its older press files.
+`record.py` overwrites the file of the same name. Files starting `ios-` or `android-` are from before 18 November 2026, when each phone had one app with both of its frameworks on a screen; their labels may carry "(UIKit)" and "(Views)". The evidence page shows them under their own heading. When an entry has been recorded again in the separate apps, delete its `ios-` and `android-` files.
 
 ## Changing a rating or a recommendation
 
 The steps, with worked examples and what to do when the build complains, are in [changing-things.md](changing-things.md). In short: edit the cell in the row's `entry.yaml`, add a `heard` record for the evidence, and run the build.
 
-If a recommendation changed, change the component in each probe app that implements it. Each screen implements the options on the row's page and nothing else, and a caption above a component is the option's `name`. Then reinstall and re-record the row.
+If a recommendation changed, change the component in that framework's probe app. Each screen implements the options on the row's page for its framework and nothing else, and a caption above a component is the option's `name`. Then reinstall and re-record the row.
 
 ## Rebuilding and reinstalling the probe apps
 
 Both phones must be plugged in and unlocked. The identifiers below are Craig's Pixel 9a and iPhone 16e; `adb devices` and `xcrun devicectl list devices` show the current ones.
 
-Android, from `maintaining/probes/android/`:
+There are six apps, one per framework. Nothing in one framework's app is built with another framework, so what a screen reader says in the UIKit app is what UIKit does.
+
+Compose and Views, from `maintaining/probes/android/`:
 
 ```
-JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle assembleDebug assembleDebugAndroidTest
-~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
-~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle :app:assembleDebug :app:assembleDebugAndroidTest :views:assembleDebug
 ```
 
 If the Pixel shows as unauthorized, unlock it and accept the "Allow USB debugging" prompt.
 
-iOS, from `maintaining/probes/ios/`:
+SwiftUI and UIKit, from `maintaining/probes/ios/`:
 
 ```
 /opt/homebrew/bin/xcodegen
-xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbe -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
-xcrun devicectl device install app --device B672D7B9-BC06-58A4-994D-00837D5FA865 build/Build/Products/Debug-iphoneos/A11yProbe.app
+xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeSwiftUI -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
+xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeUIKit -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
 ```
 
-Three things to know about the iOS build:
+Three things to know about the iPhone builds:
 
-- **The app stops opening after seven days.** It is signed with a personal team, whose profile lasts a week. The phone then says the app is no longer available. Rebuild and reinstall.
-- **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for uk.co.craigabbott.a11yprobe".
+- **The apps stop opening after seven days.** They are signed with a personal team, whose profile lasts a week. The phone then says the app is no longer available. Rebuild and reinstall.
+- **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for ...".
 - **"iOS is not installed" means the platform component is missing.** `xcrun simctl runtime list` shows nothing when it is. `xcodebuild -downloadPlatform iOS` fetches it.
 
 React Native, from `maintaining/probes/react-native/`. The first build of each takes several minutes:
@@ -167,24 +167,24 @@ Installing what has been built, from the repo root:
 
 ```
 python3 maintaining/probes/install.py android all
-python3 maintaining/probes/install.py ios native
+python3 maintaining/probes/install.py ios swiftui
+python3 maintaining/probes/install.py ios uikit
 python3 maintaining/probes/install.py ios rn          # or: ios flutter
 ```
 
-**The iPhone holds only two of the three probe apps at once.** Apple allows three apps signed with a free developer account on a device, and another app of Craig's has one of the slots. The native probe stays, and installing the React Native probe removes the Flutter one, or the other way round. A paid developer account would lift the limit, and the seven-day expiry with it.
+**The iPhone holds only three of the four probe apps at once.** Apple allows three apps signed with a free developer account on a device. When the iPhone is full, installing one probe removes another: the Flutter or React Native one first, since SwiftUI and UIKit are needed most often. Installing an app again takes seconds. A paid developer account would lift the limit, and the seven-day expiry with it. The Pixel has no limit and holds all four of its apps.
 
-The React Native and Flutter iPhone apps each carry a copy of the recorder's driver, `shared/ProbeDriver.swift`. After editing it, run `python3 maintaining/probes/shared/copy-driver.py` and rebuild both.
+All four iPhone apps use one recorder driver, `shared/ProbeDriver.swift`. The SwiftUI and UIKit apps compile that file directly. The React Native and Flutter apps carry a copy, so after editing it run `python3 maintaining/probes/shared/copy-driver.py`, then rebuild all four.
 
-Opening one entry directly, without touching the phone:
+Opening one entry directly, without touching the phone. On the iPhone the bundle ends in `swiftui`, `uikit`, `rn` or `flutter`:
 
 ```
-xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --entry aria-live
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.uikit -- -entry aria-live
 ~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --es entry aria-live
-open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows every entry on one page
-xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.rn -- -entry aria-live
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.views/.MainActivity --es entry aria-live
 ~/Library/Android/sdk/platform-tools/adb shell am start -a android.intent.action.VIEW -n uk.co.craigabbott.a11yprobe.rn/com.a11yprobern.MainActivity -d a11yprobe://aria-live
-xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.flutter -- -entry aria-live
 ~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.flutter/uk.co.craigabbott.a11yprobe.a11yprobe_flutter.MainActivity --es entry aria-live
+open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows every entry on one page
 ```
 
 ## Recording by machine
@@ -192,24 +192,24 @@ xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC0
 One command records one entry on one platform and saves it in the entry's folder. The entry is given by its name. Run it from the repo root, then run the build.
 
 ```
-python3 maintaining/probes/record.py android walk aria-live
-python3 maintaining/probes/record.py android press aria-live views "Add item" [presses] [nth]
 python3 maintaining/probes/record.py web walk aria-live
 python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
-/usr/bin/python3 maintaining/probes/record.py ios walk aria-live --tunnel HOST PORT
-/usr/bin/python3 maintaining/probes/record.py ios press aria-live uikit "Add item" [presses] [nth] --tunnel HOST PORT
+python3 maintaining/probes/record.py compose walk aria-live
+python3 maintaining/probes/record.py views press aria-live "Add item" [presses] [nth]
 python3 maintaining/probes/record.py rn-android walk aria-live
 python3 maintaining/probes/record.py flutter-android press aria-live "Add item" [presses] [nth]
+/usr/bin/python3 maintaining/probes/record.py swiftui walk aria-live --tunnel HOST PORT
+/usr/bin/python3 maintaining/probes/record.py uikit press aria-live "Add item" [presses] [nth] --tunnel HOST PORT
 /usr/bin/python3 maintaining/probes/record.py rn-ios walk aria-live --tunnel HOST PORT
 /usr/bin/python3 maintaining/probes/record.py flutter-ios press aria-live "Add item" [presses] [nth] --tunnel HOST PORT
 ```
 
-The platforms are `web`, `ios` and `android` for the web reference and the native apps, and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android` for the other two. All seven were run for `aria-live` on 18 November 2026, on Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
+There is one platform per app and phone: `web`; `swiftui` and `uikit` on the iPhone; `compose` and `views` on the Pixel; and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android`. On 18 November 2026 `aria-live` was recorded on all of them except `swiftui` and `uikit`, which were waiting for VoiceOver to be switched back on. The devices were Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
-- **A walk** focuses every element on the entry's screen in turn. The Back button at the top of the screen is left out, because it is not part of the entry.
-- **A press** focuses one control, activates it, moves away and comes back. In the native apps the control is found under its framework's heading: `swiftui` or `uikit`, `compose` or `views`. The React Native and Flutter apps have no headings, so none is given. `nth` picks between controls that share a label, counting from 1.
-- **The Pixel recorder lives in the native app's test APK** but can walk any app, so the native app must be installed even when recording React Native or Flutter.
-- **On the iPhone, the app being recorded must be installed**, and only one of React Native and Flutter can be. The recorder says so if it is not.
+- **A walk** focuses every element on the entry's screen in turn, in reading order. The Back button at the top of the screen is left out, because it is not part of the entry.
+- **A press** focuses one control, activates it, moves away and comes back. `nth` picks between controls that share a label, counting from 1.
+- **The Pixel recorder lives in the Compose app's test APK** but can walk any app, so the Compose app must be installed whichever app is being recorded.
+- **On the iPhone, the recorder installs the app it is about to record**, since only three of the four fit.
 - **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
 - **The web** reads macOS VoiceOver's last phrase over AppleScript. "Allow VoiceOver to be controlled with AppleScript" must be on in VoiceOver Utility. The script mutes the Mac, takes over Safari and VoiceOver for about a minute, then quits VoiceOver and restores the sound. Do not run it while using the Mac. It leaves Safari open on the entry.
 - **iOS** reads VoiceOver's Caption Panel by OCR. The phone must be unlocked with VoiceOver and its Caption Panel on. It needs a tunnel, left running in another terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native` prints the HOST and PORT. The `--native` tunnel rides on the one Xcode already keeps and needs no root. Use `/usr/bin/python3` for the recorder, because that is the Python with pymobiledevice3.

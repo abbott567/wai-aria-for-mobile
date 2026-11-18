@@ -83,7 +83,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "current page link Home", then "link Orders", "link Account", inside "Site navigation"
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "selected, Home (UIKit), Link" for `.link` and `.selected` traits
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "selected, Home, Link", then "Orders, Link", "Account, Link"
-- **Android Views:** nothing to listen to yet. The probe app has no Android Views component for this entry.
+- **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Selected, Home, button", "Not selected, Orders, button" for `semantics { role = Role.Button; selected }`; a selected button is told apart from the others, but nothing says page
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
 - **Flutter:** no listening note yet. The machine recording is on the evidence page.

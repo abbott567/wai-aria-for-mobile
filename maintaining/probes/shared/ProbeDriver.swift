@@ -1,8 +1,8 @@
 // >>> ProbeDriver
-// Drives VoiceOver from inside the app, for the caption-panel recordings. This is the shared copy carried by
-// the React Native and Flutter apps; maintaining/probes/shared/copy-driver.py puts it into each of them, so
-// edit maintaining/probes/shared/ProbeDriver.swift and run that script. The native app has its own Driver.swift,
-// which also knows about that app's two framework headings.
+// Drives VoiceOver from inside the app, for the caption-panel recordings. All four iPhone probes use it.
+// The one true copy is maintaining/probes/shared/ProbeDriver.swift. The SwiftUI and UIKit apps compile that file
+// directly. The React Native and Flutter apps carry a copy, which maintaining/probes/shared/copy-driver.py
+// refreshes, so run that script after editing and rebuild all four.
 //
 // The app opens the entry's screen itself. Then, from the launch arguments:
 //   --walk                                   focus every element on the screen in turn
@@ -81,8 +81,17 @@ enum ProbeDriver {
     }
 
     /// The Back button at the top of every entry's screen. It is not part of the entry, so it is left out.
+    /// React Native and Flutter call theirs "Back". In SwiftUI and UIKit it is the button in the navigation bar,
+    /// named after the screen it goes back to.
     static func isBackButton(_ e: NSObject) -> Bool {
-        e.accessibilityTraits.contains(.button) && label(e) == "Back"
+        guard e.accessibilityTraits.contains(.button) else { return false }
+        if label(e) == "Back" { return true }
+        var node: AnyObject? = e
+        while let n = node {
+            if n is UINavigationBar { return true }
+            node = (n as? UIView)?.superview ?? (n as? UIAccessibilityElement)?.accessibilityContainer as AnyObject?
+        }
+        return false
     }
 
     static func focus(_ e: NSObject) {
@@ -174,9 +183,12 @@ enum ProbeDriver {
                         let now = elements().filter { !isBackButton($0) && label($0).lowercased().hasPrefix(prefix.lowercased()) }
                         let target = now.count >= nth ? now[nth - 1] : e
                         var how = "accessibilityActivate"
+                        // A SwiftUI or Flutter control acts on accessibilityActivate(). A UIKit control declines it, because
+                        // VoiceOver presses those with a simulated touch, so send the control's own action instead.
                         if !target.accessibilityActivate() {
                             how = "nothing: the element declined accessibilityActivate"
-                            if let control = target as? UIControl { control.sendActions(for: .touchUpInside); how = "touchUpInside" }
+                            if let toggle = target as? UISwitch { toggle.setOn(!toggle.isOn, animated: true); toggle.sendActions(for: .valueChanged); how = "flipping the switch" }
+                            else if let control = target as? UIControl { control.sendActions(for: .touchUpInside); how = "touchUpInside" }
                         }
                         mark("how: \(type(of: target)) by \(how); value now \(target.accessibilityValue ?? "none")")
                         press()

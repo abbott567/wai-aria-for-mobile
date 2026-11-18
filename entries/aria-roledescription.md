@@ -81,7 +81,7 @@ The web says "Welcome slide". Android Views' role description was spoken as a re
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-roledescription.md).
 
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Welcome, slide", the word coming from the label
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Welcome to the tour (Views), Slide" for `setRoleDescription("Slide")`
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Welcome to the tour, slide" with the word in the content description

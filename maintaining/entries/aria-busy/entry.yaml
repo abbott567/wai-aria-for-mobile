@@ -4,7 +4,6 @@ name: '`aria-busy`'
 platforms:
   uikit:
     rating: Workaround
-    no_component: true
     api: none; `.updatesFrequently` trait or an announcement
     mechanism: workaround
     recommend: Say it in the text and announce when loading ends. The `.updatesFrequently` trait only makes VoiceOver re-read a focused element.
@@ -30,7 +29,6 @@ platforms:
       text: Show "Loading" as visible text and post `AccessibilityNotification.Announcement("Results loaded").post()` when the content arrives.
   android_views:
     rating: Workaround
-    no_component: true
     api: none
     mechanism: workaround
     recommend: Visible text, or a polite live region that reads "Loading" then the result.

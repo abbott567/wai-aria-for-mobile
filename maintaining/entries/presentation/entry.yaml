@@ -6,7 +6,6 @@ appt: accessibility-focusable
 platforms:
   uikit:
     rating: Exact
-    no_component: true
     api: '`isAccessibilityElement = false`'
     mechanism: state
     recommend: Set `isAccessibilityElement = false`; children that matter need their own elements.

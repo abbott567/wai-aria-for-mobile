@@ -5,7 +5,6 @@ notes: Only Android and Compose carry row and column position. No platform carri
 platforms:
   uikit:
     rating: Workaround
-    no_component: true
     api: none; `UICollectionView` container
     mechanism: workaround
     recommend: Group the grid with `accessibilityContainerType = .semanticGroup` and a label, and put the header text into each cell's label if it matters.

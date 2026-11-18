@@ -6,7 +6,6 @@ appt: accessibility-order
 platforms:
   uikit:
     rating: Workaround
-    no_component: true
     api: none; `accessibilityElements` sets reading order
     mechanism: workaround
     recommend: Set `accessibilityElements` on the container to control reading order, and move focus to the panel with `.layoutChanged` if the user needs to find it.

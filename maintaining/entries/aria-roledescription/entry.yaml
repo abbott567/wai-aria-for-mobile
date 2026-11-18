@@ -4,7 +4,6 @@ name: '`aria-roledescription`'
 platforms:
   uikit:
     rating: None
-    no_component: true
     api: none
     mechanism: none
     recommend: Put the word in the label or value. Traits are a closed set.

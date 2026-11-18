@@ -79,9 +79,9 @@ The web says "horizontal separator". Every native divider was silent, which matc
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/separator.md).
 
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Before the rule", "horizontal separator", "After the rule"
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Before the rule" then "After the rule"; the `Divider` was silent
-- **Android Views:** nothing to listen to yet. The probe app has no Android Views component for this entry.
+- **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Before the rule" then "After the rule"; the `HorizontalDivider` was silent
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
 - **Flutter:** no listening note yet. The machine recording is on the evidence page.

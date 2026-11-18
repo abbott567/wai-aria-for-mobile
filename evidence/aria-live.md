@@ -28,53 +28,18 @@ end of aria-live region
 [moved away and back] Add item button
 ```
 
-### iOS: SwiftUI and UIKit
-
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-aria-live, Heading
-SwiftUI, Heading
-Add item, Button
-0 items in basket
-UIKit, Heading
-Add item, Button
-0 items in basket
-```
-
-**Activating "SwiftUI: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Add item, Button
-[activated] 1 items in basket
-[moved away and back] Add item, Button
-```
-
-**Activating "UIKit: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Add item, Button
-[activated] 1 items in basket
-[moved away and back] Add item, Button
-```
-
-### Android: Compose and Views
+### Jetpack Compose
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-live. Heading
-Jetpack Compose. Heading
 (hint) Double-tap to activate.
 Add item. Button
 0 items in basket
-Android Views. Heading
-(hint) Double-tap to activate.
-ADD ITEM. Button
-0 items in basket
 ```
 
-**Activating "Jetpack Compose: Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Add item. Button
@@ -84,12 +49,23 @@ ADD ITEM. Button
 Add item. Button
 ```
 
-**Activating "Android Views: Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-live
+(hint) Double-tap to activate.
+ADD ITEM. Button
+0 items in basket
+```
+
+**Activating "Add item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] ADD ITEM. Button
 [activated] 1 items in basket=5
-[moved away] aria-live. Heading
+[moved away] aria-live
 [back] (hint) Double-tap to activate.
 ADD ITEM. Button
 ```
@@ -171,6 +147,36 @@ Add item. Button
 [moved away] aria-live
 [back] (hint) Double-tap to activate.
 Add item. Button
+```
+
+### SwiftUI and UIKit together, in the earlier combined iPhone app
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-live, Heading
+SwiftUI, Heading
+Add item, Button
+0 items in basket
+UIKit, Heading
+Add item, Button
+0 items in basket
+```
+
+**Activating "SwiftUI: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
+```
+
+**Activating "UIKit: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
 ```
 
 ## Listening log

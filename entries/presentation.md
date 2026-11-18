@@ -81,7 +81,7 @@ The web read the presentational list as plain text. Native has no role-only remo
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/presentation.md).
 
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "Not announced as a list", "Text after a presentational image"
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026, from the Caption Panel via the in-app driver: "Text after a presentational image"; the hidden image was silent
 - **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026, from TalkBack's log via the walker: "Text after a presentational image"; the glyph under `clearAndSetSemantics {}` was silent

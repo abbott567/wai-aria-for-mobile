@@ -6,7 +6,6 @@ appt: screen-skip
 platforms:
   uikit:
     rating: None
-    no_component: true
     api: none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation
     mechanism: none
     recommend: Nothing; use headings to give the same navigation.
@@ -23,7 +22,6 @@ platforms:
       text: Give each major region a heading with `.accessibilityAddTraits(.isHeader)`.
   android_views:
     rating: Workaround
-    no_component: true
     api: none; `setPaneTitle()` is the nearest thing
     mechanism: workaround
     recommend: A pane title on a major region is the nearest thing; otherwise headings.

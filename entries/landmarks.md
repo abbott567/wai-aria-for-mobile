@@ -81,9 +81,9 @@ The web page's landmarks are reachable through the rotor and announced on entry 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/landmarks.md).
 
 - **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, from VoiceOver's last phrase over AppleScript: "end of main", "content information" at the foot of the page; the landmarks are reachable by the rotor
-- **UIKit:** nothing to listen to yet. The probe app has no UIKit component for this entry.
+- **UIKit:** no listening note yet. The machine recording is on the evidence page.
 - **SwiftUI:** no listening note yet. The machine recording is on the evidence page.
-- **Android Views:** nothing to listen to yet. The probe app has no Android Views component for this entry.
+- **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** no listening note yet. The machine recording is on the evidence page.
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
 - **Flutter:** no listening note yet. The machine recording is on the evidence page.

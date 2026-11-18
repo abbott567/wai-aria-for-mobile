@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""VoiceOver transcript for one entry of the iOS probe, by VoiceOver's own words.
+"""VoiceOver transcript for one entry of one of the iPhone probes, by VoiceOver's own words.
 
-Launches A11yProbe in its driver mode (see Driver.swift), which opens the entry's screen, moves VoiceOver's
-cursor element by element and logs a marker for each; this script streams those markers from the device log
-and, after each one, screenshots the phone and OCRs VoiceOver's Caption Panel at the bottom of the screen.
-This is the raw output; maintaining/probes/record.py runs it and saves the cleaned recording.
+Launches the app on the entry's screen with its driver switched on (see shared/ProbeDriver.swift). The driver
+moves VoiceOver's cursor element by element and logs a marker for each; this script streams those markers from
+the device log and, after each one, screenshots the phone and OCRs VoiceOver's Caption Panel at the bottom of
+the screen. This is the raw output; maintaining/probes/record.py runs it and saves the cleaned recording.
 
-Needs: VoiceOver on with Caption Panel on, the probe app installed, the tunnel running
+Needs: VoiceOver on with Caption Panel on, the app installed, the tunnel running
 (pymobiledevice3 remote start-tunnel --native), and tools/ocr built from tools/ocr.swift.
-ENTRY is the entry's name, for example aria-live. PROBE in the environment says which app: native (the
-default), rn or flutter. The native app has two framework headings; the other two have none.
-Usage: voiceover-transcript.py HOST PORT walk ENTRY
-       voiceover-transcript.py HOST PORT activate ENTRY swiftui|uikit "label prefix" [presses] [nth]
-       PROBE=rn voiceover-transcript.py HOST PORT activate ENTRY "label prefix" [presses] [nth]
+
+ENTRY is the entry's name, for example aria-live. PROBE in the environment says which app: swiftui (the
+default), uikit, rn or flutter.
+Usage: PROBE=uikit voiceover-transcript.py HOST PORT walk ENTRY
+       PROBE=uikit voiceover-transcript.py HOST PORT activate ENTRY "label prefix" [presses] [nth]
 """
 import asyncio, os, subprocess, sys, time, warnings, tempfile
 warnings.filterwarnings("ignore")
@@ -22,9 +22,9 @@ from pymobiledevice3.services.dvt.instruments.dvt_provider import DvtProvider
 from pymobiledevice3.services.dvt.instruments.screenshot import Screenshot
 
 DEVICE = "B672D7B9-BC06-58A4-994D-00837D5FA865"
-PROBE = os.environ.get("PROBE", "native")
-BUNDLE = {"native": "uk.co.craigabbott.a11yprobe", "rn": "uk.co.craigabbott.a11yprobe.rn", "flutter": "uk.co.craigabbott.a11yprobe.flutter"}[PROBE]
-IMAGE = {"native": "A11yProbe", "rn": "A11yProbeRN", "flutter": "Runner"}[PROBE]      # the binary whose log lines carry the markers
+PROBE = os.environ.get("PROBE") or "swiftui"
+BUNDLE = "uk.co.craigabbott.a11yprobe." + PROBE
+IMAGE = {"swiftui": "A11yProbeSwiftUI", "uikit": "A11yProbeUIKit", "rn": "A11yProbeRN", "flutter": "Runner"}[PROBE]      # the binary whose log lines carry the markers
 HERE = os.path.dirname(os.path.abspath(__file__))
 OCR = os.path.join(HERE, "tools", "ocr")
 SETTLE = 4.0        # seconds from a marker to the screenshot: after the speech and its hint end, before the driver's next step at 4.5
@@ -64,15 +64,12 @@ async def main():
     except asyncio.TimeoutError:
         pass
     await asyncio.sleep(0.5)
-    if PROBE == "native":
-        app_args = ["--" + mode] + rest                      # its own driver opens the entry and knows the framework headings
-    else:
-        entry, more = rest[0], rest[1:]                      # the app opens the entry; the shared driver does the rest
-        app_args = ["-entry", entry] + (["-probe", "1"] if PROBE == "rn" else []) + ["--" + mode] + more
+    entry, more = rest[0], rest[1:]                          # the app opens the entry; the driver does the rest
+    app_args = ["-entry", entry] + (["-probe", "1"] if PROBE == "rn" else []) + ["--" + mode] + more
     launched = subprocess.run(["xcrun", "devicectl", "device", "process", "launch", "--terminate-existing", "--device", DEVICE, BUNDLE, "--"] + app_args, capture_output=True, text=True)
     if launched.returncode != 0:
         reader.cancel()
-        sys.exit(f"could not launch {BUNDLE}. Is it installed? Only two of the three probe apps fit on the iPhone at once: run maintaining/probes/install.py ios {PROBE}\n" + launched.stderr[-300:])
+        sys.exit(f"could not launch {BUNDLE}. Is it installed? Only three of the four probe apps fit on the iPhone at once: run maintaining/probes/install.py ios {PROBE}\n" + launched.stderr[-300:])
     out = []                        # (marker, OCR task or None), in order
     async with DvtProvider(rsd) as dvt, Screenshot(dvt) as shot:
         n = 0

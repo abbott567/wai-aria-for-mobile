@@ -5,7 +5,6 @@ notes: TalkBack can announce "item 3 of 10"; VoiceOver does not announce positio
 platforms:
   uikit:
     rating: None
-    no_component: true
     api: none
     mechanism: none
     recommend: Nothing. Put the position in the label if it matters, or use a `UITableView`, which still does not announce position.

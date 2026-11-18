@@ -202,6 +202,6 @@ These are written by hand, so edit them like any document:
 
 ## What needs more than an edit
 
-- **An example in an app.** The code is under `maintaining/probes/`, and the app has to be rebuilt and reinstalled. There are four apps and a web page, so a change to the advice for one framework means a change to that framework's app. Ask Claude.
+- **An example in an app.** The code is under `maintaining/probes/`, and the app has to be rebuilt and reinstalled. There are six apps, one per framework, and a web page. A change to the advice for one framework means a change to that framework's app. Ask Claude.
 - **A recording.** Never edit one. Record it again, as [README.md](README.md#recording-by-machine) describes.
-- **A new row.** It needs a data file, and a screen in the web page and all four apps under the same name. Ask Claude.
+- **A new row.** It needs a data file, and a screen in the web page and all six apps under the same name. Ask Claude.

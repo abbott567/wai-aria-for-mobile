@@ -32,7 +32,6 @@ platforms:
       text: Add `.accessibilityAddTraits(.isSelected)` to the current item, and the kind of current to the label if it matters.
   android_views:
     rating: Similar
-    no_component: true
     api: '`isSelected`'
     mechanism: state
     recommend: Set `isSelected`.

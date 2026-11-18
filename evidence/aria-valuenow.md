@@ -19,7 +19,7 @@ A custom slider for volume at 40 of 100.
 end of 15. aria-valuenow, valuemin, valuemax, valuetext region
 ```
 
-### iOS: SwiftUI and UIKit
+### SwiftUI and UIKit together, in the earlier combined iPhone app
 
 **Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
@@ -29,7 +29,7 @@ Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the va
 Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
-### Android: Compose and Views
+### Compose and Views together, in the earlier combined Pixel app
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
 

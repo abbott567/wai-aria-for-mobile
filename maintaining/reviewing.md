@@ -6,8 +6,8 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 ## Set up once
 
-- **Both phones have the probe apps.** There are three: "A11y probe" for the phone's own two frameworks, "A11y probe RN" for React Native and "A11y probe Flutter" for Flutter. If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
-- **The iPhone can hold only two of the three at once.** Apple allows three apps from a free developer account, and another app of yours has one of the slots. "A11y probe" stays put. Ask Claude to swap between the React Native and Flutter ones, or run `python3 maintaining/probes/install.py ios rn` or `ios flutter`. The Pixel holds all three.
+- **Each phone has four test apps, one per framework.** On the iPhone: "A11y probe SwiftUI", "A11y probe UIKit", "A11y probe RN" and "A11y probe Flutter". On the Pixel: "A11y probe Compose", "A11y probe Views", "A11y probe RN" and "A11y probe Flutter". If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
+- **The iPhone can hold only three of its four at once.** Apple allows three apps from a free developer account. SwiftUI and UIKit stay put, and the React Native and Flutter apps take turns. Ask Claude to swap them, or run `python3 maintaining/probes/install.py ios rn` or `ios flutter`. The Pixel holds all four.
 - **Mac:** open `maintaining/probes/web/index.html` in Safari. This is the web reference, with the same 44 entries as the two apps.
 - **Turn on the on-screen captions** so you can copy words exactly instead of remembering them:
   - iPhone: Settings, Accessibility, VoiceOver, Caption Panel.
@@ -22,18 +22,16 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 ## Finding your way around the apps
 
-- **The home screen lists the 44 entries by name**, under two headings: States and properties, and Roles. They are in the same order as the [index](../index.md).
-- **Each entry has its own screen.** Its title is the entry's name, such as "aria-live". A Back button at the top left returns to the list, in both apps.
-- **In "A11y probe", each framework has its own heading on that screen.** On the iPhone they are SwiftUI and UIKit. On the Pixel they are Jetpack Compose and Android Views. The components under a heading are built with that framework.
-- **In the React Native and Flutter apps there are no framework headings.** The whole app is the one framework.
+- **Every app opens on the same list of 44 names**, under two headings: States and properties, and Roles. They are in the same order as the [index](../index.md).
+- **Each entry has its own screen.** Its title is the entry's name, such as "aria-live". A Back button at the top left returns to the list.
+- **Everything on a screen is built with that app's framework.** There are no framework headings inside the apps. To compare SwiftUI with UIKit, open the same entry in each app.
 - **A caption above a component says which option it is**, where the entry page gives a framework more than one option. For example "Hint only" or "Custom content". Each caption matches one option paragraph on the entry page.
-- **A note such as "No UIKit component yet" under a heading** means the app has nothing to listen to for that framework on that entry. [STATUS.md](STATUS.md) lists these under "No component in the app".
 - **The web reference works the same way**: a list of entries, and one entry on screen at a time.
 
 ## Gestures you will need
 
-- **VoiceOver on the iPhone:** swipe right for the next element. Double tap to activate. Set the rotor to Headings and swipe down to jump to the next framework on a screen. Swipe up or down on a slider or stepper to change its value. Swipe down once on a focused element to hear any custom content it carries. Three-finger swipe up scrolls. A two-finger Z scrub goes back, and closes a sheet or alert.
-- **TalkBack on the Pixel:** swipe right for the next element. Double tap to activate. Change the reading control to Headings with a three-finger swipe left or right, then swipe down to jump to the next framework. Swipe up or down on a slider to change its value. Two-finger swipe up scrolls. Swipe down then left goes back and closes dialogs.
+- **VoiceOver on the iPhone:** swipe right for the next element. Double tap to activate. Swipe up or down on a slider or stepper to change its value. Swipe down once on a focused element to hear any custom content it carries. Three-finger swipe up scrolls. A two-finger Z scrub goes back, and closes a sheet or alert.
+- **TalkBack on the Pixel:** swipe right for the next element. Double tap to activate. Swipe up or down on a slider to change its value. Two-finger swipe up scrolls. Swipe down then left goes back and closes dialogs.
 - **VoiceOver on the Mac:** VO plus right arrow for the next element. VO plus space to activate. VO plus Command plus H for the next heading.
 
 After any double tap, keep your finger off the screen for three seconds before you swipe. Change announcements can arrive late.
@@ -41,7 +39,7 @@ After any double tap, keep your finger off the screen for three seconds before y
 ## The loop, for each entry on each device
 
 1. Read the entry page. Note the "In short" line. Under "What to ask for", find the framework you are about to test and note its rating and its option paragraphs.
-2. Open the entry in the app. Swipe right through every element under one framework heading.
+2. Open the entry in that framework's app. Swipe right through every element on the screen.
 3. For every element, write down exactly what was spoken on focus.
 4. If the element changes something when pressed, double tap it, wait three seconds, and write down what was spoken. Then swipe away and back and write down how it reads now. Put a toggle back the way you found it.
 5. For a slider, stepper or number picker, swipe up once and write down what was spoken. Note whether a minimum or maximum was ever mentioned.

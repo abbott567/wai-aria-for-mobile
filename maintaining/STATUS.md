@@ -10,8 +10,8 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Reviewed | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | To hear | 5 | 6 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 13 |
-| Not yet reviewed | 28 | 37 | 44 | 44 | 39 | 43 | 44 | 44 | 44 | 367 |
-| No component in the app | 10 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 14 |
+| Not yet reviewed | 38 | 37 | 44 | 44 | 43 | 43 | 44 | 44 | 44 | 381 |
+| No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
 
@@ -46,10 +46,11 @@ Nothing is waiting on a specific listen.
 
 These cells have a machine recording but no listening note. Walk them and say what you hear, even when it matches the page.
 
+- **iPhone, UIKit:** aria-busy, aria-posinset, aria-required, aria-roledescription, aria-controls, list, table, landmarks, separator, presentation
 - **iPhone, SwiftUI:** landmarks
 - **iPhone, React Native:** all 44
 - **iPhone, Flutter:** aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-expanded, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, checkbox, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
-- **Pixel, Views:** aria-hidden, aria-invalid, aria-required, table, presentation
+- **Pixel, Views:** aria-hidden, aria-current, aria-busy, aria-invalid, aria-required, table, landmarks, separator, presentation
 - **Pixel, Compose:** aria-controls, tooltip, landmarks
 - **Pixel, React Native:** all 44
 - **Pixel, Flutter:** all 44
@@ -60,10 +61,9 @@ Every cell still marked Not yet needs the confirmation pass: walk the entry's sc
 
 ## No component in the app
 
-The probe app has nothing to listen to for these cells: the entry's screen shows the framework's heading with a note under it. On most of them the page asks for the same thing as the other framework, such as putting the word in the label. Each needs a decision: build the component, or accept that the other framework's result stands for both.
+That framework's app has nothing to listen to on these screens.
 
-- **iPhone, UIKit:** aria-busy, aria-posinset, aria-required, aria-roledescription, aria-controls, list, table, landmarks, separator, presentation
-- **Pixel, Views:** aria-current, aria-busy, landmarks, separator
+None. Every framework's app has an example on every screen.
 
 ## Every cell
 
@@ -78,18 +78,18 @@ The probe app has nothing to listen to for these cells: the entry's screen shows
 | [aria-selected](../entries/aria-selected.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-pressed](../entries/aria-pressed.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-disabled](../entries/aria-disabled.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-current](../entries/aria-current.md) | Not yet | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-busy](../entries/aria-busy.md) | No component | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-current](../entries/aria-current.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-busy](../entries/aria-busy.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-invalid](../entries/aria-invalid.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-live](../entries/aria-live.md) | Reviewed 18 Nov 2026 | Reviewed 18 Nov 2026 | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-modal](../entries/aria-modal.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-valuenow](../entries/aria-valuenow.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-haspopup](../entries/aria-haspopup.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-level](../entries/aria-level.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-posinset](../entries/aria-posinset.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-required](../entries/aria-required.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-roledescription](../entries/aria-roledescription.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-controls](../entries/aria-controls.md) | No component | Not yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
+| [aria-posinset](../entries/aria-posinset.md) | No quote yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-required](../entries/aria-required.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-roledescription](../entries/aria-roledescription.md) | No quote yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-controls](../entries/aria-controls.md) | No quote yet | Not yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
 | [button](../entries/button.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [link](../entries/link.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [checkbox](../entries/checkbox.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -102,24 +102,24 @@ The probe app has nothing to listen to for these cells: the entry's screen shows
 | [progressbar](../entries/progressbar.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [heading](../entries/heading.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [img](../entries/img.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [list](../entries/list.md) | No component | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [table](../entries/table.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [list](../entries/list.md) | No quote yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [table](../entries/table.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 | [tablist](../entries/tablist.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [menu](../entries/menu.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [dialog](../entries/dialog.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [alert](../entries/alert.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [tooltip](../entries/tooltip.md) | To hear | To hear | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
 | [group](../entries/group.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [landmarks](../entries/landmarks.md) | No component | No quote yet | No quote yet | No quote yet | No component | No quote yet | No quote yet | No quote yet | Not yet |
-| [separator](../entries/separator.md) | No component | Not yet | No quote yet | No quote yet | No component | Not yet | No quote yet | No quote yet | Not yet |
-| [presentation](../entries/presentation.md) | No component | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [landmarks](../entries/landmarks.md) | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | Not yet |
+| [separator](../entries/separator.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [presentation](../entries/presentation.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 
 ## Other open items
 
 - The React Native and Flutter ratings were written from documentation and source. Their probe apps exist since 18 November 2026, but only aria-live has been recorded in them. Record all 44 entries in both apps on both phones, then review them.
-- The iPhone holds only three apps signed with a free developer account, and one slot is taken by another app of Craig's. So only one of the React Native and Flutter probes can be on the iPhone at a time; maintaining/probes/install.py swaps them. A paid developer account, or removing the other app, would lift this.
+- The iPhone holds only three apps signed with a free developer account, and there are four probe apps for it. One has to take turns; maintaining/probes/install.py makes room automatically. A paid developer account would lift this.
 - React Native and Flutter each have one rating per entry, set at the worse of the two phones. Now that both phones can be heard, decide whether to give each phone its own rating.
-- Re-record each entry in the native apps and the web reference. Recordings made before 18 November 2026 come from the old single-list apps, so their labels still carry "(UIKit)" and "(Views)". Only aria-live has been redone.
+- Record every entry in the SwiftUI, UIKit, Compose and Views apps and the web reference. Those four apps were split out on 18 November 2026; until an entry is recorded in them, its evidence page shows the recording from the earlier combined app, whose labels may still carry "(UIKit)" and "(Views)". Only aria-live has been redone, and its SwiftUI and UIKit recordings are still waiting for VoiceOver to be switched on.
 - Optional: walk the web reference in Safari on the iPhone with VoiceOver for a mobile web baseline, and report only where the words differ from the macOS quote.
 - The published copy of the web reference is older than the one in maintaining/probes/web. Republish it if it is still being shared.
 - A website built from the same data, with a framework filter, when someone other than the author needs one.

@@ -28,7 +28,7 @@ heading level 2 Roles
 [moved away and back] Toggle filters button
 ```
 
-### iOS: SwiftUI and UIKit
+### SwiftUI and UIKit together, in the earlier combined iPhone app
 
 **Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
@@ -45,7 +45,7 @@ Toggle filters, Button
 [moved away and back] Toggle filters, Button
 ```
 
-### Android: Compose and Views
+### Compose and Views together, in the earlier combined Pixel app
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
 

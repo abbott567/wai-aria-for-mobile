@@ -4,7 +4,6 @@ name: '`aria-required`'
 platforms:
   uikit:
     rating: None
-    no_component: true
     api: none; add to the label
     mechanism: workaround
     recommend: Add "required" to the label.
