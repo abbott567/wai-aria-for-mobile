@@ -39,7 +39,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 
 - `README.md` - this page
 - `changing-things.md` - how to change a rating, the advice, a quote or a listening note, step by step
-- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute, the common ones first, with a tick for the Mac, the iPhone and the Pixel under each; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
+- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute, the common ones first, with nine ticks under each: the web example on the Mac, the four apps on the iPhone and the four on the Pixel, and anything known about one app written after that app's name. Each entry opens with two notes, "Not done by machine" and "Check by hand", written from that entry's recordings: rewrite them when the entry is recorded again or its `press:` list changes; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
