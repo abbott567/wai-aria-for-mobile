@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         androidx.core.content.ContextCompat.registerReceiver(this, scrollReceiver, android.content.IntentFilter(ACTION_SCROLL), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "Compose probe"
+        title = entry?.name ?: "ARIA Compose"
         setContent {
             MaterialTheme { Surface {
                 if (entry == null) Home { name -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, name)) }
@@ -71,7 +71,7 @@ fun Home(open: (String) -> Unit) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(horizontal = 16.dp)) {
-        Text("Compose probe", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+        Text("ARIA Compose", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
         for ((heading, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {
             Text(heading, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { heading() })
             for (e in entries) {

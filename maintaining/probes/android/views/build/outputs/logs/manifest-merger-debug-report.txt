@@ -77,13 +77,13 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/crai
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] /Users/craigabbott/.gradle/caches/8.14.5/transforms/9ab188d2e243fdf93c219e18a3111d46/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 	android:label
-		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:16-43
+		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:16-42
 	android:roundIcon
-		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:79-124
+		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:78-123
 	android:icon
-		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:44-78
+		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:43-77
 	android:theme
-		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:125-158
+		ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:3:124-157
 activity#uk.co.craigabbott.a11yprobe.views.MainActivity
 ADDED from /Users/craigabbott/projects/aria-native-mapping/maintaining/probes/android/views/src/main/AndroidManifest.xml:4:5-6:16
 	android:exported

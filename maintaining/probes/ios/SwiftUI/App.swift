@@ -38,7 +38,7 @@ struct Home: View {
                 Section { ForEach(stateEntries) { e in NavigationLink(e.name, value: e.id) } } header: { Text("States and properties").textCase(nil) }
                 Section { ForEach(roleEntries) { e in NavigationLink(e.name, value: e.id) } } header: { Text("Roles").textCase(nil) }
             }
-            .navigationTitle("SwiftUI probe")
+            .navigationTitle("ARIA SwiftUI")
             .navigationDestination(for: Int.self) { number in
                 if let e = (stateEntries + roleEntries).first(where: { $0.id == number }) {
                     List { e.screen }.navigationTitle(e.name).navigationBarTitleDisplayMode(.inline)

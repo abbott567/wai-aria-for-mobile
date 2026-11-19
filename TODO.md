@@ -4,18 +4,19 @@ The plain-English list of what is left, in the order to do it. Tick things off a
 
 This page is written by hand and Claude keeps it up to date as you report results. The full tracker, with every row and every framework, is [maintaining/STATUS.md](maintaining/STATUS.md).
 
-Last updated 18 November 2026.
+Last updated 19 November 2026.
 
 ## 1. Check the six apps
 
-There is now one test app for each framework, so nothing in one framework's app is built with another. Each has its own name and its own lettered icon.
+There is now one test app for each framework, so nothing in one framework's app is built with another. Each has its own lettered icon. Every name starts with "ARIA", so the apps sit next to each other in an alphabetical list.
 
 | Phone | Apps |
 | --- | --- |
-| iPhone | SwiftUI probe (S), UIKit probe (U), RN probe (RN), Flutter probe (F) |
-| Pixel | Compose probe (C), Views probe (V), RN probe (RN), Flutter probe (F) |
+| iPhone | ARIA SwiftUI (S), ARIA UIKit (U), ARIA RN (RN), ARIA Flutter (F) |
+| Pixel | ARIA Compose (C), ARIA Views (V), ARIA RN (RN), ARIA Flutter (F) |
 
-- [ ] **Find the four apps on the Pixel.** Swipe up from the home screen to open the full list of apps. Only apps you put there yourself show on the home screen, so the three new ones are in that list. Press and hold one to drag it to the home screen.
+- [ ] **Find the four apps on the Pixel.** Swipe up from the home screen to open the full list of apps. They are together under A. Only apps you put there yourself show on the home screen. Press and hold one to drag it to the home screen.
+- [ ] **One name is cut short on the Pixel.** "ARIA Compose" shows as "ARIA Comp…" in the app list. The green C icon still tells it apart, and the other names fit on both phones. Tell Claude if you want a shorter name for it.
 - [ ] **Open the apps on the iPhone.** SwiftUI, UIKit and RN are installed. Flutter is not there right now. See the first decision in section 6.
 - [ ] **Commit, if you are happy.** The new apps and everything that goes with them are uncommitted on the `restructure` branch.
 

@@ -110,7 +110,8 @@ The two original apps each showed two frameworks on one screen: UIKit views host
 Splitting also filled the gaps. Ten UIKit screens and four Views screens had no example before, because nothing had been built for them; each now implements what its page asks for. A few examples changed to match their pages more closely: the UIKit spinbutton is one adjustable element where it had been a stepper, and the UIKit menu buttons and combobox carry the hints their pages ask for.
 
 All four iPhone apps now share one recorder driver, and the Pixel's walker reads every app in screen order. The Views app's page had been starting underneath its action bar, which hid the first line of each screen; that was found from a recording and fixed.
-The apps are named with the framework first, such as "UIKit probe", and each has a lettered icon, because under a home-screen icon a name beginning "A11y probe" is cut short and all six looked the same.
+
+The apps were named with the framework first, such as "UIKit probe", and each has a lettered icon, because under a home-screen icon a name beginning "A11y probe" is cut short and all six looked the same. On 19 November they were renamed with "ARIA" first, such as "ARIA UIKit", so that they sit together in an alphabetical list of apps. The names fit under their icons on the iPhone. In the Pixel's app list "ARIA Compose" is cut to "ARIA Comp…" and the other three fit. Only the name under the icon and the title on each app's home screen changed: the bundle and package identifiers are the same, so the recorders and the recordings are unaffected.
 
 ## Every screen recorded by machine, 18 November 2026
 

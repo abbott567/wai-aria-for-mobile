@@ -55,7 +55,7 @@ final class HomeViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "UIKit probe"
+        title = "ARIA UIKit"
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "entry")
     }
 

@@ -31,7 +31,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "Views probe"
+        title = entry?.name ?: "ARIA Views"
         val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(48)) }
         if (entry == null) {
             for ((group, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {

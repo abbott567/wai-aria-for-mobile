@@ -25,7 +25,7 @@ function Home({open}: {open: (name: string) => void}) {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text role="heading" style={styles.appTitle}>
-        React Native probe
+        ARIA RN
       </Text>
       {(['state', 'role'] as const).map(kind => (
         <View key={kind}>

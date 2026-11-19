@@ -34,7 +34,7 @@ class ProbeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter probe',
+      title: 'ARIA Flutter',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: const Color(0xFF0A58CA), brightness: Brightness.light),
       // Starting on an entry's route puts the home list underneath it, so Back still works.
@@ -70,7 +70,7 @@ class Home extends StatelessWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Flutter probe')),
+      appBar: AppBar(title: const Text('ARIA Flutter')),
       // A plain column in a scroll view, so every row exists for the recorder, not only the ones on screen.
       body: SafeArea(child: SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows))),
     );
