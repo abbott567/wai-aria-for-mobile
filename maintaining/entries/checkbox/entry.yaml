@@ -78,6 +78,7 @@ platforms:
       text: Where the state matters most, wrap a `CheckBox` in `AndroidView` to get the native announcements.
   react_native:
     rating: Similar
+    to_hear_android: 'Double tap "Send me updates" and write down what is spoken at that moment. The machine heard nothing at the press, and "not ticked" on coming back.'
     api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
     mechanism: state / value
     recommend: Use `role="checkbox"` with `accessibilityState={{ checked }}`; iOS speaks "checkbox" as value text.
@@ -86,12 +87,13 @@ platforms:
       text: Set `role="checkbox"` and `accessibilityState={{ checked }}`. iOS reads "checkbox" and the state as value text.
   flutter:
     rating: Workaround
-    api: '`Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role'
-    mechanism: state / value
-    recommend: Set `checked:`; Android makes a `CheckBox`. On iOS supply a `value:` as well, since the bridge's "1" and "0" are read literally.
+    to_hear_ios: 'Double tap "Send me updates", wait three seconds and write down what is spoken. The machine heard "Send me updates, Switch button, on" before the press and "off" on coming back.'
+    api: '`Semantics(checked:, enabled: true)`; Android `CheckBox` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says "switch button, on" or "off" and never checkbox'
+    mechanism: state
+    recommend: 'Set `checked:` and `enabled: true`. Android makes a `CheckBox`; iOS reads it as a switch that is on or off.'
     options:
-    - name: Set checked, and a value for iOS
-      text: 'Pass `checked:` to `Semantics`, and `value: "checked"` or `"unchecked"` so VoiceOver does not read the bridge''s "1" or "0".'
+    - name: Set checked and enabled
+      text: 'Pass `checked:` and `enabled: true` to `Semantics`. Android makes it a `CheckBox`. On iOS Flutter stands a native switch in for it, so VoiceOver reads "switch button, on" or "off" and never says checkbox. Without `enabled: true` VoiceOver adds "dimmed". Do not add a `value:` for the state: iOS ignores it here, and TalkBack reads it as well as the state.'
 web_heard:
 - date: 2026-10-11
   device: 'Safari on macOS with VoiceOver'

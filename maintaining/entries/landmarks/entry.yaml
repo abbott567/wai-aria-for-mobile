@@ -38,7 +38,7 @@ platforms:
       text: Give each major region a `heading()`; `paneTitle` is announced once when the region appears.
   react_native:
     rating: None
-    api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS'
+    api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` says nothing on iOS either'
     mechanism: state / none
     recommend: The landmark roles are accepted and do nothing on iOS; use headings.
     options:
@@ -51,7 +51,7 @@ platforms:
     recommend: The landmark roles reach only the web; use headings.
     options:
     - name: Use headings instead
-      text: 'The landmark roles reach only the web; give each region `header: true`.'
+      text: 'The landmark roles reach only the web; give each region''s title a `headingLevel:`.'
 web_heard:
 - date: 2026-10-11
   device: 'Safari on macOS with VoiceOver'

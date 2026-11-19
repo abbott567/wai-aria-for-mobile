@@ -204,7 +204,9 @@ def ios_walk(raw, entry):
     if not any(said):          # every caption empty: VoiceOver or its Caption Panel is off
         return []
     if said:   # VoiceOver can say the app's name as it opens, in front of the first element
-        said[0] = re.sub(r"^(SwiftUI|UIKit|RN|React Native|Flutter) probe, ", "", said[0])
+        # The names are "ARIA SwiftUI" and so on. The captions are read by OCR, which can take an I for an l and a
+        # capital for a small letter. Switching from one probe to another, VoiceOver can say both names.
+        said[0] = re.sub(r"^(?:AR[il|]A (?:Sw[il|]ftU[il|]|U[il|]k[il|]t|RN|Flutter),? )+", "", said[0], flags=re.I)
     return dedupe(said)
 
 

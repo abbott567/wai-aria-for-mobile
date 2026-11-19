@@ -45,6 +45,8 @@ export const styles = StyleSheet.create({
   back: {width: 44, height: 44, alignItems: 'center', justifyContent: 'center'},
   backArrow: {fontSize: 34, lineHeight: 38, color: '#0a58ca'},
   screenTitle: {fontSize: 22, fontWeight: '600', color: '#111'},
+  grow: {flex: 1},
+  barButton: {minHeight: 44, paddingHorizontal: 8, justifyContent: 'center'},
   button: {alignSelf: 'flex-start', backgroundColor: '#e7efff', borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10, minHeight: 44, justifyContent: 'center'},
   buttonText: {fontSize: 17, color: '#0a58ca'},
   variant: {fontSize: 13, color: '#666'},

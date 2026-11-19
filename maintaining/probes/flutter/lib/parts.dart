@@ -8,9 +8,12 @@ const headingStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color:
 
 /// Something tappable that looks like a button and says nothing about itself: no role and no state.
 /// Each screen wraps it in the `Semantics` its page asks for, and the two become one element.
+/// A `symbol`, such as a drawn tick, is shown in front of the label and kept from the screen reader, which hears
+/// the state from the `Semantics` instead.
 class Pill extends StatelessWidget {
-  const Pill(this.label, {this.onTap, this.on = false, super.key});
+  const Pill(this.label, {this.symbol, this.onTap, this.on = false, super.key});
   final String label;
+  final String? symbol;
   final VoidCallback? onTap;
   final bool on;
 
@@ -23,7 +26,15 @@ class Pill extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(color: on ? const Color(0xFFCFE0FF) : const Color(0xFFE7EFFF), borderRadius: BorderRadius.circular(8)),
-        child: Text(label, style: const TextStyle(fontSize: 17, color: _blue)),
+        child: symbol == null
+            ? Text(label, style: const TextStyle(fontSize: 17, color: _blue))
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(child: Text('$symbol ', style: const TextStyle(fontSize: 17, color: _blue))),
+                  Text(label, style: const TextStyle(fontSize: 17, color: _blue)),
+                ],
+              ),
       ),
     );
   }

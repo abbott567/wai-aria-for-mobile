@@ -64,7 +64,7 @@ What the user hears with TalkBack: "United Kingdom, edit box, Country, drop-down
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Combobox role.** Set `role="combobox"` on the trigger; iOS speaks it as value text. Make the options selectable items.
+**Combobox role.** Set `role="combobox"` on the trigger and make the options selectable items. TalkBack reads "combo box". On iOS React Native 0.88 gives the role no trait and no words, so VoiceOver reads only the label, without even "button".
 
 Docs: [role](https://reactnative.dev/docs/accessibility#role)
 

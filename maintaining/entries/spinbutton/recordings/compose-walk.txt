@@ -1,10 +1,6 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-18
+# date: 2026-11-19
 # method: TalkBack's own log; focus moved by the instrumentation walker
 spinbutton. Heading
-2. Slider
+2. Quantity. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
-Dash. Button
-(hint) Double-tap to activate.
-+. Button
-(hint) Double-tap to activate.

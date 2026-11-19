@@ -90,22 +90,26 @@ platforms:
     rating: Similar
     api: '`aria-checked` / `accessibilityState={{ checked }}`'
     mechanism: state
-    recommend: Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role.
+    recommend: 'Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role. With "mixed", give the control an `aria-label` too.'
     options:
     - name: Set the checked state
-      text: Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role.
+      text: 'Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role. With `"mixed"`, also give the control an `aria-label`: on Android React Native 0.88 builds the description from that label and the word "mixed", so without one TalkBack reads "mixed, tick box" and no name.'
   flutter:
     rating: Workaround
-    api: '`Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio'
-    mechanism: state / value
+    api: '`Semantics(checked:, mixed:, enabled: true)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS a hidden native `UISwitch` proxy, read as "switch button, on" or "off", with mixed read as "off"; `checked:` gives a radio button nothing on iOS'
+    mechanism: state
     heard:
     - date: 2026-09-25
       device: 'iPhone 16e, iOS 26.0, VoiceOver'
       text: '"Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter''s bridge builds'
-    recommend: Set `checked:`; on Android it becomes a `CheckBox`. On iOS the bridge speaks a value of "1" or "0", so supply a `value:` of "checked" or "unchecked" as well.
+    - date: 2026-11-19
+      device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+      method: 'machine recording from the Caption Panel, in the Flutter app itself'
+      text: '"Agree to terms, Switch button, on", and "Agree to terms, Switch button, off" after the press; the mixed "Select all" read "Select all, Switch button, off". Nothing read "1" or "0"'
+    recommend: 'Set `checked:` and `enabled: true`; on Android it becomes a `CheckBox`. On iOS it is read as a switch that is on or off, and the mixed state is read as "off".'
     options:
-    - name: Set checked, and a value for iOS
-      text: 'Pass `checked:` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS the bridge gives VoiceOver a value of "1" or "0", which it reads out literally, so also pass `value: "checked"` or `"unchecked"`.'
+    - name: Set checked and enabled
+      text: 'Pass `checked:` and `enabled: true` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS Flutter stands a native switch in for it, so VoiceOver reads "switch button, on" or "off" and never says checkbox; the mixed state is read as "off". Without `enabled: true` VoiceOver adds "dimmed". Do not add a `value:` for the state: iOS ignores it here, and TalkBack reads it as well as the state.'
 web_heard:
 - date: 2026-10-01
   device: 'Safari on macOS with VoiceOver'
@@ -116,7 +120,7 @@ web_heard:
   text: '"Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"'
 slug: aria-checked
 summary: A checked state. Real on Android Views and the web; a switch on iOS; silent when unchecked in Compose.
-findings: 'The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17''s toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter builds the same tree as UIKit''s button plus a value of "1" or "0", which VoiceOver reads out literally.'
+findings: 'The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17''s toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter does something else again on iOS: it stands a native switch in for a checked node, so VoiceOver reads "switch button, on" or "off", reads the mixed state as "off", and ignores a `value:`. An earlier note here, taken from a UIKit re-creation of Flutter''s tree, said VoiceOver read a value of "1" or "0"; Flutter 3.50 itself does not.'
 web: The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change.
 hears:
   web: Agree to terms ticked tickbox, then unticked

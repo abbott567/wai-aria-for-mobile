@@ -27,7 +27,7 @@ end of 35. table, grid, row, cell region
 
 ### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 table, Heading
@@ -41,7 +41,7 @@ Price, £1.50
 
 ### UIKit
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 table, Heading
@@ -55,7 +55,7 @@ Price, £1.50
 
 ### Jetpack Compose
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 table. Heading
@@ -69,7 +69,7 @@ Pears. Row 3. Column 1
 
 ### Android Views
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 table
@@ -83,7 +83,7 @@ Pears. Row 3. Item
 
 ### React Native on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 table, Heading
@@ -97,7 +97,7 @@ Price, £1.50
 
 ### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 table. Heading
@@ -111,7 +111,7 @@ Price, £1.50
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 table
@@ -122,7 +122,7 @@ Pears Price, £1.50
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 table

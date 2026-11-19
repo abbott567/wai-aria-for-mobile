@@ -31,11 +31,11 @@ Name (required), Text field, Double-tap to edit.
 
 ### UIKit
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 aria-required, Heading
-Name, required, Name (required), Text field
+Name, required, Text field, Double-tap to edit.
 ```
 
 ### Jetpack Compose
@@ -60,16 +60,16 @@ Name (required). Edit box
 
 ### React Native on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 aria-required, Heading
-Name (required), Name (required), Text field
+Name (required), Text field, Double-tap to edit.
 ```
 
 ### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-required. Heading
@@ -79,20 +79,20 @@ Name (required). Edit box
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 aria-required
-Name (required) Name (required), Text field
+Name (required), Text field, Double-tap to edit.
 ```
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-required
-Edit box. Name (required) Name (required)
+Edit box. Name (required)
 (hint) Double-tap to edit text.. Actions available; use Tap with three fingers to view.
 ```
 

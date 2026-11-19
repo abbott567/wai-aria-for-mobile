@@ -7,10 +7,14 @@ Usage: python3 maintaining/build.py          write the generated pages
 The source of truth is one folder per entry, maintaining/entries/<name>/. Its entry.yaml holds the guidance,
 the ratings and the listening notes; its recordings/ folder holds what the screen readers said by machine.
 
-What this writes: index.md, entries/, evidence/ and cheat-sheets/ at the repo root, and maintaining/STATUS.md.
-Every generated page opens with a comment naming the file to edit instead. Needs PyYAML (pip3 install --user pyyaml).
+What this writes: index.md, entries/, evidence/ and cheat-sheets/ at the repo root, maintaining/STATUS.md, and
+one guidance.json inside each of the six probe apps, which is what an app shows on its Guidance screens.
+Every generated page opens with a comment naming the file to edit instead, and every guidance.json opens with a
+`_generated` line that says the same. Needs PyYAML (pip3 install --user pyyaml).
 """
 import datetime
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -114,7 +118,10 @@ def recordings(e, platform):
     """(walk or None, [activation runs]) for one platform: one of the keys of REC_LABELS."""
     d = HERE / "entries" / entry_key(e) / "recordings"
     walk = d / f"{platform}-walk.txt"
-    return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob(f"{platform}-press-*.txt"))]
+    def in_screen_order(p):      # the first control of a name has no number; the later ones end -2, -3
+        m = re.match(r"(.*?)(?:-(\d+))?$", p.stem)
+        return m.group(1), int(m.group(2) or 1)
+    return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob(f"{platform}-press-*.txt"), key=in_screen_order)]
 
 
 # ---- developer documentation links for the APIs an option names ---------------------------------
@@ -274,6 +281,89 @@ def render_cheat_sheet(key, label, docs):
     return "\n".join(out).rstrip("\n") + "\n"
 
 
+# ---- the guidance each probe app carries ------------------------------------------------------------
+
+# framework key, where its app keeps the file, the recordings made in that app, and what the app is called
+GUIDANCE = [("uikit", "maintaining/probes/ios/UIKit/guidance.json", ["uikit"], "ARIA UIKit"),
+            ("swiftui", "maintaining/probes/ios/SwiftUI/guidance.json", ["swiftui"], "ARIA SwiftUI"),
+            ("android_views", "maintaining/probes/android/views/src/main/assets/guidance.json", ["views"], "ARIA Views"),
+            ("jetpack_compose", "maintaining/probes/android/app/src/main/assets/guidance.json", ["compose"], "ARIA Compose"),
+            ("react_native", "maintaining/probes/react-native/guidance.json", ["rn-ios", "rn-android"], "ARIA RN"),
+            ("flutter", "maintaining/probes/flutter/assets/guidance.json", ["flutter-ios", "flutter-android"], "ARIA Flutter")]
+IOS_RECORDINGS = {"swiftui", "uikit", "rn-ios", "flutter-ios"}
+
+
+def spans(text, bold=None):
+    """A sentence as the runs an app draws: plain text, and `code` wherever the data has backticks.
+
+    `bold`, when given, is put in front as a run of its own, the way an option's name leads its paragraph on a page.
+    """
+    runs = [{"text": bold + " ", "style": "bold"}] if bold else []
+    return runs + [{"text": t, "style": "code" if i % 2 else ""} for i, t in enumerate(re.split(r"`([^`]*)`", text.strip())) if t]
+
+
+def guidance_blocks(e, key, rec_platforms):
+    """One entry's Guidance screen for one framework, as the blocks to draw from top to bottom.
+
+    A block is a heading, a paragraph of runs, lines of a recording, or small print. The apps only draw what is
+    here, so the section names and the wording are decided in this function and nowhere else. A block marked with
+    an `os` belongs to one phone; the React Native and Flutter apps, which run on both, show only their own.
+    """
+    p = e["platforms"][key]
+    heading = lambda t: {"kind": "heading", "text": t}
+    para = lambda runs: {"kind": "text", "spans": runs}
+    small = lambda t: {"kind": "small", "text": t}
+    out = []
+    if e.get("web"):
+        out += [heading("On the web"), para(spans(e["web"]))]
+
+    out += [heading("Recorded in this app"),
+            small("What the screen reader said when a machine stepped through this screen. A line in brackets is the step the machine took.")]
+    for platform in rec_platforms:
+        walk, presses = recordings(e, platform)
+        tag = {"os": "ios" if platform in IOS_RECORDINGS else "android"} if len(rec_platforms) > 1 else {}
+        runs = ([("Walking through the screen", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+        for name, (meta, lines) in runs:
+            out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": lines}, **tag)]
+        if not runs:
+            out.append(dict(para(spans("No recording yet.")), **tag))
+
+    out += [heading("What to ask for"), para(spans(MEANS[p["rating"]], bold=p["rating"] + "."))]
+    options = p.get("options") or ([{"name": "Ask", "text": p["recommend"]}] if p.get("recommend") else [])
+    out += [para(spans(o["text"], bold=o["name"] + ".")) for o in options]
+    if p.get("api"):
+        out.append(para(spans(p["api"], bold="In code:")))
+    for _, frameworks, hear_key, reader in OS_GROUPS:
+        if hear_key and key in [k for k, _ in frameworks] and e.get("hears", {}).get(hear_key):
+            out.append(para(spans(f"\"{e['hears'][hear_key]}\"", bold=f"The page says the user hears, with {reader}:")))
+
+    h = latest(p.get("heard"))
+    if h:
+        out += [heading("Last listening note"), para(spans(heard_line(h)))]
+    return out
+
+
+def render_guidance(docs):
+    """({path: text of a guidance.json}, {app name: version code}) for the six probe apps.
+
+    The version code is a short fingerprint of everything the file says. It is printed at the foot of every Guidance
+    screen and listed in STATUS.md, so a glance tells whether the app on a phone was built before the guidance
+    last changed.
+    """
+    files, versions = {}, {}
+    for key, path, rec_platforms, app in GUIDANCE:
+        entries = {entry_key(e): guidance_blocks(e, key, rec_platforms) for doc in docs for e in doc["entries"]}
+        version = hashlib.sha1(json.dumps(entries, sort_keys=True).encode()).hexdigest()[:7]
+        for name, blocks in entries.items():
+            blocks.append({"kind": "small", "text": f"Guidance version {version}. The full page is entries/{name}.md in the repository."})
+        whole = {"_generated": "Written by maintaining/build.py from the entry.yaml files and the recordings under maintaining/entries/. "
+                               "Do not edit this file: change those and rebuild, then rebuild the app.",
+                 "framework": dict(PLATFORMS)[key], "version": version, "entries": entries}
+        files[path] = json.dumps(whole, ensure_ascii=False, indent=1) + "\n"
+        versions[app] = version
+    return files, versions
+
+
 # ---- review status ----------------------------------------------------------------------------------
 
 # The cells a person can listen to: framework key, device, column heading, anchor on the entry page, and for the
@@ -314,7 +404,7 @@ def review_state(e, key, device=None, phone=None):
     return "Not yet" if c.get("heard") else "No quote yet"
 
 
-def render_status(docs, open_items):
+def render_status(docs, open_items, versions):
     """What has been reviewed by ear, what is waiting on a listen, and what comes next."""
     entries = [e for doc in docs for e in doc["entries"]]
     short = lambda e: e["slug"]
@@ -359,6 +449,9 @@ def render_status(docs, open_items):
             state = review_state(e, key, device, phone)
             cells.append(f"Reviewed {fmt_date(review_cell(e, key, device, phone)['reviewed'])}" if state == "Reviewed" else state)
         out.append(f"| [{e['slug']}](../entries/{entry_key(e)}.md) | " + " | ".join(cells) + " |")
+    out += ["", "## Guidance in the apps", "",
+            "Each app carries its entries' guidance and recordings, and shows them from the Guidance button on every screen. The last line of a Guidance screen is a version code. If the code on the phone is not the one below, the app was built before the guidance or a recording last changed: rebuild and reinstall it.", "",
+            "| App | Version |", "| --- | --- |"] + [f"| {app} | `{version}` |" for app, version in versions.items()]
     out += ["", "## Other open items", ""] + [f"- {item}" for item in open_items] + [""]
     out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` (for React Native and Flutter, `reviewed_ios`, `to_hear_android` and so on) under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
     return "\n".join(out)
@@ -448,7 +541,7 @@ def load_docs():
 
 
 def pages(docs):
-    """Every generated page: {path from the repo root: text}."""
+    """Every generated file: {path from the repo root: text}. The pages are markdown; the apps' guidance is JSON."""
     out = {"index.md": render_index(docs)}
     for doc in docs:
         for e in doc["entries"]:
@@ -456,7 +549,9 @@ def pages(docs):
             out[f"evidence/{entry_key(e)}.md"] = render_evidence(e)
     for key, label in PLATFORMS:
         out[f"cheat-sheets/{key.replace('_', '-')}.md"] = render_cheat_sheet(key, label, docs)
-    out["maintaining/STATUS.md"] = render_status(docs, read_yaml(HERE / "index.yaml").get("open_items", []))
+    guidance, versions = render_guidance(docs)
+    out.update(guidance)
+    out["maintaining/STATUS.md"] = render_status(docs, read_yaml(HERE / "index.yaml").get("open_items", []), versions)
     return out
 
 
@@ -498,7 +593,8 @@ def main():
     strays = sorted(str(p.relative_to(ROOT)) for d in GENERATED_DIRS if (ROOT / d).is_dir()
                     for p in (ROOT / d).rglob("*.md") if str(p.relative_to(ROOT)) not in out)
     by_hand = ["README.md", "TODO.md", HOW_TO, "maintaining/README.md", "maintaining/reviewing.md", "maintaining/history.md"]   # checked for broken links too
-    bad = broken_links(dict(out, **{rel: (ROOT / rel).read_text() for rel in by_hand if (ROOT / rel).exists()}))
+    markdown = {rel: text for rel, text in out.items() if rel.endswith(".md")}      # the guidance files hold no links
+    bad = broken_links(dict(markdown, **{rel: (ROOT / rel).read_text() for rel in by_hand if (ROOT / rel).exists()}))
     probes = probe_mismatches(docs)
     if check:
         stale = [rel for rel, text in out.items() if not (ROOT / rel).exists() or (ROOT / rel).read_text() != text]
@@ -510,11 +606,11 @@ def main():
         print("markdown matches data")
         return
     for rel, text in out.items():
-        (ROOT / rel).parent.mkdir(exist_ok=True)
+        (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / rel).write_text(text)
     for rel in strays:
         (ROOT / rel).unlink()
-    print(f"wrote {len(out)} pages" + (f"; removed {len(strays)} that the build no longer makes" if strays else ""))
+    print(f"wrote {len(markdown)} pages and {len(out) - len(markdown)} guidance files" + (f"; removed {len(strays)} that the build no longer makes" if strays else ""))
     for label, items in (("broken links", bad), ("probe apps", probes)):
         if items:
             print(f"{label}: " + ", ".join(items))

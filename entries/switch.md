@@ -68,9 +68,9 @@ Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilitySta
 
 **Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Set toggled.** Pass `toggled:` to `Semantics`; both platforms read it as a switch.
+**Set toggled and enabled.** Pass `toggled:` and `enabled: true` to `Semantics`; both platforms read it as a switch. Without `enabled: true` VoiceOver reads the switch as "dimmed", as if it could not be used.
 
-Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [SemanticsProperties.enabled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/enabled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 

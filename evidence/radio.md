@@ -104,82 +104,82 @@ not selected. Express. Radio button
 
 ### React Native on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 radio, Heading
-O Standard, radio button, checked
-O Express, radio button, unchecked
+Standard, radio button, checked
+Express, radio button, unchecked
 ```
 
-**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] O Express, radio button, unchecked
-[activated] O Express, radio button, unchecked
-[moved away and back] • Express, radio button, checked
+[focused] Express, radio button, unchecked
+[activated] Express, radio button, unchecked
+[moved away and back] Express, radio button, checked
 ```
 
 ### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 radio. Heading
-ticked. ◉ Standard. Radio button
-not ticked. ○ Express. Radio button
+ticked. Standard. Radio button
+not ticked. Express. Radio button
 (hint) Double-tap to select
 ```
 
-**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] not ticked. ○ Express. Radio button
+[focused] not ticked. Express. Radio button
 (hint) Double-tap to select
 [activated]
 [moved away] radio. Heading
-[back] ticked. ◉ Express. Radio button
+[back] ticked. Express. Radio button
 ```
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 radio
 Delivery speed
-O Standard, Button
-• Express, Button
+selected, Standard, Button
+Express, Button
 ```
 
-**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] • Express, Button
-[activated] O Express, Button
-[moved away and back] O Express, Button
+[focused] Express, Button
+[activated] Express, Button
+[moved away and back] selected, Express, Button
 ```
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 radio
 Delivery speed
-ticked. ◉ Standard. Radio button
-not ticked. ○ Express. Radio button
+ticked. Standard. Radio button
+not ticked. Express. Radio button
 (hint) Double-tap to select
 ```
 
-**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] not ticked. ○ Express. Radio button
+[focused] not ticked. Express. Radio button
 (hint) Double-tap to select
 [activated] ticked
 [moved away] radio
-[back] ticked. ◉ Express. Radio button
+[back] ticked. Express. Radio button
 ```
 
 ## Listening log

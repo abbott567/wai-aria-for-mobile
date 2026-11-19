@@ -68,9 +68,9 @@ Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRol
 
 **Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Set header.** Pass `header: true` to `Semantics`.
+**Set a heading level.** Pass `headingLevel:` to `Semantics`, for example `headingLevel: 2`; both phones then announce a heading. `header: true` alone does not: in Flutter 3.50 neither phone says "heading" for it. That includes the title of a Material `AppBar`, which sets only `header: true`.
 
-Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+Docs: [SemanticsProperties.headingLevel](https://api.flutter.dev/flutter/semantics/SemanticsProperties/headingLevel.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html)
 
 ## Why
 

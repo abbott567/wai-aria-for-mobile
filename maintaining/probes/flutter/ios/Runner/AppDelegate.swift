@@ -15,12 +15,19 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     // The recorder opens one entry directly by launching the app with "-entry aria-live".
-    // The Dart side asks for it over this channel when it starts.
+    // Adding "-guidance" opens that entry's Guidance screen on top of it, so it can be checked without a tap.
+    // The Dart side asks for both over this channel when it starts.
     let launch = FlutterMethodChannel(name: "a11yprobe/launch", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     launch.setMethodCallHandler { call, result in
-      guard call.method == "entry" else { return result(FlutterMethodNotImplemented) }
       let args = ProcessInfo.processInfo.arguments
-      if let i = args.firstIndex(of: "-entry"), i + 1 < args.count { result(args[i + 1]) } else { result(nil) }
+      switch call.method {
+      case "entry":
+        if let i = args.firstIndex(of: "-entry"), i + 1 < args.count { result(args[i + 1]) } else { result(nil) }
+      case "guidance":
+        result(args.contains("-guidance"))
+      default:
+        result(FlutterMethodNotImplemented)
+      }
     }
   }
 }
@@ -111,12 +118,13 @@ enum ProbeDriver {
         (e.accessibilityLabel ?? "").isEmpty ? (e.accessibilityValue ?? "") : (e.accessibilityLabel ?? "")
     }
 
-    /// The Back button at the top of every entry's screen. It is not part of the entry, so it is left out.
-    /// React Native and Flutter call theirs "Back". In SwiftUI and UIKit it is the button in the navigation bar,
-    /// named after the screen it goes back to.
+    /// The buttons in the bar at the top of every entry's screen: Back, and Guidance, which opens the entry's
+    /// documentation. Neither is part of the entry, so both are left out. React Native and Flutter draw their own
+    /// bar and call the buttons "Back" and "Guidance". In SwiftUI and UIKit they are in the navigation bar, where
+    /// Back is named after the screen it goes back to.
     static func isBackButton(_ e: NSObject) -> Bool {
         guard e.accessibilityTraits.contains(.button) else { return false }
-        if label(e) == "Back" { return true }
+        if label(e) == "Back" || label(e) == "Guidance" { return true }
         var node: AnyObject? = e
         while let n = node {
             if n is UINavigationBar { return true }

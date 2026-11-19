@@ -140,7 +140,7 @@ let stateEntries: [Entry] = [
     },
     // Put required in the label
     Entry(19, "aria-required") { _ in
-        [field(label: "Name, required", placeholder: "Name (required)")]
+        [fieldName("Name (required)"), field(label: "Name, required")]
     },
     // Put the word in the label
     Entry(20, "aria-roledescription") { _ in

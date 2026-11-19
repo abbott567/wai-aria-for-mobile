@@ -40,6 +40,8 @@ class Entry(val number: Int, val name: String, val screen: @Composable () -> Uni
 class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_ENTRY = "entry"
+        /** With an entry: show that entry's Guidance screen, not the entry itself. */
+        const val EXTRA_GUIDANCE = "guidance"
         /** Set by the screen on show; the test walker scrolls the page through it so nothing is skipped at a page boundary. */
         var scrollState: androidx.compose.foundation.ScrollState? = null
         const val ACTION_SCROLL = "uk.co.craigabbott.a11yprobe.SCROLL"
@@ -55,11 +57,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         androidx.core.content.ContextCompat.registerReceiver(this, scrollReceiver, android.content.IntentFilter(ACTION_SCROLL), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "ARIA Compose"
+        val guidance = entry != null && intent.getBooleanExtra(EXTRA_GUIDANCE, false)
+        title = if (guidance) "Guidance" else entry?.name ?: "ARIA Compose"
         setContent {
             MaterialTheme { Surface {
                 if (entry == null) Home { name -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, name)) }
-                else EntryScreen(entry, back = { finish() })
+                else if (guidance) GuidanceScreen(entry.name, back = { finish() })
+                else EntryScreen(entry, back = { finish() },
+                    guidance = { startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, entry.name).putExtra(EXTRA_GUIDANCE, true)) })
             } }
         }
     }
@@ -83,14 +88,16 @@ fun Home(open: (String) -> Unit) {
 }
 
 @Composable
-fun EntryScreen(entry: Entry, back: () -> Unit) {
+fun EntryScreen(entry: Entry, back: () -> Unit, guidance: () -> Unit) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        // A bar that stays put while the entry scrolls: Back to the list, then the entry's name as the screen's heading.
-        Row(Modifier.fillMaxWidth().padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        // A bar that stays put while the entry scrolls: Back to the list, the entry's name as the screen's heading,
+        // then Guidance, which opens the entry's documentation. Neither button is part of the entry.
+        Row(Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = BACK_LABEL) }
-            Text(entry.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+            Text(entry.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).padding(vertical = 12.dp).semantics { heading() })
+            TextButton(onClick = guidance) { Text(GUIDANCE_LABEL) }
         }
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { entry.screen() }
     }

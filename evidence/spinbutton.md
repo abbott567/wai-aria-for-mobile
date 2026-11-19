@@ -43,16 +43,12 @@ Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.
 
 ### Jetpack Compose
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 spinbutton. Heading
-2. Slider
+2. Quantity. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
-Dash. Button
-(hint) Double-tap to activate.
-+. Button
-(hint) Double-tap to activate.
 ```
 
 ### Android Views

@@ -35,12 +35,12 @@ Search, Search field, Double-tap to edit.
 
 ### UIKit
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 textbox, Heading
 Use UITextField
-Town, Town, Text field, Double-tap to edit.
+Town, Text field, Double-tap to edit.
 Search field
 Search, Search field, Double-tap to edit.
 ```
@@ -73,19 +73,19 @@ Search. Edit box
 
 ### React Native on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 textbox, Heading
 Text field
-Town, Town, Text field, Double-tap to edit.
+Town, Text field, Double-tap to edit.
 Search field
-Search, Search, Search field, Double-tap to edit.
+Search, Search field, Double-tap to edit.
 ```
 
 ### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 textbox. Heading

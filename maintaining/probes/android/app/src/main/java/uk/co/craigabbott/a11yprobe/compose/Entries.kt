@@ -121,7 +121,8 @@ val roleEntries = listOf(
 @Composable fun Entry08() {   // aria-pressed
     var bold by remember { mutableStateOf(true) }
     Row(Modifier.toggleable(value = bold, role = Role.Switch, onValueChange = { bold = it }), verticalAlignment = Alignment.CenterVertically) {
-        Text("B", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(8.dp)); Text("Bold")
+        // The drawn letter is decoration. Left in, TalkBack read it as part of the name: "capital B, Bold".
+        Text("B", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(8.dp).clearAndSetSemantics {}); Text("Bold")
     }
 
 }
@@ -288,8 +289,10 @@ val roleEntries = listOf(
 
 @Composable fun Entry30() {   // spinbutton
     var quantity by remember { mutableIntStateOf(2) }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics { contentDescription = "Quantity"; stateDescription = "$quantity"; setProgress { quantity = it.toInt(); true } }.progressSemantics(quantity.toFloat(), 1f..10f, 8)) {
-        IconButton(onClick = { if (quantity > 1) quantity-- }) { Text("-") }; Text("$quantity"); IconButton(onClick = { if (quantity < 10) quantity++ }) { Text("+") }
+    // One element for the screen reader: the name, the value and the range. What is drawn inside, the minus and plus
+    // for a finger included, is cleared from it; left in, TalkBack read "Dash, button" and "+, button" and no name.
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.progressSemantics(quantity.toFloat(), 1f..10f, 8).clearAndSetSemantics { contentDescription = "Quantity"; stateDescription = "$quantity"; setProgress { quantity = it.toInt().coerceIn(1, 10); true } }) {
+        Text("Quantity", Modifier.padding(end = 8.dp)); IconButton(onClick = { if (quantity > 1) quantity-- }) { Text("-") }; Text("$quantity"); IconButton(onClick = { if (quantity < 10) quantity++ }) { Text("+") }
     }
 
 }

@@ -64,7 +64,7 @@ What the user hears with TalkBack: "Selected, Standard, radio button, 1 of 2"
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Radio and radiogroup roles.** Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS speaks the roles as value text.
+**Radio and radiogroup roles.** Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS reads "radio button" and "checked" or "unchecked" for each option, and nothing for the group.
 
 Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 
@@ -72,9 +72,9 @@ Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilitySta
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Checked in a mutually exclusive group.** Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons; iOS buttons with selection.
+**Checked in a mutually exclusive group, and selected on iOS.** Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons. On iOS each is a plain button and `checked:` says nothing about it, so on iOS also pass `selected:` for the chosen one; VoiceOver then reads "selected".
 
-Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [SemanticsProperties.inMutuallyExclusiveGroup](https://api.flutter.dev/flutter/semantics/SemanticsProperties/inMutuallyExclusiveGroup.html), [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html)
+Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [SemanticsProperties.inMutuallyExclusiveGroup](https://api.flutter.dev/flutter/semantics/SemanticsProperties/inMutuallyExclusiveGroup.html), [SemanticsRole](https://api.flutter.dev/flutter/dart-ui/SemanticsRole.html), [SemanticsProperties.selected](https://api.flutter.dev/flutter/semantics/SemanticsProperties/selected.html)
 
 ## Why
 

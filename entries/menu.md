@@ -60,7 +60,7 @@ What the user hears with TalkBack: "Edit, button, then Cut"
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Menu roles.** Set `role="menu"` on the container and `"menuitem"` on items; iOS speaks them as value text.
+**Menu roles.** Set `role="menu"` on the container and `"menuitem"` on items. On iOS React Native 0.88 gives these roles no trait and no words, so VoiceOver reads each item's label alone.
 
 Docs: [role](https://reactnative.dev/docs/accessibility#role)
 

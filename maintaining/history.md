@@ -131,3 +131,33 @@ The first full run was read back before it was trusted, and it showed faults in 
 - **The iPhone could lock itself during a long run.** The driver now keeps the screen awake while it runs.
 
 The recordings were then read against the pages. Where they disagree is listed in [TODO.md](../TODO.md), for a decision or a listen. Three of the disagreements were checked against the frameworks' own source and hold there too: Flutter 3.50 announces a heading only when `headingLevel` is set, not for `header: true`; Flutter's iOS bridge reads a `checked` or `toggled` element through a native switch that is dimmed unless `enabled: true` is set; and React Native 0.88 on iOS speaks "checkbox" and "radio button" as value text and no other role, and "expanded" but never "collapsed". No page was changed on the strength of a recording alone.
+
+## Guidance in the apps, and the recordings' findings fixed, 19 November 2026
+
+**Guidance screens.** Every entry's screen in all six apps gained a Guidance button in its top bar. It opens that entry's documentation for that app's framework: what the entry does on the web, what the machine recorded in this app, what to ask a developer for, and the newest listening note. None of the words are typed into the apps. `build.py` writes one `guidance.json` per app, as a list of blocks to draw, and each app has one small file that draws them. Each file carries a version code, a short fingerprint of its contents, which is shown at the foot of every Guidance screen and listed in `STATUS.md`.
+
+The button is in the top bar, and an accordion below the components was decided against, for two reasons. An accordion is itself the aria-expanded pattern, which the recordings show React Native and Flutter do not get right on every phone. And anything added below the bar is inside what a recording covers. Both recorders now leave the Guidance button out, as they do Back.
+
+**Fixes.** The findings of 18 November that could be settled without an ear were fixed, in the pages and in the apps. Each page change was first checked against the framework's own source:
+
+- **Flutter headings.** Flutter 3.50 announces a heading on a phone only when `headingLevel` is set (`SemanticsObject.mm`, `BaseRoleConfigurator.java`). `header: true` sets a flag neither phone reads, and that is all a Material `AppBar` sets on its title. The heading, aria-level and landmarks pages now say `headingLevel:`.
+- **Flutter toggles on the iPhone.** Flutter stands a native switch in for any node with `toggled` or `checked` that is not in a mutually exclusive group, and enables that switch only when `enabled: true` is set (`FlutterSwitchSemanticsObject`). Without it VoiceOver said "dimmed". The switch, aria-pressed, checkbox and aria-checked pages now ask for `enabled: true`.
+- **Flutter checkbox on the iPhone.** It is read as a switch, "Switch button, on", and a `value:` is ignored. The pages had said VoiceOver read "1" or "0" and that a `value:` fixed it; that came from a UIKit re-creation of Flutter's tree on 25 September, not from Flutter. A mixed checkbox reads "off".
+- **Flutter radio on the iPhone.** `checked:` gives a radio button no state there. The page now asks for `selected:` as well on iOS, which VoiceOver reads as "selected".
+- **React Native role names on the iPhone.** React Native 0.88.1 speaks "checkbox" and "radio button" as words and gives a trait to a few other roles; combobox, menu, menuitem, spinbutton, tab, tablist, radiogroup, alert and toolbar get nothing, and progressbar gets a trait and no word (`RCTViewComponentView.mm`, `accessibilityPropsConversions.h`). "Expanded" is spoken only while open, and "collapsed" never. Ten pages said otherwise and were corrected.
+- **React Native mixed checkbox on the Pixel.** For "mixed", React Native builds the description from the label prop and the word "mixed" (`BaseViewManager.java`), so with no label prop TalkBack read "mixed, tick box" and no name. The page now asks for an `aria-label`.
+- **The apps' own faults.** Drawn ticks, dots and a letter were being read as part of a control's name in the React Native, Flutter and Compose apps, and are now hidden from the screen reader. The Compose spinbutton is one element with its name. Text fields in the UIKit, React Native and Flutter apps no longer carry their name twice. The Flutter "Validate" button is no longer rebuilt when the error appears, so the screen reader stays on it.
+
+No rating was changed. The ones the recordings put in doubt are listed in [TODO.md](../TODO.md) for Craig.
+
+**Recordings.** In all, 60 walks and 31 presses were recorded again. Most were the screens whose code changed, each in the app concerned. The rest were a control: three untouched screens, aria-label, aria-live and table, recorded again in all eight phone apps. All 32 control recordings came out the same as on 18 November apart from the date, which shows that the Guidance button changes nothing a recording covers.
+
+**The recorders.**
+
+- **The iPhone recorder strips the app's name from the first caption.** It had been looking for the old names. It now looks for the "ARIA" names, allows for OCR's small and capital letters, and copes with two names in a row, which VoiceOver says when one probe replaces another.
+- **Every app opens straight onto a Guidance screen** when asked to at launch, so the screen can be checked without a tap. The commands are in the [README](README.md).
+- **Press runs are listed in screen order.** Where a screen has the same control twice, the second one's recording had been listed first on the evidence page.
+
+**A crash found by pressing the button.** The React Native Guidance screen compiled, passed its type check, and crashed when opened. Its code was in `guidance.tsx` beside `guidance.json`, and the bundler tries `.json` first, so the app loaded the data where it wanted the screen. The file is now `guidance-screen.tsx`. It was caught on the Pixel by pressing the button with TalkBack on.
+
+**Housekeeping.** The Views app's build output, 482 files, had been committed by mistake. It is now ignored and out of git's index.

@@ -69,7 +69,7 @@ platforms:
       text: Use `AlertDialog` with a title, which TalkBack announces on open. For a plain `Dialog`, put a `Text` with `semantics { heading() }` first inside it; TalkBack then lands on and reads the heading. A `paneTitle` on the content was not announced on open.
   react_native:
     rating: Similar
-    api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
+    api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, which says nothing on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
     mechanism: state / value
     recommend: Use `Modal`, with `role="dialog"` accepted but silent on iOS; give it a heading.
     options:

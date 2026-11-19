@@ -1,8 +1,8 @@
 # device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-18
+# date: 2026-11-19
 # method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
 textbox, Heading
 Text field
-Town, Town, Text field, Double-tap to edit.
+Town, Text field, Double-tap to edit.
 Search field
-Search, Search, Search field, Double-tap to edit.
+Search, Search field, Double-tap to edit.

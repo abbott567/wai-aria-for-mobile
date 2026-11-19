@@ -60,7 +60,7 @@ platforms:
       text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Assertive }` (or `.Polite`) with `contentDescription` set to the same text.
   react_native:
     rating: Workaround
-    api: '`role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
+    api: '`role="alert"` / `accessibilityRole="alert"`, which says nothing on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
     mechanism: state / workaround
     recommend: Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS.
     options:

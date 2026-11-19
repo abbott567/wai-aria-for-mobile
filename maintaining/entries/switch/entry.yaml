@@ -71,12 +71,12 @@ platforms:
       text: Set `role="switch"` and `accessibilityState={{ checked }}`. iOS gets the switch trait.
   flutter:
     rating: Exact
-    api: '`Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch'
+    api: '`Semantics(toggled:, enabled: true)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch, and "dimmed" as well unless `enabled: true` is set'
     mechanism: state
-    recommend: Set `toggled:`; both platforms announce a switch.
+    recommend: 'Set `toggled:` and `enabled: true`; both platforms announce a switch.'
     options:
-    - name: Set toggled
-      text: Pass `toggled:` to `Semantics`; both platforms read it as a switch.
+    - name: Set toggled and enabled
+      text: 'Pass `toggled:` and `enabled: true` to `Semantics`; both platforms read it as a switch. Without `enabled: true` VoiceOver reads the switch as "dimmed", as if it could not be used.'
 web_heard:
 - date: 2026-10-11
   device: 'Safari on macOS with VoiceOver'

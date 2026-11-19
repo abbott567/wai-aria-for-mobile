@@ -76,10 +76,18 @@ function AriaChecked() {
   return (
     <>
       <Pressable role="checkbox" aria-checked={agreed} {...tap(() => setAgreed(!agreed))} style={styles.row}>
-        <Text style={styles.text}>{agreed ? '☑' : '☐'} Agree to terms</Text>
+        <Text aria-hidden style={styles.text}>
+          {agreed ? '☑' : '☐'}
+        </Text>
+        <Text style={styles.text}>Agree to terms</Text>
       </Pressable>
-      <Pressable role="checkbox" aria-checked="mixed" {...tap(() => {})} style={styles.row}>
-        <Text style={styles.text}>▭ Select all</Text>
+      {/* The label is given outright here. For "mixed", Android builds the description from the label prop and the
+          word "mixed"; with no label prop TalkBack read only "mixed, tick box" (React Native 0.88). */}
+      <Pressable role="checkbox" aria-checked="mixed" aria-label="Select all" {...tap(() => {})} style={styles.row}>
+        <Text aria-hidden style={styles.text}>
+          ▭
+        </Text>
+        <Text style={styles.text}>Select all</Text>
       </Pressable>
     </>
   );
@@ -264,7 +272,14 @@ function AriaPosinset() {
 // Put required in the label
 function AriaRequired() {
   const [name, setName] = useState('');
-  return <TextInput accessibilityLabel="Name (required)" placeholder="Name (required)" value={name} onChangeText={setName} style={styles.input} />;
+  return (
+    <>
+      <Text aria-hidden style={styles.text}>
+        Name (required)
+      </Text>
+      <TextInput accessibilityLabel="Name (required)" value={name} onChangeText={setName} style={styles.input} />
+    </>
+  );
 }
 
 // Put the word in the label
@@ -308,7 +323,10 @@ function CheckboxRole() {
   const [updates, setUpdates] = useState(true);
   return (
     <Pressable role="checkbox" accessibilityState={{checked: updates}} {...tap(() => setUpdates(!updates))} style={styles.row}>
-      <Text style={styles.text}>{updates ? '☑' : '☐'} Send me updates</Text>
+      <Text aria-hidden style={styles.text}>
+        {updates ? '☑' : '☐'}
+      </Text>
+      <Text style={styles.text}>Send me updates</Text>
     </Pressable>
   );
 }
@@ -320,9 +338,10 @@ function RadioRole() {
     <View role="radiogroup" aria-label="Delivery speed" style={styles.row}>
       {['Standard', 'Express'].map(name => (
         <Pressable key={name} role="radio" accessibilityState={{checked: speed === name}} {...tap(() => setSpeed(name))} style={styles.row}>
-          <Text style={styles.text}>
-            {speed === name ? '◉' : '○'} {name}
+          <Text aria-hidden style={styles.text}>
+            {speed === name ? '◉' : '○'}
           </Text>
+          <Text style={styles.text}>{name}</Text>
         </Pressable>
       ))}
     </View>
@@ -346,9 +365,15 @@ function TextboxRole() {
   return (
     <>
       <Variant name="Text field" />
-      <TextInput accessibilityLabel="Town" placeholder="Town" value={town} onChangeText={setTown} style={styles.input} />
+      <Text aria-hidden style={styles.text}>
+        Town
+      </Text>
+      <TextInput accessibilityLabel="Town" value={town} onChangeText={setTown} style={styles.input} />
       <Variant name="Search field" />
-      <TextInput accessibilityRole="search" accessibilityLabel="Search" placeholder="Search" value={query} onChangeText={setQuery} style={styles.input} />
+      <Text aria-hidden style={styles.text}>
+        Search
+      </Text>
+      <TextInput accessibilityRole="search" accessibilityLabel="Search" value={query} onChangeText={setQuery} style={styles.input} />
     </>
   );
 }

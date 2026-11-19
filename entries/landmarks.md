@@ -68,9 +68,9 @@ Docs: [role](https://reactnative.dev/docs/accessibility#role)
 
 **None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
 
-**Use headings instead.** The landmark roles reach only the web; give each region `header: true`.
+**Use headings instead.** The landmark roles reach only the web; give each region's title a `headingLevel:`.
 
-Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html)
+Docs: [SemanticsProperties.headingLevel](https://api.flutter.dev/flutter/semantics/SemanticsProperties/headingLevel.html)
 
 ## Why
 

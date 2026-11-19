@@ -68,9 +68,9 @@ Docs: [role](https://reactnative.dev/docs/accessibility#role), [accessibilityRol
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Mark it a header.** Pass `header: true` to `Semantics` (or `headingLevel:`); both become a plain heading on mobile.
+**Give it a heading level.** Pass `headingLevel:` to `Semantics`. Both phones announce a plain heading; the level itself reaches only the web. `header: true` alone is not announced as a heading on either phone (Flutter 3.50).
 
-Docs: [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.headingLevel](https://api.flutter.dev/flutter/semantics/SemanticsProperties/headingLevel.html)
+Docs: [SemanticsProperties.headingLevel](https://api.flutter.dev/flutter/semantics/SemanticsProperties/headingLevel.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.header](https://api.flutter.dev/flutter/semantics/SemanticsProperties/header.html)
 
 ## Why
 

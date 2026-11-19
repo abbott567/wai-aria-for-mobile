@@ -9,8 +9,8 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Reviewed | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| To hear | 5 | 6 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 13 |
-| Not yet reviewed | 38 | 37 | 44 | 44 | 43 | 43 | 44 | 44 | 44 | 381 |
+| To hear | 5 | 6 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 16 |
+| Not yet reviewed | 38 | 37 | 44 | 42 | 43 | 43 | 43 | 44 | 44 | 378 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
@@ -25,18 +25,21 @@ Each of these is waiting on one specific listen.
 4. **aria-pressed, SwiftUI.** Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/aria-pressed.md#swiftui).
 5. **aria-haspopup, UIKit.** The "Options" button under the caption "Say it in the hint" now opens an action sheet. Double tap it and write down what is spoken when the sheet appears and how its items read. [Page](../entries/aria-haspopup.md#uikit).
 6. **checkbox, SwiftUI.** Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/checkbox.md#swiftui).
-7. **switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/switch.md#swiftui).
-8. **dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../entries/dialog.md#uikit).
-9. **alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../entries/alert.md#uikit).
-10. **tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#uikit).
-11. **tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#swiftui).
+7. **checkbox, Flutter.** Double tap "Send me updates", wait three seconds and write down what is spoken. The machine heard "Send me updates, Switch button, on" before the press and "off" on coming back. [Page](../entries/checkbox.md#flutter).
+8. **radio, Flutter.** Double tap "Express", wait three seconds and write down what is spoken. The machine heard nothing about the choice at the press, and "selected, Express, Button" on coming back. [Page](../entries/radio.md#flutter).
+9. **switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../entries/switch.md#swiftui).
+10. **dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../entries/dialog.md#uikit).
+11. **alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../entries/alert.md#uikit).
+12. **tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#uikit).
+13. **tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../entries/tooltip.md#swiftui).
 
 ## Next on the Pixel
 
 Each of these is waiting on one specific listen.
 
-1. **radio, Views.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#android-views).
-2. **radio, Compose.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#jetpack-compose).
+1. **checkbox, React Native.** Double tap "Send me updates" and write down what is spoken at that moment. The machine heard nothing at the press, and "not ticked" on coming back. [Page](../entries/checkbox.md#react-native).
+2. **radio, Views.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#android-views).
+3. **radio, Compose.** Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected". [Page](../entries/radio.md#jetpack-compose).
 
 ## Next on the Mac
 
@@ -49,10 +52,10 @@ These cells have a machine recording but no listening note. Walk them and say wh
 - **iPhone, UIKit:** aria-busy, aria-posinset, aria-required, aria-roledescription, aria-controls, list, table, landmarks, separator, presentation
 - **iPhone, SwiftUI:** landmarks
 - **iPhone, React Native:** all 44
-- **iPhone, Flutter:** aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-expanded, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, checkbox, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
+- **iPhone, Flutter:** aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-expanded, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
 - **Pixel, Views:** aria-hidden, aria-current, aria-busy, aria-invalid, aria-required, table, landmarks, separator, presentation
 - **Pixel, Compose:** aria-controls, tooltip, landmarks
-- **Pixel, React Native:** all 44
+- **Pixel, React Native:** aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-expanded, aria-checked, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
 - **Pixel, Flutter:** all 44
 
 ## After that
@@ -92,8 +95,8 @@ None. Every framework's app has an example on every screen.
 | [aria-controls](../entries/aria-controls.md) | No quote yet | Not yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet |
 | [button](../entries/button.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [link](../entries/link.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [checkbox](../entries/checkbox.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [radio](../entries/radio.md) | Not yet | Not yet | No quote yet | No quote yet | To hear | To hear | No quote yet | No quote yet | Not yet |
+| [checkbox](../entries/checkbox.md) | Not yet | To hear | No quote yet | To hear | Not yet | Not yet | To hear | No quote yet | Not yet |
+| [radio](../entries/radio.md) | Not yet | Not yet | No quote yet | To hear | To hear | To hear | No quote yet | No quote yet | Not yet |
 | [switch](../entries/switch.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [textbox](../entries/textbox.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [combobox](../entries/combobox.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -113,6 +116,19 @@ None. Every framework's app has an example on every screen.
 | [landmarks](../entries/landmarks.md) | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | No quote yet | Not yet |
 | [separator](../entries/separator.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
 | [presentation](../entries/presentation.md) | No quote yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+
+## Guidance in the apps
+
+Each app carries its entries' guidance and recordings, and shows them from the Guidance button on every screen. The last line of a Guidance screen is a version code. If the code on the phone is not the one below, the app was built before the guidance or a recording last changed: rebuild and reinstall it.
+
+| App | Version |
+| --- | --- |
+| ARIA UIKit | `da879a1` |
+| ARIA SwiftUI | `c74258f` |
+| ARIA Views | `a9830fc` |
+| ARIA Compose | `1c95dc5` |
+| ARIA RN | `4c11019` |
+| ARIA Flutter | `dda1606` |
 
 ## Other open items
 

@@ -60,6 +60,12 @@ class TalkBackWalker {
      */
     private fun isBack(n: AccessibilityNodeInfo) = n.isClickable && label(n) in setOf(BACK_LABEL, "Navigate up")
 
+    /**
+     * The Guidance button beside it, which opens the entry's documentation. It is not part of the entry either. The
+     * Views probe's action bar may draw its text in capitals, so the case is not compared.
+     */
+    private fun isGuidance(n: AccessibilityNodeInfo) = n.isClickable && label(n).equals(GUIDANCE_LABEL, ignoreCase = true)
+
     /** The node's own text or description, leaving out anything inside it. */
     private fun ownLabel(n: AccessibilityNodeInfo) = (n.text?.toString()?.takeIf { it.isNotBlank() } ?: n.contentDescription?.toString() ?: "").trim()
 
@@ -99,7 +105,7 @@ class TalkBackWalker {
 
     /** `covered` is true inside a focusable node, which speaks for the plain text within it. */
     private fun collect(n: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>, covered: Boolean = false) {
-        if (n == null || isBack(n)) return      // skipping the button skips the icon inside it too
+        if (n == null || isBack(n) || isGuidance(n)) return      // skipping the button skips the icon inside it too
         var inside = covered
         if (speakable(n) && (!covered || actionable(n))) {
             out.add(n)

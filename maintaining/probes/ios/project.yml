@@ -9,7 +9,7 @@ targets:
   A11yProbeSwiftUI:
     type: application
     platform: iOS
-    sources: [SwiftUI, ../shared/ProbeDriver.swift]
+    sources: [SwiftUI, ../shared/ProbeDriver.swift, ../shared/GuidanceData.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.swiftui
@@ -24,7 +24,7 @@ targets:
   A11yProbeUIKit:
     type: application
     platform: iOS
-    sources: [UIKit, ../shared/ProbeDriver.swift]
+    sources: [UIKit, ../shared/ProbeDriver.swift, ../shared/GuidanceData.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.uikit

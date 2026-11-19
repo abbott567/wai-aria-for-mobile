@@ -67,20 +67,21 @@ platforms:
       text: Use `Modifier.selectable(selected = ..., role = Role.RadioButton, onClick = ...)` on each option inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Standard, radio button, 1 of 2".
   react_native:
     rating: Similar
-    api: '`role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS'
+    api: '`role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; on iOS "radio button" and the state are spoken as value text, and the group says nothing'
     mechanism: state / value
-    recommend: Use `role="radio"` with `accessibilityState={{ checked }}` and `role="radiogroup"` on the container; iOS speaks the roles as value text.
+    recommend: 'Use `role="radio"` with `accessibilityState={{ checked }}` and `role="radiogroup"` on the container; iOS speaks "radio button" and the state, and nothing for the group.'
     options:
     - name: Radio and radiogroup roles
-      text: Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS speaks the roles as value text.
+      text: 'Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS reads "radio button" and "checked" or "unchecked" for each option, and nothing for the group.'
   flutter:
     rating: Similar
-    api: '`Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group'
+    to_hear_ios: 'Double tap "Express", wait three seconds and write down what is spoken. The machine heard nothing about the choice at the press, and "selected, Express, Button" on coming back.'
+    api: '`Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS a plain button with no state from `checked:`, so `selected:` as well there; no group'
     mechanism: state
-    recommend: 'Set `checked:` and `inMutuallyExclusiveGroup: true` on each item and `SemanticsRole.radioGroup` on the container; Android gets real radio buttons, iOS buttons with selection.'
+    recommend: 'Set `checked:` and `inMutuallyExclusiveGroup: true` on each item and `SemanticsRole.radioGroup` on the container; Android gets real radio buttons. On iOS also set `selected:`, or the chosen one is not announced.'
     options:
-    - name: Checked in a mutually exclusive group
-      text: 'Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons; iOS buttons with selection.'
+    - name: Checked in a mutually exclusive group, and selected on iOS
+      text: 'Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons. On iOS each is a plain button and `checked:` says nothing about it, so on iOS also pass `selected:` for the chosen one; VoiceOver then reads "selected".'
 web_heard:
 - date: 2026-10-11
   device: 'Safari on macOS with VoiceOver'

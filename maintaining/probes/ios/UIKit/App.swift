@@ -7,6 +7,7 @@ import UIKit
 // An entry's number only sets its place in the list. It is never shown.
 //
 // Opening one entry directly, for the recorder: launch arguments  -entry aria-live
+// Adding  -guidance  opens that entry's Guidance screen on top of it.
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -32,6 +33,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let args = CommandLine.arguments
         if let i = args.firstIndex(of: "-entry"), i + 1 < args.count, let entry = (stateEntries + roleEntries).first(where: { $0.name == args[i + 1] }) {
             navigation.pushViewController(EntryViewController(entry), animated: false)
+            // With -guidance as well, the entry's Guidance screen opens on top of it, so it can be checked without a tap.
+            if args.contains("-guidance") { navigation.pushViewController(GuidanceViewController(entry: entry.name), animated: false) }
         }
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = navigation
@@ -88,6 +91,11 @@ final class EntryViewController: UIViewController {
         super.viewDidLoad()
         title = entry.name
         navigationItem.largeTitleDisplayMode = .never
+        // Opens the entry's documentation. It is not part of the entry, and the recorder leaves it out.
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Guidance", primaryAction: UIAction { [weak self] _ in
+            guard let self else { return }
+            self.navigationController?.pushViewController(GuidanceViewController(entry: self.entry.name), animated: true)
+        })
         view.backgroundColor = .systemBackground
         let scroll = UIScrollView()
         scroll.alwaysBounceVertical = true

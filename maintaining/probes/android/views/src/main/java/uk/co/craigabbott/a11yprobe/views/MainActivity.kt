@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
@@ -26,14 +27,28 @@ class Entry(val number: Int, val name: String, val build: (Activity) -> List<Vie
  * title, and Back or the action bar's Up button returns to the list.
  */
 class MainActivity : Activity() {
-    companion object { const val EXTRA_ENTRY = "entry" }
+    companion object {
+        const val EXTRA_ENTRY = "entry"
+        /** With an entry: show that entry's Guidance screen, not the entry itself. */
+        const val EXTRA_GUIDANCE = "guidance"
+        private const val MENU_GUIDANCE = 1
+    }
+
+    /** The entry on show, when this is an entry's own screen. Its action bar then carries the Guidance button. */
+    private var entryOnShow: Entry? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "ARIA Views"
+        val guidance = entry != null && intent.getBooleanExtra(EXTRA_GUIDANCE, false)
+        title = if (guidance) "Guidance" else entry?.name ?: "ARIA Views"
         val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(48)) }
-        if (entry == null) {
+        if (entry != null && guidance) {
+            actionBar?.setDisplayHomeAsUpEnabled(true)
+            for (v in guidanceViews(entry.name)) {
+                page.addView(v, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
+            }
+        } else if (entry == null) {
             for ((group, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {
                 page.addView(heading(group, 18f).apply { setPadding(0, dp(12), 0, dp(4)) })
                 for (e in entries) {
@@ -44,6 +59,7 @@ class MainActivity : Activity() {
                 }
             }
         } else {
+            entryOnShow = entry
             actionBar?.setDisplayHomeAsUpEnabled(true)
             for (v in entry.build(this)) {
                 val asked = v.layoutParams
@@ -54,6 +70,15 @@ class MainActivity : Activity() {
         setContentView(scroll)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        if (item.itemId == android.R.id.home) { finish(); true } else super.onOptionsItemSelected(item)
+    /** The Guidance button, on an entry's screen only. It opens the entry's documentation and is not part of the entry. */
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        if (entryOnShow != null) menu.add(Menu.NONE, MENU_GUIDANCE, Menu.NONE, GUIDANCE_LABEL).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        android.R.id.home -> { finish(); true }
+        MENU_GUIDANCE -> { startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, entryOnShow?.name).putExtra(EXTRA_GUIDANCE, true)); true }
+        else -> super.onOptionsItemSelected(item)
+    }
 }

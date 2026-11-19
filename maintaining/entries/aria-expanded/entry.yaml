@@ -77,12 +77,12 @@ platforms:
       text: If the change must be announced at once, add `stateDescription = if (expanded) "Expanded" else "Collapsed"` to the same semantics block. TalkBack then says "Expanded" on activation, at the cost of "collapsed, collapsed" on focus.
   react_native:
     rating: Similar
-    api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string'
+    api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" to the value string while it is open, and nothing while it is closed'
     mechanism: state / value
-    recommend: Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" or "collapsed" to the value string.
+    recommend: 'Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" to the value string while it is open; "collapsed" is never spoken.'
     options:
     - name: Set the expanded state
-      text: 'Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions; on iOS React Native appends "expanded" or "collapsed" to the value string.'
+      text: 'Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions, and TalkBack reads "collapsed" or "expanded". On iOS React Native 0.88 appends "expanded" to the value string while it is open and says nothing while it is closed, so VoiceOver never says "collapsed".'
   flutter:
     rating: None
     api: '`Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it'

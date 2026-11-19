@@ -76,21 +76,21 @@ What the user hears with TalkBack: "ticked, Agree to terms, tick box; not ticked
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Set the checked state.** Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role.
+**Set the checked state.** Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role. With `"mixed"`, also give the control an `aria-label`: on Android React Native 0.88 builds the description from that label and the word "mixed", so without one TalkBack reads "mixed, tick box" and no name.
 
-Docs: [aria-checked](https://reactnative.dev/docs/accessibility#aria-checked), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
+Docs: [aria-checked](https://reactnative.dev/docs/accessibility#aria-checked), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate), [aria-label](https://reactnative.dev/docs/accessibility#aria-label)
 
 ### Flutter
 
 **Workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 
-**Set checked, and a value for iOS.** Pass `checked:` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS the bridge gives VoiceOver a value of "1" or "0", which it reads out literally, so also pass `value: "checked"` or `"unchecked"`.
+**Set checked and enabled.** Pass `checked:` and `enabled: true` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS Flutter stands a native switch in for it, so VoiceOver reads "switch button, on" or "off" and never says checkbox; the mixed state is read as "off". Without `enabled: true` VoiceOver adds "dimmed". Do not add a `value:` for the state: iOS ignores it here, and TalkBack reads it as well as the state.
 
-Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.mixed](https://api.flutter.dev/flutter/semantics/SemanticsProperties/mixed.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html)
+Docs: [SemanticsProperties.checked](https://api.flutter.dev/flutter/semantics/SemanticsProperties/checked.html), [SemanticsProperties.enabled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/enabled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.mixed](https://api.flutter.dev/flutter/semantics/SemanticsProperties/mixed.html), [SemanticsProperties.value](https://api.flutter.dev/flutter/semantics/SemanticsProperties/value.html)
 
 ## Why
 
-The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter builds the same tree as UIKit's button plus a value of "1" or "0", which VoiceOver reads out literally.
+The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter does something else again on iOS: it stands a native switch in for a checked node, so VoiceOver reads "switch button, on" or "off", reads the mixed state as "off", and ignores a `value:`. An earlier note here, taken from a UIKit re-creation of Flutter's tree, said VoiceOver read a value of "1" or "0"; Flutter 3.50 itself does not.
 
 ## Evidence
 
@@ -102,7 +102,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with `setStateDescription` added to the custom node: on toggle "not ticked" at once; on return "not ticked, Agree to terms (Views, custom), tick box"
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "ticked, Agree to terms, tick box" for `toggleable(role = Checkbox)` with `stateDescription`; on toggle "not ticked" at once; on return "not ticked, Agree to terms, tick box"
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
-- **Flutter:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter's bridge builds
+- **Flutter:** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026, machine recording from the Caption Panel, in the Flutter app itself: "Agree to terms, Switch button, on", and "Agree to terms, Switch button, off" after the press; the mixed "Select all" read "Select all, Switch button, off". Nothing read "1" or "0"
 
 Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).
 

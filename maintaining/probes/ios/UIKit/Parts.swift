@@ -39,10 +39,17 @@ func column(_ views: UIView..., spacing: CGFloat = 8) -> UIStackView {
     return s
 }
 
-func field(label: String, text: String? = nil, placeholder: String? = nil, width: CGFloat = 240) -> UITextField {
-    let f = UITextField(); f.borderStyle = .roundedRect; f.text = text; f.placeholder = placeholder; f.accessibilityLabel = label
+func field(label: String, text: String? = nil, width: CGFloat = 240) -> UITextField {
+    let f = UITextField(); f.borderStyle = .roundedRect; f.text = text; f.accessibilityLabel = label
     f.widthAnchor.constraint(equalToConstant: width).isActive = true
     return f
+}
+
+/// A field's name, drawn above it for people who can see it. The field carries its name as its accessibilityLabel,
+/// so this is hidden from VoiceOver. A placeholder with the same words was read out as well as the label.
+func fieldName(_ string: String) -> UILabel {
+    let l = text(string); l.isAccessibilityElement = false
+    return l
 }
 
 func symbol(_ name: String) -> UIImageView { UIImageView(image: UIImage(systemName: name)) }

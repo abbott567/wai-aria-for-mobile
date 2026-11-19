@@ -84,12 +84,13 @@ enum ProbeDriver {
         (e.accessibilityLabel ?? "").isEmpty ? (e.accessibilityValue ?? "") : (e.accessibilityLabel ?? "")
     }
 
-    /// The Back button at the top of every entry's screen. It is not part of the entry, so it is left out.
-    /// React Native and Flutter call theirs "Back". In SwiftUI and UIKit it is the button in the navigation bar,
-    /// named after the screen it goes back to.
+    /// The buttons in the bar at the top of every entry's screen: Back, and Guidance, which opens the entry's
+    /// documentation. Neither is part of the entry, so both are left out. React Native and Flutter draw their own
+    /// bar and call the buttons "Back" and "Guidance". In SwiftUI and UIKit they are in the navigation bar, where
+    /// Back is named after the screen it goes back to.
     static func isBackButton(_ e: NSObject) -> Bool {
         guard e.accessibilityTraits.contains(.button) else { return false }
-        if label(e) == "Back" { return true }
+        if label(e) == "Back" || label(e) == "Guidance" { return true }
         var node: AnyObject? = e
         while let n = node {
             if n is UINavigationBar { return true }

@@ -9,7 +9,7 @@ How the files fit together, what the fields mean, and how to rebuild, re-record 
 
 ## The one rule
 
-Everything outside `maintaining/` is generated, except the root `README.md` and `TODO.md`. Inside `maintaining/`, only `STATUS.md` is generated. Every generated page says so in its last line, with a link to the file to edit instead.
+Everything outside `maintaining/` is generated, except the root `README.md` and `TODO.md`. Inside `maintaining/`, only `STATUS.md` and the `guidance.json` inside each of the six probe apps are generated. Every generated page says so in its last line, with a link to the file to edit instead, and every `guidance.json` says so in its first line.
 
 To change a page, change the data and run the build from the repo root:
 
@@ -39,11 +39,11 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 
 - `README.md` - this page
 - `changing-things.md` - how to change a rating, the advice, a quote or a listening note, step by step
-- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new
+- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute, the common ones first, with a tick for the Mac, the iPhone and the Pixel under each; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
-- `build.py` - writes `index.md`, `entries/`, `evidence/`, `cheat-sheets/` and `STATUS.md` from the data
+- `build.py` - writes `index.md`, `entries/`, `evidence/`, `cheat-sheets/`, `STATUS.md` and each probe app's `guidance.json` from the data
 - `index.yaml` - the sections of `index.md`, and the open items listed at the foot of `STATUS.md`
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
 - `entries/` - one folder per entry, holding its `entry.yaml` and its `recordings/`
@@ -53,7 +53,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
   - `react-native/` - the React Native app, which runs on both phones. The 44 screens are in `entries.tsx`
   - `flutter/` - the Flutter app, which runs on both phones. The 44 screens are in `lib/entries.dart`
   - `web/` - the reference page in plain HTML and ARIA
-  - `shared/` - the recorder's driver for all four iPhone apps, the script that copies it into the React Native and Flutter ones, and `make-icons.swift`, which draws the six apps' lettered icons
+  - `shared/` - the recorder's driver for all four iPhone apps, the script that copies it into the React Native and Flutter ones, `GuidanceData.swift`, which reads `guidance.json` for the SwiftUI and UIKit apps, and `make-icons.swift`, which draws the six apps' lettered icons
   - `record.py` - records one entry on one platform and saves it in the entry's folder
   - `install.py` - installs the built apps on the phones, and makes room on the iPhone when it is full
 - `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
@@ -112,7 +112,15 @@ A recording is a text file in an entry's `recordings/` folder. It starts with he
 
 On the Pixel a line starting `(hint)` is TalkBack's usage hint, printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
 
-`record.py` overwrites the file of the same name. Files starting `ios-` or `android-` are from before 18 November 2026, when each phone had one app with both of its frameworks on a screen; their labels may carry "(UIKit)" and "(Views)". The evidence page shows them under their own heading. When an entry has been recorded again in the separate apps, delete its `ios-` and `android-` files.
+`record.py` overwrites the file of the same name.
+
+## The Guidance screens in the apps
+
+Every entry's screen in every probe app has a Guidance button in its top bar. It opens that entry's documentation for that app's framework: what the entry does on the web, what the machine recorded in this app, what to ask a developer for, and the newest listening note.
+
+- **Nothing is typed into the apps.** The build writes one `guidance.json` per app: `probes/ios/SwiftUI/`, `probes/ios/UIKit/`, `probes/android/app/src/main/assets/`, `probes/android/views/src/main/assets/`, `probes/react-native/` and `probes/flutter/assets/`. Each is a list of blocks to draw for each entry: a heading, a paragraph, the lines of a recording, or small print. The words, the section names and their order are decided in `guidance_blocks()` in `build.py`; each app has one small file, `Guidance.swift`, `Guidance.kt`, `guidance-screen.tsx` or `guidance.dart`, that only draws them.
+- **An app shows what it was built with.** After a change to an entry's advice, or a new recording, run the build and then rebuild and reinstall the apps. The last line of every Guidance screen is a version code, and `STATUS.md` lists the current one for each app. If the two differ, the app on the phone is behind.
+- **The recorders leave the Guidance button out,** as they do Back. It is in the top bar so that nothing below the bar, which is what a recording covers, changes.
 
 ## Changing a rating or a recommendation
 
@@ -191,6 +199,19 @@ xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC0
 open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows every entry on one page
 ```
 
+Opening an entry's Guidance screen directly, to check it without pressing the button. Every app has a way:
+
+```
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.swiftui -- -entry aria-live -guidance
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.uikit -- -entry aria-live -guidance
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.rn -- -entry aria-live -guidance YES
+xcrun devicectl device process launch --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.flutter -- -entry aria-live -guidance
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.compose/.MainActivity --es entry aria-live --ez guidance true
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.views/.MainActivity --es entry aria-live --ez guidance true
+~/Library/Android/sdk/platform-tools/adb shell am start -a android.intent.action.VIEW -n uk.co.craigabbott.a11yprobe.rn/com.a11yprobern.MainActivity -d a11yprobe://aria-live/guidance
+~/Library/Android/sdk/platform-tools/adb shell am start -n uk.co.craigabbott.a11yprobe.flutter/uk.co.craigabbott.a11yprobe.a11yprobe_flutter.MainActivity --es entry aria-live --ez guidance true
+```
+
 ## Recording by machine
 
 One command records one entry on one platform and saves it in the entry's folder. The entry is given by its name. Run it from the repo root, then run the build.
@@ -224,8 +245,8 @@ python3 maintaining/probes/record.py flutter-android press aria-live "Add item" 
 
 There is one platform per app and phone: `web`; `swiftui` and `uikit` on the iPhone; `compose` and `views` on the Pixel; and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android`. On 18 November 2026 every entry was walked, and its `press:` controls pressed, in all eight phone apps. The devices were Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
-- **A walk** focuses every element on the entry's screen in turn, in reading order. The Back button at the top of the screen is left out, because it is not part of the entry.
-- **A press** focuses one control, activates it, moves away and comes back. The control is the one whose label starts with the words given, or failing that one whose label contains them, since a label can open with a symbol or a state word: "☑ Agree to terms", "collapsed, Show details". `nth` picks between controls that share a label, counting from 1.
+- **A walk** focuses every element on the entry's screen in turn, in reading order. The Back and Guidance buttons at the top of the screen are left out, because they are not part of the entry.
+- **A press** focuses one control, activates it, moves away and comes back. The control is the one whose label starts with the words given, or failing that one whose label contains them, since a label can open with a state word: "collapsed, Show details". `nth` picks between controls that share a label, counting from 1.
 - **The Pixel recorder lives in the Compose app's test APK** but can walk any app, so the Compose app must be installed whichever app is being recorded.
 - **On the iPhone, the recorder installs the app it is about to record**, since only three of the four fit.
 - **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
@@ -241,8 +262,8 @@ How the iOS recorder works, and what to make of its output:
 - **A press is made by the app, not by a finger.** A SwiftUI or Flutter control is activated through the accessibility API. A UIKit control declines that, so the driver sends its touch-up action, or flips it if it is a switch. A React Native control declines it too, so when the recorder launches that app each control also answers the accessibility call; nothing a person hears changes. The control's own handler runs either way, so an announcement the app posts is recorded. After the press the cursor moves to another element and back, so the recording shows how the control reads in its new state.
 - **What still needs an ear:** what VoiceOver itself says at the moment of a real double tap. When the driver expanded the UIKit "Show details" button, VoiceOver said nothing, where a double tap on 13 October 2026 spoke "Expanded". A walk also places the cursor on each element in turn, so it does not show a name VoiceOver speaks only on entering a group, such as "Delivery speed" ahead of the first radio button. Hear those by ear, following [reviewing.md](reviewing.md).
 
-To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits:
+To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits, and with `--debug-frames` it first lists everything it can see. The bundle ends in `swiftui`, `uikit`, `rn` or `flutter`:
 
 ```
-xcrun devicectl device process launch --console --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe --walk aria-live
+xcrun devicectl device process launch --console --terminate-existing --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.swiftui -- -entry aria-live --walk --debug-frames
 ```

@@ -68,9 +68,9 @@ Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibili
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Set toggled.** Pass `toggled:` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state.
+**Set toggled and enabled.** Pass `toggled:` and `enabled: true` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state. Without `enabled: true` VoiceOver reads it as "dimmed", as if it could not be used.
 
-Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+Docs: [SemanticsProperties.toggled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/toggled.html), [SemanticsProperties.enabled](https://api.flutter.dev/flutter/semantics/SemanticsProperties/enabled.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
 
 ## Why
 

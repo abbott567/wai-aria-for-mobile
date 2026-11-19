@@ -146,7 +146,7 @@ Validate. Button
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 aria-invalid
@@ -154,17 +154,17 @@ Email, craig@, Text field, Double-tap to edit.
 Validate, Button
 ```
 
-**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Validate, Button
-[activated] Back, Button
+[activated] Enter an email address in the correct format
 [moved away and back] Validate, Button
 ```
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-invalid
@@ -174,15 +174,15 @@ Validate. Button
 (hint) Double-tap to activate.
 ```
 
-**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Validate. Button
 (hint) Double-tap to activate.
 [activated] Enter an email address in the correct format
-Back. Button
-(hint) Double-tap to activate.
 [moved away] aria-invalid
+[back] Validate. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

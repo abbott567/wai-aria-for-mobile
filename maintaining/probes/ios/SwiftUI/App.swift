@@ -7,6 +7,7 @@ import SwiftUI
 // An entry's number only sets its place in the list. It is never shown.
 //
 // Opening one entry directly, for the recorder: launch arguments  -entry aria-live
+// Adding  -guidance  opens that entry's Guidance screen on top of it.
 
 @main
 struct A11yProbeSwiftUIApp: App {
@@ -40,9 +41,7 @@ struct Home: View {
             }
             .navigationTitle("ARIA SwiftUI")
             .navigationDestination(for: Int.self) { number in
-                if let e = (stateEntries + roleEntries).first(where: { $0.id == number }) {
-                    List { e.screen }.navigationTitle(e.name).navigationBarTitleDisplayMode(.inline)
-                }
+                if let e = (stateEntries + roleEntries).first(where: { $0.id == number }) { EntryScreen(entry: e) }
             }
         }
     }

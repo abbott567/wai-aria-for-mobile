@@ -68,12 +68,12 @@ platforms:
       text: Use `LinearProgressIndicator(progress = ...)`; TalkBack reads "70 per cent, Upload, progress bar". Without a value it reads "in progress".
   react_native:
     rating: Similar
-    api: '`role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text'
+    api: '`role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait and the value as a percentage, with no words for the role'
     mechanism: state / value
-    recommend: Use `accessibilityRole="progressbar"` with `accessibilityValue`; iOS gets the updates-frequently trait and "progress bar" as value text.
+    recommend: 'Use `accessibilityRole="progressbar"` with `accessibilityValue`. Android reads "progress bar"; iOS reads the value as a percentage and no role.'
     options:
     - name: Progressbar role with a value
-      text: Set `accessibilityRole="progressbar"` and `accessibilityValue`; iOS gets the updates-frequently trait and "progress bar" as value text.
+      text: 'Set `accessibilityRole="progressbar"` and `accessibilityValue`. TalkBack reads the value and "progress bar". On iOS it gets the updates-frequently trait and VoiceOver reads the label and the value as a percentage, such as "Upload, 70%", with no "progress bar".'
   flutter:
     rating: Similar
     api: '`SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only'

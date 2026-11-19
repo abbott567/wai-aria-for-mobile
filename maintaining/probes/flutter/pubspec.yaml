@@ -18,3 +18,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # What the Guidance screens show. Written by maintaining/build.py; do not edit it here.
+  assets:
+    - assets/guidance.json

@@ -13,9 +13,9 @@ Every entry's rating and API for Flutter. The ratings are explained in the [READ
 | [`aria-describedby`](../entries/aria-describedby.md#flutter) | Similar | `Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android |
 | [`aria-hidden`](../entries/aria-hidden.md#flutter) | Exact | `ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag |
 | [`aria-expanded`](../entries/aria-expanded.md#flutter) | None | `Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it |
-| [`aria-checked`](../entries/aria-checked.md#flutter) | Workaround | `Semantics(checked:, mixed:)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS gets the button trait plus a value of "1" / "0", which VoiceOver reads out literally as "Agree to terms, 1, button" (device test 25 Sep 2026 on a UIKit re-creation of that tree), and nothing for a radio |
+| [`aria-checked`](../entries/aria-checked.md#flutter) | Workaround | `Semantics(checked:, mixed:, enabled: true)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS a hidden native `UISwitch` proxy, read as "switch button, on" or "off", with mixed read as "off"; `checked:` gives a radio button nothing on iOS |
 | [`aria-selected`](../entries/aria-selected.md#flutter) | Exact | `Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()` |
-| [`aria-pressed`](../entries/aria-pressed.md#flutter) | Similar | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy |
+| [`aria-pressed`](../entries/aria-pressed.md#flutter) | Similar | `Semantics(toggled:, enabled: true)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy |
 | [`aria-disabled`](../entries/aria-disabled.md#flutter) | Exact | `Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)` |
 | [`aria-current`](../entries/aria-current.md#flutter) | Similar | `Semantics(selected:)` |
 | [`aria-busy`](../entries/aria-busy.md#flutter) | Workaround | none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it |
@@ -36,15 +36,15 @@ Every entry's rating and API for Flutter. The ratings are explained in the [READ
 | --- | --- | --- |
 | [`button`](../entries/button.md#flutter) | Exact | `Semantics(button: true)`; iOS `.button`, Android `Button` class |
 | [`link`](../entries/link.md#flutter) | Similar | `Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set |
-| [`checkbox`](../entries/checkbox.md#flutter) | Workaround | `Semantics(checked:)`; Android `CheckBox` class; iOS button trait + value "1" / "0", which VoiceOver reads literally, no checkbox role |
-| [`radio` / `radiogroup`](../entries/radio.md#flutter) | Similar | `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS button + selected, no group |
-| [`switch`](../entries/switch.md#flutter) | Exact | `Semantics(toggled:)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch |
+| [`checkbox`](../entries/checkbox.md#flutter) | Workaround | `Semantics(checked:, enabled: true)`; Android `CheckBox` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says "switch button, on" or "off" and never checkbox |
+| [`radio` / `radiogroup`](../entries/radio.md#flutter) | Similar | `Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS a plain button with no state from `checked:`, so `selected:` as well there; no group |
+| [`switch`](../entries/switch.md#flutter) | Exact | `Semantics(toggled:, enabled: true)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says switch, and "dimmed" as well unless `enabled: true` is set |
 | [`textbox` / `searchbox`](../entries/textbox.md#flutter) | Similar | `Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait |
 | [`combobox` / `listbox` / `option`](../entries/combobox.md#flutter) | Workaround | `SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing |
 | [`slider`](../entries/slider.md#flutter) | Exact | `Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar` |
 | [`spinbutton`](../entries/spinbutton.md#flutter) | Workaround | `SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery |
 | [`progressbar`](../entries/progressbar.md#flutter) | Similar | `SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only |
-| [`heading`](../entries/heading.md#flutter) | Exact | `Semantics(header: true)` or `headingLevel:`; iOS `.header`, Android `setHeading()` |
+| [`heading`](../entries/heading.md#flutter) | Exact | `Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()`. `header: true` alone gives neither (Flutter 3.50) |
 | [`img`](../entries/img.md#flutter) | Exact | `Semantics(image: true)`; iOS `.image`, Android `ImageView` class |
 | [`list` / `listitem`](../entries/list.md#flutter) | Workaround | `SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing |
 | [`table` / `grid` / `row` / `cell`](../entries/table.md#flutter) | Workaround | `SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them |

@@ -39,20 +39,20 @@ Say it in the hint
 Options, Button, Opens a menu
 ```
 
-**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Options, Button, Opens a menu
-[activated] Options, Button, Opens a menu
-[moved away and back] Options, Button, Opens a menu
-```
-
 **Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Options, Button, Pop-up button, Double-tap to activate the picker
 [activated] Rename, Button
 [moved away and back] Rename, Button
+```
+
+**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Button, Opens a menu
+[activated] Options, Button, Opens a menu
+[moved away and back] Options, Button, Opens a menu
 ```
 
 ### UIKit
@@ -67,20 +67,20 @@ Say it in the hint
 Options, Button, Opens a menu
 ```
 
-**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Options, Button, Opens a menu
-[activated] Rename, Button
-[moved away and back] Rename, Button
-```
-
 **Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Options, Button, Opens a menu
 [activated] Options, Button, Opens a menu
 [moved away and back] Options, Button, Opens a menu
+```
+
+**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Button, Opens a menu
+[activated] Rename, Button
+[moved away and back] Rename, Button
 ```
 
 ### Jetpack Compose

@@ -62,12 +62,12 @@ platforms:
       text: Add `Modifier.progressSemantics(value, range, steps)` and `semantics { setProgress { ...; true } }`; TalkBack reads it as a slider. The value picker role is also spoken as slider.
   react_native:
     rating: Similar
-    api: '`role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait'
-    mechanism: state / value
-    recommend: Use `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+    api: '`accessibilityRole="adjustable"` with increment and decrement actions; `role="spinbutton"` / `accessibilityRole="spinbutton"` says nothing on iOS: no trait and no words'
+    mechanism: state
+    recommend: 'Use `accessibilityRole="adjustable"` with increment and decrement actions; the `spinbutton` role says nothing on iOS.'
     options:
     - name: Adjustable role
-      text: Set `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+      text: 'Set `accessibilityRole="adjustable"` with increment and decrement actions. VoiceOver reads "adjustable" and the swipe hint; TalkBack reads a slider. Do not use the `spinbutton` role instead: on iOS it gives no trait and no words.'
   flutter:
     rating: Workaround
     api: '`SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery'

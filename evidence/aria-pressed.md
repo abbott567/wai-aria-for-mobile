@@ -63,22 +63,22 @@ Bold, Switch button On, Double-tap to toggle setting.
 
 ### Jetpack Compose
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-pressed. Heading
-On. capital B. Bold. Switch
+On. Bold. Switch
 (hint) Double-tap to toggle.
 ```
 
-**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] On. capital B. Bold. Switch
+[focused] On. Bold. Switch
 (hint) Double-tap to toggle.
 [activated] Off
 [moved away] aria-pressed. Heading
-[back] Off. capital B. Bold. Switch
+[back] Off. Bold. Switch
 (hint) Double-tap to toggle.
 ```
 
@@ -145,24 +145,24 @@ on. Bold. Switch
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 aria-pressed
-Bold, dimmed, Switch button, on
+Bold, Switch button, on, Double-tap to toggle setting.
 ```
 
-**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Bold, dimmed, Switch button, on
-[activated] Bold, dimmed, Switch button, on
-[moved away and back] Bold, dimmed, Switch button, off
+[focused] Bold, Switch button, on, Double-tap to toggle setting.
+[activated] Bold, Switch button, on, Double-tap to toggle setting.
+[moved away and back] Bold, Switch button, off, Double-tap to toggle setting.
 ```
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-pressed
@@ -170,7 +170,7 @@ on. Bold. Switch
 (hint) Double-tap to toggle.
 ```
 
-**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] on. Bold. Switch

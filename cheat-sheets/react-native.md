@@ -12,7 +12,7 @@ Every entry's rating and API for React Native. The ratings are explained in the 
 | [`aria-labelledby`](../entries/aria-labelledby.md#react-native) | None | `aria-labelledby` / `accessibilityLabelledBy`, Android only |
 | [`aria-describedby`](../entries/aria-describedby.md#react-native) | Similar | `accessibilityHint` |
 | [`aria-hidden`](../entries/aria-hidden.md#react-native) | Exact | `aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android |
-| [`aria-expanded`](../entries/aria-expanded.md#react-native) | Similar | `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" / "collapsed" to the value string |
+| [`aria-expanded`](../entries/aria-expanded.md#react-native) | Similar | `aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" to the value string while it is open, and nothing while it is closed |
 | [`aria-checked`](../entries/aria-checked.md#react-native) | Similar | `aria-checked` / `accessibilityState={{ checked }}` |
 | [`aria-selected`](../entries/aria-selected.md#react-native) | Exact | `aria-selected` / `accessibilityState={{ selected }}` |
 | [`aria-pressed`](../entries/aria-pressed.md#react-native) | Similar | `accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}` |
@@ -37,24 +37,24 @@ Every entry's rating and API for React Native. The ratings are explained in the 
 | [`button`](../entries/button.md#react-native) | Exact | `role="button"` / `accessibilityRole="button"` |
 | [`link`](../entries/link.md#react-native) | Exact | `role="link"` / `accessibilityRole="link"` |
 | [`checkbox`](../entries/checkbox.md#react-native) | Similar | `role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text |
-| [`radio` / `radiogroup`](../entries/radio.md#react-native) | Similar | `role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; both spoken as value text on iOS |
+| [`radio` / `radiogroup`](../entries/radio.md#react-native) | Similar | `role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; on iOS "radio button" and the state are spoken as value text, and the group says nothing |
 | [`switch`](../entries/switch.md#react-native) | Exact | `role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait |
 | [`textbox` / `searchbox`](../entries/textbox.md#react-native) | Exact | `accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it |
-| [`combobox` / `listbox` / `option`](../entries/combobox.md#react-native) | Similar | `role="combobox"` / `accessibilityRole="combobox"`, spoken as value text on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not |
+| [`combobox` / `listbox` / `option`](../entries/combobox.md#react-native) | Similar | `role="combobox"` / `accessibilityRole="combobox"`, read as "combo box" on Android and not at all on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not |
 | [`slider`](../entries/slider.md#react-native) | Exact | `accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement |
-| [`spinbutton`](../entries/spinbutton.md#react-native) | Similar | `role="spinbutton"` / `accessibilityRole="spinbutton"`; spoken as value text on iOS, no trait |
-| [`progressbar`](../entries/progressbar.md#react-native) | Similar | `role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait plus "progress bar" as value text |
+| [`spinbutton`](../entries/spinbutton.md#react-native) | Similar | `accessibilityRole="adjustable"` with increment and decrement actions; `role="spinbutton"` / `accessibilityRole="spinbutton"` says nothing on iOS: no trait and no words |
+| [`progressbar`](../entries/progressbar.md#react-native) | Similar | `role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait and the value as a percentage, with no words for the role |
 | [`heading`](../entries/heading.md#react-native) | Exact | `role="heading"` / `accessibilityRole="header"` |
 | [`img`](../entries/img.md#react-native) | Exact | `role="img"` / `accessibilityRole="image"` |
 | [`list` / `listitem`](../entries/list.md#react-native) | Workaround | `role="list"` / `accessibilityRole="list"` and `role="listitem"`, Android only; nothing on iOS |
 | [`table` / `grid` / `row` / `cell`](../entries/table.md#react-native) | Workaround | `role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait |
-| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#react-native) | Similar | `accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` + `accessibilityState={{ selected }}` are spoken as value text on iOS; `role="tabpanel"` is accepted and does nothing |
-| [`menu` / `menuitem`](../entries/menu.md#react-native) | Similar | `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; all spoken as value text on iOS |
-| [`dialog` / `alertdialog`](../entries/dialog.md#react-native) | Similar | `role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, spoken as value text on iOS; `Modal` component, `accessibilityViewIsModal` on iOS |
-| [`alert` / `status`](../entries/alert.md#react-native) | Workaround | `role="alert"` / `accessibilityRole="alert"`, spoken as "alert" value text on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()` |
+| [`tablist` / `tab` / `tabpanel`](../entries/tablist.md#react-native) | Similar | `accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` say nothing on iOS, where `accessibilityState={{ selected }}` is read as "selected"; `role="tabpanel"` is accepted and does nothing |
+| [`menu` / `menuitem`](../entries/menu.md#react-native) | Similar | `role="menu"` / `accessibilityRole="menu"`; `role="menuitem"` / `accessibilityRole="menuitem"`; `menubar` too; none of them says anything on iOS |
+| [`dialog` / `alertdialog`](../entries/dialog.md#react-native) | Similar | `role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, which says nothing on iOS; `Modal` component, `accessibilityViewIsModal` on iOS |
+| [`alert` / `status`](../entries/alert.md#react-native) | Workaround | `role="alert"` / `accessibilityRole="alert"`, which says nothing on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()` |
 | [`tooltip`](../entries/tooltip.md#react-native) | Workaround | `role="tooltip"` accepted, no iOS trait; `accessibilityHint` |
 | [`group` / `region`](../entries/group.md#react-native) | Similar | `accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait |
-| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#react-native) | None | `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` is spoken as value text on iOS |
+| [`banner` / `navigation` / `main` / `contentinfo`](../entries/landmarks.md#react-native) | None | `role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` says nothing on iOS either |
 | [`separator`](../entries/separator.md#react-native) | None | `role="separator"` accepted, no `accessibilityRole` value |
 | [`presentation` / `none`](../entries/presentation.md#react-native) | Exact | `role="none"` / `accessibilityRole="none"`; `accessible={false}` |
 

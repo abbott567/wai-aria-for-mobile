@@ -68,7 +68,7 @@ What the user hears with TalkBack: "collapsed, Show details, button, then only a
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Set the expanded state.** Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions; on iOS React Native appends "expanded" or "collapsed" to the value string.
+**Set the expanded state.** Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions, and TalkBack reads "collapsed" or "expanded". On iOS React Native 0.88 appends "expanded" to the value string while it is open and says nothing while it is closed, so VoiceOver never says "collapsed".
 
 Docs: [aria-expanded](https://reactnative.dev/docs/accessibility#aria-expanded), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate)
 

@@ -60,7 +60,7 @@ What the user hears with TalkBack: "2, slider"
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Adjustable role.** Set `accessibilityRole="adjustable"` with increment and decrement actions; `spinbutton` is spoken as value text on iOS only.
+**Adjustable role.** Set `accessibilityRole="adjustable"` with increment and decrement actions. VoiceOver reads "adjustable" and the swipe hint; TalkBack reads a slider. Do not use the `spinbutton` role instead: on iOS it gives no trait and no words.
 
 Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole)
 

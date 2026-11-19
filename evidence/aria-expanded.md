@@ -75,17 +75,6 @@ collapsed. Collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
-**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
-
-```
-[focused] collapsed. Collapsed. Show details. Button
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-[activated] Expanded
-[moved away] aria-expanded. Heading
-[back] expanded. Expanded. Show details. Button
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-```
-
 **Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
@@ -94,6 +83,17 @@ collapsed. Collapsed. Show details. Button
 [activated]
 [moved away] aria-expanded. Heading
 [back] expanded. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. Collapsed. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated] Expanded
+[moved away] aria-expanded. Heading
+[back] expanded. Expanded. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -111,17 +111,6 @@ collapsed. Collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
-**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
-
-```
-[focused] collapsed. Collapsed. SHOW DETAILS. Button
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-[activated] Expanded
-[moved away] aria-expanded
-[back] expanded. Expanded. SHOW DETAILS. Button
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-```
-
 **Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
@@ -130,6 +119,17 @@ collapsed. Collapsed. SHOW DETAILS. Button
 [activated]
 [moved away] aria-expanded
 [back] expanded. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. Collapsed. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated] Expanded
+[moved away] aria-expanded
+[back] expanded. Expanded. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 

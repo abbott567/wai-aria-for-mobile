@@ -1,7 +1,7 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-18
+# date: 2026-11-19
 # method: TalkBack's own log; clicked by the instrumentation walker
 # target: Open dialog
 [focused] Open dialog. Button
 (hint) Double-tap to activate.
-[activated] Edit name
+[activated] Edit name. Heading

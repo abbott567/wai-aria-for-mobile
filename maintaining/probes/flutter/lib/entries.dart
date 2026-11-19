@@ -1,6 +1,7 @@
 // The 44 entries. One widget per entry, each with its own state, implementing what the entry's page
 // recommends for Flutter. The comment on each is the option's name on that page.
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -99,7 +100,7 @@ class _AriaExpandedState extends State<AriaExpanded> {
   }
 }
 
-// Set checked, and a value for iOS
+// Set checked and enabled
 class AriaChecked extends StatefulWidget {
   const AriaChecked({super.key});
   @override
@@ -113,10 +114,10 @@ class _AriaCheckedState extends State<AriaChecked> {
     return Stack12([
       Semantics(
         checked: agreed,
-        value: agreed ? 'checked' : 'unchecked',
-        child: Pill('${agreed ? '☑' : '☐'} Agree to terms', onTap: () => setState(() => agreed = !agreed)),
+        enabled: true,
+        child: Pill('Agree to terms', symbol: agreed ? '☑' : '☐', onTap: () => setState(() => agreed = !agreed)),
       ),
-      Semantics(checked: false, mixed: true, value: 'mixed', child: Pill('▭ Select all', onTap: () {})),
+      Semantics(checked: false, mixed: true, enabled: true, child: Pill('Select all', symbol: '▭', onTap: () {})),
     ]);
   }
 }
@@ -147,7 +148,7 @@ class _AriaSelectedState extends State<AriaSelected> {
   }
 }
 
-// Set toggled
+// Set toggled and enabled
 class AriaPressed extends StatefulWidget {
   const AriaPressed({super.key});
   @override
@@ -158,7 +159,7 @@ class _AriaPressedState extends State<AriaPressed> {
   bool bold = true;
   @override
   Widget build(BuildContext context) {
-    return Stack12([Semantics(toggled: bold, child: Pill('Bold', on: bold, onTap: () => setState(() => bold = !bold)))]);
+    return Stack12([Semantics(toggled: bold, enabled: true, child: Pill('Bold', on: bold, onTap: () => setState(() => bold = !bold)))]);
   }
 }
 
@@ -235,11 +236,17 @@ class _AriaInvalidState extends State<AriaInvalid> {
   @override
   Widget build(BuildContext context) {
     return Stack12([
-      Semantics(
-        label: invalid ? 'Email, invalid, $message' : 'Email',
-        child: SizedBox(width: 260, child: TextField(controller: email, decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true))),
+      // The message appears inside this column, so the button below is never rebuilt and keeps the screen reader's focus.
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            label: invalid ? 'Email, invalid, $message' : 'Email',
+            child: SizedBox(width: 260, child: TextField(controller: email, decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true))),
+          ),
+          if (invalid) const Padding(padding: EdgeInsets.only(top: 12), child: Text(message, style: TextStyle(fontSize: 14, color: Color(0xFFB00020)))),
+        ],
       ),
-      if (invalid) const Text(message, style: TextStyle(fontSize: 14, color: Color(0xFFB00020))),
       Btn('Validate', onTap: validate),
     ]);
   }
@@ -340,12 +347,12 @@ class _AriaHaspopupState extends State<AriaHaspopup> {
   }
 }
 
-// Mark it a header
+// Give it a heading level
 class AriaLevel extends StatelessWidget {
   const AriaLevel({super.key});
   @override
   Widget build(BuildContext context) {
-    return Stack12([Semantics(header: true, child: const Text('Delivery', style: headingStyle))]);
+    return Stack12([Semantics(headingLevel: 2, child: const Text('Delivery', style: headingStyle))]);
   }
 }
 
@@ -367,10 +374,7 @@ class AriaRequired extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack12([
-      Semantics(
-        label: 'Name (required)',
-        child: const SizedBox(width: 260, child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), isDense: true, hintText: 'Name (required)'))),
-      ),
+      const SizedBox(width: 260, child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), isDense: true, labelText: 'Name (required)'))),
     ]);
   }
 }
@@ -429,7 +433,7 @@ class LinkRole extends StatelessWidget {
   }
 }
 
-// Set checked, and a value for iOS
+// Set checked and enabled
 class CheckboxRole extends StatefulWidget {
   const CheckboxRole({super.key});
   @override
@@ -443,14 +447,14 @@ class _CheckboxRoleState extends State<CheckboxRole> {
     return Stack12([
       Semantics(
         checked: updates,
-        value: updates ? 'checked' : 'unchecked',
-        child: Pill('${updates ? '☑' : '☐'} Send me updates', onTap: () => setState(() => updates = !updates)),
+        enabled: true,
+        child: Pill('Send me updates', symbol: updates ? '☑' : '☐', onTap: () => setState(() => updates = !updates)),
       ),
     ]);
   }
 }
 
-// Checked in a mutually exclusive group
+// Checked in a mutually exclusive group, and selected on iOS
 class RadioRole extends StatefulWidget {
   const RadioRole({super.key});
   @override
@@ -475,7 +479,8 @@ class _RadioRoleState extends State<RadioRole> {
                 child: Semantics(
                   checked: speed == name,
                   inMutuallyExclusiveGroup: true,
-                  child: Pill('${speed == name ? '◉' : '○'} $name', onTap: () => setState(() => speed = name)),
+                  selected: defaultTargetPlatform == TargetPlatform.iOS ? speed == name : null,
+                  child: Pill(name, symbol: speed == name ? '◉' : '○', onTap: () => setState(() => speed = name)),
                 ),
               ),
           ],
@@ -485,7 +490,7 @@ class _RadioRoleState extends State<RadioRole> {
   }
 }
 
-// Set toggled
+// Set toggled and enabled
 class SwitchRole extends StatefulWidget {
   const SwitchRole({super.key});
   @override
@@ -496,7 +501,7 @@ class _SwitchRoleState extends State<SwitchRole> {
   bool on = true;
   @override
   Widget build(BuildContext context) {
-    return Stack12([Semantics(toggled: on, child: Pill('Notifications', on: on, onTap: () => setState(() => on = !on)))]);
+    return Stack12([Semantics(toggled: on, enabled: true, child: Pill('Notifications', on: on, onTap: () => setState(() => on = !on)))]);
   }
 }
 
@@ -614,12 +619,12 @@ class ProgressbarRole extends StatelessWidget {
   }
 }
 
-// Set header
+// Set a heading level
 class HeadingRole extends StatelessWidget {
   const HeadingRole({super.key});
   @override
   Widget build(BuildContext context) {
-    return Stack12([Semantics(header: true, child: const Text('Your basket', style: headingStyle))]);
+    return Stack12([Semantics(headingLevel: 2, child: const Text('Your basket', style: headingStyle))]);
   }
 }
 
@@ -768,7 +773,7 @@ class DialogRole extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Semantics(header: true, child: const Text('Edit name', style: headingStyle)),
+                  Semantics(headingLevel: 2, child: const Text('Edit name', style: headingStyle)),
                   const SizedBox(height: 12),
                   TextButton(onPressed: () => Navigator.of(dialog).pop(), child: const Text('Done')),
                 ],
@@ -782,7 +787,7 @@ class DialogRole extends StatelessWidget {
         onTap: () => showDialog<void>(
           context: context,
           builder: (dialog) => AlertDialog(
-            title: Semantics(header: true, child: const Text('Discard changes?')),
+            title: Semantics(headingLevel: 2, child: const Text('Discard changes?')),
             actions: [
               TextButton(onPressed: () => Navigator.of(dialog).pop(), child: const Text('Keep')),
               TextButton(onPressed: () => Navigator.of(dialog).pop(), child: const Text('Discard')),
@@ -848,7 +853,7 @@ class LandmarksRole extends StatelessWidget {
   const LandmarksRole({super.key});
   @override
   Widget build(BuildContext context) {
-    return Stack12([Semantics(header: true, child: const Text('Landmarks have no equivalent; use headings.', style: headingStyle))]);
+    return Stack12([Semantics(headingLevel: 2, child: const Text('Landmarks have no equivalent; use headings.', style: headingStyle))]);
   }
 }
 

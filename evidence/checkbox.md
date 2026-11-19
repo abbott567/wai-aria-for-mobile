@@ -39,20 +39,20 @@ Custom control
 Send me updates, Switch button checked, Double-tap to toggle setting.
 ```
 
-**Activating "Send me updates (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Send me updates, Switch button checked, Double-tap to toggle setting.
-[activated] Send me updates, Switch button checked, Double-tap to toggle setting.
-[moved away and back] Send me updates, Switch button unchecked, Double-tap to toggle setting.
-```
-
 **Activating "Send me updates".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Send me updates, Switch button, on, Double-tap to toggle setting.
 [activated] Send me updates, Switch button, on, Double-tap to toggle setting.
 [moved away and back] Send me updates, Switch button, off, Double-tap to toggle setting.
+```
+
+**Activating "Send me updates (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Send me updates, Switch button checked, Double-tap to toggle setting.
+[activated] Send me updates, Switch button checked, Double-tap to toggle setting.
+[moved away and back] Send me updates, Switch button unchecked, Double-tap to toggle setting.
 ```
 
 ### UIKit
@@ -116,77 +116,77 @@ ticked. Send me updates. Tick box
 
 ### React Native on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 checkbox, Heading
-• Send me updates, checkbox, checked
+Send me updates, checkbox, checked
 ```
 
-**Activating "Send me updates".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Send me updates".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] • Send me updates, checkbox, checked
-[activated] • Send me updates, checkbox, checked
-[moved away and back] • Send me updates, checkbox, unchecked
+[focused] Send me updates, checkbox, checked
+[activated] Send me updates, checkbox, checked
+[moved away and back] Send me updates, checkbox, unchecked
 ```
 
 ### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 checkbox. Heading
-ticked. ☑ Send me updates. Tick box
+ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
 ```
 
-**Activating "Send me updates".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Send me updates".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] ticked. ☑ Send me updates. Tick box
+[focused] ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
-[activated] ☐ Send me updates
+[activated]
 [moved away] checkbox. Heading
-[back] not ticked. ☐ Send me updates. Tick box
+[back] not ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
 ```
 
 ### Flutter on iOS
 
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
 checkbox
-• Send me updates, dimmed, Switch button, on
+Send me updates, Switch button, on, Double-tap to toggle setting.
 ```
 
-**Activating "Send me updates".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Send me updates".** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] • Send me updates, dimmed, Switch button, on
-[activated] • Send me updates, dimmed, Switch button, on
-[moved away and back] • Send me updates, dimmed, Switch button, off
+[focused] Send me updates, Switch button, on, Double-tap to toggle setting.
+[activated] Send me updates, Switch button, on, Double-tap to toggle setting.
+[moved away and back] Send me updates, Switch button, off, Double-tap to toggle setting.
 ```
 
 ### Flutter on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 checkbox
-ticked. checked, ☑ Send me updates. Tick box
+ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
 ```
 
-**Activating "Send me updates".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Send me updates".** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] ticked. checked, ☑ Send me updates. Tick box
+[focused] ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
 [moved away] checkbox
-[back] not ticked. unchecked, ☐ Send me updates. Tick box
+[back] not ticked. Send me updates. Tick box
 (hint) Double-tap to toggle.
 ```
 

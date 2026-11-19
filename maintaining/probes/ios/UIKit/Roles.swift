@@ -32,7 +32,7 @@ let roleEntries: [Entry] = [
     Entry(27, "textbox") { _ in
         let search = UISearchBar(); search.placeholder = "Search"; search.searchBarStyle = .minimal
         search.widthAnchor.constraint(equalToConstant: 300).isActive = true
-        return [variant("Use UITextField"), field(label: "Town", placeholder: "Town"), variant("Search field"), search]
+        return [variant("Use UITextField"), fieldName("Town"), field(label: "Town"), variant("Search field"), search]
     },
     // Button with the value in its label, and a hint
     Entry(28, "combobox") { _ in

@@ -64,7 +64,7 @@ What the user hears with TalkBack: "70 per cent, Upload, progress bar"
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Progressbar role with a value.** Set `accessibilityRole="progressbar"` and `accessibilityValue`; iOS gets the updates-frequently trait and "progress bar" as value text.
+**Progressbar role with a value.** Set `accessibilityRole="progressbar"` and `accessibilityValue`. TalkBack reads the value and "progress bar". On iOS it gets the updates-frequently trait and VoiceOver reads the label and the value as a percentage, such as "Upload, 70%", with no "progress bar".
 
 Docs: [accessibilityRole](https://reactnative.dev/docs/accessibility#accessibilityrole), [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue)
 
