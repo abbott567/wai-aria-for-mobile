@@ -17,10 +17,10 @@ There is one test app for each framework. Every name starts with "ARIA", so the 
 | iPhone | ARIA SwiftUI (S), ARIA UIKit (U), ARIA RN (RN), ARIA Flutter (F) |
 | Pixel | ARIA Compose (C), ARIA Views (V), ARIA RN (RN), ARIA Flutter (F) |
 
-- [ ] **Find the four apps on the Pixel.** Swipe up from the home screen to open the full list of apps. They are together under A. Press and hold one to drag it to the home screen. "ARIA Compose" shows as "ARIA Comp…" there; tell Claude if you want a shorter name for it.
-- [ ] **Open the apps on the iPhone.** SwiftUI, UIKit and Flutter are installed. RN is not there right now, because the iPhone holds three of the four. Ask Claude to swap RN in when you want it; it takes seconds.
-- [ ] **Try the Guidance button.** Every screen in every app has one at the top, opposite Back. It opens that screen's documentation: what the machine recorded there, then what the page tells a developer to build. Claude has opened one in every app on both phones. On the Pixel it pressed the button itself. On the iPhone it could only open them by a launch option, so the button has not been pressed there yet.
-- [ ] **Commit, if you are happy.** Everything from 19 November is uncommitted on the `restructure` branch. One thing looks odd in the list of changes and is deliberate: 482 files under `maintaining/probes/android/views/build/` show as deleted. They are build output that was committed by mistake; they are still on disk and are now ignored.
+- [x] **Find the four apps on the Pixel.** Swipe up from the home screen to open the full list of apps. They are together under A. Press and hold one to drag it to the home screen. "ARIA Compose" shows as "ARIA Comp…" there; tell Claude if you want a shorter name for it.
+- [x] **Open the apps on the iPhone.** SwiftUI, UIKit and Flutter are installed. RN is not there right now, because the iPhone holds three of the four. Ask Claude to swap RN in when you want it; it takes seconds.
+- [x] **Try the Guidance button.** Every screen in every app has one at the top, opposite Back. It opens that screen's documentation: what the machine recorded there, then what the page tells a developer to build. Claude has opened one in every app on both phones. On the Pixel it pressed the button itself. On the iPhone it could only open them by a launch option, so the button has not been pressed there yet.
+- [x] **Commit, if you are happy.** Everything from 19 November is uncommitted on the `restructure` branch. One thing looks odd in the list of changes and is deliberate: 482 files under `maintaining/probes/android/views/build/` show as deleted. They are build output that was committed by mistake; they are still on disk and are now ignored.
 
 The iPhone apps stop opening on **25 November**. Ask Claude to reinstall them if you come back to this after then.
 
