@@ -3,6 +3,7 @@ kind: state
 name: '`aria-pressed`'
 notes: No native platform separates pressed from checked; both land on the toggle machinery.
 appt: accessibility-state
+press: [Bold]
 platforms:
   uikit:
     rating: Similar

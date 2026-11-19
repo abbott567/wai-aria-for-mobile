@@ -27,67 +27,158 @@ end of 8. aria-pressed region
 [moved away and back] Bold toggle button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-8. aria-pressed, Heading.
-Bold, Switch button, On, Double-tap to toggle setting.
-Bold (UlKit), Switch button On, Double-tap to toggle setting.
-```
-
-**Activating "Bold".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Bold, Switch button, On, Double-tap to toggle setting.
-[activated] Bold, Switch button, On,, Double-tap to toggle setting.
-[moved away and back] Bold, Switch button, On,, Double-tap to toggle setting.
+aria-pressed, Heading
+Bold, Switch button On, Double-tap to toggle setting.
 ```
 
-**Activating "Bold (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Bold (UlKit), Switch button On, Double-tap to toggle setting.
-[activated] Bold (UlKit), Switch button On,, Double-tap to toggle setting.
-[moved away and back] Bold (UlKit), Switch button On,, Double-tap to toggle setting.
+[focused] Bold, Switch button On, Double-tap to toggle setting.
+[activated] Bold, Switch button On, Double-tap to toggle setting.
+[moved away and back] Bold, Switch button Off, Double-tap to toggle setting.
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-8. aria-pressed. Heading
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Collapsed
-(hint) Double-tap to toggle.
+aria-pressed, Heading
+Bold, Switch button On, Double-tap to toggle setting.
+```
+
+**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Bold, Switch button On, Double-tap to toggle setting.
+[activated] Bold, Switch button On, Double-tap to toggle setting.
+[moved away and back] Bold, Switch button Off, Double-tap to toggle setting.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-pressed. Heading
 On. capital B. Bold. Switch
 (hint) Double-tap to toggle.
-Bold on. Switch
 ```
 
-**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] On. capital B. Bold. Switch
+(hint) Double-tap to toggle.
+[activated] Off
+[moved away] aria-pressed. Heading
+[back] Off. capital B. Bold. Switch
+(hint) Double-tap to toggle.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-pressed
+Bold on. Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Bold on. Switch
+(hint) Double-tap to toggle.
 [activated] Bold off
-BOLD OFF=5
-Bold off=5
-[moved away] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Collapsed. Show details (announces the change). Button
-[back] (hint) Double-tap to toggle.
-Bold off. Switch
+BOLD OFF
+Bold off
+[moved away] aria-pressed
+[back] Bold off. Switch
+(hint) Double-tap to toggle.
 ```
 
-**Activating "B".** Pixel 9a, Android 17, TalkBack 17.0.1, 11 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] ticked. capital B. Tick box
-[moved away] (hint) Double-tap to toggle.
-ticked. Agree to terms (Views, custom checkable)
-[back] (hint) Double-tap to toggle.
-capital B. Tick box
+aria-pressed, Heading
+Bold, checked, Button
+```
+
+**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Bold, checked, Button
+[activated] Bold, checked, Button
+[moved away and back] Bold, unchecked, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-pressed. Heading
+on. Bold. Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] on. Bold. Switch
+(hint) Double-tap to toggle.
+[activated]
+[moved away] aria-pressed. Heading
+[back] off. Bold. Switch
+(hint) Double-tap to toggle.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-pressed
+Bold, dimmed, Switch button, on
+```
+
+**Activating "Bold".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Bold, dimmed, Switch button, on
+[activated] Bold, dimmed, Switch button, on
+[moved away and back] Bold, dimmed, Switch button, off
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-pressed
+on. Bold. Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Bold".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] on. Bold. Switch
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] aria-pressed
+[back] off. Bold. Switch
+(hint) Double-tap to toggle.
 ```
 
 ## Listening log

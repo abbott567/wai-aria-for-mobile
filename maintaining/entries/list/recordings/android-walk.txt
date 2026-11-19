@@ -1,7 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-34. list / listitem. Heading
-32. heading. Heading. Out of list
-(hint) Double-tap to activate.
-Pears (Views). 2 of 3. In list. 3 items

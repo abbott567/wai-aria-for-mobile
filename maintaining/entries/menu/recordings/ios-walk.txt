@@ -1,6 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-menuitem, Heading 37. menu slash
-Edit, Button, Pop-up button, Double-tap to activate the picker
-Edit (UlKit), Button

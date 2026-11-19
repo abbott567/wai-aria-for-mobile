@@ -1,9 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-30. spinbutton, Heading
-Quantity: 2, Decrement 2, Button
-Quantity: 2, Increment 2, Button
-Quantity 2, adjustable, Swipe up or down with one finger to adjust the value.
-Quantity (UlKit),. Decrement, Button
-Quantity (UlKit), Increment, Button

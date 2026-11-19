@@ -3,8 +3,8 @@
 # method: TalkBack's own log; clicked by the instrumentation walker
 # target: Add item
 [focused] Add item. Button
-[activated] 1 items in basket=5
-1 items in basket
+(hint) Double-tap to activate.
+[activated] 1 items in basket
 [moved away] aria-live. Heading
-[back] (hint) Double-tap to activate.
-Add item. Button
+[back] Add item. Button
+(hint) Double-tap to activate.

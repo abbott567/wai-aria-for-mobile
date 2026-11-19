@@ -1,9 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-tab slash tabpanel, Heading 36. tablist slash
-Order, selected, Summary, Tab, 1 of 2
-Items, Tab, 2 of 2
-Two items, £2.70
-selected, Summary, Tab, 1 of 2
-Items, Tab, 2 of 2

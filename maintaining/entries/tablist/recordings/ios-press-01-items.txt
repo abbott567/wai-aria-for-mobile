@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-11
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Items
-[focused] Order, Items, Tab, 2 of 2
-[activated] Order, Items, Tab, 2 of 2
-[moved away and back] selected, Items, Tab, 2 of 2

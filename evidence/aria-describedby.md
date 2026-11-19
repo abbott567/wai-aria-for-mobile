@@ -20,25 +20,85 @@ Opens in a new window
 end of 3. aria-describedby region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-3. aria-describedby, Heading
-Open report (hint), Button, Opens in a new window
-Open report (custom content), Note, Opens in a new window, Button
-Open report (UlKit, hint), Button, Opens in a new window
-Open report (UlKit, hint), Button, , Opens in a new window
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-3. aria-describedby. Heading
+aria-describedby, Heading
+Hint for action help
+Open report, Button, Opens in a new window
+Custom content for text that must be heard
+Open report, Note, Opens in a new window, Button
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-describedby, Heading
+Hint for action help
+Open report, Button, Opens in a new window
+Custom content for text that must be heard
+Open report, Note, Opens in a new window, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-describedby. Heading
 Open report, opens in a new window. Button
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-describedby
+Open report, opens in a new window. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-describedby, Heading
+Open report, Button, Opens in a new window
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-describedby. Heading
+Open report. Button. Opens in a new window
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-describedby
+Open report, Button, Opens in a new window
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-describedby
+Open report, Opens in a new window. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

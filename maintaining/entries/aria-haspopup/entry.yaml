@@ -2,6 +2,7 @@ number: 16
 kind: state
 name: '`aria-haspopup`'
 notes: Put the outcome in the hint ("opens a menu"). iOS announces "Pop Up Button" only for system `Menu` / `UIMenu`, through a private trait. Use `accessibilityValue` for expanded / collapsed only when the trigger stays reachable after the popup opens.
+press: [Options]
 platforms:
   uikit:
     rating: Workaround

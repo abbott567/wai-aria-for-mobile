@@ -2,6 +2,6 @@
 # date: 2026-11-18
 # method: TalkBack's own log; focus moved by the instrumentation walker
 aria-live
-(hint) Double-tap to activate.
 ADD ITEM. Button
+(hint) Double-tap to activate.
 0 items in basket

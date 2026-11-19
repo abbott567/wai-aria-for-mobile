@@ -26,44 +26,156 @@ end of 26. switch region
 [moved away and back] Notifications off switch
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-26. switch, Heading
+switch, Heading
 Notifications, Switch button, on, Double-tap to toggle setting.
-Notifications (UlKit), Switch button, on, Double-tap to toggle setting.
 ```
 
-**Activating "Notifications".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Notifications".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Notifications, Switch button, on, Double-tap to toggle setting.
-[activated] Notifications, Switch button, on,, Double-tap to toggle setting.
-[moved away and back] Notifications, Switch button, on, , Double-tap to toggle setting.
+[activated] Notifications, Switch button, on, Double-tap to toggle setting.
+[moved away and back] Notifications, Switch button, off, Double-tap to toggle setting.
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-26. switch. Heading
-(hint) Double-tap to toggle.
+switch, Heading
+Notifications, Switch button, on, Double-tap to toggle setting.
+```
+
+**Activating "Notifications".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Notifications, Switch button, on, Double-tap to toggle setting.
+[activated] Notifications, Switch button, on, Double-tap to toggle setting.
+[moved away and back] Notifications, Switch button, off, Double-tap to toggle setting.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+switch. Heading
 On. Notifications. Switch
 (hint) Double-tap to toggle.
-ON. Notifications (Views). Switch
 ```
 
-**Activating "Notifications".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Notifications".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] On. Notifications. Switch
-[activated] Off=5
-[moved away] 23. link. Heading
-[back] (hint) Double-tap to toggle.
-Off. Notifications. Switch
+(hint) Double-tap to toggle.
+[activated] Off
+[moved away] switch. Heading
+[back] Off. Notifications. Switch
+(hint) Double-tap to toggle.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+switch
+ON. Notifications . Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Notifications".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] ON. Notifications . Switch
+(hint) Double-tap to toggle.
+[activated] OFF
+[moved away] switch
+[back] OFF. Notifications . Switch
+(hint) Double-tap to toggle.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+switch, Heading
+Notifications, Switch button, on, Double-tap to toggle setting.
+```
+
+**Activating "Notifications".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Notifications, Switch button, on, Double-tap to toggle setting.
+[activated] Notifications, Switch button, on, Double-tap to toggle setting.
+[moved away and back] Notifications, Switch button, off, Double-tap to toggle setting.
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+switch. Heading
+on. Notifications. Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Notifications".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] on. Notifications. Switch
+(hint) Double-tap to toggle.
+[activated]
+[moved away] switch. Heading
+[back] off. Notifications. Switch
+(hint) Double-tap to toggle.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+switch
+Notifications, dimmed, Switch button, on
+```
+
+**Activating "Notifications".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Notifications, dimmed, Switch button, on
+[activated] Notifications, dimmed, Switch button, on
+[moved away and back] Notifications, dimmed, Switch button, off
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+switch
+on. Notifications. Switch
+(hint) Double-tap to toggle.
+```
+
+**Activating "Notifications".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] on. Notifications. Switch
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] switch
+[back] off. Notifications. Switch
+(hint) Double-tap to toggle.
 ```
 
 ## Listening log

@@ -19,25 +19,158 @@ Prices include VAT
 end of 40. tooltip region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-40. tooltip, Heading
+tooltip, Heading
 Info, Button, Prices include VAT
-Info (UlKit), Button, Prices include VAT
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Info".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-40. tooltip. Heading
+[focused] Info, Button, Prices include VAT
+[activated] Info, Button, Prices include VAT
+[moved away and back] Info, Button, Prices include VAT
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+tooltip, Heading
+Info, Button, Prices include VAT
+```
+
+**Activating "Info".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Info, Button, Prices include VAT
+[activated] Info, Button, Prices include VAT
+[moved away and back] Info, Button, Prices include VAT
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tooltip. Heading
+Unlabelled
 (hint) Double-tap and hold to show tooltip.
+Info, prices include VAT. Info. Button
 (hint) Double-tap to activate.
-INFO (VIEWS). Button. Prices include VAT
+```
+
+**Activating "Info".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Info, prices include VAT. Info. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] tooltip. Heading
+[back] Info, prices include VAT. Info. Button
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tooltip
+INFO. Button. Prices include VAT
+(hint) Double-tap to activate.
+```
+
+**Activating "Info".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] INFO. Button. Prices include VAT
+(hint) Double-tap to activate.
+[activated]
+[moved away] tooltip
+[back] INFO. Button. Prices include VAT
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+tooltip, Heading
+Info, Button, Prices include VAT
+```
+
+**Activating "Info".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Info, Button, Prices include VAT
+[activated] Info, Button, Prices include VAT
+[moved away and back] Info, Button, Prices include VAT
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tooltip. Heading
+Info. Button. Prices include VAT
+(hint) Double-tap to activate.
+```
+
+**Activating "Info".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Info. Button. Prices include VAT
+(hint) Double-tap to activate.
+[activated]
+[moved away] tooltip. Heading
+[back] Info. Button. Prices include VAT
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+tooltip
+Info Prices include VAT, Button
+```
+
+**Activating "Info".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Info Prices include VAT, Button
+[activated] Info Prices include VAT, Button
+[moved away and back] Info Prices include VAT, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tooltip
+Info. Button. Prices include VAT
+(hint) Double-tap to activate.
+```
+
+**Activating "Info".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Info. Button. Prices include VAT
+(hint) Double-tap to activate.
+[activated]
+[moved away] tooltip
+[back] Info. Button. Prices include VAT
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

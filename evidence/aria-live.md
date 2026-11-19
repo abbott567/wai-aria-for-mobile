@@ -28,14 +28,50 @@ end of aria-live region
 [moved away and back] Add item button
 ```
 
+### SwiftUI
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-live, Heading
+Add item, Button
+0 items in basket
+```
+
+**Activating "Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-live, Heading
+Add item, Button
+0 items in basket
+```
+
+**Activating "Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Add item, Button
+[activated] 1 items in basket
+[moved away and back] Add item, Button
+```
+
 ### Jetpack Compose
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
 aria-live. Heading
-(hint) Double-tap to activate.
 Add item. Button
+(hint) Double-tap to activate.
 0 items in basket
 ```
 
@@ -43,10 +79,11 @@ Add item. Button
 
 ```
 [focused] Add item. Button
-[activated] 1 items in basket=5
+(hint) Double-tap to activate.
+[activated] 1 items in basket
 [moved away] aria-live. Heading
-[back] (hint) Double-tap to activate.
-Add item. Button
+[back] Add item. Button
+(hint) Double-tap to activate.
 ```
 
 ### Android Views
@@ -55,8 +92,8 @@ Add item. Button
 
 ```
 aria-live
-(hint) Double-tap to activate.
 ADD ITEM. Button
+(hint) Double-tap to activate.
 0 items in basket
 ```
 
@@ -64,10 +101,11 @@ ADD ITEM. Button
 
 ```
 [focused] ADD ITEM. Button
-[activated] 1 items in basket=5
+(hint) Double-tap to activate.
+[activated] 1 items in basket
 [moved away] aria-live
-[back] (hint) Double-tap to activate.
-ADD ITEM. Button
+[back] ADD ITEM. Button
+(hint) Double-tap to activate.
 ```
 
 ### React Native on iOS
@@ -94,8 +132,8 @@ Add item, Button
 
 ```
 aria-live. Heading
-(hint) Double-tap to activate.
 Add item. Button
+(hint) Double-tap to activate.
 0 items in basket
 ```
 
@@ -103,11 +141,11 @@ Add item. Button
 
 ```
 [focused] Add item. Button
-[activated] 1 items in basket=5
-1 items in basket
+(hint) Double-tap to activate.
+[activated] 1 items in basket
 [moved away] aria-live. Heading
-[back] (hint) Double-tap to activate.
-Add item. Button
+[back] Add item. Button
+(hint) Double-tap to activate.
 ```
 
 ### Flutter on iOS
@@ -134,8 +172,8 @@ Add item, Button
 
 ```
 aria-live
-(hint) Double-tap to activate.
 Add item. Button
+(hint) Double-tap to activate.
 0 items in basket
 ```
 
@@ -143,40 +181,11 @@ Add item. Button
 
 ```
 [focused] Add item. Button
+(hint) Double-tap to activate.
 [activated] 1 items in basket
 [moved away] aria-live
-[back] (hint) Double-tap to activate.
-Add item. Button
-```
-
-### SwiftUI and UIKit together, in the earlier combined iPhone app
-
-**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-aria-live, Heading
-SwiftUI, Heading
-Add item, Button
-0 items in basket
-UIKit, Heading
-Add item, Button
-0 items in basket
-```
-
-**Activating "SwiftUI: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Add item, Button
-[activated] 1 items in basket
-[moved away and back] Add item, Button
-```
-
-**Activating "UIKit: Add item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Add item, Button
-[activated] 1 items in basket
-[moved away and back] Add item, Button
+[back] Add item. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

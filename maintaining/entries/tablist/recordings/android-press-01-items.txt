@@ -1,9 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; clicked by the instrumentation walker
-# target: Items
-[focused] Items. Tab. 2 of 2. In list. 2 items
-[activated] Items
-selected
-[moved away] Plums. 3 of 3. In list. 3 items
-[back] selected. Items. Tab. 2 of 2. In list. 2 items

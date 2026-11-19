@@ -2,6 +2,7 @@ number: 7
 kind: state
 name: '`aria-selected`'
 appt: accessibility-state
+press: [Sent]
 platforms:
   uikit:
     rating: Exact

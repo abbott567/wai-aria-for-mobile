@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The A11y probe for SwiftUI: a home list of the 44 entries of the mapping, and one screen per entry.
+// The SwiftUI probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for SwiftUI and nothing else, and
 // nothing on it is built with UIKit; UIKit has an app of its own.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
@@ -38,7 +38,7 @@ struct Home: View {
                 Section { ForEach(stateEntries) { e in NavigationLink(e.name, value: e.id) } } header: { Text("States and properties").textCase(nil) }
                 Section { ForEach(roleEntries) { e in NavigationLink(e.name, value: e.id) } } header: { Text("Roles").textCase(nil) }
             }
-            .navigationTitle("A11y probe SwiftUI")
+            .navigationTitle("SwiftUI probe")
             .navigationDestination(for: Int.self) { number in
                 if let e = (stateEntries + roleEntries).first(where: { $0.id == number }) {
                     List { e.screen }.navigationTitle(e.name).navigationBarTitleDisplayMode(.inline)

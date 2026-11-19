@@ -3,6 +3,7 @@ kind: state
 name: '`aria-live` (+ `aria-atomic`, `aria-relevant`)'
 notes: 'Android has real live regions. iOS is imperative: you announce the change yourself, so `atomic` and `relevant` mean nothing there. A Compose live region does not fire on a `text` change alone; Appt''s workaround sets `contentDescription` to the same string.'
 appt: accessibility-live-region
+press: [Add item]
 platforms:
   uikit:
     rating: Exact

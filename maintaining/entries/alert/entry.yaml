@@ -3,6 +3,7 @@ kind: role
 name: '`alert` / `status`'
 notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
 appt: accessibility-announcement
+press: [Save draft, Break connection]
 platforms:
   uikit:
     rating: Workaround

@@ -21,26 +21,78 @@ Working indeterminate progress indicator
 end of 31. progressbar region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-31. progressbar, Heading.
-Upload progress, 70 per cent
-Working.
-Upload progress (UlKit), 70%
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-31. progressbar. Heading
+progressbar, Heading
+Upload progress, 70%
+Working
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+progressbar, Heading
+Upload progress, 70%
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+progressbar. Heading
 70 per cent.. Upload. Progress bar
 In progress. Working. Progress bar
-70%. Upload (Views). Progress bar
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+progressbar
+70%. Upload. Progress bar
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+progressbar, Heading
+Upload, 70%
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+progressbar. Heading
+70. Upload. Progress bar
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+progressbar
+Upload, 70 percent
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+progressbar
+70 percent, Upload. Progress bar
 ```
 
 ## Listening log

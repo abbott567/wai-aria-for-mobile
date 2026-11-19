@@ -24,37 +24,98 @@ end of Basket summary region
 end of 41. group and region region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-41. group slash region, Heading
-Delivery options, Standard, Button
+group, Heading
+Named group that keeps its children
+Standard, Button
 Express, Button
-Two items,,, £2.70
-Delivery options (UlKit), Standard, Button
+Merge into one element
+Two items,, £2.70
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+group, Heading
+Named group that keeps its children
+Standard, Button
 Express, Button
+Merge into one element
+Two items, £2.70
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### Jetpack Compose
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-41. group / region. Heading
-(hint) Double-tap to activate.
+group. Heading
+Keep the children together
 Standard. Button
 (hint) Double-tap to activate.
 Express. Button
-Two items, . £2.70
-Two items,
-£2.70
-Region with a pane title
 (hint) Double-tap to activate.
+Merge into one element
+Two items, . £2.70
+Region
+Region with a pane title
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+group
+Name the group, and accept it is not announced
 STANDARD. Button
 (hint) Double-tap to activate.
 EXPRESS. Button
+(hint) Double-tap to activate.
+Region
+Two items, £2.70
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+group, Heading
+Two items, £2.70
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+group. Heading
+Two items, £2.70
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+group
+Two items, £2.70
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+group
+Two items,  £2.70
 ```
 
 ## Listening log

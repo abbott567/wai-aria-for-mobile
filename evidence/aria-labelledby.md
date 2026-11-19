@@ -20,29 +20,90 @@ Postcode edit text
 end of 2. aria-labelledby region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-2. aria-labelledby, Heading.
+aria-labelledby, Heading
+Pair the label with the field
 Text field, Double-tap to edit.
 Postcode
-Postcode (Labeled Content), Text field, Double-tap to edit.
-Postcode (Labeled Content), Text field, , Double-tap to edit.
+Use LabeledContent
+Postcode, Text field, Double-tap to edit.
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-2. aria-labelledby. Heading
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+aria-labelledby, Heading
+Postcode, Text field, Double-tap to edit.
+Postcode
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-labelledby. Heading
 Edit box. Postcode
-Postcode (Views)
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Edit box for Postcode (Views)
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-labelledby
+Postcode
+Edit box for Postcode
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-labelledby, Heading
+Postcode, Text field, Double-tap to edit.
+Postcode
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-labelledby. Heading
+Postcode
+Postcode. Edit box for Postcode
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-labelledby
+Postcode, Text field, Double-tap to edit.
+Postcode
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-labelledby
+Postcode
+Edit box. Postcode
+(hint) Double-tap to edit text.. Actions available; use Tap with three fingers to view.
 ```
 
 ## Listening log

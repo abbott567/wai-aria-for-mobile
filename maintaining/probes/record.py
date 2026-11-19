@@ -22,6 +22,12 @@ The platforms, one per app and phone:
 A walk focuses every element on the entry's screen in turn. A press focuses one control, activates it
 `presses` times, moves away and comes back. `nth` picks between controls that share a label.
 
+To record a lot at once, give `all` in place of the entry's name, and leave the label off a press:
+  python3 maintaining/probes/record.py compose walk all            every entry's screen, about half a minute each
+  python3 maintaining/probes/record.py compose press all           every control named on a `press:` line in an entry.yaml
+  python3 maintaining/probes/record.py compose press aria-checked  that one entry's `press:` controls
+Add --missing to leave alone whatever has been recorded already, which is how to carry on after a stop.
+
 Before recording: the phone or Mac needs its screen reader's captions on (see reviewing.md), and the
 phones should be turned down, because the screen reader speaks. The web recorder takes over Safari and
 VoiceOver for about a minute. The iPhone recorders need VoiceOver on, and a tunnel left running in another
@@ -102,29 +108,60 @@ def android_text(l):
     return f"(hint) {m.group(2).strip()}" if m.group(1) == "EVENT_SPEAK_HINT" else m.group(2).strip()
 
 
+def groups(lines):
+    """The lines split at each marker: [(marker, [the lines after it, up to the next marker])]."""
+    out = [("", [])]
+    for l in lines:
+        if l.startswith("MARK "):
+            out.append((l, []))
+        else:
+            out[-1][1].append(l)
+    return out
+
+
+def android_said(lines):
+    """What TalkBack said, with each hint moved to after the element it belongs to. TalkBack's log gives the hint first."""
+    out, hints, last = [], [], None
+    for t in filter(None, map(android_text, lines)):
+        if t.startswith("(hint)"):
+            hints.append(t)
+        elif t != last:      # the same phrase twice running is heard once: the second cuts the first off as it starts
+            out += [t] + hints
+            hints, last = [], t
+    return dedupe(out + hints)
+
+
 def android_walk(raw, entry):
-    return dedupe([t for t in map(android_text, between(raw, "MARK walk start", "MARK walk end")) if t])
+    return dedupe([t for _, lines in groups(between(raw, "MARK walk start", "MARK walk end")) for t in android_said(lines)])
 
 
 def android_press(raw, entry):
-    idx = next((i for i, l in enumerate(raw) if l.startswith('MARK click "')), None)
-    if idx is None:
+    start = next((i for i, l in enumerate(raw) if l.startswith("MARK click start")), None)
+    if start is None or not any(l.startswith('MARK click "') for l in raw):
         return []
-    before = [t for t in map(android_text, raw[:idx]) if t and not t.startswith("(hint)")]
-    lines, pending = ([f"[focused] {before[-1]}"] if before else []), "[activated]"
-    for l in raw[idx + 1:]:
-        if l.startswith("MARK refocus elsewhere"):
-            pending = "[moved away]"
-        elif l.startswith("MARK refocus target"):
-            pending = "[back]"
-        elif l.startswith("MARK click end"):
+    lines, focused, tag, clicked = [], [], "[focused]", False
+    for marker, after in groups(raw[start:]):
+        said = android_said(after)
+        if marker.startswith("MARK click end"):
             break
-        else:
-            t = android_text(l)
-            if t:
-                lines.append(f"{pending} {t}" if pending else t)
-                pending = None
-    return dedupe(lines)
+        if marker.startswith('MARK click "'):
+            if not clicked:          # what was said as the control took focus, before the first press
+                lines += focused
+            clicked = True
+            lines += [f"[activated] {said[0]}"] + said[1:] if said else ["[activated]"]
+        elif marker.startswith("MARK refocus elsewhere"):
+            tag = "[moved away]"
+            lines += said            # anything still arriving from the press
+        elif marker.startswith("MARK refocus target"):
+            tag = "[back]"
+            lines += said
+        elif marker.startswith("MARK focus") and said:
+            tagged = [f"{tag} {said[0]}"] + said[1:]
+            if clicked:
+                lines += tagged
+            else:
+                focused = tagged     # only the last focus before the press is the control itself
+    return lines
 
 
 LOOKALIKE = str.maketrans({"I": "l", "|": "l", "0": "O"})   # letters OCR cannot tell apart in the Caption Panel's font
@@ -141,7 +178,12 @@ def ios_caption(caption, label):
     caption = re.sub(r"\s*[®©°]+$", "", caption.strip())
     same = lambda w: w.translate(LOOKALIKE).lower()
     known = {same(w): w for w in re.findall(r"[\w|]+", label or "")}
-    return re.sub(r"[\w|]+", lambda m: known.get(same(m.group(0)), m.group(0)), caption)
+    caption = re.sub(r"[\w|]+", lambda m: known.get(same(m.group(0)), m.group(0)), caption)
+    # A thin first letter at the very start of the panel can be lost altogether: "tem" for "Item".
+    first, lead = re.match(r"[\w|]+", caption), re.match(r"[\w|]+", label or "")
+    if first and lead and lead.group(0)[0] in "Il" and len(first.group(0)) > 1 and same(first.group(0)) == same(lead.group(0)[1:]):
+        caption = lead.group(0) + caption[first.end():]
+    return caption
 
 
 def ios_said(raw):
@@ -162,7 +204,7 @@ def ios_walk(raw, entry):
     if not any(said):          # every caption empty: VoiceOver or its Caption Panel is off
         return []
     if said:   # VoiceOver can say the app's name as it opens, in front of the first element
-        said[0] = re.sub(r"^A11y probe( RN| Flutter)?, ", "", said[0])
+        said[0] = re.sub(r"^(SwiftUI|UIKit|RN|React Native|Flutter) probe, ", "", said[0])
     return dedupe(said)
 
 
@@ -208,61 +250,149 @@ TIDY = {("android", "walk"): android_walk, ("android", "press"): android_press, 
 
 # ---- running ----------------------------------------------------------------------------------------
 
+def entry_names():
+    """Every entry's name, in the guide's order."""
+    import yaml
+    numbered = [(yaml.safe_load((d / "entry.yaml").read_text())["number"], d.name) for d in ENTRIES.iterdir() if (d / "entry.yaml").exists()]
+    return [name for _, name in sorted(numbered)]
+
+
+def press_labels(entry):
+    """The controls to press on an entry's screen: its `press:` line in entry.yaml."""
+    import yaml
+    return yaml.safe_load((ENTRIES / entry / "entry.yaml").read_text()).get("press") or []
+
+
+def press_file(name, label, nth):
+    slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]", "-", label.lower())).strip("-")
+    return f"{name}-press-" + "-".join(x for x in (slug, str(nth) if nth > 1 else None) if x) + ".txt"
+
+
+def prepare(name, tunnel):
+    """Get the phone ready once, and say what it is: device, operating system and screen reader."""
+    platform, probe = PLATFORMS[name]
+    if platform == "ios":
+        if not tunnel or len(tunnel) != 2:
+            sys.exit("the iPhone needs --tunnel HOST PORT, from `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native`")
+        installed = subprocess.run([sys.executable, str(HERE / "install.py"), "ios", probe], capture_output=True, text=True)
+        if installed.returncode != 0:
+            sys.exit(installed.stderr.strip() or installed.stdout.strip())
+    return device(platform)
+
+
+def record(name, kind, entry, where, tunnel=None, label=None, presses=1, nth=1):
+    """Make one recording and save it. Returns (the saved file or None, its lines or the reason there is none)."""
+    platform, probe = PLATFORMS[name]
+    extra = [str(presses), str(nth)]
+    if platform == "android":
+        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", entry] if kind == "walk" else ["click", entry, label] + extra)
+    elif platform == "web":
+        cmd = [str(HERE / "web" / "voiceover-mac-transcript.sh")] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
+    else:
+        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
+    done = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, PROBE=probe or ""))
+    raw = done.stdout.splitlines()
+    if done.returncode != 0 and not raw:
+        return None, done.stderr.strip()[-600:] or "the recorder failed"
+    if kind == "press" and any("target not found" in l or "activate end, not found" in l for l in raw):
+        return None, NOT_THERE
+    lines = TIDY[platform, kind](raw, entry)
+    if not lines:
+        return None, ("nothing usable was recorded. Is the screen reader on, with its captions or log enabled? On the iPhone, empty lines after\n"
+                      "each marker mean VoiceOver or its Caption Panel is switched off. The end of the raw output:\n" + "\n".join(raw[-25:]))
+    header = [f"# device: {where}", f"# date: {datetime.date.today().isoformat()}", f"# method: {METHODS[platform, kind]}"]
+    if kind == "press":
+        header.append("# target: " + label + (f" (number {nth})" if nth > 1 else ""))
+    out = ENTRIES / entry / "recordings" / (f"{name}-walk.txt" if kind == "walk" else press_file(name, label, nth))
+    out.parent.mkdir(exist_ok=True)
+    out.write_text("\n".join(header + lines) + "\n")
+    return out, lines
+
+
+NOT_THERE = "no control with that label on this screen"
+MOST_ALIKE = 4          # the most controls sharing one label that a batch of presses will look for on one screen
+
+
+def alike(name, entry, label):
+    """How many controls on the entry's screen carry this label, going by the walk already recorded there."""
+    walk = ENTRIES / entry / "recordings" / f"{name}-walk.txt"
+    if not walk.exists():
+        return MOST_ALIKE       # not walked yet, so try each until one is missing
+    said = [l for l in walk.read_text().splitlines() if not l.startswith(("#", "(hint)"))]
+    return max(1, min(MOST_ALIKE, sum(label.lower() in l.lower() for l in said)))
+
+
+def record_many(name, kind, entries, where, tunnel, missing_only):
+    """Walk, or press the listed controls of, each entry in turn, carrying on past a failure. Returns how many failed."""
+    saved, failed, absent, in_a_row = 0, [], [], 0
+    def note(text):
+        print(text, file=sys.stderr, flush=True)
+    for i, entry in enumerate(entries, start=1):
+        jobs = [(None, 1)] if kind == "walk" else [(label, nth) for label in press_labels(entry) for nth in range(1, alike(name, entry, label) + 1)]
+        gone = set()            # labels that have run out of controls on this screen
+        for label, nth in jobs:
+            if label in gone:
+                continue
+            what = entry if kind == "walk" else f"{entry}, {label}" + (f" (number {nth})" if nth > 1 else "")
+            file = ENTRIES / entry / "recordings" / (f"{name}-walk.txt" if kind == "walk" else press_file(name, label, nth))
+            if missing_only and file.exists():
+                continue
+            out, result = record(name, kind, entry, where, tunnel, label, 1, nth)
+            if out:
+                saved, in_a_row = saved + 1, 0
+                note(f"[{i}/{len(entries)}] {what}: {len(result)} lines")
+            elif result == NOT_THERE:
+                gone.add(label)
+                if nth == 1:
+                    absent.append(what)
+                    note(f"[{i}/{len(entries)}] {what}: not on this screen")
+            else:
+                failed.append(what)
+                in_a_row += 1
+                note(f"[{i}/{len(entries)}] {what}: FAILED\n{result}")
+                if in_a_row == 3:
+                    note("three failures in a row, so stopping. Is the phone unlocked, with its screen reader on?")
+                    break
+        else:
+            continue
+        break
+    note(f"{name} {kind}: saved {saved}" + (f"; failed: {'; '.join(failed)}" if failed else "") + (f"; not on the screen: {'; '.join(absent)}" if absent else ""))
+    return len(failed)
+
+
 def main():
     args = sys.argv[1:]
     tunnel = None
     if "--tunnel" in args:
         i = args.index("--tunnel")
         tunnel, args = args[i + 1:i + 3], args[:i]
+    missing_only = "--missing" in args
+    args = [a for a in args if a != "--missing"]
     if len(args) < 3 or args[0] not in PLATFORMS or args[1] not in ("walk", "press"):
         sys.exit(__doc__)
     name, kind, entry, rest = args[0], args[1], args[2], args[3:]     # name is what the recording file is called after
-    platform, probe = PLATFORMS[name]                                # platform is the phone's recorder: web, ios or android
-    folder = ENTRIES / entry
-    if not (folder / "entry.yaml").exists():
+    if entry != "all" and not (ENTRIES / entry / "entry.yaml").exists():
         near = sorted(d.name for d in ENTRIES.iterdir() if d.is_dir() and entry.lower() in d.name)
         sys.exit(f"no entry named {entry!r} under {ENTRIES}" + (f"; did you mean {', '.join(near)}?" if near else "; the names are the folder names there"))
-    if kind == "press" and not rest:
-        sys.exit("press needs the label of the control")
-    label, extra = (rest[0], rest[1:]) if kind == "press" else (None, rest)
+    if kind == "press" and not rest and entry != "all" and not press_labels(entry):
+        sys.exit(f"press needs the label of the control, because {entry} has no `press:` line in its entry.yaml")
 
-    env = dict(os.environ, PROBE=probe or "")
-    if platform == "android":
-        cmd = [str(HERE / "android" / "talkback-run.sh")] + (["walk", entry] if kind == "walk" else ["click", entry, label] + extra)
-    elif platform == "web":
-        cmd = [str(HERE / "web" / "voiceover-mac-transcript.sh")] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
-    else:
-        if not tunnel or len(tunnel) != 2:
-            sys.exit("the iPhone needs --tunnel HOST PORT, from `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native`")
-        installed = subprocess.run([sys.executable, str(HERE / "install.py"), "ios", probe], capture_output=True, text=True)
-        if installed.returncode != 0:
-            sys.exit(installed.stderr.strip() or installed.stdout.strip())
-        cmd = [sys.executable, str(HERE / "ios" / "voiceover-transcript.py"), *tunnel] + (["walk", entry] if kind == "walk" else ["activate", entry, label] + extra)
+    where = prepare(name, tunnel)
+    if entry == "all" or (kind == "press" and not rest):
+        entries = entry_names() if entry == "all" else [entry]
+        print(f"recording {len(entries)} {'entries' if len(entries) > 1 else 'entry'} on {where} ...", file=sys.stderr, flush=True)
+        failures = record_many(name, kind, entries, where, tunnel, missing_only)
+        print("now run python3 maintaining/build.py", file=sys.stderr)
+        sys.exit(1 if failures else 0)
 
-    where = device(platform)
     print(f"recording {entry} on {where} ...", file=sys.stderr)
-    done = subprocess.run(cmd, capture_output=True, text=True, env=env)
-    raw = done.stdout.splitlines()
-    if done.returncode != 0 and not raw:
-        sys.exit(done.stderr.strip()[-600:] or "the recorder failed")
-    lines = TIDY[platform, kind](raw, entry)
-    if not lines:
-        print("\n".join(raw[-25:]), file=sys.stderr)
-        sys.exit("nothing usable was recorded; the raw output is above. Is the screen reader on, with its captions or log enabled?\n"
-                 "On the iPhone, empty lines after each marker mean VoiceOver or its Caption Panel is switched off.")
-
-    header = [f"# device: {where}", f"# date: {datetime.date.today().isoformat()}", f"# method: {METHODS[platform, kind]}"]
-    if kind == "walk":
-        file = f"{name}-walk.txt"
-    else:
-        slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]", "-", label.lower())).strip("-")
-        nth = extra[1] if len(extra) > 1 and extra[1] != "1" else None
-        file = f"{name}-press-" + "-".join(x for x in (slug, nth) if x) + ".txt"
-        header.append("# target: " + label + (f" (number {nth})" if nth else ""))
-    out = folder / "recordings" / file
-    out.parent.mkdir(exist_ok=True)
-    out.write_text("\n".join(header + lines) + "\n")
-    print("\n".join(lines))
+    label = rest[0] if kind == "press" else None
+    presses = int(rest[1]) if kind == "press" and len(rest) > 1 else 1
+    nth = int(rest[2]) if kind == "press" and len(rest) > 2 else 1
+    out, result = record(name, kind, entry, where, tunnel, label, presses, nth)
+    if not out:
+        sys.exit(result)
+    print("\n".join(result))
     print(f"saved {out.relative_to(HERE.parent.parent)}; now run python3 maintaining/build.py", file=sys.stderr)
 
 

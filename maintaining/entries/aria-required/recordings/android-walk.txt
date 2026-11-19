@@ -1,8 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-19. aria-required. Heading. Out of list
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Edit box. Name (required)
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Name (required) (Views). Edit box

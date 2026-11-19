@@ -110,4 +110,23 @@ The two original apps each showed two frameworks on one screen: UIKit views host
 Splitting also filled the gaps. Ten UIKit screens and four Views screens had no example before, because nothing had been built for them; each now implements what its page asks for. A few examples changed to match their pages more closely: the UIKit spinbutton is one adjustable element where it had been a stepper, and the UIKit menu buttons and combobox carry the hints their pages ask for.
 
 All four iPhone apps now share one recorder driver, and the Pixel's walker reads every app in screen order. The Views app's page had been starting underneath its action bar, which hid the first line of each screen; that was found from a recording and fixed.
+The apps are named with the framework first, such as "UIKit probe", and each has a lettered icon, because under a home-screen icon a name beginning "A11y probe" is cut short and all six looked the same.
 
+## Every screen recorded by machine, 18 November 2026
+
+With an app for each framework on both phones, every entry was recorded in all eight phone apps in one afternoon: a walk of each of the 44 screens, and a press of each control named in the entry's new `press:` line. That is 352 walks and 166 presses: 22 each in SwiftUI and Views, 21 each in UIKit and Compose, and 20 in each of the four React Native and Flutter apps. The web examples were not recorded again. `record.py` gained `all`, which records every entry, and `--missing`, which records only what has no file yet.
+
+The recordings from the two earlier combined apps, `ios-*` and `android-*`, were deleted once every entry had been recorded again.
+
+The first full run was read back before it was trusted, and it showed faults in the recorders, not in the apps. Each was fixed and the affected app recorded again.
+
+- **The Pixel's tidy-up.** TalkBack's log gives a hint before the element it belongs to, so hints were printed above the wrong control. Speech that began with a space, or ran over more than one line of the log, was dropped or cut short. Two of TalkBack's own notes leaked into the text.
+- **The Pixel walker stopped where TalkBack would not.** It focused a view that was hidden from accessibility, which sent TalkBack's cursor to the action bar. It listed the text inside a merged element as stops of their own. It skipped a slider that could not be pressed.
+- **The Pixel walker missed a stop.** A Compose `TooltipBox` wraps its button in a long-press target of the same size, with the button's label. The walker took the two for one stop and visited only the wrapper, which TalkBack calls "Unlabelled".
+- **The Pixel walker assumed the phone was upright.** The phone was lying on its side.
+- **Presses were skipped** where a label opens with a drawn symbol or a state word, such as "☑ Agree to terms". A press now falls back to a control whose label contains the words.
+- **The iPhone's OCR** read nothing for a caption of one short word, and read "Button Button" for one "Button". It now takes a second look at twice the size in those two cases.
+- **The React Native app was upright only on the iPhone,** so long captions were clipped. It now turns with the phone.
+- **The iPhone could lock itself during a long run.** The driver now keeps the screen awake while it runs.
+
+The recordings were then read against the pages. Where they disagree is listed in [TODO.md](../TODO.md), for a decision or a listen. Three of the disagreements were checked against the frameworks' own source and hold there too: Flutter 3.50 announces a heading only when `headingLevel` is set, not for `header: true`; Flutter's iOS bridge reads a `checked` or `toggled` element through a native switch that is dimmed unless `enabled: true` is set; and React Native 0.88 on iOS speaks "checkbox" and "radio button" as value text and no other role, and "expanded" but never "collapsed". No page was changed on the strength of a recording alone.

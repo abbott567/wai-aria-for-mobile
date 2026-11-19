@@ -25,14 +25,44 @@ if args.count > 2 && args[2] == "band" {
     }
     if dark > 20 { cg = cg.cropping(to: CGRect(x: 0, y: top, width: w, height: h - top)) ?? cg; FileHandle.standardError.write("band rows \(top)-\(h)\n".data(using: .utf8)!) } else { print(""); exit(0) }
 }
-let req = VNRecognizeTextRequest()
-req.recognitionLevel = .accurate
-req.usesLanguageCorrection = false
-try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
-// Lines of text top to bottom, and the pieces of a line left to right. The Caption Panel highlights the word being
-// spoken, and Vision can return that word as a piece of its own, slightly higher or lower than the rest of its line.
-var lines: [[VNRecognizedTextObservation]] = []
-for o in (req.results ?? []).sorted(by: { $0.boundingBox.midY > $1.boundingBox.midY }) {
-    if let i = lines.firstIndex(where: { abs($0[0].boundingBox.midY - o.boundingBox.midY) < min($0[0].boundingBox.height, o.boundingBox.height) * 0.6 }) { lines[i].append(o) } else { lines.append([o]) }
+/// The text in an image: lines top to bottom, and the pieces of a line left to right. The Caption Panel highlights the
+/// word being spoken, and Vision can return that word as a piece of its own, slightly higher or lower than the rest
+/// of its line.
+func read(_ image: CGImage) -> [String] {
+    let req = VNRecognizeTextRequest()
+    req.recognitionLevel = .accurate
+    req.usesLanguageCorrection = false
+    try? VNImageRequestHandler(cgImage: image, options: [:]).perform([req])
+    var lines: [[VNRecognizedTextObservation]] = []
+    for o in (req.results ?? []).sorted(by: { $0.boundingBox.midY > $1.boundingBox.midY }) {
+        if let i = lines.firstIndex(where: { abs($0[0].boundingBox.midY - o.boundingBox.midY) < min($0[0].boundingBox.height, o.boundingBox.height) * 0.6 }) { lines[i].append(o) } else { lines.append([o]) }
+    }
+    return lines.map { line in line.sorted { $0.boundingBox.minX < $1.boundingBox.minX }.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ") }
 }
-for line in lines { print(line.sorted { $0.boundingBox.minX < $1.boundingBox.minX }.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")) }
+
+/// The image at twice the size. Vision misses a short word alone in the panel, such as "Item", at the phone's own size.
+func doubled(_ image: CGImage) -> CGImage {
+    let w = image.width * 2, h = image.height * 2
+    guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return image }
+    ctx.interpolationQuality = .high
+    ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+    return ctx.makeImage() ?? image
+}
+
+/// A word said twice running with nothing between, which is how the highlighted word comes back when Vision returns
+/// it both on its own and within its line: "Toggle filters, Button Button".
+func withoutEchoes(_ s: String) -> String {
+    s.replacingOccurrences(of: #"\b(\w+) \1\b"#, with: "$1", options: .regularExpression)
+}
+
+var lines = read(cg)
+let said = lines.joined(separator: " ")
+// The phone's own size reads best, so the doubled image is a second opinion only: when nothing was read at all, and
+// when a word came back twice running and the doubled image reads the same line with the word once.
+if said.trimmingCharacters(in: .whitespaces).isEmpty {
+    lines = read(doubled(cg))
+} else if withoutEchoes(said) != said {
+    let again = read(doubled(cg))
+    if again.joined(separator: " ") == withoutEchoes(said) { lines = again }
+}
+for line in lines { print(line) }

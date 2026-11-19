@@ -3,6 +3,7 @@ kind: state
 name: '`aria-expanded`'
 notes: No iOS trait exists, but the value string sounds the same as the web. On Android 17 with TalkBack 17 the expand and collapse actions alone are announced as a collapsed or expanded state on focus, but a change is not announced at all, only a beep. Adding `stateDescription` announces the change immediately, at the cost of the state being spoken twice on focus ("Collapsed, collapsed"). Neither form gives both, which is why Android stays Similar. Older TalkBack versions unverified.
 appt: accessibility-state
+press: [Show details]
 platforms:
   uikit:
     rating: Similar

@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "uk.co.craigabbott.a11yprobe.views-debug-32:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "uk.co.craigabbott.a11yprobe.views-main-34:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "uk.co.craigabbott.a11yprobe.views-debug-32:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "uk.co.craigabbott.a11yprobe.views-main-34:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "uk.co.craigabbott.a11yprobe.views-debug-32:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "uk.co.craigabbott.a11yprobe.views-main-34:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

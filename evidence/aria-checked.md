@@ -28,75 +28,191 @@ end of 6. aria-checked region
 [moved away and back] Agree to terms unticked tickbox
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-6. aria-checked, Heading.
-Agree to terms, Switch button, checked, Double-tap to toggle setting.
-Select all, Switch button, mixed, Double-tap to toggle setting.
-Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
-Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
-```
-
-**Activating "Agree to terms".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Agree to terms, Switch button, checked, Double-tap to toggle setting.
-[activated] Agree to terms, Switch button, checked,,Double-tap to toggle setting.
-[moved away and back] Agree to terms, Switch button, checked, , Double-tap to toggle setting.
+aria-checked, Heading
+Agree to terms, Switch button checked, Double-tap to toggle setting.
+Select all, Switch button mixed, Double-tap to toggle setting.
 ```
 
-**Activating "Agree to terms (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Agree to terms".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Agree to terms (UlKit), Switch button checked, Double-tap to toggle setting.
-[activated] Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
-[moved away and back] Agree to terms (UlKit), Switch button checked,, Double-tap to toggle setting.
+[focused] Agree to terms, Switch button checked, Double-tap to toggle setting.
+[activated] Agree to terms, Switch button checked, Double-tap to toggle setting.
+[moved away and back] Agree to terms, Switch button unchecked, Double-tap to toggle setting.
 ```
 
-**Activating "Agree to terms (UIKit, before iOS 17)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Agree to terms (UlKit, before iOS 17), checked, Button
-[activated] Agree to terms (UlKit, before iOS 17), checked, Button
-[moved away and back] Agree to terms (UlKit, before iOS 17), checked, Button
+aria-checked, Heading
+Toggle button trait with a value
+Agree to terms, Switch button checked, Double-tap to toggle setting.
+Before iOS 17
+Agree to terms, checked, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Agree to terms (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-6. aria-checked. Heading
-(hint) Double-tap to toggle.
+[focused] Agree to terms, checked, Button
+[activated] Agree to terms, checked, Button
+[moved away and back] Agree to terms, unchecked, Button
+```
+
+**Activating "Agree to terms".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Agree to terms, Switch button checked, Double-tap to toggle setting.
+[activated] Agree to terms, Switch button checked, Double-tap to toggle setting.
+[moved away and back] Agree to terms, Switch button unchecked, Double-tap to toggle setting.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-checked. Heading
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 Partially ticked. Select all. Tick box
 (hint) Double-tap to toggle.
-ticked. Agree to terms (Views, custom). Tick box
 ```
 
-**Activating "Agree to terms".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Agree to terms".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] ticked. Agree to terms. Tick box
-[activated] not ticked=5
-not ticked=5
-[moved away] 3. aria-describedby. Heading
-[back] (hint) Double-tap to toggle.
-not ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] aria-checked. Heading
+[back] not ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
 ```
 
-**Activating "Agree to terms (Views, custom)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] ticked. Agree to terms (Views, custom). Tick box
-[activated] not ticked=5
-[moved away] 3. aria-describedby. Heading
-[back] (hint) Double-tap to toggle.
-not ticked. Agree to terms (Views, custom). Tick box
+aria-checked
+Use the CheckBox widget
+ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+Custom view
+ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+```
+
+**Activating "Agree to terms (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] aria-checked
+[back] not ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+```
+
+**Activating "Agree to terms".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] aria-checked
+[back] not ticked. Agree to terms. Tick box
+(hint) Double-tap to toggle.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-checked, Heading
+• Agree to terms, checkbox, checked
+- Select all, checkbox, mixed
+```
+
+**Activating "Agree to terms".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] • Agree to terms, checkbox, checked
+[activated] • Agree to terms, checkbox, checked
+[moved away and back] • Agree to terms, checkbox, unchecked
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-checked. Heading
+ticked. ☑ Agree to terms. Tick box
+(hint) Double-tap to toggle.
+mixed. Tick box
+(hint) Double-tap to activate.
+```
+
+**Activating "Agree to terms".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] ticked. ☑ Agree to terms. Tick box
+(hint) Double-tap to toggle.
+[activated] ☐ Agree to terms
+[moved away] aria-checked. Heading
+[back] not ticked. ☐ Agree to terms. Tick box
+(hint) Double-tap to toggle.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-checked
+• Agree to terms, dimmed, Switch button, on
+- Select all, dimmed, Switch button, off
+```
+
+**Activating "Agree to terms".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] • Agree to terms, dimmed, Switch button, on
+[activated] • Agree to terms, dimmed, Switch button, on
+[moved away and back] • Agree to terms, dimmed, Switch button, off
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-checked
+ticked. checked, ☑ Agree to terms. Tick box
+(hint) Double-tap to toggle.
+partially ticked. mixed, ▭ Select all. Tick box
+(hint) Double-tap to toggle.
+```
+
+**Activating "Agree to terms".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] ticked. checked, ☑ Agree to terms. Tick box
+(hint) Double-tap to toggle.
+[activated] not ticked
+[moved away] aria-checked
+[back] not ticked. unchecked, ☐ Agree to terms. Tick box
+(hint) Double-tap to toggle.
 ```
 
 ## Listening log

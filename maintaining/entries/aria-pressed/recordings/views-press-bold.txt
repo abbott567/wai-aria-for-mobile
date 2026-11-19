@@ -1,0 +1,12 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Bold
+[focused] Bold on. Switch
+(hint) Double-tap to toggle.
+[activated] Bold off
+BOLD OFF
+Bold off
+[moved away] aria-pressed
+[back] Bold off. Switch
+(hint) Double-tap to toggle.

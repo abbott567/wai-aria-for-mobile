@@ -1,6 +1,7 @@
 number: 11
 kind: state
 name: '`aria-busy`'
+press: [Load results]
 platforms:
   uikit:
     rating: Workaround

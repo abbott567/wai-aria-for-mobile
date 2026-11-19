@@ -20,19 +20,17 @@ Sent tab, 2 of 2
 end of 7. aria-selected region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-7. aria-selected, Heading.
+aria-selected, Heading
 selected, Inbox, Button
 Sent, Button
-Folders (UlKit), selected, Inbox, Button
-Sent, Button
 ```
 
-**Activating "Sent".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Sent".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Sent, Button
@@ -40,26 +38,150 @@ Sent, Button
 [moved away and back] selected, Sent, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-7. aria-selected. Heading
+aria-selected, Heading
+selected, Inbox, Button
+Sent, Button
+```
+
+**Activating "Sent".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Sent, Button
+[activated] Sent, Button
+[moved away and back] selected, Sent, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-selected. Heading
 selected. Inbox. Tab. 1 of 2. In list. 2 items
-(hint) Double-tap to activate.
 Sent. Tab. 2 of 2
 (hint) Double-tap to activate.
-selected. INBOX (VIEWS). Button. Out of list
 ```
 
-**Activating "Inbox (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Sent".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] selected. INBOX (VIEWS). Button
-[moved away] 3. aria-describedby. Heading
-[back] (hint) Double-tap to activate.
-INBOX (VIEWS). Button
+[focused] Sent. Tab. 2 of 2. In list. 2 items
+(hint) Double-tap to activate.
+[activated] Sent
+selected
+[moved away] aria-selected. Heading. Out of list
+[back] selected. Sent. Tab. 2 of 2. In list. 2 items
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-selected
+selected. INBOX. Button
+(hint) Double-tap to activate.
+SENT. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Sent".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] SENT. Button
+(hint) Double-tap to activate.
+[activated] SENT
+selected
+[moved away] aria-selected
+[back] selected. SENT. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-selected, Heading
+selected, Inbox
+```
+
+**Activating "Sent".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused]
+[activated]
+[moved away and back] selected, Sent
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-selected. Heading
+selected. Inbox. Tab
+(hint) Double-tap to activate.
+Sent. Tab
+(hint) Double-tap to activate.
+```
+
+**Activating "Sent".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Sent. Tab
+(hint) Double-tap to activate.
+[activated] Sent
+selected
+[moved away] aria-selected. Heading
+[back] selected. Sent. Tab
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-selected
+selected, Inbox, Button
+Sent, Button
+```
+
+**Activating "Sent".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Sent, Button
+[activated] Sent, Button
+[moved away and back] selected, Sent, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-selected
+selected. Inbox. Button
+(hint) Double-tap to activate.
+Sent. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Sent".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Sent. Button
+(hint) Double-tap to activate.
+[activated] Sent
+[moved away] aria-selected
+[back] selected. Sent. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

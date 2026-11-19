@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-31. progressbar, Heading.
-Upload progress, 70 per cent
-Working.
-Upload progress (UlKit), 70%

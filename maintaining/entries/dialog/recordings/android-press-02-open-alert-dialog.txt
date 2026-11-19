@@ -1,6 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; clicked by the instrumentation walker
-# target: Open alert dialog
-[focused] Open alert dialog. Button. Out of list
-[activated] Discard changes?

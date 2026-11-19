@@ -3,6 +3,7 @@ kind: role
 name: '`checkbox`'
 notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
 appt: accessibility-state
+press: [Send me updates]
 platforms:
   uikit:
     rating: Similar

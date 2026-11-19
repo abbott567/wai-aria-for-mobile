@@ -223,13 +223,10 @@ def render_entry(e):
     return "\n".join(out)
 
 
-# One recording platform per app and phone. The last two are from before 18 November 2026, when each phone had
-# one app with both of its frameworks on the same screen; they stay until an entry is recorded again.
+# One recording platform per app and phone.
 REC_LABELS = {"web": "Web reference", "swiftui": "SwiftUI", "uikit": "UIKit", "compose": "Jetpack Compose", "views": "Android Views",
               "rn-ios": "React Native on iOS", "rn-android": "React Native on Android",
-              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android",
-              "ios": "SwiftUI and UIKit together, in the earlier combined iPhone app",
-              "android": "Compose and Views together, in the earlier combined Pixel app"}
+              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android"}
 
 
 def render_evidence(e):

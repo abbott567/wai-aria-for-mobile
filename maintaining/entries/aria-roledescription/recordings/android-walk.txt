@@ -1,6 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-20. aria-roledescription. Heading
-Welcome to the tour, slide
-Welcome to the tour (Views). Slide

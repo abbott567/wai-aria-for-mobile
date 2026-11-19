@@ -1,0 +1,9 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Express
+[focused] not ticked. ○ Express. Radio button
+(hint) Double-tap to select
+[activated]
+[moved away] radio. Heading
+[back] ticked. ◉ Express. Radio button

@@ -18,7 +18,9 @@
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
         android:extractNativeLibs="false"
-        android:label="A11y probe Views"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Views probe"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/ProbeTheme" >
         <activity
             android:name="uk.co.craigabbott.a11yprobe.views.MainActivity"

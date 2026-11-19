@@ -21,36 +21,106 @@ search text field blank
 end of 27. textbox and searchbox region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-27. textbox slash searchbox, Heading
+textbox, Heading
+Use TextField
 Town, Text field, Double-tap to edit.
+Search field
 Search, Search field, Double-tap to edit.
-Town (UlKit), Text field, Double-tap to edit.
-A11y probe, Heading.
-Search (UlKit), Search field, Double-tap to edit.
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-27. textbox / searchbox. Heading
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+textbox, Heading
+Use UITextField
+Town, Town, Text field, Double-tap to edit.
+Search field
+Search, Search field, Double-tap to edit.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+textbox. Heading
 Edit box. Town
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 Edit box. Search
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Town (Views). Edit box
-Selected. 1 of 2. In list. 2 items
-(hint) Double-tap to toggle.
-selected. Standard (Views). Radio button. Out of list
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+textbox
+Text field
+Town. Edit box
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Search (Views). Edit box
+Search field
+Search. Edit box
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+textbox, Heading
+Text field
+Town, Town, Text field, Double-tap to edit.
+Search field
+Search, Search, Search field, Double-tap to edit.
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+textbox. Heading
+Text field
+Town. Edit box
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+Search field
+Search. Edit box
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+textbox
+Text field
+Town, Text field, Double-tap to edit.
+Search field
+Search, Text field, Double-tap to edit.
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+textbox
+Text field
+Edit box. Town
+(hint) Double-tap to edit text.. Actions available; use Tap with three fingers to view.
+Search field
+Edit box. Search
+(hint) Double-tap to edit text.. Actions available; use Tap with three fingers to view.
 ```
 
 ## Listening log

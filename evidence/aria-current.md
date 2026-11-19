@@ -23,29 +23,98 @@ end of Site navigation
 end of 10. aria-current region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-10. aria-current, Heading.
+aria-current, Heading
 selected, Home, Link
 Orders, Link
 Account, Link
-selected, Home (UlKit), Link
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-10. aria-current. Heading
+aria-current, Heading
+selected, Home, Link
+Orders, Link
+Account, Link
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-current. Heading
 Selected. Home. Button
 Not selected. Orders. Button
 Not selected. Account. Button
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-current
+selected. HOME. Button
 (hint) Double-tap to activate.
-selected. INBOX (VIEWS). Button
+ORDERS. Button
+(hint) Double-tap to activate.
+ACCOUNT. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-current, Heading
+selected, Home, Link
+Orders, Link
+Account, Link
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-current. Heading
+selected. Home. Link
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Orders. Link
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Account. Link
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-current
+selected, Home, Link
+Orders, Link
+Account, Link
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-current
+selected. Home. Button
+Orders. Button
+Account. Button
 ```
 
 ## Listening log

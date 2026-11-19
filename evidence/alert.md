@@ -35,96 +35,239 @@ end of 39. alert and status region
 [moved away and back] Break connection button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-status, Heading 39. alert slash
+alert, Heading
 Save draft, Button
 Break connection, Button
-A11y probe, Heading.
-Break connection (UlKit), Button
 ```
 
-**Activating "Save draft".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Break connection".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Break connection, Button
+[activated] connection lost
+[moved away and back] Break connection, Button
+```
+
+**Activating "Save draft".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Save draft, Button
 [activated] Saved
-[moved away and back] Saved
+[moved away and back] Save draft, Button
 ```
 
-**Activating "Break connection".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+alert, Heading
+Break connection, Button
+```
+
+**Activating "Break connection".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Break connection, Button
-[activated] Connection lost
-[moved away and back] Connection lost
+[activated] connection lost
+[moved away and back] Break connection, Button
 ```
 
-**Activating "Break connection (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] Break connection (UlKit), Button
-[activated] Break connection (UlKit), Button
-[moved away and back] Break connection (UlKit), Button
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
-
-```
-39. alert / status. Heading
-(hint) Double-tap to activate.
+alert. Heading
 Save draft. Button
 (hint) Double-tap to activate.
 Break connection. Button
 (hint) Double-tap to activate.
-SAVE DRAFT (VIEWS). Button
-(hint) Double-tap to activate.
-BREAK CONNECTION (VIEWS). Button
 ```
 
-**Activating "Save draft".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
-
-```
-[focused] Save draft. Button
-[activated] Saved at 46924
-[moved away] 36. tablist / tab / tabpanel. Heading
-[back] (hint) Double-tap to activate.
-Save draft. Button
-```
-
-**Activating "Break connection".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Break connection".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Break connection. Button
+(hint) Double-tap to activate.
 [activated] Connection lost
-[moved away] 36. tablist / tab / tabpanel. Heading
-[back] (hint) Double-tap to activate.
+[moved away] alert. Heading
+[back] Break connection. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Save draft".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Save draft. Button
+(hint) Double-tap to activate.
+[activated] Saved at 72404
+[moved away] alert. Heading
+[back] Save draft. Button
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+alert
+SAVE DRAFT. Button
+(hint) Double-tap to activate.
+BREAK CONNECTION. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Break connection".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] BREAK CONNECTION. Button
+(hint) Double-tap to activate.
+[activated] Connection lost
+[moved away] alert
+[back] BREAK CONNECTION. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Save draft".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] SAVE DRAFT. Button
+(hint) Double-tap to activate.
+[activated] Saved
+[moved away] alert
+[back] SAVE DRAFT. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+alert, Heading
+Save draft, Button
+Break connection, Button
+```
+
+**Activating "Break connection".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Break connection, Button
+[activated] connection lost
+[moved away and back] Break connection, Button
+```
+
+**Activating "Save draft".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Save draft, Button
+[activated] Saved
+[moved away and back] Save draft, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+alert. Heading
+Save draft. Button
+(hint) Double-tap to activate.
 Break connection. Button
+(hint) Double-tap to activate.
 ```
 
-**Activating "Save draft (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Break connection".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] SAVE DRAFT (VIEWS). Button
-[activated] Saved (Views)=5
-[moved away] 36. tablist / tab / tabpanel. Heading
-[back] (hint) Double-tap to activate.
-SAVE DRAFT (VIEWS). Button
+[focused] Break connection. Button
+(hint) Double-tap to activate.
+[activated] Connection lost
+[moved away] alert. Heading
+[back] Break connection. Button
+(hint) Double-tap to activate.
 ```
 
-**Activating "Break connection (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Save draft".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] BREAK CONNECTION (VIEWS). Button
-[activated] Connection lost (Views)=5
-[moved away] 36. tablist / tab / tabpanel. Heading
-[back] (hint) Double-tap to activate.
-BREAK CONNECTION (VIEWS). Button
+[focused] Save draft. Button
+(hint) Double-tap to activate.
+[activated] Saved
+[moved away] alert. Heading
+[back] Save draft. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+alert
+Live region
+Save draft, Button
+Announcement
+Break connection, Button
+```
+
+**Activating "Break connection".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Break connection, Button
+[activated] connection lost
+[moved away and back] Break connection, Button
+```
+
+**Activating "Save draft".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Save draft, Button
+[activated] Saved
+[moved away and back] Save draft, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+alert
+Live region
+Save draft. Button
+(hint) Double-tap to activate.
+Announcement
+Break connection. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Break connection".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Break connection. Button
+(hint) Double-tap to activate.
+[activated] Connection lost
+[moved away] alert
+[back] Break connection. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Save draft".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Save draft. Button
+(hint) Double-tap to activate.
+[activated] Saved
+[moved away] alert
+[back] Save draft. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

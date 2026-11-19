@@ -11,7 +11,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 
-// The A11y probe for Android Views: a home list of the 44 entries of the mapping, and one screen per entry.
+// The Views probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for Views and nothing else. The whole app is
 // Views: a plain Activity, the platform's action bar and widgets, and no Compose anywhere.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
@@ -31,7 +31,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "A11y probe Views"
+        title = entry?.name ?: "Views probe"
         val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(48)) }
         if (entry == null) {
             for ((group, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {

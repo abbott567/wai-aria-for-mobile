@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-11
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Bold
-[focused] Bold, Switch button, On, Double-tap to toggle setting.
-[activated] Bold, Switch button, On,, Double-tap to toggle setting.
-[moved away and back] Bold, Switch button, On,, Double-tap to toggle setting.

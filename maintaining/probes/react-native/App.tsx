@@ -1,4 +1,4 @@
-// The A11y probe for React Native: a home list of the 44 entries of the mapping, and one screen per entry.
+// The React Native probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for React Native and nothing else.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
 // An entry's number only sets its place in the list. It is never shown.
@@ -25,7 +25,7 @@ function Home({open}: {open: (name: string) => void}) {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Text role="heading" style={styles.appTitle}>
-        A11y probe RN
+        React Native probe
       </Text>
       {(['state', 'role'] as const).map(kind => (
         <View key={kind}>

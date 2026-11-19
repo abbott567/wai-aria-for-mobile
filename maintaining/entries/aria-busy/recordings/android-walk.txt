@@ -1,7 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-11. aria-busy. Heading
-(hint) Double-tap to activate.
-Load results. Button
-Not started

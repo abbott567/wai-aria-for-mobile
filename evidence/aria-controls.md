@@ -28,16 +28,16 @@ heading level 2 Roles
 [moved away and back] Toggle filters button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-21. aria-controls slash aria-owns slash aria-flowto, Heading
+aria-controls, Heading
 Toggle filters, Button
 ```
 
-**Activating "Toggle filters".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Toggle filters".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Toggle filters, Button
@@ -45,26 +45,139 @@ Toggle filters, Button
 [moved away and back] Toggle filters, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-21. aria-controls / aria-owns / aria-flowto. Heading
-Plums. 3 of 3
-(hint) Double-tap to activate.
+aria-controls, Heading
+Toggle filters, Button
+```
+
+**Activating "Toggle filters".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Toggle filters, Button
+[activated] Filter panel content
+[moved away and back] Toggle filters, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-controls. Heading
 Toggle filters. Button
 (hint) Double-tap to activate.
-TOGGLE FILTERS (VIEWS). Button
 ```
 
-**Activating "Toggle filters".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Toggle filters".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Toggle filters. Button
-[moved away] 18. aria-posinset / aria-setsize. Heading
-[back] (hint) Double-tap to activate.
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-controls. Heading
+[back] Toggle filters. Button
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-controls
+TOGGLE FILTERS. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Toggle filters".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] TOGGLE FILTERS. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-controls
+[back] TOGGLE FILTERS. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-controls, Heading
+Toggle filters, Button
+```
+
+**Activating "Toggle filters".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Toggle filters, Button
+[activated] Toggle filters, Button
+[moved away and back] Toggle filters, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-controls. Heading
 Toggle filters. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Toggle filters".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Toggle filters. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-controls. Heading
+[back] Toggle filters. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-controls
+Toggle filters, Button
+```
+
+**Activating "Toggle filters".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Toggle filters, Button
+[activated] Toggle filters, Button
+[moved away and back] Toggle filters, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-controls
+Toggle filters. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Toggle filters".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Toggle filters. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-controls
+[back] Toggle filters. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

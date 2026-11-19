@@ -23,7 +23,8 @@ import org.junit.runner.RunWith
  *             opened the entry's screen
  *   entry     the entry's name, for example aria-live; in the Compose probe its screen is opened first
  *   mode      walk (default) | click
- *   target    text of the node to focus and click (click mode), matched as a prefix, case-insensitive
+ *   target    text of the node to focus and click (click mode), case-insensitive: a label that starts with it,
+ *             or failing that a control whose label contains it
  *   clicks    how many clicks to perform (click mode), default 1
  *   nth       which match under that heading to use (click mode), default 1
  */
@@ -37,7 +38,7 @@ class TalkBackWalker {
     private val own = args.getString("app", ownPackage) == ownPackage     // the Compose probe itself, which this test can reach into
     private var scrolled = 0     // how far another app's screen has been scrolled, worked out from what moved
 
-    private fun mark(s: String) = Log.i(tag, "MARK $s")
+    private fun mark(s: String) = Log.i(tag, "MARK ${s.replace('\n', ' ')}")     // one log line each, whatever the label holds
     /** The node's own text or description, else the text of its descendants joined, as a merged Compose node exposes it. */
     private fun label(n: AccessibilityNodeInfo): String {
         val own = (n.text?.toString()?.takeIf { it.isNotBlank() } ?: n.contentDescription?.toString() ?: "").trim()
@@ -59,10 +60,19 @@ class TalkBackWalker {
      */
     private fun isBack(n: AccessibilityNodeInfo) = n.isClickable && label(n) in setOf(BACK_LABEL, "Navigate up")
 
-    /** Nodes TalkBack would stop on: visible, and either actionable or carrying their own text. */
+    /** The node's own text or description, leaving out anything inside it. */
+    private fun ownLabel(n: AccessibilityNodeInfo) = (n.text?.toString()?.takeIf { it.isNotBlank() } ?: n.contentDescription?.toString() ?: "").trim()
+
+    /**
+     * Nodes TalkBack would stop on: visible, not hidden from accessibility, and either actionable or carrying their
+     * own text. UiAutomation is shown nodes that are hidden from accessibility and TalkBack is not, so those are
+     * left out here; asking TalkBack to focus one sends its cursor somewhere else.
+     */
     private fun speakable(n: AccessibilityNodeInfo): Boolean {
-        if (!n.isVisibleToUser) return false
+        if (!n.isVisibleToUser || !n.isImportantForAccessibility) return false
         if (n.isClickable || n.isCheckable || n.isEditable || n.isScreenReaderFocusable) return true
+        // A slider or progress bar that names itself: it cannot be pressed, and may have a track drawn inside it.
+        if ((n.isFocusable || n.rangeInfo != null) && ownLabel(n).isNotEmpty()) return true
         return label(n).isNotEmpty() && n.childCount == 0
     }
 
@@ -78,32 +88,48 @@ class TalkBackWalker {
         val out = ArrayList<AccessibilityNodeInfo>(); collect(root, out)
         // The tree's own order is not always the order on screen: the Views action bar comes after the page in the tree.
         val place = out.associateWith { Rect().also { r -> it.getBoundsInScreen(r) } }
-        out.sortWith(compareBy({ (place.getValue(it).top + place.getValue(it).bottom) / 2 / 40 }, { place.getValue(it).left }))
+        // One row is placed by its middle, so things of different heights on a row stay in order. Something spanning
+        // several rows, such as a table that is itself a stop, is placed by its top, ahead of the rows inside it.
+        fun row(r: Rect) = (if (r.height() > 160) r.top + 20 else (r.top + r.bottom) / 2) / 40
+        out.sortWith(compareBy({ row(place.getValue(it)) }, { place.getValue(it).left }))
         return out
     }
 
-    private fun collect(n: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>) {
+    private fun actionable(n: AccessibilityNodeInfo) = n.isClickable || n.isCheckable || n.isEditable || n.isFocusable || n.isScreenReaderFocusable
+
+    /** `covered` is true inside a focusable node, which speaks for the plain text within it. */
+    private fun collect(n: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>, covered: Boolean = false) {
         if (n == null || isBack(n)) return      // skipping the button skips the icon inside it too
-        if (speakable(n)) {
+        var inside = covered
+        if (speakable(n) && (!covered || actionable(n))) {
             out.add(n)
             if (n.isClickable || n.isCheckable || n.isEditable) return
-            // Outside Compose a focusable node speaks for everything inside it, so stop there.
-            if (!own && (n.isFocusable || n.isScreenReaderFocusable)) return
+            // A focusable node speaks for the text inside it, as a selected Compose tab or a merged group does. TalkBack
+            // still stops on anything inside that is focusable itself: the rows of a Flutter table, or the button
+            // inside the wrapper a Compose TooltipBox puts round it.
+            if (n.isFocusable || n.isScreenReaderFocusable) inside = true
         }
-        for (i in 0 until n.childCount) collect(n.getChild(i), out)
+        for (i in 0 until n.childCount) collect(n.getChild(i), out, inside)
     }
 
-    private val screenBottom = 2300  // below this a node is only partly on screen on the Pixel 9a
+    /** Below this a node is only partly on screen. Worked out from the window, so it holds with the phone on its side. */
+    private val screenBottom: Int
+        get() = (automation.rootInActiveWindow?.let { Rect().also { r -> it.getBoundsInScreen(r) }.bottom } ?: 2424) - 124
 
     private fun fullyVisible(n: AccessibilityNodeInfo): Boolean {
         val r = Rect(); n.getBoundsInScreen(r); return n.isVisibleToUser && r.top >= 0 && r.bottom <= screenBottom
     }
 
-    /** Label, class and place on the page. The place matters because two components can carry the same label. */
+    /**
+     * Label, class, place on the page and what the node can do. The place matters because two components can carry
+     * the same label. What it can do matters because a wrapper and the button inside it can share all three: a
+     * Compose TooltipBox is a long-press target the same size as its button, and takes its label from it.
+     */
     private fun key(n: AccessibilityNodeInfo): String {
         val r = Rect(); n.getBoundsInScreen(r)
         val offset = if (own) MainActivity.scrollState?.value ?: 0 else scrolled
-        return "${label(n)}|${n.className}|${(r.top + offset) / 24}|${r.left / 24}"
+        val does = (if (n.isClickable) "c" else "") + (if (n.isLongClickable) "l" else "")
+        return "${label(n)}|${n.className}|${(r.top + offset) / 24}|${r.left / 24}|$does"
     }
 
     private var lastVisibleKeys: Set<String> = emptySet()
@@ -176,6 +202,19 @@ class TalkBackWalker {
         mark("walk end")
     }
 
+    /**
+     * The controls a label asks for, in screen order. A label can open with a drawn symbol ("☑ Agree to terms") or a
+     * state word ("collapsed, Show details"), so when nothing starts with the words, any control containing them counts.
+     * Something that can be pressed is taken ahead of something that cannot, so a wrapper that borrows its button's
+     * label is not pressed in the button's place.
+     */
+    private fun matching(nodes: List<AccessibilityNodeInfo>, target: String): List<AccessibilityNodeInfo> {
+        fun pressable(n: AccessibilityNodeInfo) = n.isClickable || n.isCheckable
+        val starts = nodes.filter { label(it).lowercase().startsWith(target) }
+        return starts.filter { pressable(it) }.ifEmpty { starts }
+            .ifEmpty { nodes.filter { pressable(it) && label(it).lowercase().contains(target) } }
+    }
+
     private fun click() {
         val target = args.getString("target", "").lowercase()
         val clicks = args.getString("clicks", "1").toInt()
@@ -185,7 +224,7 @@ class TalkBackWalker {
         while (guard++ < 40) {
             val root = automation.rootInActiveWindow ?: break
             val nodes = elements(root)
-            val hit = nodes.filter { label(it).lowercase().startsWith(target) }.getOrNull(nth - 1)
+            val hit = matching(nodes, target).getOrNull(nth - 1)
             if (hit != null && fullyVisible(hit)) {
                 focus(hit)
                 repeat(clicks) {

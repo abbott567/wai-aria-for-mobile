@@ -13,7 +13,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.swiftui
-        INFOPLIST_KEY_CFBundleDisplayName: A11y probe SwiftUI
+        INFOPLIST_KEY_CFBundleDisplayName: SwiftUI probe
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q48Y7VRZ99
         GENERATE_INFOPLIST_FILE: YES
@@ -27,7 +28,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.uikit
-        INFOPLIST_KEY_CFBundleDisplayName: A11y probe UIKit
+        INFOPLIST_KEY_CFBundleDisplayName: UIKit probe
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q48Y7VRZ99
         GENERATE_INFOPLIST_FILE: YES

@@ -53,7 +53,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
   - `react-native/` - the React Native app, which runs on both phones. The 44 screens are in `entries.tsx`
   - `flutter/` - the Flutter app, which runs on both phones. The 44 screens are in `lib/entries.dart`
   - `web/` - the reference page in plain HTML and ARIA
-  - `shared/` - the recorder's driver for all four iPhone apps, and the script that copies it into the React Native and Flutter ones
+  - `shared/` - the recorder's driver for all four iPhone apps, the script that copies it into the React Native and Flutter ones, and `make-icons.swift`, which draws the six apps' lettered icons
   - `record.py` - records one entry on one platform and saves it in the entry's folder
   - `install.py` - installs the built apps on the phones, and makes room on the iPhone when it is full
 - `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
@@ -71,6 +71,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 | `notes` | Working notes. Not printed |
 | `appt` | The folder in the Appt code-examples repo that covers the concept. That repo has UIKit, Android Views and React Native samples only; Appt's SwiftUI and Compose samples are in `appt-samples` under the same technique names: `https://github.com/appt-org/appt-samples/tree/main/data/en/<technique>` |
 | `web_heard` | Listening notes for the web reference |
+| `press` | The labels of the controls the recorder presses on this entry's screen, such as `[Save draft, Break connection]`. Only entries with something to press have the line. Not printed |
 | `platforms` | Six cells: `uikit`, `swiftui`, `android_views`, `jetpack_compose`, `react_native`, `flutter` |
 
 Each cell under `platforms` has:
@@ -107,7 +108,9 @@ A tag with a slash, such as `state / none`, means the two operating systems a fr
 A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
 
 - `<platform>-walk.txt` is a walk through every element on the entry's screen. The platforms are listed under "Recording by machine" below.
-- `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target.
+- `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3`.
+
+On the Pixel a line starting `(hint)` is TalkBack's usage hint, printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
 
 `record.py` overwrites the file of the same name. Files starting `ios-` or `android-` are from before 18 November 2026, when each phone had one app with both of its frameworks on a screen; their labels may carry "(UIKit)" and "(Views)". The evidence page shows them under their own heading. When an entry has been recorded again in the separate apps, delete its `ios-` and `android-` files.
 
@@ -139,11 +142,12 @@ xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeSwiftUI -destination 'i
 xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeUIKit -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
 ```
 
-Three things to know about the iPhone builds:
+Four things to know about the iPhone builds:
 
 - **The apps stop opening after seven days.** They are signed with a personal team, whose profile lasts a week. The phone then says the app is no longer available. Rebuild and reinstall.
 - **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for ...".
 - **"iOS is not installed" means the platform component is missing.** `xcrun simctl runtime list` shows nothing when it is. `xcodebuild -downloadPlatform iOS` fetches it.
+- **While the recorder's tunnel is open, build for any iPhone rather than this one.** With the tunnel running, `-destination 'id=...'` fails after a wait with "Timed out waiting for all destinations". `-destination 'generic/platform=iOS'` builds the same app, and the recorder installs it.
 
 React Native, from `maintaining/probes/react-native/`. The first build of each takes several minutes:
 
@@ -191,6 +195,20 @@ open "maintaining/probes/web/index.html#aria-live"     # in Safari; #all shows e
 
 One command records one entry on one platform and saves it in the entry's folder. The entry is given by its name. Run it from the repo root, then run the build.
 
+To record everything in one app, give `all` in place of the name. It carries on past a failure, lists what failed at the end, and stops after three failures in a row, which usually means the phone has locked:
+
+```
+python3 maintaining/probes/record.py compose walk all                      # all 44 screens, about 20 minutes
+python3 maintaining/probes/record.py compose press all                     # every control on a `press:` line
+python3 maintaining/probes/record.py compose press aria-checked            # one entry's `press:` controls
+python3 maintaining/probes/record.py compose walk all --missing            # only what has no recording yet
+/usr/bin/python3 maintaining/probes/record.py uikit walk all --tunnel HOST PORT
+```
+
+Walk before pressing: the presses read the walk to see how many controls share a label. Turn the phones down first, because the screen readers speak throughout.
+
+One at a time:
+
 ```
 python3 maintaining/probes/record.py web walk aria-live
 python3 maintaining/probes/record.py web press aria-live "Add item" [presses]
@@ -204,23 +222,24 @@ python3 maintaining/probes/record.py flutter-android press aria-live "Add item" 
 /usr/bin/python3 maintaining/probes/record.py flutter-ios press aria-live "Add item" [presses] [nth] --tunnel HOST PORT
 ```
 
-There is one platform per app and phone: `web`; `swiftui` and `uikit` on the iPhone; `compose` and `views` on the Pixel; and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android`. On 18 November 2026 `aria-live` was recorded on all of them except `swiftui` and `uikit`, which were waiting for VoiceOver to be switched back on. The devices were Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
+There is one platform per app and phone: `web`; `swiftui` and `uikit` on the iPhone; `compose` and `views` on the Pixel; and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android`. On 18 November 2026 every entry was walked, and its `press:` controls pressed, in all eight phone apps. The devices were Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
 - **A walk** focuses every element on the entry's screen in turn, in reading order. The Back button at the top of the screen is left out, because it is not part of the entry.
-- **A press** focuses one control, activates it, moves away and comes back. `nth` picks between controls that share a label, counting from 1.
+- **A press** focuses one control, activates it, moves away and comes back. The control is the one whose label starts with the words given, or failing that one whose label contains them, since a label can open with a symbol or a state word: "☑ Agree to terms", "collapsed, Show details". `nth` picks between controls that share a label, counting from 1.
 - **The Pixel recorder lives in the Compose app's test APK** but can walk any app, so the Compose app must be installed whichever app is being recorded.
 - **On the iPhone, the recorder installs the app it is about to record**, since only three of the four fit.
 - **Android** reads TalkBack's own log. The script turns TalkBack on and leaves it on.
+- **On the Pixel the walker moves TalkBack's cursor; it does not swipe.** It stops where TalkBack would: on anything that can be pressed, ticked, typed in or focused, and on plain text that nothing focusable speaks for. A wrapper and the control inside it can both be stops, as a Compose `TooltipBox` and its button are. Where TalkBack logs the same phrase twice in a row for one stop, the second cuts the first off as it starts, so the recording has it once.
 - **The web** reads macOS VoiceOver's last phrase over AppleScript. "Allow VoiceOver to be controlled with AppleScript" must be on in VoiceOver Utility. The script mutes the Mac, takes over Safari and VoiceOver for about a minute, then quits VoiceOver and restores the sound. Do not run it while using the Mac. It leaves Safari open on the entry.
-- **iOS** reads VoiceOver's Caption Panel by OCR. The phone must be unlocked with VoiceOver and its Caption Panel on. It needs a tunnel, left running in another terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native` prints the HOST and PORT. The `--native` tunnel rides on the one Xcode already keeps and needs no root. Use `/usr/bin/python3` for the recorder, because that is the Python with pymobiledevice3.
-- **Quieten the phones first.** The scripts cannot set the accessibility volume below its floor.
+- **iOS** reads VoiceOver's Caption Panel by OCR, so its punctuation is less sure than its words: a comma can go missing. The OCR tool takes a second look at twice the size when it reads nothing, or reads a word twice running. The phone must be unlocked with VoiceOver and its Caption Panel on. It needs a tunnel, left running in another terminal: `~/Library/Python/3.9/bin/pymobiledevice3 remote start-tunnel --native` prints the HOST and PORT. The `--native` tunnel rides on the one Xcode already keeps and needs no root. Use `/usr/bin/python3` for the recorder, because that is the Python with pymobiledevice3.
+- **Quieten the phones first, on the phones.** A script cannot turn TalkBack's own volume down: on Android 17 the command to set it is accepted and changes nothing.
 
 How the iOS recorder works, and what to make of its output:
 
 - **Each element gets 4.5 seconds.** The driver in the app moves VoiceOver's cursor, and the recorder screenshots the Caption Panel four seconds later, once the speech and any hint have finished. A caption caught mid-speech has one word highlighted, which OCR reads badly.
 - **Look-alike letters are corrected from the element's own label.** OCR cannot tell I from l or 0 from O in the panel's font. The driver logs each element's label, and a caption word that matches a label word apart from those letters, or apart from capitals, is given the label's spelling: "Ulkit" becomes "UIKit". Nothing else is changed.
 - **A press is made by the app, not by a finger.** A SwiftUI or Flutter control is activated through the accessibility API. A UIKit control declines that, so the driver sends its touch-up action, or flips it if it is a switch. A React Native control declines it too, so when the recorder launches that app each control also answers the accessibility call; nothing a person hears changes. The control's own handler runs either way, so an announcement the app posts is recorded. After the press the cursor moves to another element and back, so the recording shows how the control reads in its new state.
-- **What still needs an ear:** what VoiceOver itself says at the moment of a real double tap. When the driver expanded the UIKit "Show details" button, VoiceOver said nothing, where a double tap on 13 October 2026 spoke "Expanded". Hear those by ear, following [reviewing.md](reviewing.md).
+- **What still needs an ear:** what VoiceOver itself says at the moment of a real double tap. When the driver expanded the UIKit "Show details" button, VoiceOver said nothing, where a double tap on 13 October 2026 spoke "Expanded". A walk also places the cursor on each element in turn, so it does not show a name VoiceOver speaks only on entering a group, such as "Delivery speed" ahead of the first radio button. Hear those by ear, following [reviewing.md](reviewing.md).
 
 To check that the iOS driver finds what it should, without a tunnel or VoiceOver, launch a walk with the console attached. It prints a marker for each element it visits:
 

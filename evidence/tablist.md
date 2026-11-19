@@ -32,71 +32,170 @@ end of 36. tablist, tab, tabpanel region
 [moved away and back] Items selected tab, 2 of 2
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-tab slash tabpanel, Heading 36. tablist slash
-Order, selected, Summary, Tab, 1 of 2
-Items, Tab, 2 of 2
-Two items, £2.70
+tablist, Heading
 selected, Summary, Tab, 1 of 2
 Items, Tab, 2 of 2
+Two items, £2.70
 ```
 
-**Activating "Items".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Summary".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Order, Items, Tab, 2 of 2
-[activated] Order, Items, Tab, 2 of 2
-[moved away and back] selected, Items, Tab, 2 of 2
+[focused] selected, Summary, Tab, 1 of 2
+[activated] selected, Summary, Tab, 1 of 2
+[moved away and back] selected, Summary, Tab, 1 of 2
 ```
 
-**Activating "Summary".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Order, selected, Summary, Tab, 1 of 2
-[activated] Order, selected, Summary, Tab, 1 of 2
-[moved away and back] Order, selected, Summary, Tab, 1 of 2
+tablist, Heading
+selected, Summary, Tab, 1 of 2
+Items, Tab, 2 of 2
+Two items, £2.70
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Summary".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-36. tablist / tab / tabpanel. Heading. Out of grid Prices
-Summary. 1 of 2. In list. 2 items
+[focused] selected, Summary, Tab, 1 of 2
+[activated] selected, Summary, Tab, 1 of 2
+[moved away and back] selected, Summary, Tab, 1 of 2
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tablist. Heading
 selected. Summary. Tab. 1 of 2. In list. 2 items
-(hint) Double-tap to activate.
 Items. Tab. 2 of 2
+(hint) Double-tap to activate.
 Two items, £2.70. Out of list
-selected. SUMMARY (VIEWS). 1 of 2. In list. 2 items
+```
+
+**Activating "Summary".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] selected. Summary. Tab. 1 of 2. In list. 2 items
+[activated] selected
+[moved away] tablist. Heading. Out of list
+[back] selected. Summary. Tab. 1 of 2. In list. 2 items
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tablist
+selected. Summary. Tab. 1 of 2. In list. 2 items
+Items. Tab. 2 of 2
 (hint) Double-tap to select
-Items (Views). Tab. 2 of 2
+Two items, £2.70. Out of list
 ```
 
-**Activating "Items".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Summary".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] Items. Tab. 2 of 2. In list. 2 items
-[activated] Items
-selected
-[moved away] Plums. 3 of 3. In list. 3 items
-[back] selected. Items. Tab. 2 of 2. In list. 2 items
+[focused] selected. Summary. Tab. 1 of 2. In list. 2 items
+[activated] selected
+[moved away] tablist. Out of list
+[back] selected. Summary. Tab. 1 of 2. In list. 2 items
 ```
 
-**Activating "Items (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Items (Views). Tab. 2 of 2. In list. 2 items
-[activated] ITEMS (VIEWS)
-Items (Views)
-selected
-[moved away] (hint) Double-tap to activate.
-Apples (Views). 1 of 3. In list. 3 items
-[back] selected. ITEMS (VIEWS). 2 of 2. In list. 2 items
+tablist, Heading
+selected, Summary
+Items
+Two items, £2.70
+```
+
+**Activating "Summary".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] selected, Summary
+[activated] selected, Summary
+[moved away and back] selected, Summary
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tablist. Heading
+selected. Summary. Tab
+(hint) Double-tap to activate.
+Items. Tab
+(hint) Double-tap to activate.
+Two items, £2.70
+```
+
+**Activating "Summary".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] selected. Summary. Tab
+(hint) Double-tap to activate.
+[activated] selected
+[moved away] tablist. Heading
+[back] selected. Summary. Tab
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+tablist
+selected, Summary, Button
+Items, Button
+Two items, £2.70
+```
+
+**Activating "Summary".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] selected, Summary, Button
+[activated] selected, Summary, Button
+[moved away and back] selected, Summary, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+tablist
+selected. Summary. Button
+(hint) Double-tap to activate.
+Items. Button
+(hint) Double-tap to activate.
+Two items, £2.70
+```
+
+**Activating "Summary".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] selected. Summary. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] tablist
+[back] selected. Summary. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

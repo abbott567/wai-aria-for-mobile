@@ -3,6 +3,7 @@ kind: role
 name: '`radio` / `radiogroup`'
 notes: iOS has no radio role or group container. Android and Compose have both.
 appt: accessibility-state
+press: [Express]
 platforms:
   uikit:
     rating: Workaround

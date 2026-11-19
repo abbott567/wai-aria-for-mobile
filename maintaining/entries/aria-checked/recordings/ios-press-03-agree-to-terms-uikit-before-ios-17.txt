@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Agree to terms (UIKit, before iOS 17)
-[focused] Agree to terms (UlKit, before iOS 17), checked, Button
-[activated] Agree to terms (UlKit, before iOS 17), checked, Button
-[moved away and back] Agree to terms (UlKit, before iOS 17), checked, Button

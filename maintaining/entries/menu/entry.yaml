@@ -2,6 +2,7 @@ number: 37
 kind: role
 name: '`menu` / `menuitem`'
 notes: System menus are fine; custom menus lose the role on iOS and Android Views.
+press: [Edit]
 platforms:
   uikit:
     rating: Workaround

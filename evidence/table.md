@@ -25,13 +25,13 @@ end of table
 end of 35. table, grid, row, cell region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-35. table slash grid slash row slash cell, Heading
-Prices, Item
+table, Heading
+Item
 Price
 Apples
 Price, £1.20
@@ -39,18 +39,97 @@ Pears
 Price, £1.50
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-35. table / grid / row / cell. Heading. Out of list
+table, Heading
+Item
+Price
+Apples
+Price, £1.20
+Pears
+Price, £1.50
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+table. Heading
 Item. Row 1. Column 1. In grid Prices. 3 rows. 2 columns
 Price. Column 2
 Apples. Row 2. Column 1
 £1.20. Column 2
 Pears. Row 3. Column 1
 £1.50. Column 2
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+table
+Item. Column heading. Row 1. In grid Prices. 3 rows. 2 columns
+Price. Column heading
+Apples. Row 2. Item
+£1.20. Price
+Pears. Row 3. Item
+£1.50. Price
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+table, Heading
+Item
+Price
+Apples
+Price, £1.20
+Pears
+Price, £1.50
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+table. Heading
+Item
+Price
+Apples
+Price, £1.20
+Pears
+Price, £1.50
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+table
+Item Price
+Apples Price, £1.20
+Pears Price, £1.50
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+table
+Prices
+Item Price
+Apples Price, £1.20
+Pears Price, £1.50
 ```
 
 ## Listening log

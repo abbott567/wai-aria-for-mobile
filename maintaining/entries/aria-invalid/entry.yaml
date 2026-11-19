@@ -3,6 +3,7 @@ kind: state
 name: '`aria-invalid` + `aria-errormessage`'
 notes: Android is the only platform with a first-class invalid state. In Compose the `error` semantics import is easy to confuse with Kotlin's `error()`, which throws.
 appt: input-errors
+press: [Validate]
 platforms:
   uikit:
     rating: Workaround

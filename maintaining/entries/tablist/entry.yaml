@@ -2,6 +2,7 @@ number: 36
 kind: role
 name: '`tablist` / `tab` / `tabpanel`'
 notes: '`tabpanel` has no native equivalent anywhere.'
+press: [Summary]
 platforms:
   uikit:
     rating: Similar

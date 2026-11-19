@@ -3,6 +3,7 @@ kind: role
 name: '`dialog` / `alertdialog`'
 notes: Only `alertdialog` has a spoken role natively ("alert" on iOS). See the `aria-modal` entry for focus containment and for where focus lands after close, which is reliable on iOS and not in Compose.
 appt: accessibility-dialog
+press: [Open dialog, Open alert dialog]
 platforms:
   uikit:
     rating: Similar

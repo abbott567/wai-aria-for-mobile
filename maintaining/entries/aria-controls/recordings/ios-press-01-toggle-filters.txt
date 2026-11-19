@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Toggle filters
-[focused] Toggle filters, Button
-[activated] Filter panel content
-[moved away and back] Toggle filters, Button

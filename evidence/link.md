@@ -20,38 +20,89 @@ link delivery policy
 end of 23. link region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-23. link, Heading.
-Delivery policy, Button, Link
-Read the, delivery policy, Link, •
-Delivery policy (UIKit), Link
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-23. link. Heading
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+link, Heading
+Delivery policy, Link
+Read the, delivery policy, Link
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+link, Heading
+Delivery policy, Link
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+link. Heading
+Inline links with LinkAnnotation
 Read the delivery policy.
-22. button. Heading
-(hint) Double-tap to activate.
-Save. Button
-(hint) Double-tap to activate.
-Save (custom). Button
-(hint) Double-tap to activate.
-SAVE (VIEWS). Button
-(hint) Double-tap to activate.
+(hint) Double-tap to open link. Actions available, swipe up or swipe down and double-tap to activate.
+Standalone link
 Delivery policy. Button
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
-Read the delivery policy (Views).
 (hint) Double-tap to activate.
-DELIVERY POLICY (VIEWS). Link
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+link
+Inline links with URLSpan
+Read the delivery policy.
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+Standalone link
+DELIVERY POLICY. Link
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+link, Heading
+Delivery policy, Link
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+link. Heading
+Delivery policy. Link
+(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+link
+Delivery policy, Link
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+link
+Delivery policy
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

@@ -1,0 +1,13 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; focus moved by the instrumentation walker
+group. Heading
+Keep the children together
+Standard. Button
+(hint) Double-tap to activate.
+Express. Button
+(hint) Double-tap to activate.
+Merge into one element
+Two items, . £2.70
+Region
+Region with a pane title

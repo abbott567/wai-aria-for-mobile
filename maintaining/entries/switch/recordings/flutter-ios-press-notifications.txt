@@ -1,0 +1,7 @@
+# device: iPhone 16e, iOS 27.0.1, VoiceOver
+# date: 2026-11-18
+# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
+# target: Notifications
+[focused] Notifications, dimmed, Switch button, on
+[activated] Notifications, dimmed, Switch button, on
+[moved away and back] Notifications, dimmed, Switch button, off

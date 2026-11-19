@@ -1,0 +1,10 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Info
+[focused] INFO. Button. Prices include VAT
+(hint) Double-tap to activate.
+[activated]
+[moved away] tooltip
+[back] INFO. Button. Prices include VAT
+(hint) Double-tap to activate.

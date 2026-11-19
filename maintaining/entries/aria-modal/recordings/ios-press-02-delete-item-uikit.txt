@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Delete item (UIKit)
-[focused] Delete item (UlKit), Button
-[activated] Delete item (UlKit), Button
-[moved away and back] Delete item (UlKit), Button

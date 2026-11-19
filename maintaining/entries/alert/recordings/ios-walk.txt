@@ -1,8 +1,0 @@
-# device: iPhone 16e, iOS 26.0, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-status, Heading 39. alert slash
-Save draft, Button
-Break connection, Button
-A11y probe, Heading.
-Break connection (UlKit), Button

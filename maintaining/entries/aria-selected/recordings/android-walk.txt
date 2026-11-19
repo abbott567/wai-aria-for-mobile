@@ -1,9 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-7. aria-selected. Heading
-selected. Inbox. Tab. 1 of 2. In list. 2 items
-(hint) Double-tap to activate.
-Sent. Tab. 2 of 2
-(hint) Double-tap to activate.
-selected. INBOX (VIEWS). Button. Out of list

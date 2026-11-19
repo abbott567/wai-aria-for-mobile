@@ -1,0 +1,10 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; clicked by the instrumentation walker
+# target: Sent
+[focused] Sent. Tab. 2 of 2. In list. 2 items
+(hint) Double-tap to activate.
+[activated] Sent
+selected
+[moved away] aria-selected. Heading. Out of list
+[back] selected. Sent. Tab. 2 of 2. In list. 2 items

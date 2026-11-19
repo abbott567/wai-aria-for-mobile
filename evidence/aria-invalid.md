@@ -21,45 +21,168 @@ Enter an email address in the correct format
 end of 12. aria-invalid and aria-errormessage region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-12. aria-invalid plus aria-errormessage, Heading
-craig at, Text field, Double-tap to edit.
+aria-invalid, Heading
+craig@, Text field, Double-tap to edit.
 Validate, Button
-Email (UlKit), craig@, invalid, enter an email address in the correct format, Text field, Double-tap to edit.
 ```
 
-**Activating "Validate".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Validate, Button
-[activated] A11y probe, Heading.
-[moved away and back] A11y probe, Heading
+[activated] Enter an email address in the correct format
+[moved away and back] Validate, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-12. aria-invalid + aria-errormessage. Heading
-(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+aria-invalid, Heading
+Email, craig@, Text field, Double-tap to edit.
+Validate, Button
+```
+
+**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Validate, Button
+[activated] Enter an email address in the correct format
+[moved away and back] Validate, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-invalid. Heading
 craig@. Edit box. Email
-(hint) Double-tap to activate.
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 Validate. Button
+(hint) Double-tap to activate.
 ```
 
-**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Validate. Button
-[moved away] (hint) Double-tap to activate.
-selected. INBOX (VIEWS). Button
-[back] (hint) Double-tap to activate.
+(hint) Double-tap to activate.
+[activated] Error: Enter an email address in the correct format
+[moved away] aria-invalid. Heading
+[back] Validate. Button
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-invalid
+craig@. Edit box. Email
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+VALIDATE. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] VALIDATE. Button
+(hint) Double-tap to activate.
+[activated] Error: Enter an email address in the correct format
+[moved away] aria-invalid
+[back] VALIDATE. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-invalid, Heading
+Email, craig@, Text field, Double-tap to edit.
+Validate, Button
+```
+
+**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Validate, Button
+[activated] Enter an email address in the correct format
+[moved away and back] Validate, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-invalid. Heading
+craig@. Edit box
+(hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
 Validate. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Validate. Button
+(hint) Double-tap to activate.
+[activated] Enter an email address in the correct format
+[moved away] aria-invalid. Heading
+[back] Validate. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-invalid
+Email, craig@, Text field, Double-tap to edit.
+Validate, Button
+```
+
+**Activating "Validate".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Validate, Button
+[activated] Back, Button
+[moved away and back] Validate, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-invalid
+craig@. Edit box. Email
+(hint) Double-tap to edit text.. Actions available; use Tap with three fingers to view.
+Validate. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Validate".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Validate. Button
+(hint) Double-tap to activate.
+[activated] Enter an email address in the correct format
+Back. Button
+(hint) Double-tap to activate.
+[moved away] aria-invalid
 ```
 
 ## Listening log

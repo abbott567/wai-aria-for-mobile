@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
-// The A11y probe for Jetpack Compose: a home list of the 44 entries of the mapping, and one screen per entry.
+// The Compose probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for Compose and nothing else, and nothing
 // on it is an Android View; Views has an app of its own.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         androidx.core.content.ContextCompat.registerReceiver(this, scrollReceiver, android.content.IntentFilter(ACTION_SCROLL), androidx.core.content.ContextCompat.RECEIVER_EXPORTED)
         val entry = (stateEntries + roleEntries).firstOrNull { it.name == intent.getStringExtra(EXTRA_ENTRY) }
-        title = entry?.name ?: "A11y probe Compose"
+        title = entry?.name ?: "Compose probe"
         setContent {
             MaterialTheme { Surface {
                 if (entry == null) Home { name -> startActivity(Intent(this, MainActivity::class.java).putExtra(EXTRA_ENTRY, name)) }
@@ -71,7 +71,7 @@ fun Home(open: (String) -> Unit) {
     val scroll = rememberScrollState()
     MainActivity.scrollState = scroll
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(horizontal = 16.dp)) {
-        Text("A11y probe Compose", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
+        Text("Compose probe", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 12.dp).semantics { heading() })
         for ((heading, entries) in listOf("States and properties" to stateEntries, "Roles" to roleEntries)) {
             Text(heading, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { heading() })
             for (e in entries) {

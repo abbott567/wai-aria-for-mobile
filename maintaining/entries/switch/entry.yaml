@@ -3,6 +3,7 @@ kind: role
 name: '`switch`'
 notes: Custom iOS switches are announced as toggle buttons ("On" / "Off"), not switches.
 appt: accessibility-state
+press: [Notifications]
 platforms:
   uikit:
     rating: Similar

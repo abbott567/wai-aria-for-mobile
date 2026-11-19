@@ -3,6 +3,7 @@ kind: state
 name: '`aria-modal`'
 notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'
 appt: accessibility-modal
+press: [Delete item]
 platforms:
   uikit:
     rating: Exact

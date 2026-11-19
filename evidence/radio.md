@@ -24,40 +24,162 @@ end of Delivery speed group
 end of 25. radio and radiogroup region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-radiogroup, Heading 25. radio slash
-Delivery speed, selected, Standard, Button
+radio, Heading
+selected, Standard, Button
 Express, Button
-Delivery speed (UlKit), selected, Standard, Button
-Button Express,
 ```
 
-**Activating "Express".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Delivery speed, Express, Button
-[activated] Delivery speed, Express, Button
-[moved away and back] Button selected, Express,
+[focused] Express, Button
+[activated] Express, Button
+[moved away and back] selected, Express, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-25. radio / radiogroup. Heading
+radio, Heading
+selected, Standard, Button
+Express, Button
+```
+
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Express, Button
+[activated] Express, Button
+[moved away and back] selected, Express, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+radio. Heading
 Selected. Standard. Radio button. 1 of 2. In list. 2 items
-(hint) Double-tap to toggle.
 Not selected. Express. Radio button. 2 of 2
-23. link. Heading. Out of list
 (hint) Double-tap to toggle.
-selected. Standard (Views). Radio button
+```
+
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Not selected. Express. Radio button. 2 of 2. In list. 2 items
 (hint) Double-tap to toggle.
-not selected. Express (Views). Radio button
+[activated] Selected
+[moved away] radio. Heading. Out of list
+[back] Selected. Express. Radio button. 2 of 2. In list. 2 items
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+radio
+selected. Standard. Radio button
+not selected. Express. Radio button
+(hint) Double-tap to select
+```
+
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] not selected. Express. Radio button
+(hint) Double-tap to select
+[activated] selected
+[moved away] radio
+[back] selected. Express. Radio button
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+radio, Heading
+O Standard, radio button, checked
+O Express, radio button, unchecked
+```
+
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] O Express, radio button, unchecked
+[activated] O Express, radio button, unchecked
+[moved away and back] • Express, radio button, checked
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+radio. Heading
+ticked. ◉ Standard. Radio button
+not ticked. ○ Express. Radio button
+(hint) Double-tap to select
+```
+
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] not ticked. ○ Express. Radio button
+(hint) Double-tap to select
+[activated]
+[moved away] radio. Heading
+[back] ticked. ◉ Express. Radio button
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+radio
+Delivery speed
+O Standard, Button
+• Express, Button
+```
+
+**Activating "Express".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] • Express, Button
+[activated] O Express, Button
+[moved away and back] O Express, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+radio
+Delivery speed
+ticked. ◉ Standard. Radio button
+not ticked. ○ Express. Radio button
+(hint) Double-tap to select
+```
+
+**Activating "Express".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] not ticked. ○ Express. Radio button
+(hint) Double-tap to select
+[activated] ticked
+[moved away] radio
+[back] ticked. ◉ Express. Radio button
 ```
 
 ## Listening log

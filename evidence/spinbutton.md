@@ -19,39 +19,88 @@ Quantity
 end of 30. spinbutton region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-30. spinbutton, Heading
-Quantity: 2, Decrement 2, Button
-Quantity: 2, Increment 2, Button
-Quantity 2, adjustable, Swipe up or down with one finger to adjust the value.
-Quantity (UlKit),. Decrement, Button
-Quantity (UlKit), Increment, Button
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-30. spinbutton. Heading
-(hint) 'Swipe up' or 'Swipe down' to adjust
+spinbutton, Heading
+Stepper
+Quantity: 2, Decrement, 2, Button
+Quantity: 2, Increment, 2, Button
+One adjustable element
+Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+spinbutton, Heading
+Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+spinbutton. Heading
 2. Slider
-Quantity
-(hint) Double-tap to activate.
+(hint) 'Swipe up' or 'Swipe down' to adjust
 Dash. Button
-2
 (hint) Double-tap to activate.
 +. Button
-(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to activate.. Double-tap and hold to long press.
-1. Button
-(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+spinbutton
 2. Edit box
-(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to activate.. Double-tap and hold to long press.
-3. Button
+(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+spinbutton, Heading
+Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+spinbutton. Heading
+Quantity, 2. Slider
+(hint) 'Swipe up' or 'Swipe down' to adjust
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+spinbutton
+Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+spinbutton
+2, Quantity. Slider
+(hint) 'Swipe up' or 'Swipe down' to adjust
 ```
 
 ## Listening log

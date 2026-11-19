@@ -22,58 +22,152 @@ end of menu bar
 end of 37. menu and menuitem region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-menuitem, Heading 37. menu slash
+menu, Heading
 Edit, Button, Pop-up button, Double-tap to activate the picker
-Edit (UlKit), Button
 ```
 
-**Activating "Edit".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Edit".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Edit, Button, Pop-up button, Double-tap to activate the picker
 [activated] Cut, Button
-[moved away and back] Edit, Button, Pop-up button, Double-tap to activate the picker
+[moved away and back] Cut, Button
 ```
 
-**Activating "Edit (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Edit (UlKit), Button
-[activated] Edit (UlKit), Button
-[moved away and back] Edit (UlKit), Button
+menu, Heading
+Edit, Button, Opens a menu
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Edit".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-37. menu / menuitem. Heading. Out of list
-(hint) Double-tap to activate.
+[focused] Edit, Button, Opens a menu
+[activated] Edit, Button, Opens a menu
+[moved away and back] Edit, Button, Opens a menu
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+menu. Heading
 Edit. Drop-down menu
 (hint) Double-tap to activate.
-EDIT (VIEWS). Button
 ```
 
-**Activating "Edit".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Edit".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] Edit. Drop-down menu. Out of list
-[activated] (hint) Double-tap to activate.
-Cut
+[focused] Edit. Drop-down menu
+(hint) Double-tap to activate.
+[activated] Cut
+(hint) Double-tap to activate.
 ```
 
-**Activating "Edit (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] EDIT (VIEWS). Button. Out of list
-[activated] (hint) Double-tap to activate.
-Cut. 1 of 3. In list. 3 items
+menu
+EDIT. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Edit".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] EDIT. Button
+(hint) Double-tap to activate.
+[activated] Cut. 1 of 3. In list. 3 items
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+menu, Heading
+Edit, Button
+```
+
+**Activating "Edit".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Edit, Button
+[activated] Edit, Button
+[moved away and back] Edit, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+menu. Heading
+Edit. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Edit".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Edit. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] menu. Heading
+[back] Edit. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+menu
+Edit, Button
+```
+
+**Activating "Edit".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Edit, Button
+[activated] Edit, Button
+[moved away and back] Edit, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+menu
+Edit. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Edit".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Edit. Button
+(hint) Double-tap to activate.
+[activated]
+[moved away] menu
+[back] Edit. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

@@ -7,7 +7,8 @@
 // The app opens the entry's screen itself. Then, from the launch arguments:
 //   --walk                                   focus every element on the screen in turn
 //   --activate "label prefix" [count] [nth]  focus the element whose label starts with the prefix (the nth such,
-//                                            default 1), then activate it like a double tap, count times
+//                                            default 1), then activate it like a double tap, count times. When no
+//                                            label starts with it, one that contains it will do
 //   --debug-frames                           with --walk: first list what the driver can see and where, for when a
 //                                            walk misses something
 // Progress goes to the system log under subsystem "a11yprobe", which the Mac streams with pymobiledevice3,
@@ -32,6 +33,8 @@ enum ProbeDriver {
         guard let i = args.firstIndex(where: { $0 == "--walk" || $0 == "--activate" }) else { return }
         let mode = args[i]
         let rest = Array(args.dropFirst(i + 1))
+        // Nothing touches the screen during a recording, so without this the phone locks itself part way through a batch.
+        UIApplication.shared.isIdleTimerDisabled = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             // Landscape gives the Caption Panel twice the width, so long captions are not clipped.
             if #available(iOS 16.0, *), let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
@@ -59,6 +62,7 @@ enum ProbeDriver {
         func visit(_ obj: NSObject, _ depth: Int) {
             guard depth < 60, seen.insert(ObjectIdentifier(obj)).inserted else { return }
             if let v = obj as? UIView, v.isHidden || v.alpha == 0 { return }
+            if obj.accessibilityElementsHidden { return }      // hidden from VoiceOver with everything inside it
             if obj.isAccessibilityElement { out.append(obj); return }
             if let els = obj.accessibilityElements as? [NSObject], !els.isEmpty { els.forEach { visit($0, depth + 1) }; return }
             // A container that answers by count and index, as Flutter's does.
@@ -152,11 +156,20 @@ enum ProbeDriver {
         step()
     }
 
+    /// The controls a label asks for, in screen order. A label can open with a drawn symbol ("☑ Agree to terms") or a
+    /// state word ("collapsed, Show details"), so when nothing starts with the words, anything containing them counts.
+    static func found(_ prefix: String) -> [NSObject] {
+        let want = prefix.lowercased()
+        let all = elements().filter { !isBackButton($0) }
+        let starts = all.filter { label($0).lowercased().hasPrefix(want) }
+        return starts.isEmpty ? all.filter { label($0).lowercased().contains(want) } : starts
+    }
+
     static func activate(prefix: String, count: Int, nth: Int) {
         mark("activate start \(prefix)")
         var tries = 0
         func attempt() {
-            let matches = elements().filter { !isBackButton($0) && label($0).lowercased().hasPrefix(prefix.lowercased()) }
+            let matches = found(prefix)
             if matches.count >= nth {
                 let e = matches[nth - 1]
                 mark("focus \(label(e))")
@@ -169,7 +182,7 @@ enum ProbeDriver {
                             if let other = elements().first(where: { $0 !== e && !isBackButton($0) && !label($0).isEmpty }) { mark("away to \(label(other))"); focus(other) }
                             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                                 // The framework may have rebuilt the element when its state changed, so find it again.
-                                let again = elements().filter { !isBackButton($0) && label($0).lowercased().hasPrefix(prefix.lowercased()) }
+                                let again = found(prefix)
                                 mark("refocus"); focus(again.count >= nth ? again[nth - 1] : e)
                                 DispatchQueue.main.asyncAfter(deadline: .now() + dwell) { mark("activate end") }
                             }
@@ -180,7 +193,7 @@ enum ProbeDriver {
                     DispatchQueue.main.asyncAfter(deadline: .now() + dwell) {
                         mark("press \(n)")
                         // The same element may have been rebuilt by an earlier press.
-                        let now = elements().filter { !isBackButton($0) && label($0).lowercased().hasPrefix(prefix.lowercased()) }
+                        let now = found(prefix)
                         let target = now.count >= nth ? now[nth - 1] : e
                         var how = "accessibilityActivate"
                         // A SwiftUI or Flutter control acts on accessibilityActivate(). A UIKit control declines it, because

@@ -1,6 +1,6 @@
 import UIKit
 
-// The A11y probe for UIKit: a home list of the 44 entries of the mapping, and one screen per entry.
+// The UIKit probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for UIKit and nothing else. The whole app is
 // UIKit: a table view for the list, a view controller with a stack view for each entry, and no SwiftUI anywhere.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
@@ -55,7 +55,7 @@ final class HomeViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "A11y probe UIKit"
+        title = "UIKit probe"
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "entry")
     }
 

@@ -1,7 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; clicked by the instrumentation walker
-# target: Edit (Views)
-[focused] EDIT (VIEWS). Button. Out of list
-[activated] (hint) Double-tap to activate.
-Cut. 1 of 3. In list. 3 items

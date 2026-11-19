@@ -2,6 +2,7 @@ number: 40
 kind: role
 name: '`tooltip`'
 notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
+press: [Info]
 platforms:
   uikit:
     rating: Workaround

@@ -35,77 +35,224 @@ end of 38. dialog and alertdialog region
 [moved away and back] Keep button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-38. dialog slash alertdialog, Heading
+dialog, Heading
 Open dialog, Button
 Open alert dialog, Button
-Open alert dialog (UlKit), Button
 ```
 
-**Activating "Open dialog".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
-
-```
-[focused] Open dialog, Button
-[activated] Edit name, Heading
-[moved away and back] Open dialog, Button
-```
-
-**Activating "Open alert dialog".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Open alert dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Open alert dialog, Button
 [activated] Discard changes?
-[moved away and back] Open alert dialog, Button
+[moved away and back] Discard changes?
 ```
 
-**Activating "Open alert dialog (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Open dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Open alert dialog (UlKit), Button
-[activated] Open alert dialog (UlKit), Button
-[moved away and back] Open alert dialog (UlKit), Button
+[focused] Open dialog, Button
+[activated] Edit name, Heading
+[moved away and back] Edit name, Heading
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-38. dialog / alertdialog. Heading
-(hint) Double-tap to activate.
+dialog, Heading
+Use UIAlertController for alerts
+Open alert dialog, Button
+Custom dialog
+Open dialog, Button
+```
+
+**Activating "Open alert dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open alert dialog, Button
+[activated] Discard changes?
+[moved away and back] Discard changes?
+```
+
+**Activating "Open dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open dialog, Button
+[activated] Edit name, Heading
+[moved away and back] Edit name, Heading
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+dialog. Heading
 Open dialog. Button
 (hint) Double-tap to activate.
 Open alert dialog. Button
-36. tablist / tab / tabpanel. Heading
-Summary
 (hint) Double-tap to activate.
-OPEN DIALOG (VIEWS). Button
 ```
 
-**Activating "Open dialog".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Open alert dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] Open dialog. Button. Out of list
-[activated] Edit name. Heading
-```
-
-**Activating "Open alert dialog".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
-
-```
-[focused] Open alert dialog. Button. Out of list
+[focused] Open alert dialog. Button
+(hint) Double-tap to activate.
 [activated] Discard changes?
 ```
 
-**Activating "Open dialog (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Open dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] OPEN DIALOG (VIEWS). Button
-[activated] (hint) Double-tap to activate.
-DONE. Button
+[focused] Open dialog. Button
+(hint) Double-tap to activate.
+[activated] Edit name. Heading
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+dialog
+OPEN DIALOG. Button
+(hint) Double-tap to activate.
+OPEN ALERT DIALOG. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Open alert dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] OPEN ALERT DIALOG. Button
+(hint) Double-tap to activate.
+[activated] This cannot be undone.
+```
+
+**Activating "Open dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] OPEN DIALOG. Button
+(hint) Double-tap to activate.
+[activated] Change the name on this order.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+dialog, Heading
+Open dialog, Button
+Open alert dialog, Button
+```
+
+**Activating "Open alert dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open alert dialog, Button
+[activated] Discard changes?, Heading.
+[moved away and back] Discard changes?, Heading
+```
+
+**Activating "Open dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open dialog, Button
+[activated] Edit name, Heading.
+[moved away and back] Edit name, Heading
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+dialog. Heading
+Open dialog. Button
+(hint) Double-tap to activate.
+Open alert dialog. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Open alert dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Open alert dialog. Button
+(hint) Double-tap to activate.
+[activated] Keep. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Open dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Open dialog. Button
+(hint) Double-tap to activate.
+[activated] Done. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+dialog
+Open dialog, Button
+Open alert dialog, Button
+```
+
+**Activating "Open alert dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open alert dialog, Button
+[activated] Discard changes?
+[moved away and back] Dismiss
+```
+
+**Activating "Open dialog".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Open dialog, Button
+[activated] Edit name
+[moved away and back] Dismiss
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+dialog
+Open dialog. Button
+(hint) Double-tap to activate.
+Open alert dialog. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Open alert dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Open alert dialog. Button
+(hint) Double-tap to activate.
+[activated] Discard changes?
+```
+
+**Activating "Open dialog".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Open dialog. Button
+(hint) Double-tap to activate.
+[activated] Edit name
 ```
 
 ## Listening log

@@ -23,30 +23,92 @@ end of list
 end of 18. aria-posinset and aria-setsize region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-18. aria-posinset slash aria-setsize, Heading
+aria-posinset, Heading
 Apples, 1 of 3
 Pears, 2 of 3
 Plums, 3 of 3
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-18. aria-posinset / aria-setsize. Heading
+aria-posinset, Heading
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-posinset. Heading
 Apples. 1 of 3. In list. 3 items
 Pears. 2 of 3
-15. aria-valuenow / valuemin / valuemax / valuetext. Heading. Out of list
-Plums. 3 of 3. In list. 3 items
-Apples (Views). 1 of 3. In list. 3 items
-Pears (Views). 2 of 3
-Plums (Views). 3 of 3
+Plums. 3 of 3
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-posinset
+Apples. 1 of 3. In list. 3 items
+Pears. 2 of 3
+Plums. 3 of 3
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-posinset, Heading
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-posinset. Heading
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-posinset
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-posinset
+Apples, 1 of 3
+Pears, 2 of 3
+Plums, 3 of 3
 ```
 
 ## Listening log

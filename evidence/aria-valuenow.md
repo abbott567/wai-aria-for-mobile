@@ -19,26 +19,80 @@ A custom slider for volume at 40 of 100.
 end of 15. aria-valuenow, valuemin, valuemax, valuetext region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-15. aria-valuenow slash valuemin slash valuemax slash valuetext, Heading
-Volume 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
-Volume (UlKit), 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
-```
-
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-15. aria-valuenow / valuemin / valuemax / valuetext. Heading
-(hint) 'Swipe up' or 'Swipe down' to adjust
+aria-valuenow, Heading
+Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-valuenow, Heading
+Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-valuenow. Heading
 40 percent. Volume. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
-40%. Volume (Views). Slider
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-valuenow
+40%. Volume. Slider
+(hint) 'Swipe up' or 'Swipe down' to adjust
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-valuenow, Heading
+Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-valuenow. Heading
+40. Volume, 40 percent. Slider
+(hint) 'Swipe up' or 'Swipe down' to adjust
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-valuenow
+Volume, 40 percent, adjustable, Swipe up or down with one finger to adjust the value.
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-valuenow
+40 percent, Volume. Slider
+(hint) 'Swipe up' or 'Swipe down' to adjust
 ```
 
 ## Listening log

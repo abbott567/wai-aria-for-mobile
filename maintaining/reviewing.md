@@ -6,7 +6,7 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 
 ## Set up once
 
-- **Each phone has four test apps, one per framework.** On the iPhone: "A11y probe SwiftUI", "A11y probe UIKit", "A11y probe RN" and "A11y probe Flutter". On the Pixel: "A11y probe Compose", "A11y probe Views", "A11y probe RN" and "A11y probe Flutter". If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
+- **Each phone has four test apps, one per framework.** On the iPhone: "SwiftUI probe", "UIKit probe", "RN probe" and "Flutter probe". On the Pixel: "Compose probe", "Views probe", "RN probe" and "Flutter probe". Each has a lettered icon. On the Pixel, new apps appear in the full app list, not on the home screen. If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
 - **The iPhone can hold only three of its four at once.** Apple allows three apps from a free developer account. SwiftUI and UIKit stay put, and the React Native and Flutter apps take turns. Ask Claude to swap them, or run `python3 maintaining/probes/install.py ios rn` or `ios flutter`. The Pixel holds all four.
 - **Mac:** open `maintaining/probes/web/index.html` in Safari. This is the web reference, with the same 44 entries as the two apps.
 - **Turn on the on-screen captions** so you can copy words exactly instead of remembering them:

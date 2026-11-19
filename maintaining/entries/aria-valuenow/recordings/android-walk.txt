@@ -1,8 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.0.1
-# date: 2026-10-13
-# method: TalkBack's own log; focus moved by the instrumentation walker
-15. aria-valuenow / valuemin / valuemax / valuetext. Heading
-(hint) 'Swipe up' or 'Swipe down' to adjust
-40 percent. Volume. Slider
-(hint) 'Swipe up' or 'Swipe down' to adjust
-40%. Volume (Views). Slider

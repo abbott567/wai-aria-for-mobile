@@ -30,47 +30,166 @@ end of 11. aria-busy region
 [moved away and back] Load results button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-11. aria-busy, Heading.
+aria-busy, Heading
 Load results, Button
 Not started
 ```
 
-**Activating "Load results".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Load results".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Load results, Button
+[activated] results loaded
+[moved away and back] Load results, Button
+```
+
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-busy, Heading
+Load results, Button
+Not started
+```
+
+**Activating "Load results".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Load results, Button
+[activated] results loaded
+[moved away and back] Load results, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-busy. Heading
+Load results. Button
+(hint) Double-tap to activate.
+Not started
+```
+
+**Activating "Load results".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Load results. Button
+(hint) Double-tap to activate.
+[activated] Loading results
+3 results loaded
+[moved away] aria-busy. Heading
+[back] Load results. Button
+(hint) Double-tap to activate.
+```
+
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-busy
+LOAD RESULTS. Button
+(hint) Double-tap to activate.
+Not started
+```
+
+**Activating "Load results".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] LOAD RESULTS. Button
+(hint) Double-tap to activate.
+[activated] Loading results
+3 results loaded
+[moved away] aria-busy
+[back] LOAD RESULTS. Button
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-busy, Heading
+Load results, Button
+Not started
+```
+
+**Activating "Load results".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Load results, Button
 [activated] Load results, Button
-[moved away and back] Results loaded
+[moved away and back] Load results, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### React Native on Android
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-11. aria-busy. Heading
-(hint) Double-tap to activate.
+aria-busy. Heading
 Load results. Button
+(hint) Double-tap to activate.
 Not started
 ```
 
-**Activating "Load results".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Load results".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Load results. Button
-[activated] Loading results=5
-Loading results
-3 results loaded=5
-3 results loaded
-[moved away] (hint) Double-tap to activate.
-selected. INBOX (VIEWS). Button
-[back] (hint) Double-tap to activate.
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-busy. Heading
+[back] Load results. Button
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-busy
+Load results, Button
+Not started
+```
+
+**Activating "Load results".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Load results, Button
+[activated] results loaded
+[moved away and back] Load results, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-busy
 Load results. Button
+(hint) Double-tap to activate.
+Not started
+```
+
+**Activating "Load results".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Load results. Button
+(hint) Double-tap to activate.
+[activated] Results loaded
+[moved away] aria-busy
+[back] Load results. Button
+(hint) Double-tap to activate.
 ```
 
 ## Listening log

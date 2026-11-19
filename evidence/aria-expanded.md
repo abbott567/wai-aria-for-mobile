@@ -27,84 +27,186 @@ end of 5. aria-expanded region
 [moved away and back] Show details expanded button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
-
-```
-5. aria-expanded, Heading.
-Show details Collapsed, Button
-Show details (UlKit), Collapsed, Button
-```
-
-**Activating "Show details".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Show details Collapsed, Button
-[activated] A11y probe, Heading.
-[moved away and back] A11y probe, Heading
+aria-expanded, Heading
+Show details, Collapsed, Button
 ```
 
-**Activating "Show details (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Show details".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-[focused] Show details (UlKit), Collapsed, Button
-[activated] Show details (UlKit), Collapsed, Button
-[moved away and back] Show details (UlKit), Collapsed, Button
+[focused] Show details, Collapsed, Button
+[activated] Show details, Expanded, Button
+[moved away and back] Show details, Expanded, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
+### UIKit
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-5. aria-expanded. Heading
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+aria-expanded, Heading
+Show details, Collapsed, Button
+```
+
+**Activating "Show details".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Show details, Collapsed, Button
+[activated] Show details, Collapsed, Button
+[moved away and back] Show details, Expanded, Button
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-expanded. Heading
+Add the expand and collapse actions
 collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Collapsed. Show details (announces the change). Button
+Also announce the change
+collapsed. Collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. SHOW DETAILS (VIEWS). Button
-(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-collapsed. Collapsed. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
 ```
 
-**Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. Collapsed. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated] Expanded
+[moved away] aria-expanded. Heading
+[back] expanded. Expanded. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+**Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] collapsed. Show details. Button
-[moved away] 1. aria-label. Heading
-[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-expanded. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated]
+[moved away] aria-expanded. Heading
+[back] expanded. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
-**Activating "Show details (announces the change)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] collapsed. Collapsed. Show details (announces the change). Button
-[activated] Expanded=5
-[moved away] 1. aria-label. Heading
-[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-expanded. Expanded. Show details (announces the change). Button
+aria-expanded
+Add the expand and collapse actions
+collapsed. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+Also announce the change
+collapsed. Collapsed. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
-**Activating "Show details (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Show details (number 2)".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] collapsed. SHOW DETAILS (VIEWS). Button
-[moved away] 3. aria-describedby. Heading
-[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-expanded. SHOW DETAILS (VIEWS). Button
+[focused] collapsed. Collapsed. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated] Expanded
+[moved away] aria-expanded
+[back] expanded. Expanded. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
-**Activating "Show details (Views, announces the change)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
-[focused] collapsed. Collapsed. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
-[activated] Expanded=5
-[moved away] 3. aria-describedby. Heading
-[back] (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-expanded. Expanded. SHOW DETAILS (VIEWS, ANNOUNCES THE CHANGE). Button
+[focused] collapsed. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated]
+[moved away] aria-expanded
+[back] expanded. SHOW DETAILS. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-expanded, Heading
+Show details, Button
+```
+
+**Activating "Show details".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Show details, Button
+[activated] Show details, Button
+[moved away and back] Show details, expanded, Button
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-expanded. Heading
+collapsed. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+**Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated]
+[moved away] aria-expanded. Heading
+[back] expanded. Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-expanded
+Show details, collapsed, Button
+```
+
+**Activating "Show details".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Show details, collapsed, Button
+[activated] Show details, collapsed, Button
+[moved away and back] Show details, expanded, Button
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-expanded
+collapsed. collapsed, Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+```
+
+**Activating "Show details".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. collapsed, Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
+[activated] fully expanded
+[moved away] aria-expanded
+[back] fully expanded. expanded, Show details. Button
+(hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
 ## Listening log

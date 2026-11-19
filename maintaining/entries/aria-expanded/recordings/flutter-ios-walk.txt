@@ -1,0 +1,5 @@
+# device: iPhone 16e, iOS 27.0.1, VoiceOver
+# date: 2026-11-18
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+aria-expanded
+Show details, collapsed, Button

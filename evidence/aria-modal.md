@@ -27,56 +27,144 @@ end of 14. aria-modal region
 [moved away and back] Cancel button
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-14. aria-modal, Heading.
+aria-modal, Heading
 Delete item, Button
-Delete item (UlKit), Button
 ```
 
-**Activating "Delete item".** iPhone 16e, iOS 26.0, VoiceOver, 11 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Delete item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Delete item, Button
 [activated] Delete this item?, Heading
-[moved away and back] Delete item, Button
+[moved away and back] Delete this item?, Heading
 ```
 
-**Activating "Delete item (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Delete item (UlKit), Button
-[activated] Delete item (UlKit), Button
-[moved away and back] Delete item (UlKit), Button
+aria-modal, Heading
+Delete item, Button
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Delete item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-14. aria-modal. Heading
-(hint) Double-tap to activate.
+[focused] Delete item, Button
+[activated] Delete this item?
+[moved away and back] Delete this item?
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-modal. Heading
 Delete item. Button
 (hint) Double-tap to activate.
-DELETE ITEM (VIEWS). Button
 ```
 
-**Activating "Delete item".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Delete item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Delete item. Button
+(hint) Double-tap to activate.
 [activated] Delete this item?
 ```
 
-**Activating "Delete item (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] DELETE ITEM (VIEWS). Button
+aria-modal
+DELETE ITEM. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Delete item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] DELETE ITEM. Button
+(hint) Double-tap to activate.
 [activated] This cannot be undone.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-modal, Heading
+Delete item, Button
+```
+
+**Activating "Delete item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Delete item, Button
+[activated] Delete this item?, Heading.
+[moved away and back] Delete this item?, Heading
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-modal. Heading
+Delete item. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Delete item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Delete item. Button
+(hint) Double-tap to activate.
+[activated] This cannot be undone.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-modal
+Delete item, Button
+```
+
+**Activating "Delete item".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Delete item, Button
+[activated] Delete this item?
+[moved away and back] Dismiss
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-modal
+Delete item. Button
+(hint) Double-tap to activate.
+```
+
+**Activating "Delete item".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Delete item. Button
+(hint) Double-tap to activate.
+[activated] Delete this item?
 ```
 
 ## Listening log

@@ -1,4 +1,4 @@
-// The A11y probe for Flutter: a home list of the 44 entries of the mapping, and one screen per entry.
+// The Flutter probe: a home list of the 44 entries of the mapping, and one screen per entry.
 // Each screen implements the options the entry's page recommends for Flutter and nothing else.
 // Each entry's name matches its folder under maintaining/entries; the build checks that they do.
 // An entry's number only sets its place in the list. It is never shown.
@@ -34,7 +34,7 @@ class ProbeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'A11y probe Flutter',
+      title: 'Flutter probe',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: const Color(0xFF0A58CA), brightness: Brightness.light),
       // Starting on an entry's route puts the home list underneath it, so Back still works.
@@ -70,7 +70,7 @@ class Home extends StatelessWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('A11y probe Flutter')),
+      appBar: AppBar(title: const Text('Flutter probe')),
       // A plain column in a scroll view, so every row exists for the recorder, not only the ones on screen.
       body: SafeArea(child: SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows))),
     );

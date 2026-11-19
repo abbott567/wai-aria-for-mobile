@@ -27,60 +27,174 @@ end of 16. aria-haspopup region
 [moved away and back] end of 16. aria-haspopup region
 ```
 
-### SwiftUI and UIKit together, in the earlier combined iPhone app
+### SwiftUI
 
-**Walking through the entry.** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-16. aria-haspopup, Heading
+aria-haspopup, Heading
+Use Menu
 Options, Button, Pop-up button, Double-tap to activate the picker
-Options (hint), Button, Opens a menu
-Options (UlKit), Button
-Options (UlKit, hint), Button, Opens a menu
+Say it in the hint
+Options, Button, Opens a menu
 ```
 
-**Activating "Options".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Button, Opens a menu
+[activated] Options, Button, Opens a menu
+[moved away and back] Options, Button, Opens a menu
+```
+
+**Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
 [focused] Options, Button, Pop-up button, Double-tap to activate the picker
-[activated] Rename,. Button
-[moved away and back] Options, Button, Pop-up button, Double-tap to activate the picker
+[activated] Rename, Button
+[moved away and back] Rename, Button
 ```
 
-**Activating "Options (UIKit)".** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+### UIKit
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[focused] Options (UlKit), Button
-[activated] Options (UlKit), Button
-[moved away and back] Options (UlKit), Button
+aria-haspopup, Heading
+Use a system menu
+Options, Button, Opens a menu
+Say it in the hint
+Options, Button, Opens a menu
 ```
 
-### Compose and Views together, in the earlier combined Pixel app
-
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Activating "Options (number 2)".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
 
 ```
-16. aria-haspopup. Heading
-(hint) Double-tap to activate.
+[focused] Options, Button, Opens a menu
+[activated] Rename, Button
+[moved away and back] Rename, Button
+```
+
+**Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Button, Opens a menu
+[activated] Options, Button, Opens a menu
+[moved away and back] Options, Button, Opens a menu
+```
+
+### Jetpack Compose
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-haspopup. Heading
 Options. Drop-down menu
-(hint) Double-tap to change.
-OPTIONS (VIEWS). Drop-down menu
+(hint) Double-tap to activate.
 ```
 
-**Activating "Options".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+**Activating "Options".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
 
 ```
 [focused] Options. Drop-down menu
-[activated] (hint) Double-tap to activate.
-Rename
+(hint) Double-tap to activate.
+[activated] Rename
+(hint) Double-tap to activate.
 ```
 
-**Activating "Options (Views)".** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026. TalkBack's own log; clicked by the instrumentation walker.
+### Android Views
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[focused] OPTIONS (VIEWS). Drop-down menu
-[activated] (hint) Double-tap to activate.
-Rename. 1 of 2. In list. 2 items
+aria-haspopup
+OPTIONS. Drop-down menu
+(hint) Double-tap to change.
+```
+
+**Activating "Options".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] OPTIONS. Drop-down menu
+(hint) Double-tap to change.
+[activated] Rename. 1 of 2. In list. 2 items
+(hint) Double-tap to activate.
+```
+
+### React Native on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-haspopup, Heading
+Options, Button, Opens a menu
+```
+
+**Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Button, Opens a menu
+[activated] Options, Button, Opens a menu
+[moved away and back] Options, Button, Opens a menu
+```
+
+### React Native on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-haspopup. Heading
+Options. Button. Opens a menu
+(hint) Double-tap to activate.
+```
+
+**Activating "Options".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] Options. Button. Opens a menu
+(hint) Double-tap to activate.
+[activated]
+[moved away] aria-haspopup. Heading
+[back] Options. Button. Opens a menu
+(hint) Double-tap to activate.
+```
+
+### Flutter on iOS
+
+**Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
+
+```
+aria-haspopup
+Options, Opens a menu
+```
+
+**Activating "Options".** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap.
+
+```
+[focused] Options, Opens a menu
+[activated] Options, Opens a menu
+[moved away and back] Options, Opens a menu
+```
+
+### Flutter on Android
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+aria-haspopup
+collapsed. Options, Opens a menu. Drop-down menu
+(hint) Double-tap to change.
+```
+
+**Activating "Options".** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; clicked by the instrumentation walker.
+
+```
+[focused] collapsed. Options, Opens a menu. Drop-down menu
+(hint) Double-tap to change.
+[activated] fully expanded
+[moved away] aria-haspopup
+[back] fully expanded. Options, Opens a menu. Drop-down menu
+(hint) Double-tap to change.
 ```
 
 ## Listening log

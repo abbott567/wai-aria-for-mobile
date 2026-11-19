@@ -45,5 +45,25 @@ $ADB logcat -v threadtime > "$raw" 2>/dev/null &
 logpid=$!
 $ADB shell "am instrument -w $extra $APP.test/androidx.test.runner.AndroidJUnitRunner" >/dev/null 2>&1 || true
 sleep 2; kill $logpid 2>/dev/null || true; wait $logpid 2>/dev/null || true
-cat "$raw" | grep -E "I probe +: MARK|TalkBackFeedbackProvider: +(TYPE_[A-Z_]+|EVENT_SPEAK_HINT):  ttsOutput= [^ ]" \
-  | sed -E 's/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ [VI] (probe +: |talkback: +TalkBackFeedbackProvider: +)//; s/ +(queueMode=("[A-Z_]+"|[0-9]+)|ttsAddToHistory|forceFeedback[A-Za-z]+|refreshSourceNode|ttsSkipDuplicate|ttsClearQueueGroup|ttsInterruptSameGroup|advanceContinuousReading|preventDeviceSleep|haptic=[0-9]+|earcon=[0-9]+|flushGlobalTtsQueue|ttsForceFeedback[A-Za-z]*)//g; s/ +$//'
+# Strip the log's own decoration first, then keep the markers and whatever was spoken. The spoken text can start with
+# a space, when the app's own text does, so it is the emptiness of what is left that decides, not its first character.
+# The log starts a new line wherever the spoken text has a line break, as a Flutter table row's does. Put those back
+# on one line first: a line of speech is whole once it reaches TalkBack's own "queueMode=" note.
+awk '
+  function flush() { if (held != "") print held; held = "" }
+  {
+    if (held != "") {
+      more = $0
+      if ($0 !~ /ttsOutput=/ && sub(/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ [A-Z] talkback: +TalkBackFeedbackProvider: +/, "", more)) {
+        held = held " " more
+        if (more ~ /queueMode=/) flush()
+        next
+      }
+      flush()
+    }
+    if ($0 ~ /TalkBackFeedbackProvider: .*ttsOutput=/ && $0 !~ /queueMode=/) { held = $0; next }
+    print
+  }
+  END { flush() }' "$raw" | grep -E "I probe +: MARK|TalkBackFeedbackProvider: +(TYPE_[A-Z_]+|EVENT_SPEAK_HINT):  ttsOutput=" \
+  | sed -E 's/^[0-9-]+ [0-9:.]+ +[0-9]+ +[0-9]+ [VI] (probe +: |talkback: +TalkBackFeedbackProvider: +)//; s/ +(queueMode=("[^"]*"|[0-9]+)|ttsAddToHistory|forceFeedback[A-Za-z]+|refreshSourceNode|ttsSkipDuplicate|ttsClearQueueGroup(=[0-9]+)?|ttsInterruptSameGroup(=[0-9]+)?|advanceContinuousReading|preventDeviceSleep|haptic=[0-9]+|earcon=[0-9]+|flushGlobalTtsQueue|ttsForceFeedback[A-Za-z]*)//g; s/ +$//' \
+  | grep -E "^MARK|ttsOutput= *[^ ]"
