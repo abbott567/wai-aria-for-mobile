@@ -2,11 +2,11 @@
 
 # `aria-selected`: evidence
 
-What the screen readers said for [`aria-selected`](../entries/aria-selected.md): the machine recordings first, then every listening note, newest first.
+What the screen readers said for [`aria-selected`](../entries/aria-selected.md): the tests by hand and the machine recordings first, then every listening note, newest first.
 
 ## Recordings
 
-Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -25,7 +25,7 @@ end of 7. aria-selected region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-selected, Heading
+[screen title] aria-selected, Heading
 selected, Inbox, Button
 Sent, Button
 ```
@@ -43,7 +43,7 @@ Sent, Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-selected, Heading
+[screen title] aria-selected, Heading
 selected, Inbox, Button
 Sent, Button
 ```
@@ -61,7 +61,7 @@ Sent, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-selected. Heading
+[screen title] aria-selected. Heading
 selected. Inbox. Tab. 1 of 2. In list. 2 items
 Sent. Tab. 2 of 2
 (hint) Double-tap to activate.
@@ -83,7 +83,7 @@ selected
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-selected
+[screen title] aria-selected
 selected. INBOX. Button
 (hint) Double-tap to activate.
 SENT. Button
@@ -107,7 +107,7 @@ selected
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-selected, Heading
+[screen title] aria-selected, Heading
 selected, Inbox
 ```
 
@@ -124,7 +124,7 @@ selected, Inbox
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-selected. Heading
+[screen title] aria-selected. Heading
 selected. Inbox. Tab
 (hint) Double-tap to activate.
 Sent. Tab
@@ -148,7 +148,7 @@ selected
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-selected
+[screen title] aria-selected
 selected, Inbox, Button
 Sent, Button
 ```
@@ -166,7 +166,7 @@ Sent, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-selected
+[screen title] aria-selected
 selected. Inbox. Button
 (hint) Double-tap to activate.
 Sent. Button

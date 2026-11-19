@@ -2,11 +2,11 @@
 
 # `slider`: evidence
 
-What the screen readers said for [`slider`](../entries/slider.md): the machine recordings first, then every listening note, newest first.
+What the screen readers said for [`slider`](../entries/slider.md): the tests by hand and the machine recordings first, then every listening note, newest first.
 
 ## Recordings
 
-Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -24,7 +24,7 @@ end of 29. slider region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-slider, Heading
+[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -33,7 +33,7 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-slider, Heading
+[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -42,7 +42,7 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-slider. Heading
+[screen title] slider. Heading
 60 per cent.. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -52,7 +52,7 @@ slider. Heading
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-slider
+[screen title] slider
 60%. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -62,7 +62,7 @@ slider
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-slider, Heading
+[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -71,7 +71,7 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-slider. Heading
+[screen title] slider. Heading
 60. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -81,7 +81,7 @@ slider. Heading
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-slider
+[screen title] slider
 Brightness, 60, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -90,7 +90,7 @@ Brightness, 60, adjustable, Swipe up or down with one finger to adjust the value
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-slider
+[screen title] slider
 60, Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```

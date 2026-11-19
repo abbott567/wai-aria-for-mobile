@@ -5,7 +5,7 @@ Usage: python3 maintaining/build.py          write the generated pages
        python3 maintaining/build.py --check  exit 1 if a page is out of date or a link is broken
 
 The source of truth is one folder per entry, maintaining/entries/<name>/. Its entry.yaml holds the guidance,
-the ratings and the listening notes; its recordings/ folder holds what the screen readers said by machine.
+the ratings and the listening notes; its recordings/ folder holds what the screen readers said, by machine and in tests by hand.
 
 What this writes: index.md, entries/, evidence/ and cheat-sheets/ at the repo root, maintaining/STATUS.md, and
 one guidance.json inside each of the six probe apps, which is what an app shows on its Guidance screens.
@@ -124,6 +124,54 @@ def recordings(e, platform):
     return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob(f"{platform}-press-*.txt"), key=in_screen_order)]
 
 
+def hand_test(e, platform):
+    """(header, lines) of the test a person ran by hand on one platform, or None.
+
+    <platform>-hand.txt sits beside the machine's recordings and is laid out the same way. A line in square
+    brackets is the step that was taken; the lines after it are what the screen reader said, as reported.
+    The recorders never write this file, so recording an entry again leaves it alone.
+    """
+    f = HERE / "entries" / entry_key(e) / "recordings" / f"{platform}-hand.txt"
+    return read_recording(f) if f.exists() else None
+
+
+# Where each phone app's captions are written: the folder under probes/ and the files in it.
+CAPTION_SOURCES = {"swiftui": ("ios/SwiftUI", "*.swift"), "uikit": ("ios/UIKit", "*.swift"),
+                   "compose": ("android/app/src/main", "*.kt"), "views": ("android/views/src/main", "*.kt"),
+                   "rn-ios": ("react-native", "entries.tsx"), "rn-android": ("react-native", "entries.tsx"),
+                   "flutter-ios": ("flutter/lib", "entries.dart"), "flutter-android": ("flutter/lib", "entries.dart")}
+_captions = {}
+
+
+def captions(platform):
+    """The captions one probe app draws above its examples, such as "Use Toggle", read from its source."""
+    if platform not in _captions:
+        folder, pattern = CAPTION_SOURCES[platform]
+        src = "".join(f.read_text() for f in sorted((HERE / "probes" / folder).rglob(pattern)) if "/build/" not in str(f))
+        _captions[platform] = set(re.findall(r"""\b[Vv]ariant\(\s*["']([^"']+)["']""", src)) | set(re.findall(r'<Variant name="([^"]+)"', src))
+    return _captions[platform]
+
+
+def marked(e, platform, lines):
+    """A walk's lines as they are shown, with the two kinds that are not part of the example marked.
+
+    A walk starts at the top of the screen, so its first line is the screen's own title being read: the entry's
+    name, and "Heading" where the framework makes a title one. Without a mark, "button, Heading" above
+    "Save, Button" reads as two things the example said. The app's captions are text on the screen and are read
+    too. The web reference has neither.
+    """
+    if platform not in CAPTION_SOURCES:
+        return lines
+    out = []
+    for i, l in enumerate(lines):
+        if i == 0 and l.lower().startswith(e["slug"].lower()):
+            l = "[screen title] " + l
+        elif l in captions(platform):
+            l = "[caption] " + l
+        out.append(l)
+    return out
+
+
 # ---- developer documentation links for the APIs an option names ---------------------------------
 DOCS = yaml.safe_load((HERE / "docs.yaml").read_text())
 _PREFIXES = {"uikit": ["UIAccessibilityTraits.", "UIAccessibility.Notification.", "NSAttributedString.Key.", "UIControl."],
@@ -237,16 +285,17 @@ REC_LABELS = {"web": "Web reference", "swiftui": "SwiftUI", "uikit": "UIKit", "c
 
 
 def render_evidence(e):
-    """Everything behind an entry's ratings: the machine recordings, then every listening note."""
+    """Everything behind an entry's ratings: the tests by hand and the machine recordings, then every listening note."""
     key = entry_key(e)
     out = [banner(f"the files under maintaining/entries/{key}/"), "", f"# {title(e)}: evidence", "",
-           f"What the screen readers said for [{title(e)}](../entries/{key}.md): the machine recordings first, then every listening note, newest first.", "",
+           f"What the screen readers said for [{title(e)}](../entries/{key}.md): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
     for platform in REC_LABELS:
         walk, presses = recordings(e, platform)
-        runs = ([("Walking through the entry", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+        hand = hand_test(e, platform)
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the entry", (walk[0], marked(e, platform, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         if not runs:
             continue
         any_ = True
@@ -254,7 +303,7 @@ def render_evidence(e):
         for name, (meta, lines) in runs:
             out += [f"**{name}.** {meta['device']}, {fmt_date(meta['date'])}. {meta['method']}.", "", "```"] + lines + ["```", ""]
     if not any_:
-        out += ["No machine recording yet.", ""]
+        out += ["No recording yet.", ""]
     out += ["## Listening log", ""]
     notes = [(h, 0, i, "Web") for i, h in enumerate(e.get("web_heard", []))]
     for n, (k, label) in enumerate(PLATFORMS, start=1):
@@ -318,11 +367,15 @@ def guidance_blocks(e, key, rec_platforms):
         out += [heading("On the web"), para(spans(e["web"]))]
 
     out += [heading("Recorded in this app"),
-            small("What the screen reader said when a machine stepped through this screen. A line in brackets is the step the machine took.")]
+            small("A run marked Tested by hand is what a person heard with a real swipe and double tap, leaving out the top bar. "
+                  "The other runs are what a machine wrote down as it stepped through this screen, starting at the top. Words in square brackets are not spoken. "
+                  "[screen title] is this screen's own title being read, not part of the example. [caption] is one of the app's labels above an example. "
+                  "Any other words in brackets are the step the machine took.")]
     for platform in rec_platforms:
         walk, presses = recordings(e, platform)
         tag = {"os": "ios" if platform in IOS_RECORDINGS else "android"} if len(rec_platforms) > 1 else {}
-        runs = ([("Walking through the screen", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+        hand = hand_test(e, platform)
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the screen", (walk[0], marked(e, platform, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         for name, (meta, lines) in runs:
             out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": lines}, **tag)]
         if not runs:
@@ -338,7 +391,8 @@ def guidance_blocks(e, key, rec_platforms):
             out.append(para(spans(f"\"{e['hears'][hear_key]}\"", bold=f"The page says the user hears, with {reader}:")))
 
     h = latest(p.get("heard"))
-    if h:
+    hands = [hand_test(e, platform) for platform in rec_platforms]
+    if h and not all(t and t[0]["date"] >= h["date"] for t in hands):     # a test by hand since then says more, and is shown above
         out += [heading("Last listening note"), para(spans(heard_line(h)))]
     return out
 

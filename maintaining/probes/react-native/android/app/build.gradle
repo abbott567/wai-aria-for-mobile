@@ -117,3 +117,10 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// The Guidance screens come from ../../guidance.json, which maintaining/build.py writes. React Native's bundling
+// task watches only JavaScript and TypeScript, so without this a change to that file alone left the old
+// guidance in the app.
+tasks.matching { it.name.startsWith("createBundle") }.configureEach {
+    inputs.file(rootProject.file("../guidance.json"))
+}

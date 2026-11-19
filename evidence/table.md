@@ -2,11 +2,11 @@
 
 # `table` / `grid` / `row` / `cell`: evidence
 
-What the screen readers said for [`table` / `grid` / `row` / `cell`](../entries/table.md): the machine recordings first, then every listening note, newest first.
+What the screen readers said for [`table` / `grid` / `row` / `cell`](../entries/table.md): the tests by hand and the machine recordings first, then every listening note, newest first.
 
 ## Recordings
 
-Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -30,7 +30,7 @@ end of 35. table, grid, row, cell region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-table, Heading
+[screen title] table, Heading
 Item
 Price
 Apples
@@ -44,7 +44,7 @@ Price, £1.50
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-table, Heading
+[screen title] table, Heading
 Item
 Price
 Apples
@@ -58,7 +58,7 @@ Price, £1.50
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-table. Heading
+[screen title] table. Heading
 Item. Row 1. Column 1. In grid Prices. 3 rows. 2 columns
 Price. Column 2
 Apples. Row 2. Column 1
@@ -72,7 +72,7 @@ Pears. Row 3. Column 1
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-table
+[screen title] table
 Item. Column heading. Row 1. In grid Prices. 3 rows. 2 columns
 Price. Column heading
 Apples. Row 2. Item
@@ -86,7 +86,7 @@ Pears. Row 3. Item
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-table, Heading
+[screen title] table, Heading
 Item
 Price
 Apples
@@ -100,7 +100,7 @@ Price, £1.50
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-table. Heading
+[screen title] table. Heading
 Item
 Price
 Apples
@@ -114,7 +114,7 @@ Price, £1.50
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-table
+[screen title] table
 Item Price
 Apples Price, £1.20
 Pears Price, £1.50
@@ -125,7 +125,7 @@ Pears Price, £1.50
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-table
+[screen title] table
 Prices
 Item Price
 Apples Price, £1.20

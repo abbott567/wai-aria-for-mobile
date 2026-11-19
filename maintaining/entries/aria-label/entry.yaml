@@ -25,6 +25,7 @@ platforms:
     - date: 2026-09-25
       device: 'iPhone 16e, iOS 26.0, VoiceOver'
       text: '"Search, button"'
+    reviewed: 2026-11-19
     recommend: Use `.accessibilityLabel()`. It replaces the derived name, as on the web.
     options:
     - name: Set the label

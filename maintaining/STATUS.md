@@ -8,9 +8,9 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Reviewed | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | To hear | 5 | 6 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 16 |
-| Not yet reviewed | 38 | 37 | 44 | 42 | 43 | 43 | 43 | 44 | 44 | 378 |
+| Not yet reviewed | 38 | 36 | 44 | 42 | 43 | 43 | 43 | 44 | 44 | 377 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
@@ -72,7 +72,7 @@ None. Every framework's app has an example on every screen.
 
 | ARIA | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [aria-label](../entries/aria-label.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-label](../entries/aria-label.md) | Not yet | Reviewed 19 Nov 2026 | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-labelledby](../entries/aria-labelledby.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-describedby](../entries/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-hidden](../entries/aria-hidden.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -123,12 +123,12 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 
 | App | Version |
 | --- | --- |
-| ARIA UIKit | `da879a1` |
-| ARIA SwiftUI | `c74258f` |
-| ARIA Views | `a9830fc` |
-| ARIA Compose | `1c95dc5` |
-| ARIA RN | `4c11019` |
-| ARIA Flutter | `dda1606` |
+| ARIA UIKit | `4ffbbcf` |
+| ARIA SwiftUI | `ba6b6dd` |
+| ARIA Views | `c2b2f98` |
+| ARIA Compose | `de7c6c2` |
+| ARIA RN | `81508ea` |
+| ARIA Flutter | `ba5ccb2` |
 
 ## Other open items
 

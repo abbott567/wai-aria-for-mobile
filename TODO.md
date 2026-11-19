@@ -2,7 +2,7 @@
 
 The plain-English list of what is left. Tick things off as you go.
 
-It is organised by role and attribute, not by app. The common ones come first, so the things nearly every screen uses get checked in every framework before the rarer ones are looked at anywhere. Under each one, every app has its own tick.
+It is organised by role and attribute, not by app. The attributes come first, then the roles, and within each the common ones lead. Under each one, every app has its own tick.
 
 This page is written by hand and Claude keeps it up to date as you report results. The full tracker, with every entry and every framework, is [maintaining/STATUS.md](maintaining/STATUS.md).
 
@@ -24,9 +24,11 @@ There is one test app for each framework. Every name starts with "ARIA", so the 
 
 The iPhone apps stop opening on **25 November**. Ask Claude to reinstall them if you come back to this after then.
 
-## How to check one
+## How this works
 
-Each name below is one screen, and the same screen is in every app. Under each name there are nine ticks, one for every place that screen can be heard:
+Each name below is one screen, and the same screen is in every app. We take them one at a time. You run that screen's tests in each app and tell Claude what was said. Claude writes your words into the records, corrects the page where it is wrong, and ticks the apps off. Then the next one.
+
+Under each name there are nine ticks, one for every place that screen can be heard:
 
 - **Mac:** the web example, with VoiceOver. Open `maintaining/probes/web/index.html` in Safari.
 - **iPhone:** ARIA SwiftUI, ARIA UIKit, ARIA RN and ARIA Flutter, with VoiceOver and the Caption Panel on.
@@ -34,17 +36,17 @@ Each name below is one screen, and the same screen is in every app. Under each n
 
 That is 44 screens in nine places, so 396 ticks in all.
 
-In each app, open the screen and swipe through everything on it. Double tap each control and wait three seconds before you swipe on. Then press Guidance and compare: "Recorded in this app" is what the machine heard on that screen, and "What to ask for" is what the page claims.
+**Each name has a short set of numbered tests.** Do every test in every app, and write down what is said each time. The tests are the same in every app, so the apps can be compared like for like. Skip a test where the thing it names is not on that screen. On the Mac, "swipe right" is VO and the right arrow, and "double tap" is VO and Space. After a double tap, keep your finger off the screen for three seconds: some things are said late.
 
-**Two notes come first under each name.** "Not done by machine" is what the recordings leave out on that screen. "Check by hand" is what to do about it, in every app unless it names one.
+**Leave the top bar out of what you report.** The screen's title, Back and Guidance are the same on every screen, so a readout starts at the first thing below them.
 
-**A tick with only the app's name** means nothing is known to be wrong there. Listen, and report only what is wrong. If the screen sounds like its page says, tick it and move on.
+**"Not done by machine"** says what the recordings leave out on that screen. It is why the tests are what they are.
 
-**A tick with words after the app's name** is something already known about that screen in that app: a question the machine could not settle, a fault it recorded, or a place nobody has listened yet. Start with those, and say what you heard.
+**Words after an app's name** are something already known about that screen in that app: a question the machine could not settle, a fault it recorded, or a place nobody has listened yet. The tests should settle most of them.
 
-**ARIA RN and ARIA Flutter are new.** Nobody has listened to either of them yet, on either phone. What their pages say comes from the machine's recordings and the frameworks' own code. So for those two, send a line for every screen, even when it matches. `RN iPhone button: matches` is enough.
+**The Guidance button** at the top of every screen shows what the machine recorded there. A recording starts at the top of the screen, so its first line is the screen's own title being read out, marked `[screen title]`. It is not part of the example. On the "button" screen the title is the word "button", and VoiceOver calls a title a heading, so the recording opens with "button, Heading" before it reaches the "Save" button. A line marked `[caption]` is one of the app's own labels above an example.
 
-One tip for the iPhone: do a whole section in SwiftUI, UIKit and Flutter, then ask Claude to swap RN in and do the section again there. That saves swapping for every screen.
+**ARIA RN on the iPhone takes turns with ARIA Flutter**, because the iPhone holds three of the four. Leave the RN tick on the iPhone until you reach the end of a section, then ask Claude to swap RN in and do that section's RN ticks in one go.
 
 ## What the machine did, and what it cannot do
 
@@ -61,11 +63,545 @@ It cannot do these things on any screen, so they are always yours:
 - **Hear sounds or pauses.** It reads words only: from the Caption Panel on the iPhone, where a comma can go missing, and from TalkBack's log on the Pixel.
 - **Judge.** Whether what was said is good enough, and whether a rating is fair, is your call.
 
-**The Mac is further behind.** The web examples were last recorded on 11 to 13 October, before the screens lost their numbers. Only aria-live has been recorded since. Treat every Mac tick as a fresh listen. Recording them again is in section 4.
+**The Mac is further behind.** The web examples were last recorded on 11 to 13 October, before the screens lost their numbers. Only aria-live has been recorded since. Treat every Mac tick as a fresh listen. Recording them again is in section 5.
 
-## 1. First: the common ones
+## 1. Attributes: the common ones
 
-Eighteen that nearly every screen in an app uses: the basic roles, names, form controls and the states that change. Finish these in every app before starting on section 2.
+Ten that turn up on nearly every screen: names, hidden things, form states and the states that change. Start here.
+
+### aria-label
+
+**Not done by machine:** Nothing was pressed. The machine only read the button in each app, so what is said at a double tap was never recorded.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Search". Wait three seconds.
+
+**Good to know:** The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Compose has two "Search" buttons, under "Replace the name" and "Icon with a description": do test 2 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [x] **ARIA SwiftUI.** Done on 19 November. On focus "Search, button"; at a double tap "Search". Matches the page.
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-labelledby
+
+**Not done by machine:** Nothing was typed. The machine does not swipe, so it cannot say whether you hear "Postcode" once or twice on the way through: in most apps the visible word is its own stop as well as the field's name.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap the "Postcode" field and wait for the keyboard.
+
+**Good to know:** In test 1, listen for "Postcode" being said twice: once on its own and once as the field's name. SwiftUI has two fields, under "Pair the label with the field" and "Use LabeledContent": do test 2 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] **ARIA SwiftUI.** The field under "Pair the label with the field" was recorded as "Text field" with no name. The page says VoiceOver names it "Postcode".
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-hidden
+
+**Not done by machine:** The machine could not touch the star to prove it stays silent under a finger. The recordings only show that swiping would skip it.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Put a finger on the star.
+
+**Good to know:** Write "nothing" if the star is silent, which is the right result. UIKit has two stars, under "Hide one view" and "Hide a subtree": do test 2 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-checked
+
+**Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded. "Select all", the half-ticked one, was read but never pressed in any app.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Agree to terms". Wait three seconds.
+3. Swipe away and come back to it.
+4. Double tap "Select all". Wait three seconds.
+5. Swipe away and come back to it.
+
+**Good to know:** "Select all" is the half-ticked one. UIKit and Views do not have it, so skip tests 4 and 5 there. They have two "Agree to terms" each instead: do tests 2 and 3 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] **ARIA SwiftUI.** Double tap "Agree to terms". Write down what is said, then swipe away and back and write down how it reads now.
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
+  - [ ] ARIA Flutter
+- [ ] **Decide the rating.** Flutter is rated Workaround. On the iPhone it reads as a working switch, but a mixed checkbox reads as "off", so the mixed state is lost. Claude has not changed it.
+
+### aria-required
+
+**Not done by machine:** Nothing was typed, and nothing on this screen checks the field, so there is no "this is required" error to record. The machine only read how the field is named.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap the "Name" field and wait for the keyboard.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-invalid
+
+**Not done by machine:** After pressing "Validate" the machine went back to the button, not to the field. How the field reads once it is marked wrong, and whether the error message can be reached by swiping, is not recorded. Nothing was typed. The error being spoken at the press was recorded in all eight apps.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Validate". Wait three seconds.
+3. Swipe back to the field.
+4. Swipe right from the field, one stop at a time, to the end.
+
+**Good to know:** Test 3 is the one the machine missed: how the field reads once it is marked wrong. On the Mac there is no "Validate" button, because the field is wrong from the start: do test 1 only.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] **ARIA SwiftUI.** The field was recorded as "craig@, Text field", with no "Email".
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] **ARIA RN.** The field was recorded as "craig@. Edit box", with no "Email".
+  - [ ] ARIA Flutter
+
+### aria-disabled
+
+**Not done by machine:** The machine placed the screen reader straight on "Submit". It did not prove you can reach a disabled button by swiping, and it did not press it.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Submit".
+
+**Good to know:** In test 1, say whether swiping reaches "Submit" at all. In test 2 nothing should happen. UIKit has two, under "Disable the control" and "Custom element": do test 2 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-expanded
+
+**Not done by machine:** The machine did not read the details the button reveals, or check that they come next when you swipe. On the iPhone, what VoiceOver says at a real double tap is not recorded; only SwiftUI showed "Expanded" at the press. On the Pixel, TalkBack also offers expand and collapse through its actions, which the machine cannot use.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Show details". Wait three seconds.
+3. Swipe right once.
+4. Swipe left, back to "Show details".
+5. Double tap it again. Wait three seconds.
+
+**Good to know:** Test 3 shows whether the details that appeared are the next stop. Compose and Views have two buttons each, under "Add the expand and collapse actions" and "Also announce the change": do tests 2 to 5 on both.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] **ARIA SwiftUI.** Double tap "Show details". Write down what is said, then swipe away and back and write down how it reads now.
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] **ARIA Flutter.** The state is spoken twice: "collapsed. collapsed, Show details. Button". The page's own advice causes it: it says to put the state in the value for the iPhone's sake, and the Pixel speaks the state by itself as well.
+
+### aria-selected
+
+**Not done by machine:** After choosing "Sent" the machine went back to "Sent" only. It did not return to "Inbox" to hear that "selected" has gone. On the iPhone, what VoiceOver says at a real double tap is not recorded. On the Mac the example was read but never pressed.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Sent". Wait three seconds.
+3. Swipe left to "Inbox".
+4. Swipe right to "Sent".
+
+**Good to know:** Test 3 is the one the machine missed: whether "Inbox" stops saying "selected".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] **ARIA RN.** The recorder reached "Inbox" and could not find "Sent". Check that you can swipe to "Sent".
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] **ARIA Flutter.** At the press the machine heard "Sent" with no "selected". The other three Pixel apps said both.
+
+### aria-live
+
+**Not done by machine:** The machine pressed "Add item" once and recorded "1 items in basket" being spoken, in all eight apps and on the Mac. It cannot tell whether a message waits its turn or cuts in over other speech, and it did not press twice.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Add item". Keep still for three seconds.
+3. Double tap it again. Keep still for three seconds.
+4. Double tap it once more and swipe right at once.
+
+**Good to know:** Test 4 shows whether the message survives when you move on straight away: say whether it was spoken, late or lost.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [x] **ARIA SwiftUI.** Done on 18 November.
+  - [x] **ARIA UIKit.** Done on 18 November.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+## 2. Attributes: the rest
+
+The other eleven: descriptions, pop-ups, values and the rarer ones.
+
+### aria-describedby
+
+**Not done by machine:** The machine cannot swipe down, so the extra content on the second "Open report" in SwiftUI and UIKit was never asked for. It also cannot hear the pause before a description, which is how a listener tells a hint from part of the name.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Open report". Wait three seconds.
+3. Touch the second "Open report", then swipe down once.
+
+**Good to know:** The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Test 3 is for SwiftUI and UIKit only. They have a second button below "Custom content for text that must be heard", and swiping down is how its extra content is asked for.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** This one needs a finger. Find "Open report" below the caption "Custom content for text that must be heard". Touch it to focus it. Write down what is said. Then swipe down once. Is "Opens in a new window" spoken?
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-pressed
+
+**Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded, in any of the four apps.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Bold". Wait three seconds.
+3. Swipe away and come back to it.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] **ARIA SwiftUI.** Double tap "Bold". Write down what is said, then swipe away and back and write down how it reads now.
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** The change was logged three times at the press: "Bold off", "BOLD OFF", "Bold off". Do you hear it once or three times?
+  - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
+  - [ ] **ARIA Flutter.** At the press the machine heard "not ticked", not "off". On coming back it read "off. Bold. Switch".
+
+### aria-current
+
+**Not done by machine:** The machine read the three items and pressed none of them.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Orders". Wait three seconds.
+3. Swipe left to "Home".
+
+**Good to know:** In test 1, listen for how "Home" is marked as the current one, and for what the other two say. Nothing is expected to change when "Orders" is pressed; tests 2 and 3 confirm it.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-haspopup
+
+**Not done by machine:** Where a menu opened, the machine wrote down only the first item, "Rename". It did not go through the menu, choose anything or close it, so where the screen reader lands afterwards is unknown. It could not open the UIKit button under "Use a system menu" at all: that one answers only to a real tap. In RN and Flutter the press makes "Rename" and "Delete" appear below the button; nothing was said, and the machine did not go to them.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Options". Wait three seconds.
+3. Swipe right, one stop at a time, through everything that appeared.
+4. Double tap "Rename".
+
+**Good to know:** Test 4 closes the menu: write down what is said next, which shows where you land. SwiftUI and UIKit have two "Options" each: do tests 2 to 4 on both. The second one in SwiftUI, under "Say it in the hint", opens nothing. The machine could not open the first one in UIKit, under "Use a system menu".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Two to do. The machine could not open the first "Options", below "Use a system menu": double tap it and write down what is said and how the menu items read. Then do the same with the second, below "Say it in the hint", which opens a different kind of menu.
+  - [ ] ARIA RN
+  - [ ] **ARIA Flutter.** Recorded as "Options, Opens a menu", with no "button".
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-modal
+
+**Not done by machine:** This one is about being kept inside a pop-up, and that takes swiping. The machine opened the pop-up and wrote down the first thing said. It did not swipe around inside it, try to swipe out of it, or close it.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Delete item". Wait three seconds.
+3. Swipe right, one stop at a time, until nothing new comes.
+4. Swipe left, one stop at a time, until nothing new comes.
+5. Double tap "Cancel".
+6. Open it again, then close it with the go-back gesture.
+
+**Good to know:** Tests 3 and 4 are the point of this one. Say if you ever land on anything behind the pop-up: the screen's title, Back, Guidance or "Delete item". Tests 5 and 6 show where you land when it closes. The go-back gesture is a two-finger scrub on the iPhone, swipe down then left on the Pixel, and Escape on the Mac.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] **ARIA Flutter.** With the pop-up open, the machine landed on a stop called "Dismiss". Find it, and say what it does.
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** On opening, the machine heard "This cannot be undone.", not the title, "Delete this item?".
+  - [ ] **ARIA RN.** On opening, the machine heard "This cannot be undone.", not the title, "Delete this item?".
+  - [ ] ARIA Flutter
+
+### aria-busy
+
+**Not done by machine:** The machine pressed "Load results" and went back to the button. It did not read the results while they were loading, which takes about two seconds. On the iPhone it takes one reading about four seconds after a press, so "Loading results" was never caught there.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Load results". Keep still for five seconds.
+3. Double tap it again and swipe right at once, onto the text below.
+4. Wait five seconds, then swipe away and come back to the text.
+
+**Good to know:** Loading takes about two seconds. Test 3 catches how the text reads while it is loading, which the machine missed: listen for "busy".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] **ARIA RN.** Nothing was spoken at the press or when the results arrived.
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] **ARIA RN.** Nothing was spoken at the press or when the results arrived.
+  - [ ] ARIA Flutter
+
+### aria-valuenow
+
+**Not done by machine:** The machine cannot swipe up or down, so the value was never changed. Only "40 percent" at rest is recorded.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Swipe up once on "Volume".
+3. Swipe down once.
+4. Keep swiping down until the value stops changing.
+
+**Good to know:** Test 4 shows whether a lowest value is ever said. On the Mac, go into the slider and use the arrow keys.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] **ARIA RN.** Recorded as "40. Volume, 40 percent. Slider": the number is said twice.
+  - [ ] ARIA Flutter
+
+### aria-level
+
+**Not done by machine:** The machine read the heading. It could not move through headings by level.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Move by headings until you reach "Delivery".
+
+**Good to know:** To move by headings: on the iPhone turn the rotor to Headings and swipe down; on the Pixel set TalkBack's reading control to Headings and swipe down; on the Mac press VO, Command and H. Listen for a level, such as "heading level 2".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] ARIA UIKit
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-posinset
+
+**Not done by machine:** Nothing to press here. The machine read each item in each app.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+
+**Good to know:** Nothing here changes when pressed, so there is only the one test. Listen for each item's place: "1 of 3", "2 of 3", "3 of 3".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-roledescription
+
+**Not done by machine:** Nothing to press here. The machine read the one element in each app.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+
+**Good to know:** Nothing here changes when pressed, so there is only the one test. Listen for "slide" after "Welcome to the tour".
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] ARIA Compose
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+### aria-controls
+
+**Not done by machine:** After the press the machine went back to the button. It did not swipe on to see whether the panel comes next, which is all this one can offer on a phone.
+
+**Tests.** Do each one in every app, and write down what is said.
+
+1. Swipe right through everything below the title.
+2. Double tap "Toggle filters". Wait three seconds.
+3. Swipe right once.
+4. Go back to "Toggle filters" and swipe left once.
+
+**Good to know:** Test 3 shows whether the panel that appeared is the very next stop. Test 4 shows whether it has landed before the button instead.
+
+- **Mac**
+  - [ ] Web example
+- **iPhone**
+  - [ ] ARIA SwiftUI
+  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+- **Pixel**
+  - [ ] **ARIA Compose.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [ ] ARIA Views
+  - [ ] ARIA RN
+  - [ ] ARIA Flutter
+
+## 3. Roles: the common ones
+
+Eight basic roles and form controls. These still have a "Check by hand" note where the attributes have numbered tests; Claude will turn them into tests in the same way before you start on them.
 
 ### button
 
@@ -143,63 +679,6 @@ Eighteen that nearly every screen in an app uses: the basic roles, names, form c
   - [ ] ARIA RN
   - [ ] ARIA Flutter
 
-### aria-label
-
-**Not done by machine:** Nothing was pressed. The machine only read the button in each app.
-
-**Check by hand:** Each app should say "Search" and "button", and never the icon's own name. Compose has two, under "Replace the name" and "Icon with a description".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-labelledby
-
-**Not done by machine:** Nothing was typed. The machine does not swipe, so it cannot say whether you hear "Postcode" once or twice on the way through: in most apps the visible word is its own stop as well as the field's name.
-
-**Check by hand:** Swipe through and write down the order, and whether "Postcode" is said twice. Then double tap the field. Is "Postcode" still said once the keyboard is up?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] **ARIA SwiftUI.** The field under "Pair the label with the field" was recorded as "Text field" with no name. The page says VoiceOver names it "Postcode".
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-hidden
-
-**Not done by machine:** The machine could not touch the star to prove it stays silent under a finger. The recordings only show that swiping would skip it.
-
-**Check by hand:** Swipe: you should hear "Featured item" and no star. Then put a finger on the star. Nothing should be said. UIKit has two, under "Hide one view" and "Hide a subtree".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
 ### textbox
 
 **Not done by machine:** Nothing was typed. What is said when editing starts, as you type, and when you come back to a field with text in it is not recorded.
@@ -238,26 +717,6 @@ Eighteen that nearly every screen in an app uses: the basic roles, names, form c
   - [ ] **ARIA RN.** Double tap "Send me updates". Is anything spoken at that moment? The machine heard nothing, and "not ticked" on coming back.
   - [ ] ARIA Flutter
 - [ ] **Decide the rating.** Flutter is rated Workaround. On the iPhone a Flutter checkbox now reads as a working switch, which is closer to Similar. Claude has not changed it.
-
-### aria-checked
-
-**Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded. "Select all", the half-ticked one, was read but never pressed in any app.
-
-**Check by hand:** Double tap "Agree to terms" in each app and write down what is said. Then listen to "Select all": it was recorded as "mixed" in SwiftUI and RN, "Partially ticked" in Compose and Flutter on the Pixel, and "off" in Flutter on the iPhone. Double tap it and say what it becomes. UIKit and Views have no half-ticked example; they have two "Agree to terms" each.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] **ARIA SwiftUI.** Double tap "Agree to terms". Write down what is said, then swipe away and back and write down how it reads now.
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
-  - [ ] ARIA Flutter
-- [ ] **Decide the rating.** Flutter is rated Workaround. On the iPhone it reads as a working switch, but a mixed checkbox reads as "off", so the mixed state is lost. Claude has not changed it.
 
 ### radio
 
@@ -298,218 +757,9 @@ Eighteen that nearly every screen in an app uses: the basic roles, names, form c
   - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
   - [ ] **ARIA Flutter.** At the press the machine heard "not ticked", not "off". On coming back it read "off. Notifications. Switch".
 
-### aria-required
+## 4. Roles: the rest
 
-**Not done by machine:** Nothing was typed, and nothing on this screen checks the field, so there is no "this is required" error to record. The machine only read how the field is named.
-
-**Check by hand:** Each app should say "required" with the field's name. It was recorded as "Name (required)" in seven apps and "Name, required" in UIKit. Double tap the field. Is "required" still said once the keyboard is up?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-invalid
-
-**Not done by machine:** After pressing "Validate" the machine went back to the button, not to the field. How the field reads once it is marked wrong, and whether the error message can be reached by swiping, is not recorded. Nothing was typed. The error being spoken at the press was recorded in all eight apps.
-
-**Check by hand:** Double tap "Validate" and write down what is said. Swipe back to the field. How does it read now: is the error part of it? Swipe on. Is the message a stop of its own? Then correct the address, double tap "Validate" again and say what you hear.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] **ARIA SwiftUI.** The field was recorded as "craig@, Text field", with no "Email".
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] **ARIA RN.** The field was recorded as "craig@. Edit box", with no "Email".
-  - [ ] ARIA Flutter
-
-### aria-disabled
-
-**Not done by machine:** The machine placed the screen reader straight on "Submit". It did not prove you can reach a disabled button by swiping, and it did not press it.
-
-**Check by hand:** Swipe to "Submit". Can you reach it? You should hear "dimmed" on the iPhone and "disabled" on the Pixel. Double tap it. Nothing should happen; say what you hear. UIKit has two, under "Disable the control" and "Custom element".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-expanded
-
-**Not done by machine:** The machine did not read the details the button reveals, or check that they come next when you swipe. On the iPhone, what VoiceOver says at a real double tap is not recorded; only SwiftUI showed "Expanded" at the press. On the Pixel, TalkBack also offers expand and collapse through its actions, which the machine cannot use.
-
-**Check by hand:** Double tap "Show details" and write down what is said. Swipe right. Are the details the next stop? Double tap again. Is "collapsed" said? Compose and Views have two each: the one under "Add the expand and collapse actions" said nothing at the press, and the one under "Also announce the change" said "Expanded".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] **ARIA SwiftUI.** Double tap "Show details". Write down what is said, then swipe away and back and write down how it reads now.
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] **ARIA Flutter.** The state is spoken twice: "collapsed. collapsed, Show details. Button". The page's own advice causes it: it says to put the state in the value for the iPhone's sake, and the Pixel speaks the state by itself as well.
-
-### aria-selected
-
-**Not done by machine:** After choosing "Sent" the machine went back to "Sent" only. It did not return to "Inbox" to hear that "selected" has gone. On the iPhone, what VoiceOver says at a real double tap is not recorded. On the Mac the example was read but never pressed.
-
-**Check by hand:** Double tap "Sent" and write down what is said. Swipe to "Inbox". Is "selected" gone? On the Pixel, Compose and RN call these "Tab"; Views and Flutter call them "Button".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] **ARIA RN.** The recorder reached "Inbox" and could not find "Sent". Check that you can swipe to "Sent".
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] **ARIA Flutter.** At the press the machine heard "Sent" with no "selected". The other three Pixel apps said both.
-
-### aria-live
-
-**Not done by machine:** The machine pressed "Add item" once and recorded "1 items in basket" being spoken, in all eight apps and on the Mac. It cannot tell whether a message waits its turn or cuts in over other speech, and it did not press twice.
-
-**Check by hand:** Double tap "Add item" twice, a few seconds apart, and write down what is said each time. Then double tap and swipe away at once. Is the message still spoken, late, or lost?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [x] **ARIA SwiftUI.** Done on 18 November.
-  - [x] **ARIA UIKit.** Done on 18 November.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-## 2. Next
-
-Thirteen that most apps use somewhere: pop-ups, tabs, menus, sliders and the like.
-
-### aria-describedby
-
-**Not done by machine:** The machine cannot swipe down, so the extra content on the second "Open report" in SwiftUI and UIKit was never asked for. It also cannot hear the pause before a description, which is how a listener tells a hint from part of the name.
-
-**Check by hand:** In every app, is "Opens in a new window" said after the name? In SwiftUI and UIKit, find the second "Open report", below "Custom content for text that must be heard". Touch it, write down what is said, then swipe down once. Is the description spoken then?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** This one needs a finger. Find "Open report" below the caption "Custom content for text that must be heard". Touch it to focus it. Write down what is said. Then swipe down once. Is "Opens in a new window" spoken?
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-pressed
-
-**Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded, in any of the four apps.
-
-**Check by hand:** Double tap "Bold" in each app and write down what is said. On the Pixel the machine heard "Off" at the press in Compose, "Bold off" in Views, "not ticked" in Flutter and nothing in RN.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] **ARIA SwiftUI.** Double tap "Bold". Write down what is said, then swipe away and back and write down how it reads now.
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** The change was logged three times at the press: "Bold off", "BOLD OFF", "Bold off". Do you hear it once or three times?
-  - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
-  - [ ] **ARIA Flutter.** At the press the machine heard "not ticked", not "off". On coming back it read "off. Bold. Switch".
-
-### aria-current
-
-**Not done by machine:** The machine read the three items and pressed none of them.
-
-**Check by hand:** "Home" should be marked as the current one. Every app was recorded saying "selected"; none says "current page" as the web does. Compose also says "Not selected" on the other two. On the Pixel only RN calls them links; Compose, Views and Flutter say "Button".
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-haspopup
-
-**Not done by machine:** Where a menu opened, the machine wrote down only the first item, "Rename". It did not go through the menu, choose anything or close it, so where the screen reader lands afterwards is unknown. It could not open the UIKit button under "Use a system menu" at all: that one answers only to a real tap. In RN and Flutter the press makes "Rename" and "Delete" appear below the button; nothing was said, and the machine did not go to them.
-
-**Check by hand:** Double tap each "Options" and write down what is said as the menu opens. Swipe through the items and write down how they read. Choose one, or close the menu, and say where you land. In SwiftUI the second "Options", under "Say it in the hint", is only there to be read and opens nothing.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Two to do. The machine could not open the first "Options", below "Use a system menu": double tap it and write down what is said and how the menu items read. Then do the same with the second, below "Say it in the hint", which opens a different kind of menu.
-  - [ ] ARIA RN
-  - [ ] **ARIA Flutter.** Recorded as "Options, Opens a menu", with no "button".
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-modal
-
-**Not done by machine:** This one is about being kept inside a pop-up, and that takes swiping. The machine opened the pop-up and wrote down the first thing said. It did not swipe around inside it, try to swipe out of it, or close it.
-
-**Check by hand:** Double tap "Delete item" and write down what is said as it opens. Swipe right until it stops, then left until it stops. Do you ever land on anything behind the pop-up: the screen's title, Back, Guidance or "Delete item"? Close it with "Cancel", then open it again and close it with the go-back gesture. Where does the screen reader land each time?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] **ARIA Flutter.** With the pop-up open, the machine landed on a stop called "Dismiss". Find it, and say what it does.
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** On opening, the machine heard "This cannot be undone.", not the title, "Delete this item?".
-  - [ ] **ARIA RN.** On opening, the machine heard "This cannot be undone.", not the title, "Delete this item?".
-  - [ ] ARIA Flutter
+The other fifteen: pop-ups, tabs, menus, sliders, tables and the rarer ones.
 
 ### dialog
 
@@ -667,124 +917,6 @@ Thirteen that most apps use somewhere: pop-ups, tabs, menus, sliders and the lik
   - [ ] **ARIA RN.** Recorded as plain text: "Apples", "Pears", "Plums". The page says the Pixel gets the list announcements.
   - [ ] ARIA Flutter
 
-## 3. Later: the rarer ones
-
-Thirteen that turn up less often, or that have little or nothing to hear on a phone.
-
-### aria-busy
-
-**Not done by machine:** The machine pressed "Load results" and went back to the button. It did not read the results while they were loading, which takes about two seconds. On the iPhone it takes one reading about four seconds after a press, so "Loading results" was never caught there.
-
-**Check by hand:** Double tap "Load results" and swipe straight to the text below. What does it say while loading: is "busy" said anywhere? Then wait. Is the finish announced? Recorded at the finish: "results loaded" in SwiftUI, UIKit and Flutter, "Loading results" then "3 results loaded" in Compose and Views.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] **ARIA RN.** Nothing was spoken at the press or when the results arrived.
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] **ARIA RN.** Nothing was spoken at the press or when the results arrived.
-  - [ ] ARIA Flutter
-
-### aria-valuenow
-
-**Not done by machine:** The machine cannot swipe up or down, so the value was never changed. Only "40 percent" at rest is recorded.
-
-**Check by hand:** Swipe up once and down once on "Volume" and write down what is said each time. Is the new value given in words, such as "50 percent"? Go to both ends. Is a lowest or highest value ever said?
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] **ARIA RN.** Recorded as "40. Volume, 40 percent. Slider": the number is said twice.
-  - [ ] ARIA Flutter
-
-### aria-level
-
-**Not done by machine:** The machine read the heading. It could not move through headings by level.
-
-**Check by hand:** Is a level ever said? Only SwiftUI was recorded with one: "Delivery, Heading level 2". The other seven apps said "Heading" alone. On the iPhone set the rotor to Headings and check "Delivery" is found.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-posinset
-
-**Not done by machine:** Nothing to press here. The machine read each item in each app.
-
-**Check by hand:** Each item should give its place: "1 of 3", "2 of 3", "3 of 3". All eight apps were recorded doing so. Compose and Views add "In list. 3 items" on the first.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-roledescription
-
-**Not done by machine:** Nothing to press here. The machine read the one element in each app.
-
-**Check by hand:** Each app should say "Welcome to the tour" and then "slide". All eight were recorded doing so.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] ARIA Compose
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
-### aria-controls
-
-**Not done by machine:** After the press the machine went back to the button. It did not swipe on to see whether the panel comes next, which is all this one can offer on a phone.
-
-**Check by hand:** Double tap "Toggle filters". Is anything said? "Filter panel content" was recorded at the press in SwiftUI and UIKit, and nothing in the other six. Swipe right once. Is "Filter panel content" the very next stop? In Compose, check it comes after the button and not before.
-
-- **Mac**
-  - [ ] Web example
-- **iPhone**
-  - [ ] ARIA SwiftUI
-  - [ ] **ARIA UIKit.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-- **Pixel**
-  - [ ] **ARIA Compose.** Nobody has listened to this one yet. Say what you hear, even if it matches.
-  - [ ] ARIA Views
-  - [ ] ARIA RN
-  - [ ] ARIA Flutter
-
 ### spinbutton
 
 **Not done by machine:** The machine cannot swipe up or down, so the number was never changed. It also did not press the two buttons of the SwiftUI stepper.
@@ -918,11 +1050,11 @@ Thirteen that turn up less often, or that have little or nothing to hear on a ph
   - [ ] **ARIA RN.** The box that should be skipped was read, as "▢".
   - [ ] ARIA Flutter
 
-## 4. Decisions only you can make
+## 5. Decisions only you can make
 
 Nothing to listen to here. Tell Claude what you want.
 
-- [ ] **Is the order right?** Which roles and attributes count as common is Claude's judgement. Say if any should move up or down a section.
+- [ ] **Is the order right?** The attributes come first, as you asked. Which ones count as common, in sections 1 and 3, is Claude's judgement. Say if any should move.
 - [ ] **The ratings marked "Decide the rating" above:** checkbox, aria-checked, radio, tablist, menu, combobox and progressbar. The words on those pages are now right, but each rating was set when the page said something else.
 - [ ] **The iPhone has room for three of its four test apps.** Apple allows three apps from a free developer account, so React Native and Flutter take turns. Two ways forward:
   - leave it. Claude swaps them when needed, and the recorder does it by itself. It takes seconds.
@@ -933,17 +1065,23 @@ Nothing to listen to here. Tell Claude what you want.
 
 ## How to tell Claude what you heard
 
-One line for each thing you tried. Give the app, the screen's name, the button's name, the exact words from the captions, and whether the page is right.
+Name the screen and the app, then give what was said for each test, by its number. Leave out the screen's title and the Back and Guidance buttons. This shows the shape; the words are made up:
 
 ```
-UIKit aria-haspopup "Options" (Say it in the hint): after double tap: "Alert, Rename, button". Verdict: stands
-UIKit alert "Break connection": after double tap: nothing. Verdict: component broken
-SwiftUI aria-expanded "Show details": after double tap: "Expanded". Swiped back: "Show details, Expanded, button". Verdict: stands
-Flutter iPhone aria-live "Add item": after double tap: "1 items in basket". Verdict: stands
+aria-expanded: SwiftUI
+1. Show details, collapsed, button
+2. Expanded
+3. Delivery takes 3 to 5 days
+4. Show details, expanded, button
+5. Collapsed
 ```
 
-For React Native and Flutter, say which phone, because the same app can behave differently on each.
+- Put a slash between one stop and the next. Write "nothing" when nothing was said.
+- Where an app has two examples, say which one by its caption.
+- For RN and Flutter, say which phone, because the same app can behave differently on each.
+- Shortcuts are fine: "same as SwiftUI" for an app that said exactly the same, and "1 as recorded" when test 1 matches the Guidance screen word for word.
+- Send one screen at a time: all the apps for one name. Claude answers before you start the next.
 
-Short is fine. `Compose radio "Express": stands` is enough when it matches, and `button: all fine on the iPhone` is enough for a whole screen. Send a few at a time. The longer guide is [maintaining/reviewing.md](maintaining/reviewing.md).
+You do not need to give a verdict. Claude compares your words with the page and the recording, says where they differ, and asks before changing any rating. The longer guide to listening is [maintaining/reviewing.md](maintaining/reviewing.md).
 
 What was fixed on 19 November, and what the recordings showed, is in [maintaining/history.md](maintaining/history.md).

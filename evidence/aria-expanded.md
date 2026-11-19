@@ -2,11 +2,11 @@
 
 # `aria-expanded`: evidence
 
-What the screen readers said for [`aria-expanded`](../entries/aria-expanded.md): the machine recordings first, then every listening note, newest first.
+What the screen readers said for [`aria-expanded`](../entries/aria-expanded.md): the tests by hand and the machine recordings first, then every listening note, newest first.
 
 ## Recordings
 
-Verbatim from the saved runs of the probe apps. A line in brackets is the step taken; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -32,7 +32,7 @@ end of 5. aria-expanded region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-expanded, Heading
+[screen title] aria-expanded, Heading
 Show details, Collapsed, Button
 ```
 
@@ -49,7 +49,7 @@ Show details, Collapsed, Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-expanded, Heading
+[screen title] aria-expanded, Heading
 Show details, Collapsed, Button
 ```
 
@@ -66,11 +66,11 @@ Show details, Collapsed, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-expanded. Heading
-Add the expand and collapse actions
+[screen title] aria-expanded. Heading
+[caption] Add the expand and collapse actions
 collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-Also announce the change
+[caption] Also announce the change
 collapsed. Collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
@@ -102,11 +102,11 @@ collapsed. Collapsed. Show details. Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-expanded
-Add the expand and collapse actions
+[screen title] aria-expanded
+[caption] Add the expand and collapse actions
 collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-Also announce the change
+[caption] Also announce the change
 collapsed. Collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
@@ -138,7 +138,7 @@ collapsed. Collapsed. SHOW DETAILS. Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-expanded, Heading
+[screen title] aria-expanded, Heading
 Show details, Button
 ```
 
@@ -155,7 +155,7 @@ Show details, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-expanded. Heading
+[screen title] aria-expanded. Heading
 collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
@@ -176,7 +176,7 @@ collapsed. Show details. Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-aria-expanded
+[screen title] aria-expanded
 Show details, collapsed, Button
 ```
 
@@ -193,7 +193,7 @@ Show details, collapsed, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-aria-expanded
+[screen title] aria-expanded
 collapsed. collapsed, Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```

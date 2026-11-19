@@ -39,7 +39,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 
 - `README.md` - this page
 - `changing-things.md` - how to change a rating, the advice, a quote or a listening note, step by step
-- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute, the common ones first, with nine ticks under each: the web example on the Mac, the four apps on the iPhone and the four on the Pixel, and anything known about one app written after that app's name. Each entry opens with two notes, "Not done by machine" and "Check by hand", written from that entry's recordings: rewrite them when the entry is recorded again or its `press:` list changes; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
+- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute: the attributes first, then the roles, the common ones leading in each. Under each are nine ticks: the web example on the Mac, the four apps on the iPhone and the four on the Pixel, with anything known about one app written after that app's name. Each entry opens with "Not done by machine", then a numbered set of tests to run by hand in every app and report by number (the roles still have a "Check by hand" note until their tests are written). Both are written from that entry's recordings: rewrite them when the entry is recorded again or its `press:` list changes; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
@@ -105,14 +105,17 @@ A tag with a slash, such as `state / none`, means the two operating systems a fr
 
 ## What is in a recording
 
-A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
+A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken. The first line of a walk is the screen's own title being read, such as "button, Heading" on the button screen, because a walk starts at the top; the files keep it as it was spoken.
 
 - `<platform>-walk.txt` is a walk through every element on the entry's screen. The platforms are listed under "Recording by machine" below.
+- `<platform>-hand.txt` is a test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is the test that was run, numbered and worded as in `TODO.md`; the lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar. Claude writes the file from the report, one per app, and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. The recorders never write or remove it. Its date and `reviewed` in `entry.yaml` are set together.
 - `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3`.
 
 On the Pixel a line starting `(hint)` is TalkBack's usage hint, printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
 
-`record.py` overwrites the file of the same name.
+`record.py` overwrites the file of the same name. It leaves the `-hand.txt` files alone.
+
+Where an app has a test by hand, the evidence page and the app's Guidance screen show it first, above the machine's runs. The Guidance screen then drops its "Last listening note" if that note is older than the test.
 
 ## The Guidance screens in the apps
 
@@ -120,6 +123,7 @@ Every entry's screen in every probe app has a Guidance button in its top bar. It
 
 - **Nothing is typed into the apps.** The build writes one `guidance.json` per app: `probes/ios/SwiftUI/`, `probes/ios/UIKit/`, `probes/android/app/src/main/assets/`, `probes/android/views/src/main/assets/`, `probes/react-native/` and `probes/flutter/assets/`. Each is a list of blocks to draw for each entry: a heading, a paragraph, the lines of a recording, or small print. The words, the section names and their order are decided in `guidance_blocks()` in `build.py`; each app has one small file, `Guidance.swift`, `Guidance.kt`, `guidance-screen.tsx` or `guidance.dart`, that only draws them.
 - **An app shows what it was built with.** After a change to an entry's advice, or a new recording, run the build and then rebuild and reinstall the apps. The last line of every Guidance screen is a version code, and `STATUS.md` lists the current one for each app. If the two differ, the app on the phone is behind.
+- **A walk's title and caption lines are marked where a recording is shown,** on the Guidance screens and the evidence pages: `[screen title]` on the first line and `[caption]` on each of the app's own labels above an example. Unmarked, "button, Heading" above "Save, Button" read as two things the example had said. `marked()` in `build.py` adds the marks, taking the captions from each app's source; the recording files are not changed.
 - **The recorders leave the Guidance button out,** as they do Back. It is in the top bar so that nothing below the bar, which is what a recording covers, changes.
 
 ## Changing a rating or a recommendation
