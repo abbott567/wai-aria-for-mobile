@@ -39,7 +39,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 
 - `README.md` - this page
 - `changing-things.md` - how to change a rating, the advice, a quote or a listening note, step by step
-- `../TODO.md` - the plain-English to-do list at the root, written by hand for Craig. It is organised by role and attribute: the attributes first, then the roles, the common ones leading in each. Under each are nine ticks: the web example on the Mac, the four apps on the iPhone and the four on the Pixel, with anything known about one app written after that app's name. Each entry opens with "Not done by machine", then a numbered set of tests to run by hand in every app and report by number (the roles still have a "Check by hand" note until their tests are written). Both are written from that entry's recordings: rewrite them when the entry is recorded again or its `press:` list changes; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
+- `../TODO.md` - the plain-English to-do list at the root, written by hand. It is organised by role and attribute: the attributes first, then the roles, the common ones leading in each. Under each are nine ticks: the web example on the Mac, the four apps on the iPhone and the four on the Pixel, with anything known about one app written after that app's name. Each entry opens with "Not done by machine", then a numbered set of tests to run by hand in every app and report by number (the roles still have a "Check by hand" note until their tests are written). Both are written from that entry's recordings: rewrite them when the entry is recorded again or its `press:` list changes; `STATUS.md` is the same work seen by device. Update it whenever `STATUS.md` changes: tick or remove what is done, and add what is new under the entry it belongs to
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
@@ -84,7 +84,7 @@ Each cell under `platforms` has:
 | `api` | The one-line API summary printed on the cheat sheets |
 | `mechanism` | How the API carries the meaning. Kept in the data, not printed. See the tags below |
 | `heard` | Listening notes, each with a `date`, a `device`, a `method` and the `text` heard. The page shows the newest; the evidence page shows them all |
-| `reviewed` | The date Craig gave a verdict on this cell by ear |
+| `reviewed` | The date this cell was given a verdict by ear |
 | `to_hear` | A specific listen that is waiting, written as an instruction. It puts the cell under "Next" in STATUS.md. Remove it when the listen is reported |
 | `reviewed_ios`, `reviewed_android`, `to_hear_ios`, `to_hear_android` | The same two fields for `react_native` and `flutter`, which run on both phones and so are reviewed twice |
 | `no_component` | `true` where the probe app has nothing to listen to for this cell. It must match the app; the build checks |
@@ -134,7 +134,7 @@ If a recommendation changed, change the component in that framework's probe app.
 
 ## Rebuilding and reinstalling the probe apps
 
-Both phones must be plugged in and unlocked. The identifiers below are Craig's Pixel 9a and iPhone 16e; `adb devices` and `xcrun devicectl list devices` show the current ones.
+Both phones must be plugged in and unlocked. The identifiers below are those of the Pixel 9a and iPhone 16e used so far; `adb devices` and `xcrun devicectl list devices` show the current ones.
 
 There are six apps, one per framework. Nothing in one framework's app is built with another framework, so what a screen reader says in the UIKit app is what UIKit does.
 

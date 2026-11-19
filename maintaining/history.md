@@ -148,7 +148,7 @@ The button is in the top bar, and an accordion below the components was decided 
 - **React Native mixed checkbox on the Pixel.** For "mixed", React Native builds the description from the label prop and the word "mixed" (`BaseViewManager.java`), so with no label prop TalkBack read "mixed, tick box" and no name. The page now asks for an `aria-label`.
 - **The apps' own faults.** Drawn ticks, dots and a letter were being read as part of a control's name in the React Native, Flutter and Compose apps, and are now hidden from the screen reader. The Compose spinbutton is one element with its name. Text fields in the UIKit, React Native and Flutter apps no longer carry their name twice. The Flutter "Validate" button is no longer rebuilt when the error appears, so the screen reader stays on it.
 
-No rating was changed. The ones the recordings put in doubt are listed in [TODO.md](../TODO.md) for Craig.
+No rating was changed. The ones the recordings put in doubt are listed in [TODO.md](../TODO.md).
 
 **Recordings.** In all, 60 walks and 31 presses were recorded again. Most were the screens whose code changed, each in the app concerned. The rest were a control: three untouched screens, aria-label, aria-live and table, recorded again in all eight phone apps. All 32 control recordings came out the same as on 18 November apart from the date, which shows that the Guidance button changes nothing a recording covers.
 
