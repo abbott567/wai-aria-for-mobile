@@ -343,7 +343,7 @@ def render_evidence(e):
     out = [banner(f"the files under {source(e)}/"), "", f"# {title(e)}: evidence", "",
            f"What the screen readers said for [{title(e)}](../{page(e)}): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names or describes the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after \"note:\", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
     for framework, system, heading in HEARD_IN:
         walk, presses = recordings(e, framework, system)
@@ -421,7 +421,7 @@ def guidance_blocks(e, key):
             small("What the components on this screen announced, and nothing else. "
                   "A run marked Tested by hand is what a person heard with a real swipe and double tap. "
                   "The other runs are what a machine wrote down as it stepped through them. "
-                  "A line starting with # names the example below it. "
+                  "A line starting with # is a comment: the name of the example below it, or a note. "
                   "Words in square brackets are not spoken: they are the step that was taken.")]
     for system in systems(key):
         walk, presses = recordings(e, key, system)

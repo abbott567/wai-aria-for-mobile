@@ -91,7 +91,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
   - [x] **ARIA Views.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
   - [x] **ARIA RN.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
-  - [ ] ARIA Flutter
+  - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a click sound, where the other Pixel apps make a thud. The words match the page. "Search" was spoken in an American accent and the rest in the phone's British voice: the app does not say what language it is in, so Flutter tells the phone American English. To decide: whether to set the app to British English.
 
 ### aria-labelledby
 

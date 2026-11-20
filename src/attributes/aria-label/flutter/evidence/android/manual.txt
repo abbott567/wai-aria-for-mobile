@@ -1,0 +1,10 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-20
+# method: Swiping to focus and using double tap to activate
+
+[1. Focus the search button]
+Search, button, double tap to activate
+# note: The label "Search" was in an American accent; the rest was in the phone's British voice
+
+[2. Double tap "Search"]
+[No announcement, but a click sound]

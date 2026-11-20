@@ -6,7 +6,7 @@ What the screen readers said for [`aria-label`](../attributes/aria-label.md): th
 
 ## Recordings
 
-Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names or describes the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -149,6 +149,17 @@ Search, Button
 ```
 
 ### Flutter on Android
+
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the search button]
+Search, button, double tap to activate
+# note: The label "Search" was in an American accent; the rest was in the phone's British voice
+
+[2. Double tap "Search"]
+[No announcement, but a click sound]
+```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
