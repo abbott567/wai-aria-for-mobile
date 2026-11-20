@@ -10,6 +10,17 @@ Each run is what the entry's own components announced, and nothing else from the
 
 ### Web reference
 
+**Tested by hand.** Safari on macOS 27.2.1, VoiceOver, 20 Nov 2026. Moving focus with VoiceOver and pressing the space bar to activate.
+
+```
+# A button whose only content is an icon, named by aria-label.
+[1. Focus the search button]
+Search, button
+
+[2. Press the space bar on "Search"]
+[No announcement]
+```
+
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```

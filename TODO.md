@@ -83,7 +83,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 **Good to know:** The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Compose has two "Search" buttons, under "Replace the name" and "Icon with a description": do test 2 on both.
 
 - **Mac**
-  - [ ] Web example
+  - [x] **Web example.** Done on 20 November. On focus "Search, button"; nothing said when the space bar was pressed. Matches the page.
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 19 November. On focus "Search, button"; at a double tap "Search". Matches the page.
   - [x] **ARIA UIKit.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.

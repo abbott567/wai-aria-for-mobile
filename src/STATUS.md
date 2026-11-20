@@ -8,9 +8,9 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 2 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 9 |
+| Reviewed | 2 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
 | To hear | 5 | 6 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 16 |
-| Not yet reviewed | 37 | 36 | 44 | 41 | 42 | 42 | 42 | 43 | 44 | 371 |
+| Not yet reviewed | 37 | 36 | 44 | 41 | 42 | 42 | 42 | 43 | 43 | 370 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
@@ -72,7 +72,7 @@ None. Every framework's app has an example on every screen.
 
 | ARIA | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [aria-label](../dist/attributes/aria-label.md) | Reviewed 20 Nov 2026 | Reviewed 19 Nov 2026 | No quote yet | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Not yet |
+| [aria-label](../dist/attributes/aria-label.md) | Reviewed 20 Nov 2026 | Reviewed 19 Nov 2026 | No quote yet | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 |
 | [aria-labelledby](../dist/attributes/aria-labelledby.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-describedby](../dist/attributes/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-hidden](../dist/attributes/aria-hidden.md) | Not yet | Not yet | No quote yet | No quote yet | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
