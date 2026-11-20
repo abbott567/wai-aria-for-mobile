@@ -86,6 +86,16 @@ Search. Button
 
 ### Android Views
 
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the search button]
+Search, button, double tap to activate
+
+[2. Double tap "Search"]
+[No announcement, but a thud sound]
+```
+
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```

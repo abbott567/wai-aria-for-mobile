@@ -89,7 +89,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.
 - **Pixel**
   - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
-  - [ ] ARIA Views
+  - [x] **ARIA Views.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
   - [ ] ARIA RN
   - [ ] ARIA Flutter
 

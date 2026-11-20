@@ -1,6 +1,7 @@
 rating: Exact
 api: '`contentDescription`'
 mechanism: state
+reviewed: 2026-11-20
 recommend: Set `contentDescription`. On a text view it replaces the text, which is the web behaviour.
 options:
 - name: Set the content description
