@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Add item button", then "0 items in basket" on the region itself'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: 'after activating Add item, "1 items in basket" at once'

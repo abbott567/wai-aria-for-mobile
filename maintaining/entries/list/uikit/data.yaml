@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; `UITableView` and `UICollectionView` give container semantics, VoiceOver never says "list"
+mechanism: workaround
+recommend: Use `UITableView` or `UICollectionView` for the container semantics, and accept that VoiceOver says nothing about lists; put a count in a heading if it matters.
+options:
+- name: Use a table or collection view, and accept no announcement
+  text: Use `UITableView` or `UICollectionView` for the container. VoiceOver never says list or position, so if the count matters put it in a heading above the list.

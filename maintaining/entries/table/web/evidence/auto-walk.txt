@@ -1,0 +1,11 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+Prices table 2 columns, 3 rows
+Item column 1 of 2
+Price column 2 of 2
+row 2 of 3 Item Apples column 1 of 2
+Price £1.20 column 2 of 2
+row 3 of 3 Item Pears column 1 of 2
+Price £1.50 column 2 of 2
+end of table

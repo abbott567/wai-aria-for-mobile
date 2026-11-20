@@ -1,0 +1,7 @@
+rating: Exact
+api: '`importantForAccessibility = no`'
+mechanism: state
+recommend: Set `importantForAccessibility = no`.
+options:
+- name: Mark it not important
+  text: Set `importantForAccessibility = no`.

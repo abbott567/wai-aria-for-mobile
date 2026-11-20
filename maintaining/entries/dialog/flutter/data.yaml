@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`SemanticsRole.dialog` / `.alertDialog` exist; neither mobile bridge reads them; `showDialog` sets `scopesRoute` + `namesRoute`, which announce the route name'
+mechanism: workaround
+recommend: Use `showDialog` and give the dialog a heading; the dialog roles reach only the web.
+options:
+- name: Use showDialog with a heading
+  text: Present it with `showDialog` and give it a heading; the dialog roles reach only the web.

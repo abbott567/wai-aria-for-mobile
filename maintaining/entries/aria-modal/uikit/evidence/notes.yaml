@@ -1,0 +1,4 @@
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'by ear with the Caption Panel, rebuilt probe'
+  text: 'when the `UIAlertController` appeared "Delete this item?" was read first; swiping on gave "This cannot be undone.", "Cancel, button", "Delete, button"'

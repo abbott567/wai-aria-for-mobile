@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`SemanticsRole.alert` / `.status` exist; neither mobile bridge reads them; `liveRegion: true` (polite only) or `SemanticsService.sendAnnouncement()`'
+mechanism: workaround
+recommend: 'Set `liveRegion: true` for a polite region, or `SemanticsService.sendAnnouncement` for a one-off.'
+options:
+- name: Live region or announcement
+  text: 'Pass `liveRegion: true` for a polite region, or call `SemanticsService.sendAnnouncement` for a one-off message.'

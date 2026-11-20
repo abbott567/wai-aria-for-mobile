@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: '"Upload (UIKit), 70%" for a `UIProgressView`, no role word'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Upload progress (UIKit), 70%"'

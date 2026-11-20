@@ -4,8 +4,16 @@
 Usage: python3 maintaining/build.py          write the generated pages
        python3 maintaining/build.py --check  exit 1 if a page is out of date or a link is broken
 
-The source of truth is one folder per entry, maintaining/entries/<name>/. Its entry.yaml holds the guidance,
-the ratings and the listening notes; its recordings/ folder holds what the screen readers said, by machine and in tests by hand.
+The source of truth is one folder per entry, maintaining/entries/<name>/, and inside it one folder per framework:
+
+  entry.yaml                    what every framework shares: the web meaning, the summary, the findings
+  <framework>/data.yaml         the claim for one framework: its rating, what to ask for, the code
+  <framework>/evidence/         what was heard there: manual.txt (a test by hand), auto-walk.txt and
+                                auto-press-*.txt (the recorders), notes.yaml (earlier listening notes)
+  web/evidence/                 the same for the web reference, which has no rating
+
+React Native and Flutter run on both phones. Each has one rating, and its evidence folder has an ios and an
+android folder inside it.
 
 What this writes: index.md, entries/, evidence/ and cheat-sheets/ at the repo root, maintaining/STATUS.md, and
 one guidance.json inside each of the six probe apps, which is what an app shows on its Guidance screens.
@@ -24,18 +32,24 @@ import yaml
 HERE = Path(__file__).parent          # maintaining/
 ROOT = HERE.parent                     # the repo root, where the reader pages are written
 APPT = "https://github.com/appt-org/accessibility-code-examples/tree/main/"
+ENTRIES = HERE / "entries"
+# The six frameworks: the name of each one's folder inside an entry, which is its key everywhere in this file, and
+# the name printed on the pages.
 PLATFORMS = [
     ("uikit", "UIKit"),
     ("swiftui", "SwiftUI"),
-    ("android_views", "Android Views"),
-    ("jetpack_compose", "Jetpack Compose"),
-    ("react_native", "React Native"),
+    ("views", "Android Views"),
+    ("compose", "Jetpack Compose"),
+    ("react-native", "React Native"),
     ("flutter", "Flutter"),
 ]
+# React Native and Flutter are one codebase shipped to two phones. Each has one rating, set by the phone that does
+# worse, and its evidence is kept apart for each operating system so that it stays clear which phone that was.
+TWO_OS = ("react-native", "flutter")
 # operating system, its frameworks, the key of its summary quote in `hears`, its screen reader
 OS_GROUPS = [("iOS", [("uikit", "UIKit"), ("swiftui", "SwiftUI")], "ios", "VoiceOver"),
-             ("Android", [("android_views", "Android Views"), ("jetpack_compose", "Jetpack Compose")], "android", "TalkBack"),
-             ("React Native", [("react_native", "React Native")], None, None),
+             ("Android", [("views", "Android Views"), ("compose", "Jetpack Compose")], "android", "TalkBack"),
+             ("React Native", [("react-native", "React Native")], None, None),
              ("Flutter", [("flutter", "Flutter")], None, None)]
 
 # The one scale, best to worst. These four words are used everywhere: data, pages, status and review reports.
@@ -99,7 +113,19 @@ def latest(notes):
     return best
 
 
-# ---- verbatim screen-reader recordings, one folder per entry ----------------------------------------
+# ---- what was heard: one evidence folder per entry per framework -------------------------------------
+
+def systems(framework):
+    """The operating-system folders inside a framework's evidence folder: ios and android for the two frameworks
+    that run on both phones, none for the rest."""
+    return ("ios", "android") if framework in TWO_OS else (None,)
+
+
+def evidence_dir(name, framework, system=None):
+    """Where what was heard for one entry in one framework is kept. `framework` may also be "web"."""
+    d = ENTRIES / name / framework / "evidence"
+    return d / system if system else d
+
 
 def read_recording(path):
     """A recording file: '# key: value' header lines, then the transcript lines as they are printed."""
@@ -114,70 +140,77 @@ def read_recording(path):
     return meta, lines
 
 
-def recordings(e, platform):
-    """(walk or None, [activation runs]) for one platform: one of the keys of REC_LABELS."""
-    d = HERE / "entries" / entry_key(e) / "recordings"
-    walk = d / f"{platform}-walk.txt"
+def recordings(e, framework, system=None):
+    """(walk or None, [activation runs]) as the recorders saved them: auto-walk.txt and the auto-press files."""
+    d = evidence_dir(entry_key(e), framework, system)
+    walk = d / "auto-walk.txt"
     def in_screen_order(p):      # the first control of a name has no number; the later ones end -2, -3
         m = re.match(r"(.*?)(?:-(\d+))?$", p.stem)
         return m.group(1), int(m.group(2) or 1)
-    return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob(f"{platform}-press-*.txt"), key=in_screen_order)]
+    return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob("auto-press-*.txt"), key=in_screen_order)]
 
 
-def hand_test(e, platform):
-    """(header, lines) of the test a person ran by hand on one platform, or None.
+def hand_test(e, framework, system=None):
+    """(header, lines) of the test a person ran by hand, or None.
 
-    <platform>-hand.txt sits beside the machine's recordings and is laid out the same way. A line in square
-    brackets is the step that was taken; the lines after it are what the screen reader said, as reported.
-    The recorders never write this file, so recording an entry again leaves it alone.
+    manual.txt sits beside the machine's recordings and is laid out the same way. A line in square brackets is
+    the step that was taken; the lines after it are what the screen reader said, as reported. The recorders
+    never write this file, so recording an entry again leaves it alone.
     """
-    f = HERE / "entries" / entry_key(e) / "recordings" / f"{platform}-hand.txt"
+    f = evidence_dir(entry_key(e), framework, system) / "manual.txt"
     return read_recording(f) if f.exists() else None
 
 
-# Where each phone app's captions are written: the folder under probes/ and the files in it.
+# Where each probe app's captions are written: the folder under probes/ and the files in it.
 CAPTION_SOURCES = {"swiftui": ("ios/SwiftUI", "*.swift"), "uikit": ("ios/UIKit", "*.swift"),
                    "compose": ("android/app/src/main", "*.kt"), "views": ("android/views/src/main", "*.kt"),
-                   "rn-ios": ("react-native", "entries.tsx"), "rn-android": ("react-native", "entries.tsx"),
-                   "flutter-ios": ("flutter/lib", "entries.dart"), "flutter-android": ("flutter/lib", "entries.dart")}
+                   "react-native": ("react-native", "entries.tsx"), "flutter": ("flutter/lib", "entries.dart")}
 _captions = {}
 
 
-def captions(platform):
+def captions(framework):
     """The captions one probe app draws above its examples, such as "Use Toggle", read from its source."""
-    if platform not in _captions:
-        folder, pattern = CAPTION_SOURCES[platform]
+    if framework not in _captions:
+        folder, pattern = CAPTION_SOURCES[framework]
         src = "".join(f.read_text() for f in sorted((HERE / "probes" / folder).rglob(pattern)) if "/build/" not in str(f))
-        _captions[platform] = set(re.findall(r"""\b[Vv]ariant\(\s*["']([^"']+)["']""", src)) | set(re.findall(r'<Variant name="([^"]+)"', src))
-    return _captions[platform]
+        _captions[framework] = set(re.findall(r"""\b[Vv]ariant\(\s*["']([^"']+)["']""", src)) | set(re.findall(r'<Variant name="([^"]+)"', src))
+    return _captions[framework]
 
 
-def marked(e, platform, lines):
-    """A walk's lines as they are shown, with the two kinds that are not part of the example marked.
+def marked(e, framework, lines):
+    """A walk's lines as they are shown, with the app's captions marked.
 
-    A walk starts at the top of the screen, so its first line is the screen's own title being read: the entry's
-    name, and "Heading" where the framework makes a title one. Without a mark, "button, Heading" above
-    "Save, Button" reads as two things the example said. The app's captions are text on the screen and are read
-    too. The web reference has neither.
+    A caption, such as "Use Toggle", is the app's own label above an example. It is text on the screen, so the
+    screen reader reads it and a walk records it, but it is not part of the component. The web reference has none.
     """
-    if platform not in CAPTION_SOURCES:
+    if framework not in CAPTION_SOURCES:
         return lines
-    out = []
-    for i, l in enumerate(lines):
-        if i == 0 and l.lower().startswith(e["slug"].lower()):
-            l = "[screen title] " + l
-        elif l in captions(platform):
-            l = "[caption] " + l
-        out.append(l)
-    return out
+    return ["[caption] " + l if l in captions(framework) else l for l in lines]
+
+
+def wrapper_line(e, framework, system=None):
+    """The first line of a saved walk, if it is the wrapper every screen has and not part of the entry; else None.
+
+    A walk is of the entry's own components. The recorder leaves out the bar at the top of an app's screen (the
+    title, Back and Guidance) and the section's heading on the web. This catches a walk recorded before that, or
+    by a recorder that has stopped doing it.
+    """
+    walk, _ = recordings(e, framework, system)
+    if not walk or not walk[1]:
+        return None
+    first = walk[1][0]
+    if framework == "web":
+        return first if first.startswith("heading level 2 ") else None
+    is_title = re.fullmatch(rf"{re.escape(e['slug'])}(?:[,.] heading\.?)?", first, re.I)
+    return first if is_title and first not in captions(framework) else None
 
 
 # ---- developer documentation links for the APIs an option names ---------------------------------
 DOCS = yaml.safe_load((HERE / "docs.yaml").read_text())
 _PREFIXES = {"uikit": ["UIAccessibilityTraits.", "UIAccessibility.Notification.", "NSAttributedString.Key.", "UIControl."],
              "swiftui": ["AccessibilityTraits."],
-             "android_views": ["View.", "ViewCompat.", "AccessibilityNodeInfoCompat.", "AccessibilityActionCompat."],
-             "jetpack_compose": [], "react_native": [], "flutter": ["SemanticsProperties."]}
+             "views": ["View.", "ViewCompat.", "AccessibilityNodeInfoCompat.", "AccessibilityActionCompat."],
+             "compose": [], "react-native": [], "flutter": ["SemanticsProperties."]}
 _IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_\-]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
 
 
@@ -197,8 +230,8 @@ def doc_links(platform, text):
                     found.append((table[c]["title"], table[c]["url"]))
                     break
     if not found and re.search(r"\b(label|content description)\b", text):
-        fb = {"uikit": "accessibilityLabel", "swiftui": "accessibilityLabel", "android_views": "View.setContentDescription",
-              "jetpack_compose": "contentDescription", "react_native": "accessibilityLabel", "flutter": "SemanticsProperties.label"}[platform]
+        fb = {"uikit": "accessibilityLabel", "swiftui": "accessibilityLabel", "views": "View.setContentDescription",
+              "compose": "contentDescription", "react-native": "accessibilityLabel", "flutter": "SemanticsProperties.label"}[platform]
         found.append((table[fb]["title"], table[fb]["url"]))
     return found[:6]
 
@@ -207,8 +240,8 @@ def doc_links(platform, text):
 
 def render_index(docs):
     """The one index: every entry with its number and a rating per framework."""
-    sheets = ", ".join(f"[{label}](cheat-sheets/{key.replace('_', '-')}.md)" for key, label in PLATFORMS)
-    out = [banner("the entry.yaml files under maintaining/entries/"), "", "# Index", "",
+    sheets = ", ".join(f"[{label}](cheat-sheets/{anchor(label)}.md)" for key, label in PLATFORMS)
+    out = [banner("the data files under maintaining/entries/"), "", "# Index", "",
            "Every entry, in the order it appears in the probe apps, with a rating for each framework. The ratings are Exact, Similar, Workaround and None, and the [README](README.md#the-four-ratings) says what each one means. Each row links to the page with the text to paste into a ticket.", "",
            f"If the team is on one framework, its cheat sheet lists every entry's rating and API on one page: {sheets}.", ""]
     for doc in docs:
@@ -221,16 +254,16 @@ def render_index(docs):
         out += ["| ARIA | What it does on the web | iOS: UIKit / SwiftUI | Android: Views / Compose | React Native | Flutter |", "| --- | --- | --- | --- | --- | --- |"]
         for e in doc["entries"]:
             r = lambda k: e["platforms"][k]["rating"]
-            out.append(f"| [{e['name']}](entries/{entry_key(e)}.md) | {e.get('web', '')} | {r('uikit')} / {r('swiftui')} | {r('android_views')} / {r('jetpack_compose')} | {r('react_native')} | {r('flutter')} |")
+            out.append(f"| [{e['name']}](entries/{entry_key(e)}.md) | {e.get('web', '')} | {r('uikit')} / {r('swiftui')} | {r('views')} / {r('compose')} | {r('react-native')} | {r('flutter')} |")
         out.append("")
-    out += footer("index.md", "To change a row, edit its `entry.yaml` under [maintaining/entries/](/maintaining/entries/).")
+    out += footer("index.md", "To change a rating, edit the `data.yaml` in that framework's folder inside the entry's folder under [maintaining/entries/](/maintaining/entries/). To change what it does on the web, edit the entry's `entry.yaml`.")
     return "\n".join(out).rstrip("\n") + "\n"
 
 
 def render_entry(e):
     """One page per entry, written for someone who knows the web and is advising a mobile team."""
     key = entry_key(e)
-    out = [banner(f"maintaining/entries/{key}/entry.yaml"), "", f"# {title(e)}", ""]
+    out = [banner(f"the files under maintaining/entries/{key}/"), "", f"# {title(e)}", ""]
     if e.get("web"):
         out += [f"**On the web:** {e['web']}", ""]
     if e.get("hears", {}).get("web"):
@@ -274,14 +307,16 @@ def render_entry(e):
     out.append("")
     src = [f"[Appt {e['appt']}]({APPT}{e['appt']})"] if e.get("appt") else []
     out += [("Source: " + ", ".join(src) + ". " if src else "") + "Back to the [index](../index.md).", ""]
-    out += footer(f"entries/{key}.md", f"To change it, edit [maintaining/entries/{key}/entry.yaml](/maintaining/entries/{key}/entry.yaml).")
+    out += footer(f"entries/{key}.md", f"To change what one framework is asked for, edit the `data.yaml` in its folder under [maintaining/entries/{key}/](/maintaining/entries/{key}/). The rest of the page comes from [entry.yaml](/maintaining/entries/{key}/entry.yaml) in the same place.")
     return "\n".join(out)
 
 
-# One recording platform per app and phone.
-REC_LABELS = {"web": "Web reference", "swiftui": "SwiftUI", "uikit": "UIKit", "compose": "Jetpack Compose", "views": "Android Views",
-              "rn-ios": "React Native on iOS", "rn-android": "React Native on Android",
-              "flutter-ios": "Flutter on iOS", "flutter-android": "Flutter on Android"}
+# Every place an entry can be heard, in the order the evidence page lists them: the framework's folder, the operating
+# system where the framework has two, and the heading.
+HEARD_IN = [("web", None, "Web reference"), ("swiftui", None, "SwiftUI"), ("uikit", None, "UIKit"),
+            ("compose", None, "Jetpack Compose"), ("views", None, "Android Views"),
+            ("react-native", "ios", "React Native on iOS"), ("react-native", "android", "React Native on Android"),
+            ("flutter", "ios", "Flutter on iOS"), ("flutter", "android", "Flutter on Android")]
 
 
 def render_evidence(e):
@@ -290,16 +325,16 @@ def render_evidence(e):
     out = [banner(f"the files under maintaining/entries/{key}/"), "", f"# {title(e)}: evidence", "",
            f"What the screen readers said for [{title(e)}](../entries/{key}.md): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
-    for platform in REC_LABELS:
-        walk, presses = recordings(e, platform)
-        hand = hand_test(e, platform)
-        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the entry", (walk[0], marked(e, platform, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+    for framework, system, heading in HEARD_IN:
+        walk, presses = recordings(e, framework, system)
+        hand = hand_test(e, framework, system)
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the entry", (walk[0], marked(e, framework, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         if not runs:
             continue
         any_ = True
-        out += [f"### {REC_LABELS[platform]}", ""]
+        out += [f"### {heading}", ""]
         for name, (meta, lines) in runs:
             out += [f"**{name}.** {meta['device']}, {fmt_date(meta['date'])}. {meta['method']}.", "", "```"] + lines + ["```", ""]
     if not any_:
@@ -311,14 +346,13 @@ def render_evidence(e):
     notes.sort(key=lambda t: (-t[0]["date"].toordinal(), t[1], -t[2]))     # newest first; within a day by framework, latest written first
     out += [f"- **{label}:** {heard_line(h)}" for h, _, _, label in notes] or ["No listening note yet."]
     out.append("")
-    recs = f" The recordings are the files in [maintaining/entries/{key}/recordings/](/maintaining/entries/{key}/recordings/); to replace one, record it again." if (HERE / "entries" / key / "recordings").is_dir() else ""
-    out += footer(f"evidence/{key}.md", f"The listening notes are in [maintaining/entries/{key}/entry.yaml](/maintaining/entries/{key}/entry.yaml); edit them there.{recs}")
+    out += footer(f"evidence/{key}.md", f"Everything here comes from the `evidence` folders under [maintaining/entries/{key}/](/maintaining/entries/{key}/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again.")
     return "\n".join(out)
 
 
 def render_cheat_sheet(key, label, docs):
     """One framework on one page: every entry's rating and API line."""
-    out = [banner("the entry.yaml files under maintaining/entries/"), "", f"# {label} cheat sheet", "",
+    out = [banner(f"the {key}/data.yaml files under maintaining/entries/"), "", f"# {label} cheat sheet", "",
            f"Every entry's rating and API for {label}. The ratings are explained in the [README](../README.md#the-four-ratings). Each row links to the entry's page, which has the text to paste into a ticket.", ""]
     for doc in docs:
         out += [f"## {doc['title']}", "", f"| ARIA | Rating | {label} |", "| --- | --- | --- |"]
@@ -326,20 +360,19 @@ def render_cheat_sheet(key, label, docs):
             p = e["platforms"][key]
             out.append(f"| [{e['name']}](../entries/{entry_key(e)}.md#{anchor(label)}) | {p['rating']} | {p['api']} |")
         out.append("")
-    out += footer(f"cheat-sheets/{key.replace('_', '-')}.md", "To change a row, edit the `rating` or `api` line in its `entry.yaml` under [maintaining/entries/](/maintaining/entries/).")
+    out += footer(f"cheat-sheets/{anchor(label)}.md", f"To change a row, edit the `rating` or `api` line in `{key}/data.yaml` inside that entry's folder under [maintaining/entries/](/maintaining/entries/).")
     return "\n".join(out).rstrip("\n") + "\n"
 
 
 # ---- the guidance each probe app carries ------------------------------------------------------------
 
-# framework key, where its app keeps the file, the recordings made in that app, and what the app is called
-GUIDANCE = [("uikit", "maintaining/probes/ios/UIKit/guidance.json", ["uikit"], "ARIA UIKit"),
-            ("swiftui", "maintaining/probes/ios/SwiftUI/guidance.json", ["swiftui"], "ARIA SwiftUI"),
-            ("android_views", "maintaining/probes/android/views/src/main/assets/guidance.json", ["views"], "ARIA Views"),
-            ("jetpack_compose", "maintaining/probes/android/app/src/main/assets/guidance.json", ["compose"], "ARIA Compose"),
-            ("react_native", "maintaining/probes/react-native/guidance.json", ["rn-ios", "rn-android"], "ARIA RN"),
-            ("flutter", "maintaining/probes/flutter/assets/guidance.json", ["flutter-ios", "flutter-android"], "ARIA Flutter")]
-IOS_RECORDINGS = {"swiftui", "uikit", "rn-ios", "flutter-ios"}
+# framework, where its app keeps the file, and what the app is called
+GUIDANCE = [("uikit", "maintaining/probes/ios/UIKit/guidance.json", "ARIA UIKit"),
+            ("swiftui", "maintaining/probes/ios/SwiftUI/guidance.json", "ARIA SwiftUI"),
+            ("views", "maintaining/probes/android/views/src/main/assets/guidance.json", "ARIA Views"),
+            ("compose", "maintaining/probes/android/app/src/main/assets/guidance.json", "ARIA Compose"),
+            ("react-native", "maintaining/probes/react-native/guidance.json", "ARIA RN"),
+            ("flutter", "maintaining/probes/flutter/assets/guidance.json", "ARIA Flutter")]
 
 
 def spans(text, bold=None):
@@ -351,7 +384,7 @@ def spans(text, bold=None):
     return runs + [{"text": t, "style": "code" if i % 2 else ""} for i, t in enumerate(re.split(r"`([^`]*)`", text.strip())) if t]
 
 
-def guidance_blocks(e, key, rec_platforms):
+def guidance_blocks(e, key):
     """One entry's Guidance screen for one framework, as the blocks to draw from top to bottom.
 
     A block is a heading, a paragraph of runs, lines of a recording, or small print. The apps only draw what is
@@ -368,14 +401,14 @@ def guidance_blocks(e, key, rec_platforms):
 
     out += [heading("Recorded in this app"),
             small("A run marked Tested by hand is what a person heard with a real swipe and double tap, leaving out the top bar. "
-                  "The other runs are what a machine wrote down as it stepped through this screen, starting at the top. Words in square brackets are not spoken. "
-                  "[screen title] is this screen's own title being read, not part of the example. [caption] is one of the app's labels above an example. "
+                  "The other runs are what a machine wrote down as it stepped through the components on this screen. The bar at the top, with the title, Back and Guidance, is left out. "
+                  "Words in square brackets are not spoken. [caption] is one of the app's labels above an example. "
                   "Any other words in brackets are the step the machine took.")]
-    for platform in rec_platforms:
-        walk, presses = recordings(e, platform)
-        tag = {"os": "ios" if platform in IOS_RECORDINGS else "android"} if len(rec_platforms) > 1 else {}
-        hand = hand_test(e, platform)
-        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the screen", (walk[0], marked(e, platform, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+    for system in systems(key):
+        walk, presses = recordings(e, key, system)
+        tag = {"os": system} if system else {}
+        hand = hand_test(e, key, system)
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the screen", (walk[0], marked(e, key, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         for name, (meta, lines) in runs:
             out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": lines}, **tag)]
         if not runs:
@@ -391,7 +424,7 @@ def guidance_blocks(e, key, rec_platforms):
             out.append(para(spans(f"\"{e['hears'][hear_key]}\"", bold=f"The page says the user hears, with {reader}:")))
 
     h = latest(p.get("heard"))
-    hands = [hand_test(e, platform) for platform in rec_platforms]
+    hands = [hand_test(e, key, system) for system in systems(key)]
     if h and not all(t and t[0]["date"] >= h["date"] for t in hands):     # a test by hand since then says more, and is shown above
         out += [heading("Last listening note"), para(spans(heard_line(h)))]
     return out
@@ -405,12 +438,12 @@ def render_guidance(docs):
     last changed.
     """
     files, versions = {}, {}
-    for key, path, rec_platforms, app in GUIDANCE:
-        entries = {entry_key(e): guidance_blocks(e, key, rec_platforms) for doc in docs for e in doc["entries"]}
+    for key, path, app in GUIDANCE:
+        entries = {entry_key(e): guidance_blocks(e, key) for doc in docs for e in doc["entries"]}
         version = hashlib.sha1(json.dumps(entries, sort_keys=True).encode()).hexdigest()[:7]
         for name, blocks in entries.items():
             blocks.append({"kind": "small", "text": f"Guidance version {version}. The full page is entries/{name}.md in the repository."})
-        whole = {"_generated": "Written by maintaining/build.py from the entry.yaml files and the recordings under maintaining/entries/. "
+        whole = {"_generated": "Written by maintaining/build.py from the data and evidence files under maintaining/entries/. "
                                "Do not edit this file: change those and rebuild, then rebuild the app.",
                  "framework": dict(PLATFORMS)[key], "version": version, "entries": entries}
         files[path] = json.dumps(whole, ensure_ascii=False, indent=1) + "\n"
@@ -423,18 +456,18 @@ def render_guidance(docs):
 # The cells a person can listen to: framework key, device, column heading, anchor on the entry page, and for the
 # two frameworks that run on both phones, which phone's review fields to read.
 REVIEWABLE = [("uikit", "iPhone", "UIKit", "uikit", None), ("swiftui", "iPhone", "SwiftUI", "swiftui", None),
-              ("react_native", "iPhone", "React Native", "react-native", "ios"), ("flutter", "iPhone", "Flutter", "flutter", "ios"),
-              ("android_views", "Pixel", "Views", "android-views", None), ("jetpack_compose", "Pixel", "Compose", "jetpack-compose", None),
-              ("react_native", "Pixel", "React Native", "react-native", "android"), ("flutter", "Pixel", "Flutter", "flutter", "android"),
+              ("react-native", "iPhone", "React Native", "react-native", "ios"), ("flutter", "iPhone", "Flutter", "flutter", "ios"),
+              ("views", "Pixel", "Views", "android-views", None), ("compose", "Pixel", "Compose", "jetpack-compose", None),
+              ("react-native", "Pixel", "React Native", "react-native", "android"), ("flutter", "Pixel", "Flutter", "flutter", "android"),
               ("web", "Mac", "Web", None, None)]
 
 
 def review_cell(e, key, device=None, phone=None):
     """The review fields of one cell on one device.
 
-    The web reference keeps its fields on the entry itself. React Native and Flutter have one cell but two phones,
-    so their fields carry the phone: reviewed_ios, to_hear_android and so on, and only the listening notes taken on
-    that device count.
+    The web reference has no rating, so its fields are the only thing in web/data.yaml. React Native and Flutter
+    have one data.yaml but two phones, so their fields carry the phone: reviewed_ios, to_hear_android and so on,
+    and only the listening notes taken on that device count.
     """
     if key == "web":
         return {"reviewed": e.get("web_reviewed"), "to_hear": e.get("web_to_hear"), "heard": e.get("web_heard")}
@@ -462,7 +495,7 @@ def render_status(docs, open_items, versions):
     """What has been reviewed by ear, what is waiting on a listen, and what comes next."""
     entries = [e for doc in docs for e in doc["entries"]]
     short = lambda e: e["slug"]
-    out = [banner("the reviewed and to_hear fields in the entry.yaml files, or open_items in maintaining/index.yaml,"), "", "# Status", "",
+    out = [banner("the reviewed and to_hear fields in the data.yaml files, or open_items in maintaining/index.yaml,"), "", "# Status", "",
            "What has been reviewed by ear, what is waiting on a listen, and what comes next. How to do a review and how to report it is in [reviewing.md](reviewing.md).", "",
            "## At a glance", "",
            "| | " + " | ".join(f"{device}: {col}" for _, device, col, _, _ in REVIEWABLE) + " | Total |", "| --- |" + " --- |" * (len(REVIEWABLE) + 1)]
@@ -507,7 +540,7 @@ def render_status(docs, open_items, versions):
             "Each app carries its entries' guidance and recordings, and shows them from the Guidance button on every screen. The last line of a Guidance screen is a version code. If the code on the phone is not the one below, the app was built before the guidance or a recording last changed: rebuild and reinstall it.", "",
             "| App | Version |", "| --- | --- |"] + [f"| {app} | `{version}` |" for app, version in versions.items()]
     out += ["", "## Other open items", ""] + [f"- {item}" for item in open_items] + [""]
-    out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each row's `entry.yaml` (for React Native and Flutter, `reviewed_ios`, `to_hear_android` and so on) under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
+    out += footer("maintaining/STATUS.md", "It is built from the `reviewed`, `to_hear` and `no_component` lines in each framework's `data.yaml` (for React Native and Flutter, `reviewed_ios`, `to_hear_android` and so on) under [maintaining/entries/](/maintaining/entries/), and from `open_items` in [maintaining/index.yaml](/maintaining/index.yaml). Edit those.")
     return "\n".join(out)
 
 
@@ -547,49 +580,125 @@ def read_yaml(path):
                  f"(In the reader's own words: {getattr(err, 'problem', None) or err}.)")
 
 
-def data_problems(path, e):
-    """What is wrong with one entry's data, in plain words."""
-    where = str(path.relative_to(ROOT))
+EVIDENCE_FILES = re.compile(r"manual\.txt|auto-walk\.txt|auto-press-.+\.txt|notes\.yaml")
+
+
+def misplaced(folder):
+    """Files in an entry's folder that the build would never read, each with where it belongs."""
+    rel = lambda p: str(p.relative_to(ROOT))
+    known = {"web": (None,), **{k: systems(k) for k, _ in PLATFORMS}}
     bad = []
-    for field in ("number", "kind", "slug", "name", "platforms"):
-        if field not in (e or {}):
-            return [f"{where}: the `{field}` line is missing"]
-    if path.parent.name != entry_key(e):
-        bad.append(f"{where}: the folder should be named {entry_key(e)}, the same as the file's `slug` line")
+    for p in sorted(folder.iterdir()):
+        if p.name.startswith(".") or p.name == "entry.yaml":
+            continue
+        if not p.is_dir() or p.name not in known:
+            bad.append(f"{rel(p)}: not one of the folders the build reads, which are {', '.join(known)}")
+            continue
+        wanted = {evidence_dir(folder.name, p.name, s) for s in known[p.name]}
+        for f in sorted(q for q in p.rglob("*") if q.is_file() and not q.name.startswith(".")):
+            if f == p / "data.yaml":
+                continue
+            if f.parent in wanted and EVIDENCE_FILES.fullmatch(f.name):
+                continue
+            where = " or ".join(rel(d) + "/" for d in sorted(wanted))
+            bad.append(f"{rel(f)}: the build does not read a file here. Evidence for this framework goes in {where}, and is named manual.txt, auto-walk.txt, auto-press-<label>.txt or notes.yaml")
+    return bad
+
+
+def load_entry(folder, bad):
+    """One entry, read from its folder into the one structure the page writers use. What is wrong goes in `bad`.
+
+    entry.yaml holds what every framework shares. Each framework's data.yaml is its cell, under `platforms`. The
+    listening notes in its evidence folder are joined to the cell as `heard`, and the web reference's to the
+    entry as `web_heard`.
+    """
+    rel = lambda p: str(p.relative_to(ROOT))
     is_date = lambda d: isinstance(d, datetime.date)
-    def notes(owner, records):
-        for i, h in enumerate(records or [], start=1):
+    f = folder / "entry.yaml"
+    if not f.exists():
+        bad.append(f"{rel(folder)}: there is no entry.yaml in this folder")
+        return None
+    e = read_yaml(f)
+    for field in ("number", "kind", "slug", "name"):
+        if field not in (e or {}):
+            bad.append(f"{rel(f)}: the `{field}` line is missing")
+            return None
+    if folder.name != entry_key(e):
+        bad.append(f"{rel(f)}: the folder should be named {entry_key(e)}, the same as the file's `slug` line")
+    for field in ("platforms", "web_heard"):
+        if field in e:
+            bad.append(f"{rel(f)}: `{field}` no longer belongs in this file. Each framework has its own folder beside it, with a `data.yaml` and its listening notes in `evidence/notes.yaml`")
+    bad += misplaced(folder)
+
+    def notes(path):
+        """The listening notes in one file, or None where there is no file."""
+        if not path.exists():
+            return None
+        records = read_yaml(path)
+        if not isinstance(records, list):
+            bad.append(f"{rel(path)}: this should be a list of listening notes, each starting `- date:`")
+            return []
+        for i, h in enumerate(records, start=1):
             if not isinstance(h, dict) or not is_date(h.get("date")) or not h.get("device") or not h.get("text"):
-                bad.append(f"{where}: listening note {i} under {owner} needs a `date` such as 2026-11-18, a `device` and a `text`")
-    notes("web_heard", e.get("web_heard"))
+                bad.append(f"{rel(path)}: listening note {i} needs a `date` such as 2026-11-18, a `device` and a `text`")
+        return records
+
+    heard = notes(evidence_dir(folder.name, "web") / "notes.yaml")
+    if heard is not None:
+        e["web_heard"] = heard
+    f = folder / "web" / "data.yaml"
+    if f.exists():
+        c = read_yaml(f)
+        if not isinstance(c, dict) or set(c) - {"reviewed", "to_hear"}:
+            bad.append(f"{rel(f)}: the web reference has no rating, so this file may hold only `reviewed` and `to_hear`")
+        else:
+            if "reviewed" in c and not is_date(c["reviewed"]):
+                bad.append(f"{rel(f)}: the `reviewed` line must be a date such as 2026-11-18")
+            e.update({"web_" + k: v for k, v in c.items()})
+
+    e["platforms"] = {}
     for k, label in PLATFORMS:
-        c = e["platforms"].get(k)
+        f = folder / k / "data.yaml"
+        if not f.exists():
+            bad.append(f"{rel(f)} is missing. It holds the {label} rating and advice for this entry")
+            continue
+        c = read_yaml(f)
         if not isinstance(c, dict):
-            bad.append(f"{where}: the {label} block (`{k}:`) is missing"); continue
+            bad.append(f"{rel(f)}: this should be lines such as `rating: Exact`")
+            continue
         if c.get("rating") not in SCALE:
-            bad.append(f"{where}: the {label} rating is {c.get('rating')!r}. It must be one of {', '.join(SCALE)}, spelt exactly like that")
+            bad.append(f"{rel(f)}: the rating is {c.get('rating')!r}. It must be one of {', '.join(SCALE)}, spelt exactly like that")
         for field in ("reviewed", "reviewed_ios", "reviewed_android"):
             if field in c and not is_date(c[field]):
-                bad.append(f"{where}: the {label} `{field}` line must be a date such as 2026-11-18")
+                bad.append(f"{rel(f)}: the `{field}` line must be a date such as 2026-11-18")
         for i, o in enumerate(c.get("options") or [], start=1):
             if not isinstance(o, dict) or not o.get("name") or not o.get("text"):
-                bad.append(f"{where}: option {i} under {label} needs a `name` and a `text`")
-        notes(label, c.get("heard"))
-    return bad
+                bad.append(f"{rel(f)}: option {i} needs a `name` and a `text`")
+        if "heard" in c:
+            bad.append(f"{rel(f)}: listening notes go in `notes.yaml` in the evidence folder beside this file, not in a `heard:` list here")
+        found = [n for n in (notes(evidence_dir(folder.name, k, s) / "notes.yaml") for s in systems(k)) if n is not None]
+        if found:
+            c["heard"] = [h for n in found for h in n]
+        e["platforms"][k] = c
+    for framework, system, _ in HEARD_IN:
+        first = wrapper_line(e, framework, system)
+        if first:
+            what = "the section's heading" if framework == "web" else "the screen's title"
+            bad.append(f"{rel(evidence_dir(folder.name, framework, system) / 'auto-walk.txt')}: this walk starts with {what}, \"{first}\". A walk is of the entry's own components and leaves that out. Record it again")
+    return e
 
 
 def load_docs():
     """The entries grouped into the sections named in index.yaml, each in number order."""
-    files = sorted((HERE / "entries").glob("*/entry.yaml"))
-    loaded = [(p, read_yaml(p)) for p in files]
-    problems = [m for p, e in loaded for m in data_problems(p, e)]
+    problems = []
+    loaded = [e for e in (load_entry(p, problems) for p in sorted(ENTRIES.iterdir()) if p.is_dir()) if e]
     if not problems:
-        numbers = sorted(e["number"] for _, e in loaded)
+        numbers = sorted(e["number"] for e in loaded)
         if numbers != list(range(1, len(numbers) + 1)):
             problems.append("the entries' `number` lines, which set their order, must run from 1 upward with none missing or repeated")
     if problems:
         sys.exit("The data has a mistake in it, so nothing was built:\n- " + "\n- ".join(problems) + f"\nExamples of each kind of edit are in {HOW_TO}.")
-    entries = sorted((e for _, e in loaded), key=lambda e: e["number"])
+    entries = sorted(loaded, key=lambda e: e["number"])
     return [{"title": s["title"], "intro": s.get("intro"), "entries": [e for e in entries if e["kind"] == s["kind"]]}
             for s in read_yaml(HERE / "index.yaml")["sections"]]
 
@@ -602,7 +711,7 @@ def pages(docs):
             out[f"entries/{entry_key(e)}.md"] = render_entry(e)
             out[f"evidence/{entry_key(e)}.md"] = render_evidence(e)
     for key, label in PLATFORMS:
-        out[f"cheat-sheets/{key.replace('_', '-')}.md"] = render_cheat_sheet(key, label, docs)
+        out[f"cheat-sheets/{anchor(label)}.md"] = render_cheat_sheet(key, label, docs)
     guidance, versions = render_guidance(docs)
     out.update(guidance)
     out["maintaining/STATUS.md"] = render_status(docs, read_yaml(HERE / "index.yaml").get("open_items", []), versions)

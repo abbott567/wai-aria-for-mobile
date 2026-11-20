@@ -1,0 +1,4 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"Item, row 1, column 1, in grid Prices, 3 rows, 2 columns", "Price, column 2", "Apples, row 2, column 1", "£1.20, column 2"; position yes, header association no'

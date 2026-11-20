@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`role="alert"` / `accessibilityRole="alert"`, which says nothing on iOS; `role="status"` accepted, nothing on iOS; `accessibilityLiveRegion` Android only; `AccessibilityInfo.announceForAccessibility()`'
+mechanism: state / workaround
+recommend: Use `accessibilityLiveRegion` on Android and `AccessibilityInfo.announceForAccessibility` on iOS.
+options:
+- name: Live region on Android, announcement on iOS
+  text: Set `accessibilityLiveRegion` on the message view for Android and call `AccessibilityInfo.announceForAccessibility` for iOS.

@@ -1,0 +1,12 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: 'activating Add item was followed by "1 items in basket" from `AccessibilityNotification.Announcement` at low priority'
+- date: 2026-11-18
+  device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+  method: 'by ear with the Caption Panel, rebuilt probe'
+  text: 'on focus "Add item, button"; after a double tap VoiceOver re-read "Add item" and the new count was not spoken, though the text below changed; focusing that text read "1 items in basket". The announcement was posted synchronously inside the button''s action at low priority. The probe now posts it one second after the tap; to be heard again'
+- date: 2026-11-18
+  device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
+  method: 'by ear with the Caption Panel, probe rebuilt to post one second after the tap'
+  text: 'on focus "Add item, button"; after a double tap "Add item" was re-read, then "1 items in basket" was spoken without focus moving; a second tap gave "Add item", then "2 items in basket"; focusing the text read the new count'

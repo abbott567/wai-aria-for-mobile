@@ -1,9 +1,0 @@
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-18
-# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-group, Heading
-Named group that keeps its children
-Standard, Button
-Express, Button
-Merge into one element
-Two items, £2.70

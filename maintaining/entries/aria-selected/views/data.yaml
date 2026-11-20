@@ -1,0 +1,7 @@
+rating: Exact
+api: '`isSelected`'
+mechanism: state
+recommend: Set `isSelected` on the view.
+options:
+- name: Set isSelected
+  text: Set `isSelected = true` on the selected view. TalkBack reads "selected, Inbox".

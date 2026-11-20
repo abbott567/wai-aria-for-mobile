@@ -1,0 +1,7 @@
+rating: None
+api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
+mechanism: ref / none
+recommend: Use `aria-labelledby` with a `nativeID` for Android, and give the field an `accessibilityLabel` as well so iOS is covered.
+options:
+- name: Label by id on Android, label text on iOS
+  text: Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too.

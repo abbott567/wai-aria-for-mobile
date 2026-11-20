@@ -1,0 +1,12 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Toggle filters button"; the controlled panel was hidden'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: 'after activating Toggle filters, nothing was spoken; the controlled panel appeared silently'
+- date: 2026-10-13
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript, rebuilt page'
+  text: 'after activating Toggle filters, nothing; the controlled panel appeared silently'

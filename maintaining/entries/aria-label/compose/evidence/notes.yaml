@@ -1,0 +1,3 @@
+- date: 2026-09-25
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  text: '"Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`'

@@ -1,0 +1,8 @@
+rating: Workaround
+to_hear: '"Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken.'
+api: '`.help()`, macOS only; use `.accessibilityHint()`'
+mechanism: workaround
+recommend: Use `.accessibilityHint()`.
+options:
+- name: Put the text in the hint
+  text: Add `.accessibilityHint("Prices include VAT")`.

@@ -1,0 +1,3 @@
+- date: 2026-10-01
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  text: '"Selected, inbox, button" and "Sent, button" for `.isSelected` on the first of two buttons; static in the probe'

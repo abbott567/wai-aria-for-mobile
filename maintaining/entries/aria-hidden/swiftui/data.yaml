@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.accessibilityHidden(true)`'
+mechanism: state
+recommend: Use `.accessibilityHidden(true)`.
+options:
+- name: Hide the view
+  text: Add `.accessibilityHidden(true)` to the decorative view. VoiceOver skips it and reads the next element.

@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: '"Prices, Item" on entering the `.contain` grid, then "Price", "Apples", "£1.20", "Pears", "£1.50" with no row, column or header'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Prices, Item" on entry, then "Price, £1.20" with the header written into the cell label'

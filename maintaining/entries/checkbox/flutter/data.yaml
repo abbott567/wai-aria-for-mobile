@@ -1,0 +1,8 @@
+rating: Workaround
+to_hear_ios: 'Double tap "Send me updates", wait three seconds and write down what is spoken. The machine heard "Send me updates, Switch button, on" before the press and "off" on coming back.'
+api: '`Semantics(checked:, enabled: true)`; Android `CheckBox` class; iOS a hidden native `UISwitch` proxy, so VoiceOver says "switch button, on" or "off" and never checkbox'
+mechanism: state
+recommend: 'Set `checked:` and `enabled: true`. Android makes a `CheckBox`; iOS reads it as a switch that is on or off.'
+options:
+- name: Set checked and enabled
+  text: 'Pass `checked:` and `enabled: true` to `Semantics`. Android makes it a `CheckBox`. On iOS Flutter stands a native switch in for it, so VoiceOver reads "switch button, on" or "off" and never says checkbox. Without `enabled: true` VoiceOver adds "dimmed". Do not add a `value:` for the state: iOS ignores it here, and TalkBack reads it as well as the state.'

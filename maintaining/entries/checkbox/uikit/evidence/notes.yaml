@@ -1,0 +1,8 @@
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Send me updates (UIKit), Switch button, checked"'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'by ear with the Caption Panel, rebuilt probe'
+  text: 'after a double tap "Unchecked", then "Checked", the value alone'

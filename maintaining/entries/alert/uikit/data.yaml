@@ -1,0 +1,8 @@
+rating: Workaround
+to_hear: '"Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken.'
+api: 'none; `UIAccessibility.post(notification: .announcement)`'
+mechanism: workaround
+recommend: 'Post `UIAccessibility.post(notification: .announcement, argument:)` with the message.'
+options:
+- name: Post an announcement
+  text: 'Post `UIAccessibility.post(notification: .announcement, argument: message)` when the message appears. VoiceOver speaks it without moving focus. Do not post it synchronously inside the button''s action: on iOS 26 that announcement reached the Caption Panel but was never spoken. Post it once the message is on screen, a moment after the tap.'

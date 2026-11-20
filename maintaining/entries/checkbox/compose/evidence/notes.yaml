@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"ticked, Send me updates, tick box" for `toggleable(role = Checkbox)`; a click said nothing; on return "Send me updates, tick box" with no state'
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"ticked, Send me updates, tick box" with a state description; on toggle "not ticked" at once; on return "not ticked, Send me updates, tick box"'

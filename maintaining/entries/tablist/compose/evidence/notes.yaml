@@ -1,0 +1,4 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"selected, Summary, tab, 1 of 2, in list, 2 items", "Items, tab, 2 of 2" for a `TabRow`; clicking Items was followed by "Items" then "selected"; the panel text was "Two items, £2.70, out of list" with no panel role'

@@ -1,0 +1,9 @@
+rating: Workaround
+api: none in `Role`; `LinkAnnotation.Url` in an `AnnotatedString` for inline links (compose-ui 1.7.0+)
+mechanism: state / none
+recommend: For inline links use `LinkAnnotation.Url` in an `AnnotatedString`. For a standalone link nothing exists; the hint is the only cue, so consider a button whose label says where it goes.
+options:
+- name: Inline links with LinkAnnotation
+  text: For a link inside text use `LinkAnnotation.Url` in an `AnnotatedString`; TalkBack offers "double-tap to open link" but speaks no link role.
+- name: Standalone link
+  text: There is no link role in Compose. Use a `Button` whose label says where it goes, for example "Delivery policy", and accept it is read as a button.

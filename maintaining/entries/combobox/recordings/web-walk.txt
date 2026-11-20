@@ -1,7 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 28. combobox, listbox, option
-Country
-United Kingdom Country pop-up button
-end of 28. combobox, listbox, option region

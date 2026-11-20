@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`; `UISlider` sets it'
+mechanism: state + action
+recommend: Use `UISlider`, or the `.adjustable` trait with increment and decrement on a custom view.
+options:
+- name: Use UISlider or the adjustable trait
+  text: Use `UISlider`, or on a custom view add the `.adjustable` trait with `accessibilityValue` and `accessibilityIncrement()` / `accessibilityDecrement()`. VoiceOver reads "Brightness, 60 per cent, adjustable".

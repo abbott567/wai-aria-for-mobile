@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`SemanticsRole.table` / `.row` / `.cell` / `.columnHeader` exist; neither mobile bridge reads them'
+mechanism: none
+recommend: The table roles reach only the web; group and label, and put headers into cell labels.
+options:
+- name: Group and label
+  text: The table roles reach only the web. Merge each row with `MergeSemantics` or group the grid with a `label:`, and put headers into cell labels.

@@ -25,6 +25,8 @@ Every framework on every page carries one of four ratings. They answer one quest
 - **Workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
 - **None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
 
+React Native and Flutter each run on both the iPhone and Android, and each has one rating. People choose those frameworks to ship one codebase to both phones, so the rating is set by the phone that does worse, and the text beneath it says how the two differ.
+
 ## Five things to know before asking
 
 **iOS has traits, not roles.** A VoiceOver element carries a set of flags: button, link, header, selected, not enabled, adjustable, and a few more. There is no checkbox, radio, list, tab panel or dialog role. A custom control that is not a system control is usually a button plus a value string, and VoiceOver reads the value string out, so "checked", "collapsed" and "mixed" are things the developer writes. Since iOS 17 a toggle trait exists, which VoiceOver announces as "switch button".

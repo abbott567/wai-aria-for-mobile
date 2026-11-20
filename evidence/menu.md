@@ -6,20 +6,18 @@ What the screen readers said for [`menu` / `menuitem`](../entries/menu.md): the 
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 37. menu and menuitem
 menu bar Edit
 Cut menu item (1 of 3)
 Copy menu item (2 of 3)
 Paste menu item (3 of 3)
 end of menu bar
-end of 37. menu and menuitem region
 ```
 
 ### SwiftUI
@@ -27,7 +25,6 @@ end of 37. menu and menuitem region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] menu, Heading
 Edit, Button, Pop-up button, Double-tap to activate the picker
 ```
 
@@ -44,7 +41,6 @@ Edit, Button, Pop-up button, Double-tap to activate the picker
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] menu, Heading
 Edit, Button, Opens a menu
 ```
 
@@ -61,7 +57,6 @@ Edit, Button, Opens a menu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] menu. Heading
 Edit. Drop-down menu
 (hint) Double-tap to activate.
 ```
@@ -80,7 +75,6 @@ Edit. Drop-down menu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] menu
 EDIT. Button
 (hint) Double-tap to activate.
 ```
@@ -99,7 +93,6 @@ EDIT. Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] menu, Heading
 Edit, Button
 ```
 
@@ -116,7 +109,6 @@ Edit, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] menu. Heading
 Edit. Button
 (hint) Double-tap to activate.
 ```
@@ -137,7 +129,6 @@ Edit. Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] menu
 Edit, Button
 ```
 
@@ -154,7 +145,6 @@ Edit, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] menu
 Edit. Button
 (hint) Double-tap to activate.
 ```
@@ -185,4 +175,4 @@ Edit. Button
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/menu/entry.yaml](../maintaining/entries/menu/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/menu/recordings/](../maintaining/entries/menu/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/menu/](../maintaining/entries/menu/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

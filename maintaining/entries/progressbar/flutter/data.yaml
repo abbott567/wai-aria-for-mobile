@@ -1,0 +1,7 @@
+rating: Similar
+api: '`SemanticsRole.progressBar`; Android `ProgressBar` class; iOS the value string only'
+mechanism: state / value
+recommend: Use `SemanticsRole.progressBar`; Android gets the role, iOS only the value.
+options:
+- name: Progress bar role
+  text: Use `SemanticsRole.progressBar`; Android reads the role, iOS only the value.

@@ -1,0 +1,7 @@
+rating: Similar
+api: '`.tabBar` trait on any element that represents an ordered list of tabs (iOS 10+); `UITabBar` items announce "tab, 1 of 3" + `.selected`'
+mechanism: state
+recommend: Use `UITabBar`, or the `.tabBar` trait on a container of selectable buttons.
+options:
+- name: Tab bar trait on a container of selectable buttons
+  text: Use `UITabBar`, or put the tab buttons in a container with the `.tabBar` trait and the `.selected` trait on the current one. VoiceOver reads "selected, Summary, tab, 1 of 2". Give the panel a heading; there is no panel role.

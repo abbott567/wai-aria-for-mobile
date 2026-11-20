@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: '"Quantity: 2, Decrement 2, Button" and "Quantity: 2, Increment 2, Button" for a `Stepper`; VoiceOver exposes it as two buttons, not an adjustable'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Quantity 2, adjustable, Swipe up or down with one finger to adjust the value." for a custom element with `.accessibilityAdjustableAction`'

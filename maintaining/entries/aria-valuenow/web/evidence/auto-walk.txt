@@ -1,0 +1,5 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+A custom slider for volume at 40 of 100.
+40 percent Volume slider

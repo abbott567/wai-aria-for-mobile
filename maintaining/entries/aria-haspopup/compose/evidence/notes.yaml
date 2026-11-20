@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"Options, button" for the trigger of a `DropdownMenu`'
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"Options, drop-down menu" for a button with `Role.DropdownList`; activating it was followed by "Rename"'

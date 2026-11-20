@@ -1,0 +1,7 @@
+rating: Similar
+api: '`AlertDialog` / `DialogFragment`, which set `className = AlertDialog`; `setPaneTitle()` (API 28, a compat extra before) on custom; TalkBack speaks the title once when the pane appears, never when focus enters it, and at launch the activity title wins over it (device test 25 Sep 2026)'
+mechanism: state
+recommend: Use `AlertDialog` or `DialogFragment`; set a pane title on a custom one.
+options:
+- name: Use AlertDialog or DialogFragment
+  text: Use `AlertDialog` or `DialogFragment`, which keep focus inside. TalkBack lands on and reads the dialog's message when there is one, "This cannot be undone.", and otherwise its first button; a title on its own was not announced, so give the dialog a message that says what it is for.

@@ -1,0 +1,8 @@
+rating: Exact
+api: '`.accessibilityLabel()`'
+mechanism: state
+reviewed: 2026-11-19
+recommend: Use `.accessibilityLabel()`. It replaces the derived name, as on the web.
+options:
+- name: Set the label
+  text: Add `.accessibilityLabel("Search")` to this view. VoiceOver reads the label and the role, "Search, button", in place of whatever the view would otherwise be called.

@@ -1,0 +1,7 @@
+rating: Exact
+api: '`className = SeekBar::class.java.name` + `setRangeInfo()` + `ACTION_SET_PROGRESS`'
+mechanism: state + action
+recommend: Use `SeekBar`.
+options:
+- name: Use SeekBar
+  text: Use `SeekBar`; TalkBack reads "60 per cent, Brightness, slider".

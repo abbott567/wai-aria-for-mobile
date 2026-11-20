@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Semantics(link: true, linkUrl:)`; iOS `.link`; Android a `URLSpan` when `linkUrl` is set'
+mechanism: state
+recommend: 'Set `link: true` with `linkUrl:`; iOS gets the link trait, Android a URL span.'
+options:
+- name: Set link with a URL
+  text: 'Pass `link: true` and `linkUrl:` to `Semantics`; iOS gets the link trait and Android a URL span.'

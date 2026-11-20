@@ -6,17 +6,15 @@ What the screen readers said for [`slider`](../entries/slider.md): the tests by 
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 29. slider
 Brightness
 60 Brightness slider
-end of 29. slider region
 ```
 
 ### SwiftUI
@@ -24,7 +22,6 @@ end of 29. slider region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -33,7 +30,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -42,7 +38,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] slider. Heading
 60 per cent.. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -52,7 +47,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] slider
 60%. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -62,7 +56,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] slider, Heading
 Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -71,7 +64,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] slider. Heading
 60. Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -81,7 +73,6 @@ Brightness, 60%, adjustable, Swipe up or down with one finger to adjust the valu
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] slider
 Brightness, 60, adjustable, Swipe up or down with one finger to adjust the value.
 ```
 
@@ -90,7 +81,6 @@ Brightness, 60, adjustable, Swipe up or down with one finger to adjust the value
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] slider
 60, Brightness. Slider
 (hint) 'Swipe up' or 'Swipe down' to adjust
 ```
@@ -105,4 +95,4 @@ Brightness, 60, adjustable, Swipe up or down with one finger to adjust the value
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/slider/entry.yaml](../maintaining/entries/slider/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/slider/recordings/](../maintaining/entries/slider/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/slider/](../maintaining/entries/slider/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

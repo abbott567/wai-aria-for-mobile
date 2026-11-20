@@ -1,7 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 1. aria-label
-A button whose only content is an icon, named by aria-label.
-Search button
-end of 1. aria-label region

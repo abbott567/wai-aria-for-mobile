@@ -1,0 +1,7 @@
+rating: Similar
+api: '`.header` trait, no level'
+mechanism: state
+recommend: Add the `.header` trait. There is no level.
+options:
+- name: Add the header trait
+  text: Add the `.header` trait. VoiceOver reads "Delivery, heading" and lets users jump between headings. No level is spoken or available.

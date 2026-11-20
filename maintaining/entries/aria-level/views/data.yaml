@@ -1,0 +1,7 @@
+rating: Similar
+api: '`setAccessibilityHeading(true)` (API 28, a compat extra before), no level'
+mechanism: state
+recommend: Call `ViewCompat.setAccessibilityHeading(view, true)`.
+options:
+- name: Mark it a heading
+  text: Call `ViewCompat.setAccessibilityHeading(view, true)`. TalkBack reads "heading"; Android has no levels.

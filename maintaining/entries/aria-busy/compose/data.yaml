@@ -1,0 +1,7 @@
+rating: Workaround
+api: none
+mechanism: workaround
+recommend: A `Text` with `liveRegion = Polite` whose content changes from loading to loaded.
+options:
+- name: Use a polite live region
+  text: Give a `Text` `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` and change its text from "Loading" to the result.

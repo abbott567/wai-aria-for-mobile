@@ -1,0 +1,5 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-18
+# method: TalkBack's own log; focus moved by the instrumentation walker
+2. Edit box
+(hint) 'Swipe up' or 'Swipe down' to adjust. Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.

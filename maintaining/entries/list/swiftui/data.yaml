@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`List`'
+mechanism: workaround
+recommend: Use `List`; same limits as UIKit.
+options:
+- name: Use List, and accept no announcement
+  text: Use `List` for the container. VoiceOver never says list, position or count on iOS, so if the number of items matters put it in a heading above the list, for example "3 items".

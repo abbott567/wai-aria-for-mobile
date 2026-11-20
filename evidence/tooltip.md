@@ -6,17 +6,15 @@ What the screen readers said for [`tooltip`](../entries/tooltip.md): the tests b
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 40. tooltip
 Info Prices include VAT button
 Prices include VAT
-end of 40. tooltip region
 ```
 
 ### SwiftUI
@@ -24,7 +22,6 @@ end of 40. tooltip region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] tooltip, Heading
 Info, Button, Prices include VAT
 ```
 
@@ -41,7 +38,6 @@ Info, Button, Prices include VAT
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] tooltip, Heading
 Info, Button, Prices include VAT
 ```
 
@@ -58,7 +54,6 @@ Info, Button, Prices include VAT
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] tooltip. Heading
 Unlabelled
 (hint) Double-tap and hold to show tooltip.
 Info, prices include VAT. Info. Button
@@ -81,7 +76,6 @@ Info, prices include VAT. Info. Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] tooltip
 INFO. Button. Prices include VAT
 (hint) Double-tap to activate.
 ```
@@ -102,7 +96,6 @@ INFO. Button. Prices include VAT
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] tooltip, Heading
 Info, Button, Prices include VAT
 ```
 
@@ -119,7 +112,6 @@ Info, Button, Prices include VAT
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] tooltip. Heading
 Info. Button. Prices include VAT
 (hint) Double-tap to activate.
 ```
@@ -140,7 +132,6 @@ Info. Button. Prices include VAT
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] tooltip
 Info Prices include VAT, Button
 ```
 
@@ -157,7 +148,6 @@ Info Prices include VAT, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] tooltip
 Info. Button. Prices include VAT
 (hint) Double-tap to activate.
 ```
@@ -183,4 +173,4 @@ Info. Button. Prices include VAT
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/tooltip/entry.yaml](../maintaining/entries/tooltip/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/tooltip/recordings/](../maintaining/entries/tooltip/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/tooltip/](../maintaining/entries/tooltip/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

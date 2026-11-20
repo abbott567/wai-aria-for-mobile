@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.selected` trait'
+mechanism: state
+recommend: Add the `.selected` trait.
+options:
+- name: Add the selected trait
+  text: Add the `.selected` trait to the selected item and remove it from the others. VoiceOver reads "selected, Inbox, button".

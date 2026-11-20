@@ -5,7 +5,7 @@ import Foundation
 //
 // guidance.json is written by maintaining/build.py from an entry's data and recordings. The words, the section
 // names and their order are all decided there. To change what a Guidance screen says, change the entry's
-// entry.yaml or build.py, rebuild, then rebuild the app.
+// data files or build.py, rebuild, then rebuild the app.
 
 /// One thing to draw: a heading, a paragraph of runs, the lines of a recording, or small print.
 struct GuidanceBlock: Decodable {

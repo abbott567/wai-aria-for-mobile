@@ -1,0 +1,11 @@
+- date: 2026-10-01
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  text: '"Collapsed, collapsed, show details views, button, double tap to activate, actions available..." for a button with `ACTION_EXPAND` added and `setStateDescription("Collapsed")`. Double tap did nothing and the expand action said "action not supported" because the probe had not implemented either; fixed afterwards'
+- date: 2026-10-01
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'after the fix'
+  text: '"Collapsed, show details views actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep until focus left and returned, then "Expanded, show details views actions only, button..."'
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"collapsed, Show details (Views), button" for the expand action alone, with nothing announced on toggle and "expanded" on return; with `setStateDescription` as well, "Expanded" at once on toggle and "collapsed, collapsed" on focus'

@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; append to `contentDescription`
+mechanism: workaround
+recommend: Fold the description into the content description, or for a text field put it in the hint text. There is no described-by relationship.
+options:
+- name: Put the description in the content description
+  text: There is no described-by relationship in Android Views. Append the description to the element's `contentDescription` after the name, for example "Open report, opens in a new window", or for a text field put it in the hint text. TalkBack reads it as part of the name.

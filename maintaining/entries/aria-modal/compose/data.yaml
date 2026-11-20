@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`Dialog` / `AlertDialog` trap focus; `paneTitle` on a custom pane names it but does not trap'
+mechanism: workaround
+recommend: Use `Dialog` or `AlertDialog`, which trap focus. `paneTitle` on custom content names it but traps nothing and was not announced on open.
+options:
+- name: Use a Dialog
+  text: Present it with `Dialog` or `AlertDialog`; TalkBack traps focus inside and announces the title. A custom overlay has to hide the content behind it itself; `paneTitle` names a pane but does not trap focus.

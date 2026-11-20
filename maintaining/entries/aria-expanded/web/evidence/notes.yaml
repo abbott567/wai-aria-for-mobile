@@ -1,0 +1,7 @@
+- date: 2026-10-01
+  device: 'Safari on macOS with VoiceOver'
+  text: '"Show details, collapsed, button"; after activation "Show details, expanded, button"; then "Delivery takes 3 to 5 days"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: '"Show details collapsed button"; after activation "Show details expanded button" at once'

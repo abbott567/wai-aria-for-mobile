@@ -1,0 +1,8 @@
+rating: Exact
+reviewed: 2026-11-18
+api: '`.updatesFrequently` trait for a focused element; otherwise `AccessibilityNotification.Announcement("...").post()` with `accessibilitySpeechAnnouncementPriority` `.high` / `.low` as the nearest thing to assertive / polite (iOS 17+); `accessibilitySpeechQueueAnnouncement` before that'
+mechanism: event
+recommend: Post `AccessibilityNotification.Announcement` on change, with `accessibilitySpeechAnnouncementPriority` `.low` for polite and `.high` for assertive.
+options:
+- name: Announce the change
+  text: 'When the content changes, post `AccessibilityNotification.Announcement(text).post()`. Use an `AttributedString` with `accessibilitySpeechAnnouncementPriority = .low` for polite and `.high` for assertive. Do not post it synchronously inside the button''s action: on iOS 27 a low-priority announcement posted there was lost under VoiceOver''s own re-reading of the button. Post it once the change has landed, a moment after the tap, for example from the code that finishes the update.'

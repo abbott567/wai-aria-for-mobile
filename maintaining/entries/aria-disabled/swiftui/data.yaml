@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.disabled(true)`, which also blocks input; SwiftUI''s trait set has no not-enabled trait'
+mechanism: state
+recommend: Use `.disabled(true)`; it both blocks input and marks the element dimmed. There is no accessibility-only trait.
+options:
+- name: Disable the view
+  text: Add `.disabled(true)`. VoiceOver reads "Submit, dimmed, button". This also blocks input; there is no accessibility-only form.

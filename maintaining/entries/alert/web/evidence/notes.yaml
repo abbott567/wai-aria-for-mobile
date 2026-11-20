@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Save draft button", "Break connection button"'
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript'
+  text: 'after Save draft, "Saved at 17:53:03" at once from the status role; after Break connection, "Connection lost" from the alert role'

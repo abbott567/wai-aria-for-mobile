@@ -1,0 +1,4 @@
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"Toggle filters (Views), button"; the panel, placed after the button with `accessibilityTraversalAfter`, appeared silently on activation'

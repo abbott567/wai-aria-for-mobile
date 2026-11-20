@@ -1,0 +1,9 @@
+rating: Exact
+api: '`clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children''s text'
+mechanism: state
+recommend: Use `clearAndSetSemantics { contentDescription = ... }` when the name must replace the content, or `Image`/`Icon` with a `contentDescription` and no text child. Plain `semantics { contentDescription }` on a node with text children is spoken in addition to that text.
+options:
+- name: Replace the name
+  text: Use `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on this composable so TalkBack reads only the name and role. Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
+- name: Icon with a description
+  text: If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child. TalkBack then reads only the description and the role, "Search, button", with nothing to clear.

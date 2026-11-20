@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: '"Delivery" with no heading word at all for `.accessibilityHeading(.h2)` on its own; "Returns, Heading." for `.isHeader`'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Delivery, Heading level 2" with `.isHeader` and `.accessibilityHeading(.h2)` together'

@@ -1,0 +1,9 @@
+rating: Exact
+api: '`.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label'
+mechanism: ref
+recommend: Pair the label and the field with `.accessibilityLabeledPair(role:id:in:)`; VoiceOver then names the field from the label. `LabeledContent` does the same for a label and input in a form.
+options:
+- name: Pair the label with the field
+  text: 'Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. VoiceOver names the field from the label, "Postcode, text field".'
+- name: Use LabeledContent
+  text: In a form, `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work.

@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Modifier.selectable()` or `semantics { selected }`'
+mechanism: state
+recommend: Use `Modifier.selectable(selected = ...)`, with a role, inside `selectableGroup()` for a set.
+options:
+- name: Use selectable
+  text: Use `Modifier.selectable(selected = isSelected, role = Role.Tab, onClick = ...)` on each item, inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Inbox, tab, 1 of 2".

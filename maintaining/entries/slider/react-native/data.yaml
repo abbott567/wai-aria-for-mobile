@@ -1,0 +1,7 @@
+rating: Exact
+api: '`accessibilityRole="adjustable"` (`role="slider"` gets no iOS trait) + `accessibilityValue={{ min, max, now }}` + `accessibilityActions` increment / decrement'
+mechanism: state + action
+recommend: Use `accessibilityRole="adjustable"` with `accessibilityValue` and increment and decrement actions. `role="slider"` gets no iOS trait.
+options:
+- name: Adjustable role with a value
+  text: Set `accessibilityRole="adjustable"`, `accessibilityValue={{ min, max, now }}` and increment and decrement actions. `role="slider"` gets no iOS trait.

@@ -1,0 +1,7 @@
+rating: Exact
+api: '`accessibilityRole="search"` for search (`role="searchbox"` gets no iOS trait); no `textbox` value, `TextInput` provides it'
+mechanism: state
+recommend: Use `TextInput`; `accessibilityRole="search"` for a search field. `role="searchbox"` gets no iOS trait.
+options:
+- name: Use TextInput
+  text: Use `TextInput`. For a search field set `accessibilityRole="search"`; `role="searchbox"` gets no iOS trait.

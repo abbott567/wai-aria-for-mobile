@@ -1,0 +1,9 @@
+rating: Exact
+api: '`className = CheckBox::class.java.name` + `isCheckable` + `isChecked`'
+mechanism: state
+recommend: Use the `CheckBox` widget, or give a custom node the `CheckBox` class name.
+options:
+- name: Use CheckBox
+  text: Use the `CheckBox` widget. TalkBack reads "ticked, Send me updates, tick box" and says "not ticked" at once when toggled.
+- name: Custom view
+  text: For a custom view, set the node's class name to `android.widget.CheckBox` with `isCheckable` and `isChecked` through a delegate, and call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked; the class name alone left the unchecked state silent. The `CheckBox` widget needs none of this.

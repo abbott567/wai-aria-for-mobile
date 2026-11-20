@@ -1,0 +1,7 @@
+rating: None
+api: none; dividers are `importantForAccessibility = no`
+mechanism: none
+recommend: Nothing; mark decorative dividers not important for accessibility.
+options:
+- name: Keep it out of the tree
+  text: Mark decorative dividers `importantForAccessibility = no`.

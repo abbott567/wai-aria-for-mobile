@@ -1,6 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 26. switch
-Notifications on switch
-end of 26. switch region

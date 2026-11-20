@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Semantics(toggled:, enabled: true)`; Android `Switch` class; iOS a hidden native `UISwitch` proxy'
+mechanism: state
+recommend: 'Set `toggled:` and `enabled: true`; Android makes it a switch and iOS uses a native switch proxy, which is the clearest of the options.'
+options:
+- name: Set toggled and enabled
+  text: 'Pass `toggled:` and `enabled: true` to `Semantics`. Android makes it a switch and iOS uses a native switch proxy, so both read it as a switch with its state. Without `enabled: true` VoiceOver reads it as "dimmed", as if it could not be used.'

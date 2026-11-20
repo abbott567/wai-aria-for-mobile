@@ -1,0 +1,7 @@
+rating: None
+api: none; there is no role-description semantics property and `Role` is a closed set
+mechanism: none
+recommend: Put the word in the content description; there is no role-description semantic.
+options:
+- name: Put the word in the content description
+  text: There is no role-description semantic; add the word to the content description.

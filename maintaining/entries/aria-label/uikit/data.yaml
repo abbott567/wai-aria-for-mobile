@@ -1,0 +1,7 @@
+rating: Exact
+api: '`accessibilityLabel`'
+mechanism: state
+recommend: Set `accessibilityLabel`. It replaces whatever the element would otherwise be called.
+options:
+- name: Set the label
+  text: Give this element an `accessibilityLabel` that names it, for example "Search" for an icon-only button. VoiceOver will read the label and the role, "Search, button", and nothing else.

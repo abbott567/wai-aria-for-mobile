@@ -1,0 +1,6 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+Before the rule
+horizontal separator
+After the rule

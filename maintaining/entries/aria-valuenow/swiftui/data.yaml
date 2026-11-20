@@ -1,0 +1,9 @@
+rating: Similar
+api: '`.accessibilityValue()` + `.accessibilityAdjustableAction {}`'
+mechanism: value + action
+recommend: Use `Slider`, or `.accessibilityValue()` plus `.accessibilityAdjustableAction {}` on a custom control.
+options:
+- name: Use Slider
+  text: Use `Slider`, which does this itself.
+- name: Custom adjustable
+  text: On a custom control add `.accessibilityValue("40 percent")` and `.accessibilityAdjustableAction { direction in ... }`.

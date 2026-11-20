@@ -1,0 +1,9 @@
+rating: Similar
+api: '`semantics { expand {} collapse {} }`, which TalkBack 17 speaks as a state on focus but not on change; add `stateDescription` to have the change announced, accepting a doubled state on focus'
+mechanism: action + value
+recommend: Use `semantics { expand {} }` and `collapse {}` bound to the state. Add `stateDescription` only if the change must be announced; it doubles the state on focus.
+options:
+- name: Add the expand and collapse actions
+  text: Add `Modifier.semantics { if (expanded) collapse { ...; true } else expand { ...; true } }` to the control. TalkBack reads "collapsed, Show details, button" on focus and offers the action, but a change made by activating the control is only a beep.
+- name: Also announce the change
+  text: If the change must be announced at once, add `stateDescription = if (expanded) "Expanded" else "Collapsed"` to the same semantics block. TalkBack then says "Expanded" on activation, at the cost of "collapsed, collapsed" on focus.

@@ -1,0 +1,11 @@
+- date: 2026-09-25
+  device: 'Android 15 emulator, TalkBack 15.0'
+  text: '"Sort order, drop down list" then "Double-tap to change" for a button whose node class name was set to `android.widget.Spinner`'
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"Country (Views, Spinner class), drop-down menu" with the hint "Double-tap to change"; TalkBack 17 says drop-down menu where 15 said drop down list'
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"Country (Views), drop-down menu" for a `Spinner` widget'

@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"ticked, capital B, tick box" for Material 3''s `FilledIconToggleButton`; a click said nothing, and on return the state was gone: "capital B, tick box"'
+- date: 2026-10-13
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log, rebuilt probe'
+  text: '"On, B, Bold, switch" for `toggleable(role = Switch)`; on toggle "Bold off" at once; on return "Bold off, switch"'

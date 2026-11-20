@@ -1,0 +1,7 @@
+rating: Exact
+api: '`ExcludeSemantics` widget or `Semantics(excludeSemantics: true)`; `hidden` flag'
+mechanism: state
+recommend: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on `Semantics`.'
+options:
+- name: Exclude it
+  text: 'Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on its `Semantics`.'

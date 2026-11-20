@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`Picker` with `.pickerStyle(.radioGroup)` on macOS only; `.isSelected` trait on iOS'
+mechanism: workaround
+recommend: 'Buttons with `.isSelected` on the chosen one, inside `.accessibilityElement(children: .contain)` with a label; VoiceOver speaks the group name on entry.'
+options:
+- name: Buttons with selection in a contained group
+  text: 'Use buttons with `.accessibilityAddTraits(.isSelected)` on the chosen one, inside a container with `.accessibilityElement(children: .contain)` and `.accessibilityLabel("Delivery speed")`. VoiceOver reads "Delivery speed, selected, Standard, button".'

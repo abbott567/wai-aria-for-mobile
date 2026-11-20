@@ -1,0 +1,10 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+Delivery options group
+Standard button
+Express button
+end of Delivery options group
+Basket summary region
+Two items, £2.70
+end of Basket summary region

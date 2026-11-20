@@ -1,0 +1,8 @@
+# device: iPhone 16e, iOS 27.0.1, VoiceOver
+# date: 2026-11-18
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+Stepper
+Quantity: 2, Decrement, 2, Button
+Quantity: 2, Increment, 2, Button
+One adjustable element
+Quantity, 2, adjustable, Swipe up or down with one finger to adjust the value.

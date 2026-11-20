@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`validationResult: SemanticsValidationResult.invalid` exists but neither mobile bridge reads it; put the error in the label or announce it'
+mechanism: workaround
+recommend: Put the error in the label or value and announce it. `validationResult` exists but neither mobile bridge reads it.
+options:
+- name: Put the error in the label and announce it
+  text: Include the message in the field's `label:` or `value:` while invalid and announce it with `SemanticsService.sendAnnouncement`. The `validationResult` property is ignored by both mobile bridges.

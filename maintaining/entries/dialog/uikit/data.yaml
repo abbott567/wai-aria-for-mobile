@@ -1,0 +1,10 @@
+rating: Similar
+to_hear: 'Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page.'
+api: '`UIAlertController` announces "alert"; custom views use `accessibilityViewIsModal` + `.screenChanged` notification'
+mechanism: state
+recommend: Use `UIAlertController` for alerts; for a custom dialog set `accessibilityViewIsModal` and post `.screenChanged` to its heading.
+options:
+- name: Use UIAlertController for alerts
+  text: Use `UIAlertController`; VoiceOver announces the title.
+- name: Custom dialog
+  text: For a custom dialog set `accessibilityViewIsModal = true` and post `.screenChanged` with its heading so VoiceOver announces it.

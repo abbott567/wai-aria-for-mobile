@@ -1,0 +1,9 @@
+rating: Workaround
+api: none; hint
+mechanism: workaround
+recommend: Use `Menu` for the system announcement, or a hint on a custom button.
+options:
+- name: Use Menu
+  text: Use `Menu`; VoiceOver reads "pop-up button".
+- name: Say it in the hint
+  text: For a custom popup add `.accessibilityHint("Opens a menu")`.

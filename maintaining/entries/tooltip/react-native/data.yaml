@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`role="tooltip"` accepted, no iOS trait; `accessibilityHint`'
+mechanism: workaround
+recommend: Put the text in `accessibilityHint`.
+options:
+- name: Put the text in the hint
+  text: Add `accessibilityHint` with the text.

@@ -1,0 +1,7 @@
+rating: Exact
+api: '`semantics { disabled() }`'
+mechanism: state
+recommend: Pass `enabled = false` to controls, or `semantics { disabled() }` on anything else.
+options:
+- name: Disable the control
+  text: Pass `enabled = false` to the control, or add `Modifier.semantics { disabled() }` to a non-control. TalkBack reads "disabled" after the role.

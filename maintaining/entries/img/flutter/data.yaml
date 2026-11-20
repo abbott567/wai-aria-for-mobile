@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Semantics(image: true)`; iOS `.image`, Android `ImageView` class'
+mechanism: state
+recommend: 'Set `image: true` with a `label:`; `ExcludeSemantics` for decoration.'
+options:
+- name: Set image with a label
+  text: 'Pass `image: true` and `label:` to `Semantics`; wrap decoration in `ExcludeSemantics`.'

@@ -1,0 +1,4 @@
+- date: 2026-10-11
+  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
+  method: 'from TalkBack''s log via the walker'
+  text: '"70 per cent, Upload, progress bar"; indeterminate "In progress, Working, progress bar"'

@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`setCanOpenPopup(true)` (API 19) exists but TalkBack 15 announces nothing for it (device test 25 Sep 2026), so hint'
+mechanism: state / workaround
+recommend: Set the node's class name to `Spinner` for a drop-down list, or use `PopupMenu`. `setCanOpenPopup` is silent; put the outcome in the description.
+options:
+- name: Use a Spinner class name or PopupMenu
+  text: Set the trigger's node class name to `android.widget.Spinner`, or use `PopupMenu`; TalkBack reads "drop-down menu" and offers "double-tap to change". `setCanOpenPopup(true)` is silent, so do not rely on it; otherwise say "opens a menu" in the content description.

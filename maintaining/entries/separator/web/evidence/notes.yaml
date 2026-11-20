@@ -1,0 +1,4 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Before the rule", "horizontal separator", "After the rule"'

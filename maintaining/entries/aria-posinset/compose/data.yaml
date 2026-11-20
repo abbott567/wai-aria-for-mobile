@@ -1,0 +1,7 @@
+rating: Exact
+api: '`semantics { collectionInfo; collectionItemInfo }`'
+mechanism: state
+recommend: Set `collectionInfo` on the container and `collectionItemInfo` on each item; `LazyColumn` does the container part itself.
+options:
+- name: Set collection info
+  text: Add `Modifier.semantics { collectionInfo = CollectionInfo(rowCount, 1) }` on the container and `collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)` on each item. `LazyColumn` sets the container part itself.

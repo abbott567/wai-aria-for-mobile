@@ -1,0 +1,4 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Delivery options group", "Standard button", "Express button", "end of Delivery options group"; the region''s text "Two items, £2.70"'

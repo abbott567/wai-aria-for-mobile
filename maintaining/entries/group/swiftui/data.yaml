@@ -1,0 +1,9 @@
+rating: Similar
+api: '`.accessibilityElement(children: .contain)` keeps children as separate elements, `.combine` merges them into one, and hides a `TextField` from VoiceOver entirely; add `.accessibilityLabel()` either way'
+mechanism: state
+recommend: 'Use `.accessibilityElement(children: .contain)` with a label for a navigable group. Use `.combine` only for children that are one unit, never over a text field.'
+options:
+- name: Named group that keeps its children
+  text: 'Add `.accessibilityElement(children: .contain)` and `.accessibilityLabel("Delivery options")` to the container. VoiceOver reads the name on entry, then each child.'
+- name: Merge into one element
+  text: 'Only when the children are one unit, use `.accessibilityElement(children: .combine)`. Never over a text field: it becomes unreachable.'

@@ -1,0 +1,9 @@
+rating: Similar
+api: none as a class; `setRoleDescription("Link")` or `URLSpan` in a `TextView` for inline links
+mechanism: value
+recommend: For inline links use a `URLSpan` in a `TextView`; for a standalone link there is no role, so set a role description of "Link" or say it in the text.
+options:
+- name: Inline links with URLSpan
+  text: For a link inside text use a `URLSpan` in a `TextView`; TalkBack offers "double-tap to open link".
+- name: Standalone link
+  text: There is no link role for a standalone view. Call `setRoleDescription("Link")` on the node through a delegate, or make the label say where it goes.

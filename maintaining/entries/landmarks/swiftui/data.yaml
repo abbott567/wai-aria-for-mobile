@@ -1,0 +1,7 @@
+rating: None
+api: none
+mechanism: none
+recommend: Nothing; use headings.
+options:
+- name: Use headings instead
+  text: Give each major region a heading with `.accessibilityAddTraits(.isHeader)`.

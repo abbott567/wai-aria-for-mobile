@@ -1,0 +1,9 @@
+rating: Exact
+api: '`Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states'
+mechanism: state
+recommend: Use `toggleable(role = Role.Checkbox)`, and add a `stateDescription` for the unchecked state, since TalkBack 17 is silent for it. Or embed a Views `CheckBox` where the state matters.
+options:
+- name: Checkbox role plus a state description
+  text: Use `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = ...)` and set `stateDescription = if (checked) "ticked" else "not ticked"` in the same semantics. TalkBack then reads "ticked, Send me updates, tick box", announces "not ticked" at the moment it is toggled, and reads the state on return, the same as the web. Without the state description TalkBack 17 is silent for the unchecked state.
+- name: Embed a Views CheckBox
+  text: Where the state matters most, wrap a `CheckBox` in `AndroidView` to get the native announcements.

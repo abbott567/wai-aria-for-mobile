@@ -1,0 +1,7 @@
+rating: None
+api: none; no element reference exists, `traversalParentIdentifier` is reading order
+mechanism: none
+recommend: Give the field its own `label:`. There is no element reference; `traversalParentIdentifier` is reading order, not naming.
+options:
+- name: Put the label in the field
+  text: Give the field its own `Semantics(label:)` with the visible label's text. There is no element reference in Flutter's mobile bridges.

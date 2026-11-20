@@ -1,0 +1,9 @@
+rating: Exact
+api: '`setRangeInfo(RangeInfoCompat)`'
+mechanism: state
+recommend: Use `SeekBar`, or `setRangeInfo()` on a custom node with `ACTION_SET_PROGRESS`.
+options:
+- name: Use SeekBar
+  text: Use a `SeekBar`, which reports the range.
+- name: Custom node
+  text: On a custom node set `rangeInfo` to a `RangeInfoCompat` with min, max and current, and handle `ACTION_SET_PROGRESS`. TalkBack reads the value and the role.

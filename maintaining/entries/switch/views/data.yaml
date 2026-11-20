@@ -1,0 +1,7 @@
+rating: Exact
+api: '`className = Switch::class.java.name` + `isCheckable` + `isChecked`'
+mechanism: state
+recommend: Use the `Switch` widget, or the `Switch` class name on a custom checkable node.
+options:
+- name: Use Switch
+  text: Use the `Switch` widget, or the `android.widget.Switch` class name on a custom checkable node. TalkBack reads "on, Notifications, switch".

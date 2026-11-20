@@ -1,0 +1,3 @@
+- date: 2026-10-01
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  text: '"Agree to terms, switch button, checked, double tap to toggle setting" for `.isToggle` + value; on toggle "Unchecked"; on return "Agree to terms, switch button, unchecked, double tap to toggle setting". Mixed: "Select all, switch button, mixed, double tap to toggle setting" and "Mixed" on activation, the value being the probe''s own string'

@@ -1,0 +1,7 @@
+rating: Similar
+api: '`.adjustable` trait + `accessibilityValue` + `accessibilityIncrement()` / `Decrement()`'
+mechanism: value + action
+recommend: Add the `.adjustable` trait, keep `accessibilityValue` as text, and implement `accessibilityIncrement()` and `accessibilityDecrement()`.
+options:
+- name: Adjustable trait with increment and decrement
+  text: Add the `.adjustable` trait, set `accessibilityValue` to the current value as text, for example "40 percent", and override `accessibilityIncrement()` and `accessibilityDecrement()` to change it. VoiceOver reads "Volume, 40 percent, adjustable" and swipes up and down adjust it. Minimum and maximum are never spoken; put them in the label if they matter.

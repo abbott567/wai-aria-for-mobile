@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Semantics(enabled: false)`; iOS `.notEnabled`, Android `setEnabled(false)`'
+mechanism: state
+recommend: 'Set `enabled: false` on `Semantics`.'
+options:
+- name: Set enabled false
+  text: 'Pass `enabled: false` to `Semantics`.'

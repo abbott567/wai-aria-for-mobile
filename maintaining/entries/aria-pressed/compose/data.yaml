@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Modifier.toggleable(role = Role.Checkbox)`, which is what Material 3''s `IconToggleButton` uses'
+mechanism: state
+recommend: Use `toggleable(role = Role.Switch)` rather than the checkbox role, since the switch role announces its change and the checkbox role does not.
+options:
+- name: Toggleable with the switch role
+  text: Use `Modifier.toggleable(value = isOn, role = Role.Switch, onValueChange = ...)`. TalkBack reads "On, Bold, switch" and announces "Off" when toggled. Prefer this to `Role.Checkbox`, whose unchecked state and change are silent on TalkBack 17.

@@ -1,8 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 7. aria-selected
-Two tabs, the first selected.
-Inbox selected tab, 1 of 2
-Sent tab, 2 of 2
-end of 7. aria-selected region

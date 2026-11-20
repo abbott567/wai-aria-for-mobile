@@ -174,3 +174,27 @@ No rating was changed. The ones the recordings put in doubt are listed in [TODO.
 
 **Tests by hand are kept as recordings.** The first result, aria-label in SwiftUI, was first written as a listening note, a sentence in `entry.yaml`. It belongs with the recordings: a test by hand is a run of numbered steps in one app, the same kind of thing as a machine's run, and worth reading side by side with it. Each now goes in `recordings/<platform>-hand.txt`, and the build shows it first on the evidence page and on the app's Guidance screen. That first test also showed something no recording has: at a real double tap on a button that does nothing, VoiceOver said the button's name again, "Search".
 
+## One folder per entry per framework, 19 November 2026
+
+**Why.** Each entry had one long `entry.yaml` shared by six frameworks, with the claims, the listening notes and the review dates mixed together, and a flat `recordings/` folder of about 19 files told apart only by a prefix in the name. The unit of work had become one entry in one app, tested by hand, and nothing on disk matched it.
+
+**What moved.** Each entry's folder now holds an `entry.yaml` for what every framework shares, and a folder per framework: `uikit`, `swiftui`, `views`, `compose`, `react-native`, `flutter`, and `web`. A framework's folder holds `data.yaml`, which is what the page claims, and `evidence/`, which is everything heard there: `manual.txt` for a test by hand, `auto-walk.txt` and `auto-press-<label>.txt` from the recorders, and `notes.yaml` for the 273 earlier listening notes. Claim and evidence are no longer in one file.
+
+**One spelling.** The frameworks had three names each: `jetpack_compose` in the data, `compose` in the recordings, "Jetpack Compose" on the pages. The folder name is now the key everywhere, in the build and in `docs.yaml`. The pages and their addresses are unchanged.
+
+**React Native and Flutter keep one rating each.** The question of a rating per phone was settled against: people choose those frameworks to ship one codebase to both phones, so the rating is set by the phone that does worse. Their evidence is kept apart, in `evidence/ios/` and `evidence/android/`, so it stays clear which phone set the rating. No rating changed.
+
+**How it was checked.** Each `entry.yaml` was split by its lines, not re-written, so the text is as it was typed. Read back, the data for all 44 entries equalled the data read from the old files, field for field. All 578 recordings were found unchanged at their new paths. The build then wrote the same 102 files: the six `guidance.json` files kept their version codes, so no app needed reinstalling, and the pages differed only in the 148 banner and footer lines that name the files to edit. The build now refuses a file or folder it would not read, saying where it belongs.
+
+**Left as it was.** Fourteen of the web's press recordings, from October, still carry a number in their names from before the recorder named a press by its label. They should be removed when the web reference is recorded again.
+
+## Walks leave out the wrapper, 19 November 2026
+
+A walk used to open with the screen's own title, because the walkers start at the top and the title is the first thing there. On the button screen that put "button, Heading" above "Save, Button". Marking the line `[screen title]` explained it but left it in. A walk should be of the entry's components and nothing else, as a test by hand already is.
+
+- **The recorder drops the title.** `record.py` leaves out the first element a walker stops on when the walker's own marker for it is the entry's name. It goes by the marker, not by what was said, so the landmarks screen, whose one line of text starts with the word "Landmarks", is safe. On the web it leaves out the section's heading and the "end of region" line. The walkers were not changed, so no app needed rebuilding for this: on the phone the cursor still passes over the title, and it is not written down.
+- **The saved walks were brought into line, not recorded again.** The title was the first line of all 352 phone walks, each matching the entry's name exactly, and it was taken out of each. The 44 web walks lost their heading line and everything from the "end of region" line on. Nothing else in any file changed. Two fresh recordings on each phone, made with the changed recorder, then came out identical to the edited files: aria-label and button in the Compose app, where a caption reads "Button" just below the title, and aria-label and landmarks in the SwiftUI app.
+- **The build refuses a walk that starts with a title,** so an old file or a recorder that stops doing this cannot slip through.
+- **Captions stay, marked `[caption]`.** They are the app's labels above its examples and say which example a line belongs to.
+- **Press recordings are unchanged.** On the Pixel a press still has a line for where the walker moved away to, which is the title.
+

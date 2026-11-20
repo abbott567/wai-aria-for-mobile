@@ -1,0 +1,4 @@
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"selected, Home (UIKit), Link" for `.link` and `.selected` traits'

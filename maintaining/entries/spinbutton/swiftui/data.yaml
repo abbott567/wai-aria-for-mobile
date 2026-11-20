@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Stepper`, which VoiceOver exposes as separate increment and decrement buttons; `.accessibilityAdjustableAction {}` for a real adjustable'
+mechanism: state + action
+recommend: '`Stepper` works but is heard as two buttons. For a single adjustable element use `.accessibilityAdjustableAction {}`.'
+options:
+- name: Use Stepper, or one adjustable element
+  text: '`Stepper` works but VoiceOver reads it as two buttons, "Quantity: 2, increment, button". For a single element add `.accessibilityValue("2")` and `.accessibilityAdjustableAction {}` to the control.'

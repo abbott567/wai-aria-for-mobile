@@ -1,8 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 21. aria-controls, aria-owns, aria-flowto
-A button that controls a panel elsewhere on the page.
-Toggle filters button
-end of 21. aria-controls, aria-owns, aria-flowto region
-heading level 2 Roles

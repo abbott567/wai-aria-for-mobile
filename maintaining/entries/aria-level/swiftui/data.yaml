@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.accessibilityAddTraits(.isHeader)` together with `.accessibilityHeading(.h2)`; either alone falls short'
+mechanism: state
+recommend: Add `.accessibilityAddTraits(.isHeader)`; add `.accessibilityHeading(.h2)` as well if rotor levels matter, but not instead.
+options:
+- name: Add the header trait and the level
+  text: Add both `.accessibilityAddTraits(.isHeader)` and `.accessibilityHeading(.h2)` (or the level you need) to the text. With both set VoiceOver reads "Delivery, heading level 2", which matches the web. On iOS 26 the heading-level modifier on its own was not announced as a heading at all, and the header trait alone gives "heading" with no level.

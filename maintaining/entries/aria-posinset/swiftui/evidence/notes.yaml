@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel via the in-app driver'
+  text: '"Apples", "Pears", "Plums", no position'
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Apples, 1 of 3", "Pears, 2 of 3", "Plums, 3 of 3" with the position written into the labels'

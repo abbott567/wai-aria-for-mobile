@@ -1,0 +1,7 @@
+rating: None
+api: none
+mechanism: none
+recommend: Nothing; order the elements in the tree so the panel follows its button.
+options:
+- name: Order the elements
+  text: Place the panel straight after its button in the component tree; there is no relationship prop that reaches either platform.

@@ -1,0 +1,7 @@
+rating: Similar
+api: '`className = TabWidget::class.java.name` or `TabLayout`; items use `isSelected`'
+mechanism: state
+recommend: Use `TabLayout`, or the `TabWidget` class name with `isSelected` on items.
+options:
+- name: Use TabLayout
+  text: 'Use `TabLayout` from the Material components, which exposes tabs with their position and selection. Setting the `TabWidget` class name on a container of buttons does not make the children tabs: TalkBack read them as "selected, Summary, button" and "Items, button".'

@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; `setPaneTitle()` is the nearest thing
+mechanism: workaround
+recommend: A pane title on a major region is the nearest thing; otherwise headings.
+options:
+- name: Use headings, and a pane title for a major region
+  text: Give each major region a heading with `setAccessibilityHeading`; `setAccessibilityPaneTitle` on a region is announced once when it appears.

@@ -1,0 +1,9 @@
+rating: Exact
+api: '`Modifier.progressSemantics(value, range)` or `semantics { progressBarRangeInfo }`; `setProgress` action'
+mechanism: state + action
+recommend: Use `Slider`, or `Modifier.progressSemantics(value, range)` with `semantics { setProgress {} }`.
+options:
+- name: Use Slider
+  text: Use `Slider`.
+- name: Custom control
+  text: Add `Modifier.progressSemantics(value, range)` and `semantics { setProgress { ...; true } }`. TalkBack reads "40 percent, Volume, slider".

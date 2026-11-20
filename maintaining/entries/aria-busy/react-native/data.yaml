@@ -1,0 +1,7 @@
+rating: Similar
+api: '`aria-busy` / `accessibilityState={{ busy }}`; on iOS RN appends "busy" to the value string'
+mechanism: state / value
+recommend: '`accessibilityState={{ busy }}` is spoken as "busy" on iOS only; pair it with visible text.'
+options:
+- name: Visible text plus the busy state
+  text: 'Show "Loading" as text and add `accessibilityState={{ busy: true }}`; iOS reads "busy" as value text, Android nothing extra.'

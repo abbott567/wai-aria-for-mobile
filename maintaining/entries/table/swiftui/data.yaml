@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`Table` on macOS only; `Grid` has no semantics'
+mechanism: workaround
+recommend: 'Use `.accessibilityElement(children: .contain)` with a label on the grid, and write the header into cell labels where the table needs it.'
+options:
+- name: Group the grid and put headers in the cells
+  text: 'Wrap the grid in `.accessibilityElement(children: .contain)` with `.accessibilityLabel("Prices")`, and include the header in each cell''s label where the table needs it.'

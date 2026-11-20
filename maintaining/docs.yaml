@@ -258,7 +258,7 @@ swiftui:
   LabeledContent:
     title: LabeledContent
     url: https://developer.apple.com/documentation/swiftui/labeledcontent
-android_views:
+views:
   View.setContentDescription:
     title: View.setContentDescription
     url: https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence)
@@ -493,7 +493,7 @@ android_views:
   ACTION_COLLAPSE:
     title: AccessibilityActionCompat.ACTION_COLLAPSE
     url: https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat.AccessibilityActionCompat#ACTION_COLLAPSE()
-jetpack_compose:
+compose:
   semantics:
     title: semantics
     url: https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary
@@ -659,7 +659,7 @@ jetpack_compose:
   label:
     title: TextField
     url: https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary
-react_native:
+"react-native":
   accessibilityLabel:
     title: accessibilityLabel
     url: https://reactnative.dev/docs/accessibility#accessibilitylabel

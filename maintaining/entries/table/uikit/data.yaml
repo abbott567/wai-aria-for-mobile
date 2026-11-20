@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; `UICollectionView` container
+mechanism: workaround
+recommend: Group the grid with `accessibilityContainerType = .semanticGroup` and a label, and put the header text into each cell's label if it matters.
+options:
+- name: Group the grid and put headers in the cells
+  text: Put the cells in a container with `accessibilityContainerType = .semanticGroup` and a label such as "Prices". VoiceOver speaks the name on entry and then plain cells, so if the header matters write it into each cell's label, for example "Price, £1.20".

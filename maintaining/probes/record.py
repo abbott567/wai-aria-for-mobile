@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Record what a screen reader says for one entry, and save it in that entry's recordings folder.
+"""Record what a screen reader says for one entry, and save it in that entry's evidence folder for the framework.
 
 Runs the platform's raw recorder, tidies its output into the lines the evidence page prints, and writes
-maintaining/entries/<name>/recordings/<platform>-walk.txt or <platform>-press-....txt with a header
-giving the device, the date and the method. Then run `python3 maintaining/build.py` to rebuild the pages.
+auto-walk.txt or auto-press-<label>.txt, with a header giving the device, the date and the method, into
+maintaining/entries/<name>/<framework>/evidence/. For React Native and Flutter, which run on both phones, the
+file goes one folder further in: evidence/ios/ or evidence/android/. A test by hand, manual.txt, lives in the same
+folder and is never touched by this script. Then run `python3 maintaining/build.py` to rebuild the pages.
 The entry is given by its name, the same as its folder under maintaining/entries.
 
   python3 maintaining/probes/record.py web walk aria-live
@@ -19,8 +21,9 @@ The platforms, one per app and phone:
   rn-ios, rn-android               the React Native app on each phone
   flutter-ios, flutter-android     the Flutter app on each phone
 
-A walk focuses every element on the entry's screen in turn. A press focuses one control, activates it
-`presses` times, moves away and comes back. `nth` picks between controls that share a label.
+A walk focuses every element of the entry in turn. It leaves out the wrapper every screen has: the title, Back and
+Guidance in the bar at the top of an app's screen, and the section's heading on the web. A press focuses one
+control, activates it `presses` times, moves away and comes back. `nth` picks between controls that share a label.
 
 To record a lot at once, give `all` in place of the entry's name, and leave the label off a press:
   python3 maintaining/probes/record.py compose walk all            every entry's screen, about half a minute each
@@ -49,6 +52,11 @@ IPHONE = "B672D7B9-BC06-58A4-994D-00837D5FA865"
 # platform -> (which phone's recorder, which probe app)
 PLATFORMS = {"web": ("web", None), "swiftui": ("ios", "swiftui"), "uikit": ("ios", "uikit"), "compose": ("android", "compose"), "views": ("android", "views"),
              "rn-ios": ("ios", "rn"), "rn-android": ("android", "rn"), "flutter-ios": ("ios", "flutter"), "flutter-android": ("android", "flutter")}
+# platform -> where its recordings are kept inside an entry's folder: the framework's folder, and for the two
+# frameworks that run on both phones, the operating system's folder inside that framework's evidence folder
+FOLDERS = {"web": ("web", None), "swiftui": ("swiftui", None), "uikit": ("uikit", None), "compose": ("compose", None), "views": ("views", None),
+           "rn-ios": ("react-native", "ios"), "rn-android": ("react-native", "android"),
+           "flutter-ios": ("flutter", "ios"), "flutter-android": ("flutter", "android")}
 METHODS = {
     ("web", "walk"): "VoiceOver's last phrase, read over AppleScript as the cursor moved",
     ("web", "press"): "VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action",
@@ -131,8 +139,20 @@ def android_said(lines):
     return dedupe(out + hints)
 
 
+def is_title(marker, entry):
+    """Whether a walker's focus marker is for the screen's own title: the entry's name, in the bar at the top."""
+    m = re.fullmatch(r'MARK focus "(.*)" class=\S*', marker) or re.fullmatch(r"MARK focus (.*)", marker)
+    return bool(m) and m.group(1).strip().lower() == entry.lower()
+
+
 def android_walk(raw, entry):
-    return dedupe([t for _, lines in groups(between(raw, "MARK walk start", "MARK walk end")) for t in android_said(lines)])
+    parts = groups(between(raw, "MARK walk start", "MARK walk end"))
+    # A walk is of the entry's own components. The bar at the top of the screen is the app's wrapper, the same on
+    # every screen: the walker already passes Back and Guidance by, and the title it stops on first is left out here.
+    first = next((i for i, (marker, _) in enumerate(parts) if marker.startswith("MARK focus ")), None)
+    if first is not None and is_title(parts[first][0], entry):
+        del parts[first]
+    return dedupe([t for _, lines in parts for t in android_said(lines)])
 
 
 def android_press(raw, entry):
@@ -200,9 +220,17 @@ def ios_said(raw):
 
 
 def ios_walk(raw, entry):
-    said = [caption for _, caption in ios_said(between(raw, "MARK walk start", "MARK walk end"))]
-    if not any(said):          # every caption empty: VoiceOver or its Caption Panel is off
+    heard = ios_said(between(raw, "MARK walk start", "MARK walk end"))
+    if not any(caption for _, caption in heard):          # every caption empty: VoiceOver or its Caption Panel is off
         return []
+    # The screen's title, which the driver stops on first, is the app's wrapper and not part of the entry: see android_walk.
+    first = next((i for i, (marker, _) in enumerate(heard) if marker.startswith("MARK focus ")), None)
+    if first is not None and is_title(heard[first][0], entry):
+        last = first
+        while last + 1 < len(heard) and heard[last + 1][0] == heard[first][0]:
+            last += 1
+        del heard[first:last + 1]
+    said = [caption for _, caption in heard]
     if said:   # VoiceOver can say the app's name as it opens, in front of the first element
         # The names are "ARIA SwiftUI" and so on. The captions are read by OCR, which can take an I for an l and a
         # capital for a small letter. Switching from one probe to another, VoiceOver can say both names.
@@ -227,12 +255,10 @@ def web_walk(raw, entry):
         return []
     name = raw[start][len("heading level 2 "):]
     out = []
-    for l in raw[start:]:
-        if "End of reference page" in l:
+    for l in raw[start + 1:]:      # the section's heading and the end of its region are the page's wrapper, as a screen's title is
+        if "End of reference page" in l or l == f"end of {name} region":
             break
         out.append(l)
-        if l == f"end of {name} region":
-            break
     return dedupe(out)
 
 
@@ -265,9 +291,17 @@ def press_labels(entry):
     return yaml.safe_load((ENTRIES / entry / "entry.yaml").read_text()).get("press") or []
 
 
-def press_file(name, label, nth):
+def saved_as(name, entry, kind, label=None, nth=1):
+    """The file one recording is saved in: auto-walk.txt, or auto-press-<label>.txt with -2, -3 for a later
+    control of the same label, in the entry's evidence folder for this platform."""
+    framework, system = FOLDERS[name]
+    folder = ENTRIES / entry / framework / "evidence"
+    if system:
+        folder = folder / system
+    if kind == "walk":
+        return folder / "auto-walk.txt"
     slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]", "-", label.lower())).strip("-")
-    return f"{name}-press-" + "-".join(x for x in (slug, str(nth) if nth > 1 else None) if x) + ".txt"
+    return folder / ("auto-press-" + "-".join(x for x in (slug, str(nth) if nth > 1 else None) if x) + ".txt")
 
 
 def prepare(name, tunnel):
@@ -305,8 +339,8 @@ def record(name, kind, entry, where, tunnel=None, label=None, presses=1, nth=1):
     header = [f"# device: {where}", f"# date: {datetime.date.today().isoformat()}", f"# method: {METHODS[platform, kind]}"]
     if kind == "press":
         header.append("# target: " + label + (f" (number {nth})" if nth > 1 else ""))
-    out = ENTRIES / entry / "recordings" / (f"{name}-walk.txt" if kind == "walk" else press_file(name, label, nth))
-    out.parent.mkdir(exist_ok=True)
+    out = saved_as(name, entry, kind, label, nth)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(header + lines) + "\n")
     return out, lines
 
@@ -317,7 +351,7 @@ MOST_ALIKE = 4          # the most controls sharing one label that a batch of pr
 
 def alike(name, entry, label):
     """How many controls on the entry's screen carry this label, going by the walk already recorded there."""
-    walk = ENTRIES / entry / "recordings" / f"{name}-walk.txt"
+    walk = saved_as(name, entry, "walk")
     if not walk.exists():
         return MOST_ALIKE       # not walked yet, so try each until one is missing
     said = [l for l in walk.read_text().splitlines() if not l.startswith(("#", "(hint)"))]
@@ -336,7 +370,7 @@ def record_many(name, kind, entries, where, tunnel, missing_only):
             if label in gone:
                 continue
             what = entry if kind == "walk" else f"{entry}, {label}" + (f" (number {nth})" if nth > 1 else "")
-            file = ENTRIES / entry / "recordings" / (f"{name}-walk.txt" if kind == "walk" else press_file(name, label, nth))
+            file = saved_as(name, entry, kind, label, nth)
             if missing_only and file.exists():
                 continue
             out, result = record(name, kind, entry, where, tunnel, label, 1, nth)
@@ -372,7 +406,7 @@ def main():
     args = [a for a in args if a != "--missing"]
     if len(args) < 3 or args[0] not in PLATFORMS or args[1] not in ("walk", "press"):
         sys.exit(__doc__)
-    name, kind, entry, rest = args[0], args[1], args[2], args[3:]     # name is what the recording file is called after
+    name, kind, entry, rest = args[0], args[1], args[2], args[3:]     # name is the app and phone, which decides the folder
     if entry != "all" and not (ENTRIES / entry / "entry.yaml").exists():
         near = sorted(d.name for d in ENTRIES.iterdir() if d.is_dir() and entry.lower() in d.name)
         sys.exit(f"no entry named {entry!r} under {ENTRIES}" + (f"; did you mean {', '.join(near)}?" if near else "; the names are the folder names there"))

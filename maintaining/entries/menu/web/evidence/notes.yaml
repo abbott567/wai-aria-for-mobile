@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"menu bar Edit", "Cut menu item (1 of 3)", "Copy menu item (2 of 3)", "Paste menu item (3 of 3)"'
+- date: 2026-10-13
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript, rebuilt page'
+  text: 'after activating the Options menu button in the haspopup section, "Rename menu item"'

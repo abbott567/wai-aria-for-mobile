@@ -1,0 +1,7 @@
+rating: Exact
+api: '`setRoleDescription()`, a compat extra that TalkBack reads; there is no framework API'
+mechanism: state
+recommend: Use `AccessibilityNodeInfoCompat.setRoleDescription()`.
+options:
+- name: Set a role description
+  text: Call `setRoleDescription("Slide")` on the node through an accessibility delegate. TalkBack reads "Welcome to the tour, slide".

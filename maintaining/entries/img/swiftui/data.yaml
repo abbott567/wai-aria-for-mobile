@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Image`; `.accessibilityAddTraits(.isImage)`'
+mechanism: state
+recommend: Use `Image` with `.accessibilityLabel()`; `.accessibilityHidden(true)` on decoration.
+options:
+- name: Image with a label
+  text: Use `Image` with `.accessibilityLabel(...)`; add `.accessibilityHidden(true)` to decoration.

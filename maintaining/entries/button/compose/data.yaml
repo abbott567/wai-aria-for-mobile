@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Modifier.clickable(role = Role.Button)` or `semantics { role = Role.Button }`'
+mechanism: state
+recommend: Use `Button`, or `Modifier.clickable(role = Role.Button)`.
+options:
+- name: Use Button or the button role
+  text: Use `Button`, or `Modifier.clickable(role = Role.Button)` on a custom composable.

@@ -1,0 +1,7 @@
+rating: Workaround
+api: none
+mechanism: workaround
+recommend: Visible text, or a polite live region that reads "Loading" then the result.
+options:
+- name: Use a polite live region
+  text: Set `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` on a text view that reads "Loading" and then the result; TalkBack announces each change.

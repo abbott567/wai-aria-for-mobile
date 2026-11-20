@@ -1,0 +1,7 @@
+rating: Similar
+api: '`accessible={true}` + `accessibilityLabel` to merge; `role="group"` and `"region"` accepted, no iOS trait'
+mechanism: state
+recommend: Use `accessible={true}` with a label to merge; `role="group"` is silent on iOS.
+options:
+- name: Merge with a label
+  text: Set `accessible={true}` and an `accessibilityLabel` on the container to merge the children; `role="group"` is silent on iOS.

@@ -1,0 +1,7 @@
+rating: Exact
+api: '`role="heading"` / `accessibilityRole="header"`'
+mechanism: state
+recommend: Use `role="heading"` or `accessibilityRole="header"`.
+options:
+- name: Heading role
+  text: Set `role="heading"` or `accessibilityRole="header"`.

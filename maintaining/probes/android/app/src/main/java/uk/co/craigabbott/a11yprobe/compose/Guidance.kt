@@ -39,7 +39,7 @@ import org.json.JSONObject
 //
 // Everything on it comes from assets/guidance.json, which maintaining/build.py writes from the entry's data and
 // recordings. The words, the section names and their order are all decided there; this file only draws the blocks
-// it is given. To change what the screen says, change the entry's entry.yaml or build.py, rebuild, then rebuild
+// it is given. To change what the screen says, change the entry's data files or build.py, rebuild, then rebuild
 // the app.
 
 /** What the button that opens this screen is called. The recorder leaves that button out, as it does Back. */

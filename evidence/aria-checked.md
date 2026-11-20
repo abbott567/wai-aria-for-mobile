@@ -6,18 +6,16 @@ What the screen readers said for [`aria-checked`](../entries/aria-checked.md): t
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 6. aria-checked
 A custom checkbox that is checked, and one that is mixed.
 Agree to terms ticked tickbox
 Select all mixed tickbox
-end of 6. aria-checked region
 ```
 
 **Activating "Agree to terms".** Safari on macOS, VoiceOver, 11 Oct 2026. VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action.
@@ -33,7 +31,6 @@ end of 6. aria-checked region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-checked, Heading
 Agree to terms, Switch button checked, Double-tap to toggle setting.
 Select all, Switch button mixed, Double-tap to toggle setting.
 ```
@@ -51,7 +48,6 @@ Select all, Switch button mixed, Double-tap to toggle setting.
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-checked, Heading
 [caption] Toggle button trait with a value
 Agree to terms, Switch button checked, Double-tap to toggle setting.
 [caption] Before iOS 17
@@ -79,7 +75,6 @@ Agree to terms, checked, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-checked. Heading
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 Partially ticked. Select all. Tick box
@@ -102,7 +97,6 @@ Partially ticked. Select all. Tick box
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-checked
 [caption] Use the CheckBox widget
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
@@ -138,7 +132,6 @@ ticked. Agree to terms. Tick box
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-checked, Heading
 Agree to terms, checkbox, checked
 Select all, checkbox, mixed
 ```
@@ -156,7 +149,6 @@ Select all, checkbox, mixed
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-checked. Heading
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 Select all, mixed. Tick box
@@ -179,7 +171,6 @@ Select all, mixed. Tick box
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-checked
 Agree to terms, Switch button, on, Double-tap to toggle setting.
 Select all, Switch button, off, Double-tap to toggle setting.
 ```
@@ -197,7 +188,6 @@ Select all, Switch button, off, Double-tap to toggle setting.
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-checked
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 partially ticked. Select all. Tick box
@@ -234,4 +224,4 @@ partially ticked. Select all. Tick box
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/aria-checked/entry.yaml](../maintaining/entries/aria-checked/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/aria-checked/recordings/](../maintaining/entries/aria-checked/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/aria-checked/](../maintaining/entries/aria-checked/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

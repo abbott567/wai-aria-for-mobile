@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; no error-message prop exists in the current docs or types
+mechanism: workaround
+recommend: Put the error in `accessibilityLabel` or `accessibilityValue` and announce it with `AccessibilityInfo.announceForAccessibility`.
+options:
+- name: Put the error in the label and announce it
+  text: Include the message in the field's `accessibilityLabel` or `accessibilityValue` while invalid, and call `AccessibilityInfo.announceForAccessibility(message)` when it appears. React Native has no error prop.

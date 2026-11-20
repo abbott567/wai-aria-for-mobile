@@ -1,0 +1,7 @@
+rating: Workaround
+api: none
+mechanism: workaround
+recommend: Use `ExposedDropdownMenuBox` or `Role.DropdownList` on the trigger; otherwise say it in the content description.
+options:
+- name: Use ExposedDropdownMenuBox or the dropdown role
+  text: Use `ExposedDropdownMenuBox`, or add `Modifier.semantics { role = Role.DropdownList }` to the trigger; TalkBack reads "drop-down menu". For anything else, say "opens a menu" in the content description.

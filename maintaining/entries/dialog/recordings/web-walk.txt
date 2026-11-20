@@ -1,7 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 38. dialog and alertdialog
-Open dialog button
-Open alert dialog button
-end of 38. dialog and alertdialog region

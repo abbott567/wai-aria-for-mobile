@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.header` trait'
+mechanism: state
+recommend: Add the `.header` trait.
+options:
+- name: Add the header trait
+  text: Add the `.header` trait. VoiceOver reads "Your basket, heading".

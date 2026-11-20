@@ -6,18 +6,16 @@ What the screen readers said for [`aria-selected`](../entries/aria-selected.md):
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 7. aria-selected
 Two tabs, the first selected.
 Inbox selected tab, 1 of 2
 Sent tab, 2 of 2
-end of 7. aria-selected region
 ```
 
 ### SwiftUI
@@ -25,7 +23,6 @@ end of 7. aria-selected region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-selected, Heading
 selected, Inbox, Button
 Sent, Button
 ```
@@ -43,7 +40,6 @@ Sent, Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-selected, Heading
 selected, Inbox, Button
 Sent, Button
 ```
@@ -61,7 +57,6 @@ Sent, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-selected. Heading
 selected. Inbox. Tab. 1 of 2. In list. 2 items
 Sent. Tab. 2 of 2
 (hint) Double-tap to activate.
@@ -83,7 +78,6 @@ selected
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-selected
 selected. INBOX. Button
 (hint) Double-tap to activate.
 SENT. Button
@@ -107,7 +101,6 @@ selected
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-selected, Heading
 selected, Inbox
 ```
 
@@ -124,7 +117,6 @@ selected, Inbox
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-selected. Heading
 selected. Inbox. Tab
 (hint) Double-tap to activate.
 Sent. Tab
@@ -148,7 +140,6 @@ selected
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-selected
 selected, Inbox, Button
 Sent, Button
 ```
@@ -166,7 +157,6 @@ Sent, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-selected
 selected. Inbox. Button
 (hint) Double-tap to activate.
 Sent. Button
@@ -194,4 +184,4 @@ Sent. Button
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/aria-selected/entry.yaml](../maintaining/entries/aria-selected/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/aria-selected/recordings/](../maintaining/entries/aria-selected/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/aria-selected/](../maintaining/entries/aria-selected/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

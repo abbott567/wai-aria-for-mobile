@@ -1,0 +1,7 @@
+rating: Exact
+api: '`setAccessibilityLiveRegion(ASSERTIVE)` for alert, `POLITE` for status; `announceForAccessibility()`'
+mechanism: state
+recommend: Set `setAccessibilityLiveRegion(ASSERTIVE)` for an alert and `POLITE` for a status on the view whose text changes.
+options:
+- name: Live region on the message view
+  text: Set `ViewCompat.setAccessibilityLiveRegion` to `ASSERTIVE` for an alert or `POLITE` for a status on the view whose text changes.

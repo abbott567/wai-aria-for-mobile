@@ -1,0 +1,7 @@
+rating: Similar
+api: '`AlertDialog` / `Dialog`; `Modifier.semantics { paneTitle = "..." }` for custom'
+mechanism: state
+recommend: Use `AlertDialog` with a title. A plain `Dialog` needs a heading inside it; `paneTitle` was not announced on open.
+options:
+- name: Use AlertDialog with a title
+  text: Use `AlertDialog` with a title, which TalkBack announces on open. For a plain `Dialog`, put a `Text` with `semantics { heading() }` first inside it; TalkBack then lands on and reads the heading. A `paneTitle` on the content was not announced on open.

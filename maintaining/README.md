@@ -28,8 +28,8 @@ Each entry goes by its short name, such as `aria-live`. That name finds everythi
 | --- | --- |
 | The page a reader sees | `entries/aria-live.md` |
 | Its evidence page | `evidence/aria-live.md` |
-| Its data | `maintaining/entries/aria-live/entry.yaml` |
-| Its machine recordings | `maintaining/entries/aria-live/recordings/` |
+| Its data | `maintaining/entries/aria-live/`: `entry.yaml` for what every framework shares, and a `data.yaml` in each framework's folder |
+| What was heard | the `evidence` folder inside each framework's folder there |
 | Its screen in each probe app | "aria-live" on the home list |
 | Its review status | the aria-live row in [STATUS.md](STATUS.md) |
 
@@ -46,7 +46,7 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 - `build.py` - writes `index.md`, `entries/`, `evidence/`, `cheat-sheets/`, `STATUS.md` and each probe app's `guidance.json` from the data
 - `index.yaml` - the sections of `index.md`, and the open items listed at the foot of `STATUS.md`
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
-- `entries/` - one folder per entry, holding its `entry.yaml` and its `recordings/`
+- `entries/` - one folder per entry. Inside it, `entry.yaml` and one folder per framework, each with a `data.yaml` and an `evidence/` folder. The layout is under "What is in an entry's folder" below
 - `probes/` - the probe apps and the scripts that record them
   - `ios/` - the two iPhone-only apps, one in SwiftUI (`SwiftUI/`) and one in UIKit (`UIKit/`), as two targets of one project generated with xcodegen from `project.yml`
   - `android/` - the two Pixel-only apps, one in Compose (`app/`) and one in Android Views (`views/`), as two modules of one Gradle project. `app/` also holds the TalkBack walker
@@ -58,7 +58,35 @@ Each entry also has a `number` in its data file. It sets the order the entries a
   - `install.py` - installs the built apps on the phones, and makes room on the iPhone when it is full
 - `sources/annotation-kit/` - the SwiftUI and Compose notes from the annotation kit work (May to September 2026), kept as a source; its `README.md` says which parts the Appt pass has since superseded
 
-## What is in an entry.yaml
+## What is in an entry's folder
+
+One folder per entry, and inside it one folder per framework:
+
+```
+maintaining/entries/aria-live/
+  entry.yaml              what every framework shares
+  web/
+    evidence/             what the web reference said
+  swiftui/
+    data.yaml             the claim for SwiftUI: its rating, what to ask for, the code
+    evidence/             what was heard in the SwiftUI app
+  uikit/  views/  compose/        the same
+  react-native/
+    data.yaml             one rating for both phones
+    evidence/
+      ios/                what was heard on the iPhone
+      android/            what was heard on the Pixel
+  flutter/                the same as react-native
+```
+
+- **A claim and its evidence are kept apart.** `data.yaml` holds what the page says for one framework. Everything that was heard there is in the `evidence` folder beside it.
+- **The folder names are the frameworks' names everywhere:** `uikit`, `swiftui`, `views`, `compose`, `react-native` and `flutter`, in the build, in `docs.yaml` and in the folders. The pages print them as UIKit, SwiftUI, Android Views, Jetpack Compose, React Native and Flutter, and their addresses use those longer names.
+- **React Native and Flutter have one rating each, set by the phone that does worse.** People choose those frameworks to ship one codebase to both phones, so the developer is asked for one thing and it has to work on both. A rating that held on only one phone would mislead. Their evidence is kept apart for each phone, in `evidence/ios/` and `evidence/android/`, so it stays clear which phone set the rating. Settled on 19 November 2026.
+- **The build reads only these files.** A file or folder anywhere else inside an entry's folder stops the build, with a message saying where it belongs.
+
+### entry.yaml
+
+What every framework shares.
 
 | Field | Meaning |
 | --- | --- |
@@ -70,24 +98,25 @@ Each entry also has a `number` in its data file. It sets the order the entries a
 | `findings` | The "Why" paragraph: what each screen reader said, where that differs from the web, and why the ratings fall where they do |
 | `notes` | Working notes. Not printed |
 | `appt` | The folder in the Appt code-examples repo that covers the concept. That repo has UIKit, Android Views and React Native samples only; Appt's SwiftUI and Compose samples are in `appt-samples` under the same technique names: `https://github.com/appt-org/appt-samples/tree/main/data/en/<technique>` |
-| `web_heard` | Listening notes for the web reference |
 | `press` | The labels of the controls the recorder presses on this entry's screen, such as `[Save draft, Break connection]`. Only entries with something to press have the line. Not printed |
-| `platforms` | Six cells: `uikit`, `swiftui`, `android_views`, `jetpack_compose`, `react_native`, `flutter` |
 
-Each cell under `platforms` has:
+### data.yaml
+
+One in each framework's folder.
 
 | Field | Meaning |
 | --- | --- |
-| `rating` | Exact, Similar, Workaround or None. The four words are defined in the root [README](../README.md#the-four-ratings). React Native and Flutter are rated at the worse of their two operating systems |
+| `rating` | Exact, Similar, Workaround or None. The four words are defined in the root [README](../README.md#the-four-ratings). React Native and Flutter have one rating each, set by the phone that does worse |
 | `options` | The ticket paragraphs, each with a `name` and `text`. The first is the usual choice |
 | `recommend` | The older one-line recommendation, used only when a cell has no options |
 | `api` | The one-line API summary printed on the cheat sheets |
 | `mechanism` | How the API carries the meaning. Kept in the data, not printed. See the tags below |
-| `heard` | Listening notes, each with a `date`, a `device`, a `method` and the `text` heard. The page shows the newest; the evidence page shows them all |
 | `reviewed` | The date this cell was given a verdict by ear |
 | `to_hear` | A specific listen that is waiting, written as an instruction. It puts the cell under "Next" in STATUS.md. Remove it when the listen is reported |
-| `reviewed_ios`, `reviewed_android`, `to_hear_ios`, `to_hear_android` | The same two fields for `react_native` and `flutter`, which run on both phones and so are reviewed twice |
+| `reviewed_ios`, `reviewed_android`, `to_hear_ios`, `to_hear_android` | The same two fields in the `react-native` and `flutter` files, whose one rating covers two phones that are reviewed separately |
 | `no_component` | `true` where the probe app has nothing to listen to for this cell. It must match the app; the build checks |
+
+The web reference has no rating, so it has no `data.yaml` until it is reviewed or a listen is waiting. Then `web/data.yaml` holds a `reviewed` or `to_hear` line and nothing else.
 
 The mechanism tags:
 
@@ -103,19 +132,26 @@ The mechanism tags:
 
 A tag with a slash, such as `state / none`, means the two operating systems a framework runs on differ.
 
-## What is in a recording
+### The evidence folder
 
-A recording is a text file in an entry's `recordings/` folder. It starts with header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken. The first line of a walk is the screen's own title being read, such as "button, Heading" on the button screen, because a walk starts at the top; the files keep it as it was spoken.
+What was heard for one entry in one framework. For React Native and Flutter these files are one folder further in, under `ios/` or `android/`.
 
-- `<platform>-walk.txt` is a walk through every element on the entry's screen. The platforms are listed under "Recording by machine" below.
-- `<platform>-hand.txt` is a test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is the test that was run, numbered and worded as in `TODO.md`; the lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar. Claude writes the file from the report, one per app, and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. The recorders never write or remove it. Its date and `reviewed` in `entry.yaml` are set together.
-- `<platform>-press-<...>.txt` is one control being focused, activated, left and returned to. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3`.
+| File | What it is |
+| --- | --- |
+| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is the test that was run, numbered and worded as in `TODO.md`; the lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar |
+| `auto-walk.txt` | The recorder's walk through every element on the entry's screen |
+| `auto-press-<label>.txt` | The recorder focusing one control, activating it, leaving and coming back. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3` |
+| `notes.yaml` | The earlier listening notes, each with a `date`, a `device`, a `method` and the `text` heard, oldest first. The entry's page shows the newest; the evidence page shows them all |
 
-On the Pixel a line starting `(hint)` is TalkBack's usage hint, printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
+The three `.txt` files share one layout: header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
 
-`record.py` overwrites the file of the same name. It leaves the `-hand.txt` files alone.
-
-Where an app has a test by hand, the evidence page and the app's Guidance screen show it first, above the machine's runs. The Guidance screen then drops its "Last listening note" if that note is older than the test.
+- **A walk is of the entry's own components.** It leaves out the wrapper every screen has: the title, Back and Guidance in the bar at the top of an app's screen, and on the web the section's heading and its "end of region" line. The walkers pass Back and Guidance by. They still stop on the title first, and `record.py` drops it as it tidies the raw output, going by the walker's own marker for it and not by what was said. The build refuses a walk that starts with a title or a section heading.
+- **A press still names the title on the Pixel.** After pressing a control the walker moves away and comes back, and the title is where it moves to, so an `auto-press-` file there has a line such as `[moved away] aria-label. Heading`.
+- **On the Pixel a line starting `(hint)` is TalkBack's usage hint,** printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
+- **Claude writes `manual.txt` from the tester's report,** and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. Its date and the `reviewed` line in `data.yaml` are set together.
+- **`record.py` writes the two `auto-` files** and overwrites the one of the same name. It never writes or removes `manual.txt` or `notes.yaml`.
+- **A test by hand is shown first.** Where an app has one, the evidence page and the app's Guidance screen put it above the machine's runs. The Guidance screen then drops its "Last listening note" if that note is older than the test.
+- **Fourteen of the web's press recordings carry a number in their name,** such as `auto-press-01-open-dialog.txt`. They date from October, before the recorder named a press by its label alone. When the web reference is recorded again, remove them, or each of those presses will be listed twice.
 
 ## The Guidance screens in the apps
 
@@ -123,12 +159,12 @@ Every entry's screen in every probe app has a Guidance button in its top bar. It
 
 - **Nothing is typed into the apps.** The build writes one `guidance.json` per app: `probes/ios/SwiftUI/`, `probes/ios/UIKit/`, `probes/android/app/src/main/assets/`, `probes/android/views/src/main/assets/`, `probes/react-native/` and `probes/flutter/assets/`. Each is a list of blocks to draw for each entry: a heading, a paragraph, the lines of a recording, or small print. The words, the section names and their order are decided in `guidance_blocks()` in `build.py`; each app has one small file, `Guidance.swift`, `Guidance.kt`, `guidance-screen.tsx` or `guidance.dart`, that only draws them.
 - **An app shows what it was built with.** After a change to an entry's advice, or a new recording, run the build and then rebuild and reinstall the apps. The last line of every Guidance screen is a version code, and `STATUS.md` lists the current one for each app. If the two differ, the app on the phone is behind.
-- **A walk's title and caption lines are marked where a recording is shown,** on the Guidance screens and the evidence pages: `[screen title]` on the first line and `[caption]` on each of the app's own labels above an example. Unmarked, "button, Heading" above "Save, Button" read as two things the example had said. `marked()` in `build.py` adds the marks, taking the captions from each app's source; the recording files are not changed.
+- **A walk's caption lines are marked where a recording is shown,** on the Guidance screens and the evidence pages: `[caption]` on each of the app's own labels above an example, such as "Use Toggle". A caption is text on the screen, so a walk records it, but it is not the component. `marked()` in `build.py` adds the marks, taking the captions from each app's source; the recording files are not changed.
 - **The recorders leave the Guidance button out,** as they do Back. It is in the top bar so that nothing below the bar, which is what a recording covers, changes.
 
 ## Changing a rating or a recommendation
 
-The steps, with worked examples and what to do when the build complains, are in [changing-things.md](changing-things.md). In short: edit the cell in the row's `entry.yaml`, add a `heard` record for the evidence, and run the build.
+The steps, with worked examples and what to do when the build complains, are in [changing-things.md](changing-things.md). In short: edit the `data.yaml` in that framework's folder, put what was heard in the `evidence` folder beside it, and run the build.
 
 If a recommendation changed, change the component in that framework's probe app. Each screen implements the options on the row's page for its framework and nothing else, and a caption above a component is the option's `name`. Then reinstall and re-record the row.
 
@@ -249,7 +285,7 @@ python3 maintaining/probes/record.py flutter-android press aria-live "Add item" 
 
 There is one platform per app and phone: `web`; `swiftui` and `uikit` on the iPhone; `compose` and `views` on the Pixel; and `rn-ios`, `rn-android`, `flutter-ios` and `flutter-android`. On 18 November 2026 every entry was walked, and its `press:` controls pressed, in all eight phone apps. The devices were Android 17 with TalkBack 17.1.0, iOS 27.0.1 and macOS 27.2.1.
 
-- **A walk** focuses every element on the entry's screen in turn, in reading order. The Back and Guidance buttons at the top of the screen are left out, because they are not part of the entry.
+- **A walk** focuses every element of the entry in turn, in reading order. The bar at the top of the screen is left out, because it is the app's wrapper and not part of the entry: the title, Back and Guidance.
 - **A press** focuses one control, activates it, moves away and comes back. The control is the one whose label starts with the words given, or failing that one whose label contains them, since a label can open with a state word: "collapsed, Show details". `nth` picks between controls that share a label, counting from 1.
 - **The Pixel recorder lives in the Compose app's test APK** but can walk any app, so the Compose app must be installed whichever app is being recorded.
 - **On the iPhone, the recorder installs the app it is about to record**, since only three of the four fit.

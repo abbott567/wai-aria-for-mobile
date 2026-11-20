@@ -1,0 +1,7 @@
+rating: Similar
+api: '`LazyVerticalGrid` sets `collectionInfo`; `collectionItemInfo` for cells'
+mechanism: state
+recommend: Use `LazyVerticalGrid`, or `collectionInfo(rows, columns)` with `collectionItemInfo` per cell.
+options:
+- name: Collection info with rows and columns
+  text: Use `LazyVerticalGrid`, or `Modifier.semantics { collectionInfo = CollectionInfo(rows, columns) }` on the container and `collectionItemInfo` on each cell. TalkBack reads row and column, not the header.

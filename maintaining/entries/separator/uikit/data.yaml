@@ -1,0 +1,7 @@
+rating: None
+api: none; VoiceOver skips `UIView` dividers with no label
+mechanism: none
+recommend: Nothing; keep dividers out of the accessibility tree.
+options:
+- name: Keep it out of the tree
+  text: Nothing to ask for. Make sure the divider has `isAccessibilityElement = false`.

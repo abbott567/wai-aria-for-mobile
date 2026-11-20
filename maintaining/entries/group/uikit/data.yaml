@@ -1,0 +1,9 @@
+rating: Similar
+api: '`accessibilityContainerType = .semanticGroup` + `accessibilityLabel` on the container; or `shouldGroupAccessibilityChildren`'
+mechanism: state
+recommend: Use `accessibilityContainerType = .semanticGroup` with a label for a navigable group; merge with `shouldGroupAccessibilityChildren` only when the children are one unit.
+options:
+- name: Named group that keeps its children
+  text: Set `accessibilityContainerType = .semanticGroup` and an `accessibilityLabel` on the container. VoiceOver reads the name once on entering the group, then each child as usual.
+- name: Merge into one element
+  text: Only when the children are one unit of meaning, set `shouldGroupAccessibilityChildren = true` or make the container the element; the children are then no longer reachable.

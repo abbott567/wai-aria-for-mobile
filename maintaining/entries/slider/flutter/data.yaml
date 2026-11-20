@@ -1,0 +1,7 @@
+rating: Exact
+api: '`Semantics(slider: true, value:)` + `onIncrease` / `onDecrease`; iOS `.adjustable`, Android `SeekBar`'
+mechanism: state + action
+recommend: 'Set `slider: true` with `value:`, `onIncrease` and `onDecrease`.'
+options:
+- name: Set slider with a value
+  text: 'Pass `slider: true`, `value:`, `onIncrease` and `onDecrease` to `Semantics`.'

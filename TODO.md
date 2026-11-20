@@ -44,7 +44,7 @@ That is 44 screens in nine places, so 396 ticks in all.
 
 **Words after an app's name** are something already known about that screen in that app: a question the machine could not settle, a fault it recorded, or a place nobody has listened yet. The tests should settle most of them.
 
-**The Guidance button** at the top of every screen shows what the machine recorded there. A recording starts at the top of the screen, so its first line is the screen's own title being read out, marked `[screen title]`. It is not part of the example. On the "button" screen the title is the word "button", and VoiceOver calls a title a heading, so the recording opens with "button, Heading" before it reaches the "Save" button. A line marked `[caption]` is one of the app's own labels above an example.
+**The Guidance button** at the top of every screen shows what the machine recorded there. A recording covers only the components on the screen. It leaves out the bar at the top, with the title, Back and Guidance, just as your readouts do. A line marked `[caption]` is one of the app's own labels above an example.
 
 **ARIA RN on the iPhone takes turns with ARIA Flutter**, because the iPhone holds three of the four. Leave the RN tick on the iPhone until you reach the end of a section, then ask Claude to swap RN in and do that section's RN ticks in one go.
 
@@ -1060,7 +1060,6 @@ Nothing to listen to here. Tell Claude what you want.
   - leave it. Claude swaps them when needed, and the recorder does it by itself. It takes seconds.
   - use a paid Apple developer account. That removes the limit, and ends the weekly reinstalling too.
 - [ ] **Record the web examples by machine again.** All eight phone apps are recorded; the web examples are the part left. Recording them takes over this Mac's Safari and VoiceOver for about 45 minutes, so you cannot use the Mac while it runs. Say when.
-- [ ] **One rating or two for React Native and Flutter?** Each has a single rating per screen, set at whichever phone does worse. Now that both phones can be tested, would you rather see a rating for each phone?
 - [ ] **The public copy of the web examples** is now out of date. Should it be republished?
 
 ## How to tell Claude what you heard

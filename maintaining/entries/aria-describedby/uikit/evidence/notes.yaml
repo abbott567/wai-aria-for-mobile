@@ -1,0 +1,4 @@
+- date: 2026-10-13
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  method: 'from the Caption Panel, rebuilt probe'
+  text: '"Open report (UIKit, hint), Button, Opens in a new window" for `accessibilityHint`; the custom-content button could not be focused by the driver, so its wording is unverified'

@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`semantics { isTraversalGroup = true; traversalIndex }`'
+mechanism: workaround
+recommend: Use `isTraversalGroup` on the container and `traversalIndex` on the children.
+options:
+- name: Order the elements
+  text: Add `Modifier.semantics { isTraversalGroup = true }` on the container and `traversalIndex` on the children so the panel follows its button.

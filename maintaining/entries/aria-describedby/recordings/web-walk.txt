@@ -1,8 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-heading level 2 3. aria-describedby
-A button with a description read after its name.
-Open report Opens in a new window button
-Opens in a new window
-end of 3. aria-describedby region

@@ -1,0 +1,10 @@
+rating: Similar
+to_hear: 'Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
+api: '`Toggle` with `.checkboxStyle` on macOS only; `.isToggle` trait + value on iOS'
+mechanism: state / value
+recommend: Use `Toggle` for a real control, or `.isToggle` plus a value on a custom one. Neither sounds like a checkbox.
+options:
+- name: Use Toggle
+  text: Use `Toggle`; VoiceOver reads "switch button, on".
+- name: Custom control
+  text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(checked ? "checked" : "unchecked")`.'

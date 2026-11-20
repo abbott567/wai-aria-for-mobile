@@ -1,0 +1,7 @@
+rating: Similar
+api: '`aria-valuenow` etc. / `accessibilityValue={{ min, max, now, text }}`'
+mechanism: state
+recommend: Use `accessibilityValue={{ min, max, now, text }}` with `accessibilityRole="adjustable"`; on iOS it becomes the value string.
+options:
+- name: Adjustable with a value
+  text: Set `accessibilityRole="adjustable"` and `accessibilityValue={{ min, max, now, text }}`, with `accessibilityActions` for increment and decrement. On iOS the value becomes a string.

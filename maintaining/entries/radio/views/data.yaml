@@ -1,0 +1,10 @@
+rating: Exact
+to_hear: 'Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected".'
+api: '`className = RadioButton::class.java.name` + `isChecked`; `RadioGroup` widget for the group'
+mechanism: state
+recommend: Use `RadioGroup` and `RadioButton`, or the `RadioButton` class name with checked state on custom nodes.
+options:
+- name: Use RadioGroup and RadioButton
+  text: Use a `RadioGroup` of `RadioButton`s. TalkBack reads "selected, Standard, radio button" and "not selected" on the others.
+- name: Custom view
+  text: Set the node's class name to `android.widget.RadioButton` with `isCheckable` and `isChecked`.

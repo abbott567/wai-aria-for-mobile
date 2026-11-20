@@ -1,0 +1,7 @@
+rating: Exact
+api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
+mechanism: state
+recommend: Use `aria-hidden`; it maps to `accessibilityElementsHidden` on iOS and `importantForAccessibility` on Android.
+options:
+- name: Hide it
+  text: Add `aria-hidden` to the element. It becomes `accessibilityElementsHidden` on iOS and `importantForAccessibility="no"` on Android.

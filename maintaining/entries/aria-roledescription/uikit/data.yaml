@@ -1,0 +1,7 @@
+rating: None
+api: none
+mechanism: none
+recommend: Put the word in the label or value. Traits are a closed set.
+options:
+- name: Put the word in the label
+  text: Traits are a closed set, so add the word to the label or value, for example "Welcome, slide".

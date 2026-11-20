@@ -1,0 +1,5 @@
+# device: Safari on macOS, VoiceOver
+# date: 2026-10-13
+# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
+Not announced as a list
+ Text after a presentational image

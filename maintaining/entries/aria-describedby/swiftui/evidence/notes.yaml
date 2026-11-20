@@ -1,0 +1,3 @@
+- date: 2026-09-25
+  device: 'iPhone 16e, iOS 26.0, VoiceOver'
+  text: '"Open report, hint, button, opens in a new window" with `accessibilityHint`, the hint after the role and a pause; "Open report, custom content, note, opens in a new window, button" with `accessibilityCustomContent("Note", ..., importance: .high)`, inline before the role. The words "hint" and "custom content" were part of the buttons'' own labels'

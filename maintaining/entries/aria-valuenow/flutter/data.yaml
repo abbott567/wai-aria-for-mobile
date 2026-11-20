@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Semantics(value:, increasedValue:, decreasedValue:)` + `onIncrease` / `onDecrease`; iOS `.adjustable` + value string, Android `SeekBar` class, no range info'
+mechanism: value + action
+recommend: Use `Semantics(value:, increasedValue:, decreasedValue:)` with `onIncrease` and `onDecrease`; iOS gets adjustable, Android a seek bar without range info.
+options:
+- name: Value with increase and decrease
+  text: Pass `value:`, `increasedValue:`, `decreasedValue:`, `onIncrease` and `onDecrease` to `Semantics`. iOS gets adjustable; Android a seek bar without range info.

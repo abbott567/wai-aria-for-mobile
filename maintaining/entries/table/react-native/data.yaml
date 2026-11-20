@@ -1,0 +1,7 @@
+rating: Workaround
+api: '`role="grid"` / `accessibilityRole="grid"` adds in-grid and out-of-grid announcements on Android; `role="table"`, `"row"`, `"cell"` accepted, no iOS trait'
+mechanism: state / none
+recommend: Use `role="grid"` for Android's grid announcements; `table`, `row` and `cell` do nothing on iOS.
+options:
+- name: Grid role
+  text: Set `role="grid"` for Android's grid announcements. `table`, `row` and `cell` do nothing on iOS; put headers into cell labels.

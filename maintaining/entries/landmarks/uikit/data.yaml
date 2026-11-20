@@ -1,0 +1,7 @@
+rating: None
+api: none; `UINavigationBar` and `UIToolbar` are announced by name, no landmark navigation
+mechanism: none
+recommend: Nothing; use headings to give the same navigation.
+options:
+- name: Use headings instead
+  text: There are no landmarks on iOS. Give each major region a heading with the `.header` trait so users can jump between them.

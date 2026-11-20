@@ -1,0 +1,7 @@
+rating: Similar
+api: '`Picker` with `.menu` style announces "pop-up button"'
+mechanism: state
+recommend: Use `Picker` with `.pickerStyle(.menu)`.
+options:
+- name: Use Picker with the menu style
+  text: Use `Picker(...).pickerStyle(.menu)`. VoiceOver reads "Country, United Kingdom, button, pop-up button".

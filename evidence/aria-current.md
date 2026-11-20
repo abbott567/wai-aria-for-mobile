@@ -6,21 +6,19 @@ What the screen readers said for [`aria-current`](../entries/aria-current.md): t
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk starts at the top of the screen, so its first line is the screen's own title being read, marked [screen title]; [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```
-heading level 2 10. aria-current
 Navigation where Home is the current page.
 Site navigation
 current page link Home
 link Orders
 link Account
 end of Site navigation
-end of 10. aria-current region
 ```
 
 ### SwiftUI
@@ -28,7 +26,6 @@ end of 10. aria-current region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-current, Heading
 selected, Home, Link
 Orders, Link
 Account, Link
@@ -39,7 +36,6 @@ Account, Link
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-current, Heading
 selected, Home, Link
 Orders, Link
 Account, Link
@@ -50,7 +46,6 @@ Account, Link
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-current. Heading
 Selected. Home. Button
 Not selected. Orders. Button
 Not selected. Account. Button
@@ -61,7 +56,6 @@ Not selected. Account. Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-current
 selected. HOME. Button
 (hint) Double-tap to activate.
 ORDERS. Button
@@ -75,7 +69,6 @@ ACCOUNT. Button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-current, Heading
 selected, Home, Link
 Orders, Link
 Account, Link
@@ -86,7 +79,6 @@ Account, Link
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-current. Heading
 selected. Home. Link
 (hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
 Orders. Link
@@ -100,7 +92,6 @@ Account. Link
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[screen title] aria-current
 selected, Home, Link
 Orders, Link
 Account, Link
@@ -111,7 +102,6 @@ Account, Link
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[screen title] aria-current
 selected. Home. Button
 Orders. Button
 Account. Button
@@ -126,4 +116,4 @@ Account. Button
 
 ---
 
-*This page is generated, so do not edit it here. The listening notes are in [maintaining/entries/aria-current/entry.yaml](../maintaining/entries/aria-current/entry.yaml); edit them there. The recordings are the files in [maintaining/entries/aria-current/recordings/](../maintaining/entries/aria-current/recordings/); to replace one, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [maintaining/entries/aria-current/](../maintaining/entries/aria-current/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../maintaining/changing-things.md).*

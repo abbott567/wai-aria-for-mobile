@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; put the error in the label, value or hint
+mechanism: workaround
+recommend: Put the error in `accessibilityValue` or the label and post an announcement when it appears.
+options:
+- name: Put the error in the value and announce it
+  text: Set the field's `accessibilityValue` to the entered text followed by "invalid" and the message, for example "craig@, invalid, enter an email address in the correct format", and post an announcement of the message when it appears. VoiceOver reads the value before "text field".

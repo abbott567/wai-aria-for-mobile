@@ -1,0 +1,7 @@
+rating: Exact
+api: '`contentDescription`'
+mechanism: state
+recommend: Set `contentDescription`. On a text view it replaces the text, which is the web behaviour.
+options:
+- name: Set the content description
+  text: Set `contentDescription` on this view to the name, for example "Search". On a text view it replaces the text, which is what aria-label does on the web; TalkBack reads "Search, button".

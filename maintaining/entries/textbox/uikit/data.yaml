@@ -1,0 +1,9 @@
+rating: Exact
+api: '`UITextField` / `UITextView` announce "text field"; `.searchField` trait for search'
+mechanism: state
+recommend: Use `UITextField`; use `UISearchBar` or the `.searchField` trait for search.
+options:
+- name: Use UITextField
+  text: Use `UITextField` or `UITextView`; VoiceOver reads "text field".
+- name: Search field
+  text: Use `UISearchBar`, or add the `.searchField` trait; VoiceOver reads "search field".

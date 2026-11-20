@@ -1,0 +1,9 @@
+rating: Workaround
+api: none; hide the background with `noHideDescendants` or use a `Dialog` window
+mechanism: workaround
+recommend: Use `Dialog` or `AlertDialog`. For a custom overlay set `importantForAccessibility` to `noHideDescendants` on everything behind it.
+options:
+- name: Use a Dialog
+  text: Present it as a `Dialog` or `AlertDialog`, which TalkBack keeps focus inside.
+- name: Custom overlay
+  text: For a custom overlay, set `importantForAccessibility = noHideDescendants` on every view behind it while it is open, and restore afterwards.

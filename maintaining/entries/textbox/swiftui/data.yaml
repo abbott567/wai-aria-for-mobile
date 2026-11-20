@@ -1,0 +1,9 @@
+rating: Exact
+api: '`TextField`; `.searchable()` for search; `.isSearchField` trait'
+mechanism: state
+recommend: Use `TextField`; add `.isSearchField` or use `.searchable()` for search.
+options:
+- name: Use TextField
+  text: Use `TextField`.
+- name: Search field
+  text: Add `.accessibilityAddTraits(.isSearchField)` or use `.searchable()`; VoiceOver reads "search field".

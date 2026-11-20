@@ -1,0 +1,7 @@
+rating: Exact
+api: '`isAccessibilityElement = false`'
+mechanism: state
+recommend: Set `isAccessibilityElement = false`; children that matter need their own elements.
+options:
+- name: Hide the element
+  text: Set `isAccessibilityElement = false`. Children that matter must then be their own elements, since native has no role-only removal.

@@ -1,0 +1,7 @@
+rating: Workaround
+api: none; show a `Text` and post an announcement of the error
+mechanism: workaround
+recommend: 'Same as UIKit: `.accessibilityValue` carrying the error, plus an announcement on appearance.'
+options:
+- name: Put the error in the value and announce it
+  text: Add `.accessibilityValue("\(text), invalid, \(message)")` to the field while it is invalid, and post `AccessibilityNotification.Announcement(message).post()` when the error appears.

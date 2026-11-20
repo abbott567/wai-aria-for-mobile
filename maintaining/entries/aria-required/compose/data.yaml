@@ -1,0 +1,7 @@
+rating: None
+api: none
+mechanism: workaround
+recommend: Add it to the `TextField` label.
+options:
+- name: Put required in the label
+  text: Add it to the `TextField` label.

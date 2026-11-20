@@ -1,0 +1,7 @@
+rating: None
+api: '`HorizontalDivider` has no semantics'
+mechanism: none
+recommend: Nothing; `HorizontalDivider` has no semantics.
+options:
+- name: Nothing to ask for
+  text: '`HorizontalDivider` has no semantics.'

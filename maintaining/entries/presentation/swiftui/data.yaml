@@ -1,0 +1,7 @@
+rating: Exact
+api: '`.accessibilityHidden(true)` or `.accessibilityElement(children: .ignore)`'
+mechanism: state
+recommend: 'Use `.accessibilityHidden(true)`, or `.accessibilityElement(children: .ignore)` to drop a container''s own semantics.'
+options:
+- name: Hide the element, or ignore the container's semantics
+  text: 'Add `.accessibilityHidden(true)` to hide it, or `.accessibilityElement(children: .ignore)` to drop a container''s own semantics while keeping the children.'

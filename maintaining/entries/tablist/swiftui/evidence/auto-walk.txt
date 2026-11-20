@@ -1,0 +1,6 @@
+# device: iPhone 16e, iOS 27.0.1, VoiceOver
+# date: 2026-11-18
+# method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
+selected, Summary, Tab, 1 of 2
+Items, Tab, 2 of 2
+Two items, £2.70

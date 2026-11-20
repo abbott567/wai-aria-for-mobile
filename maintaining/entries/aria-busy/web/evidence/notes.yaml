@@ -1,0 +1,8 @@
+- date: 2026-10-11
+  device: 'Safari on macOS with VoiceOver'
+  method: 'from VoiceOver''s last phrase over AppleScript'
+  text: '"Loading results website region busy"'
+- date: 2026-10-13
+  device: 'Safari on macOS with VoiceOver'
+  method: 'activation over AppleScript, rebuilt page'
+  text: '"Load results button"; three seconds after activation "3 results loaded" from the region, which is also a polite live region'

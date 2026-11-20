@@ -1,0 +1,7 @@
+rating: Similar
+api: '`className = GridView::class.java.name`; `setCollectionInfo(rows, cols)` + `setCollectionItemInfo(row, col, heading)`'
+mechanism: state
+recommend: Use the `GridView` class name with collection info giving rows and columns, and item info with the heading flag on header cells.
+options:
+- name: Collection info with rows and columns
+  text: Set the container's class name to `android.widget.GridView` with `setCollectionInfo(rows, columns)` and `setCollectionItemInfo(row, 1, column, 1, isHeading)` on each cell. TalkBack reads "Item, row 1, column 1, in grid Prices, 3 rows, 2 columns". It never reads a cell's header, so put the header in the cell's description if it matters.

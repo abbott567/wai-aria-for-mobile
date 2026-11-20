@@ -1,0 +1,11 @@
+rating: Similar
+api: '`Modifier.semantics { isTraversalGroup = true }` keeps children together without merging; `semantics(mergeDescendants = true) {}` merges; `paneTitle` for a region'
+mechanism: state
+recommend: Use `isTraversalGroup` to keep children together, `mergeDescendants` to merge them. Neither announces a group name.
+options:
+- name: Keep the children together
+  text: Add `Modifier.semantics { isTraversalGroup = true }` to the container so TalkBack reads the children in order; it does not announce a group name.
+- name: Merge into one element
+  text: Use `Modifier.semantics(mergeDescendants = true) {}` only when the children are one unit.
+- name: Region
+  text: '`Modifier.semantics { paneTitle = "Basket summary" }` is announced once when the pane appears, not on focus.'

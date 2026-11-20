@@ -1,0 +1,7 @@
+rating: Workaround
+api: none
+mechanism: workaround
+recommend: Say it in `accessibilityHint`; no role or state carries it.
+options:
+- name: Say it in the hint
+  text: Add `accessibilityHint="Opens a menu"`. No role or state carries this.

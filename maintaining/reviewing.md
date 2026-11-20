@@ -7,7 +7,7 @@ What is left to do is in [STATUS.md](STATUS.md). Take its lists from the top. Th
 ## Set up once
 
 - **Each phone has four test apps, one per framework.** On the iPhone: "ARIA SwiftUI", "ARIA UIKit", "ARIA RN" and "ARIA Flutter". On the Pixel: "ARIA Compose", "ARIA Views", "ARIA RN" and "ARIA Flutter". Every name starts with "ARIA" so that they sit together in an alphabetical list, and each has a lettered icon. On the Pixel, new apps appear in the full app list, not on the home screen. If one is missing, or the iPhone says an app is no longer available, ask Claude to rebuild and reinstall it. iPhone apps stop opening seven days after they were installed, so expect to ask at the start of each testing week.
-- **Every screen has a Guidance button at the top.** It opens that entry's documentation for that framework: what the machine recorded on this screen, then what the page tells a developer to build. A recording starts at the top of the screen, so its first line, marked `[screen title]`, is the screen's own title being read and not part of the example; a line marked `[caption]` is one of the app's labels above an example. Use it to compare what you hear with what the page claims, without the Mac. Its last line is a version code; if it differs from the one in [STATUS.md](STATUS.md), the app is behind the pages and needs rebuilding.
+- **Every screen has a Guidance button at the top.** It opens that entry's documentation for that framework: what the machine recorded on this screen, then what the page tells a developer to build. A recording is of the components on the screen and leaves out the bar at the top: the title, Back and Guidance. A line marked `[caption]` is one of the app's labels above an example. Use it to compare what you hear with what the page claims, without the Mac. Its last line is a version code; if it differs from the one in [STATUS.md](STATUS.md), the app is behind the pages and needs rebuilding.
 - **The iPhone can hold only three of its four at once.** Apple allows three apps from a free developer account. SwiftUI and UIKit stay put, and the React Native and Flutter apps take turns. Ask Claude to swap them, or run `python3 maintaining/probes/install.py ios rn` or `ios flutter`. The Pixel holds all four.
 - **Mac:** open `maintaining/probes/web/index.html` in Safari. This is the web reference, with the same 44 entries as the two apps.
 - **Turn on the on-screen captions** so you can copy words exactly instead of remembering them:
@@ -74,7 +74,7 @@ The minimum useful line, when you are short of time, is `<entry> <framework> <la
 
 ## What happens to each report
 
-For each line, Claude adds a listening note to that cell in the entry's `entry.yaml`, marks the cell reviewed, changes the rating where you say it is wrong, corrects the option paragraph where you say the option is wrong, and rebuilds the pages. Where you say a component is broken, Claude fixes the app, reinstalls it, and puts the cell back under "Next" in [STATUS.md](STATUS.md) with what to listen for.
+For each report, Claude saves a test by hand as `manual.txt`, or a single observation as a note in `notes.yaml`, in that framework's `evidence` folder for the entry, marks the cell reviewed in its `data.yaml`, changes the rating where you say it is wrong, corrects the option paragraph where you say the option is wrong, and rebuilds the pages. Where you say a component is broken, Claude fixes the app, reinstalls it, and puts the cell back under "Next" in [STATUS.md](STATUS.md) with what to listen for.
 
 After each batch, check:
 
