@@ -1,6 +1,7 @@
 rating: Exact
 api: '`aria-label` / `accessibilityLabel`'
 mechanism: state
+reviewed_android: 2026-11-20
 recommend: Use `aria-label` or `accessibilityLabel`; both reach the native label on each platform.
 options:
 - name: Set the label
