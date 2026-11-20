@@ -1,0 +1,12 @@
+number: 2
+name: '`aria-labelledby`'
+notes: 'UIKit has no label reference, so you build the label string yourself. SwiftUI''s labelled pair does name the content: on an iPhone 16e with iOS 26 (25 Sep 2026) the paired field was spoken as "Postcode, text field", the same as Android Views'' `labelFor` and the web.'
+appt: accessibility-label
+slug: aria-labelledby
+summary: Naming one element from another. Real on Android Views and SwiftUI, absent on Compose, React Native's iOS side and Flutter.
+findings: 'The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple''s documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. UIKit has no reference at all, so the label text has to be written into the field''s own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native''s prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.'
+web: Names an element from the text of another element, such as a visible label beside a field.
+hears:
+  web: Postcode edit text
+  ios: Postcode, Text field
+  android: Edit box for Postcode

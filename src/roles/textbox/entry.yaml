@@ -1,0 +1,12 @@
+number: 27
+name: '`textbox` / `searchbox`'
+notes: Only iOS and RN distinguish search from a plain text field.
+appt: input-label
+slug: textbox
+summary: Text and search fields. Fields everywhere; only iOS and the web distinguish search.
+findings: The web says "edit text" and "search text field". iOS said "Text field" and, with the search trait, "Search field". Android said "Edit box" for both; nothing marks a search field in Views or Compose, and Flutter's search input type reaches only the web.
+web: A text field, or a search field when the purpose is search.
+hears:
+  web: Town edit text; search text field
+  ios: Town, Text field; Search, Search field
+  android: Edit box, Town; Edit box, Search

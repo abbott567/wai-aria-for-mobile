@@ -1,0 +1,13 @@
+number: 14
+name: '`aria-modal`'
+notes: 'Focus after the modal closes is the other half of this. iOS can place it: `@AccessibilityFocusState` in SwiftUI, a `.screenChanged` notification in UIKit. Compose has no reliable programmatic accessibility-focus placement (`FocusRequester` moves input focus only), so on Android point developers at `Dialog` / `AlertDialog` rather than naming a focus destination.'
+appt: accessibility-modal
+press: [Delete item]
+slug: aria-modal
+summary: Keeping the screen reader inside a dialog. Exact on iOS, by component on Android.
+findings: 'The web dialog announced "Delete this item? web dialogue with 4 items". The SwiftUI sheet announced its heading, "Delete this item?, Heading", and Compose''s `AlertDialog` its title. iOS has a real modal trait for custom overlays; Android relies on the dialog components, and a custom overlay has to hide what is behind it. Where focus lands after the dialog closes also differs: iOS can place it, Compose cannot reliably.'
+web: Keeps the screen reader inside a dialog so the page behind it cannot be reached.
+hears:
+  web: Delete this item? web dialogue with 4 items
+  ios: Delete this item?, Heading
+  android: Delete this item?

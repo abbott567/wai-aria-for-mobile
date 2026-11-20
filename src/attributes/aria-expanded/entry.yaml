@@ -1,0 +1,13 @@
+number: 5
+name: '`aria-expanded`'
+notes: No iOS trait exists, but the value string sounds the same as the web. On Android 17 with TalkBack 17 the expand and collapse actions alone are announced as a collapsed or expanded state on focus, but a change is not announced at all, only a beep. Adding `stateDescription` announces the change immediately, at the cost of the state being spoken twice on focus ("Collapsed, collapsed"). Neither form gives both, which is why Android stays Similar. Older TalkBack versions unverified.
+appt: accessibility-state
+press: [Show details]
+slug: aria-expanded
+summary: A control that reports expanded or collapsed. Value text on iOS, actions on Android, nothing on Flutter's iOS side.
+findings: 'The web says "Show details, collapsed, button" and announces the change at once. iOS has no trait, but a value string sounds identical: "Show details, Collapsed, Button", then "Show details, expanded" on activation. Android models the state as expand and collapse actions, and TalkBack 17 does speak "collapsed" from the actions alone on focus, but a change is only a beep. Adding a state description makes the change audible at the cost of "Collapsed, collapsed" on focus. Neither Android form gives both at once, which is why it stays Similar. Flutter''s iOS bridge ignores the expanded flag entirely.'
+web: Tells the user whether a disclosure or menu button is open, and announces the change when it opens.
+hears:
+  web: Show details collapsed button, then expanded on activation
+  ios: Show details, Collapsed, Button, then Show details, expanded
+  android: collapsed, Show details, button, then only a beep on activation

@@ -1,0 +1,11 @@
+number: 11
+name: '`aria-busy`'
+press: [Load results]
+slug: aria-busy
+summary: A busy region. Nothing native; say it in the text.
+findings: The web says "Loading results website region busy". iOS read "Loading results" with the updates-frequently trait adding nothing audible; Android read the text alone. React Native's state is appended to the iOS value as "busy". The only reliable signal is the visible text or an announcement.
+web: Marks a region as loading so a screen reader can wait or say busy.
+hears:
+  web: Load results button, then 3 results loaded announced from the busy region
+  ios: Loading results
+  android: Loading results, then 3 results loaded, from a polite live region

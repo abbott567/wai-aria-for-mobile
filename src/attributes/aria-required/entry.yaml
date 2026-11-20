@@ -1,0 +1,10 @@
+number: 19
+name: '`aria-required`'
+slug: aria-required
+summary: A required field. Nothing native; put it in the label.
+findings: The web says "Name required edit text". Every native platform read only what was in the label, "Name (required), Text field" on iOS and "Edit box, Name (required)" on Android. Flutter's required flag reaches only the web.
+web: Marks a field as required.
+hears:
+  web: Name required edit text
+  ios: Name (required), Text field, from the label
+  android: Edit box, Name (required), from the label

@@ -1,0 +1,12 @@
+number: 9
+name: '`aria-disabled`'
+notes: Web `aria-disabled` keeps the element focusable; native disabled controls also stay in the reading order (VoiceOver reads "dimmed").
+appt: accessibility-state
+slug: aria-disabled
+summary: A disabled control that stays in the reading order. Exact everywhere, with one UIKit question.
+findings: The web says "Submit dimmed button", SwiftUI "Submit, dimmed, Button", Android "Submit, button, disabled" for a disabled button and also for a plain text with the disabled semantic. The UIKit button wrapped in SwiftUI was read without "dimmed", which may be the wrapper dropping the trait; it is flagged in the entry rather than counted against UIKit.
+web: Marks a control as disabled while leaving it in the reading order.
+hears:
+  web: Submit dimmed button
+  ios: Submit, dimmed, Button
+  android: Submit, button, disabled

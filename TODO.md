@@ -4,7 +4,7 @@ The plain-English list of what is left. Tick things off as you go.
 
 It is organised by role and attribute, not by app. The attributes come first, then the roles, and within each the common ones lead. Under each one, every app has its own tick.
 
-This page is written by hand and Claude keeps it up to date as you report results. The full tracker, with every entry and every framework, is [maintaining/STATUS.md](maintaining/STATUS.md).
+This page is written by hand and Claude keeps it up to date as you report results. The full tracker, with every entry and every framework, is [src/STATUS.md](src/STATUS.md).
 
 Last updated 19 November 2026.
 
@@ -20,7 +20,7 @@ There is one test app for each framework. Every name starts with "ARIA", so the 
 - [x] **Find the four apps on the Pixel.** Swipe up from the home screen to open the full list of apps. They are together under A. Press and hold one to drag it to the home screen. "ARIA Compose" shows as "ARIA Comp…" there; tell Claude if you want a shorter name for it.
 - [x] **Open the apps on the iPhone.** SwiftUI, UIKit and Flutter are installed. RN is not there right now, because the iPhone holds three of the four. Ask Claude to swap RN in when you want it; it takes seconds.
 - [x] **Try the Guidance button.** Every screen in every app has one at the top, opposite Back. It opens that screen's documentation: what the machine recorded there, then what the page tells a developer to build. Claude has opened one in every app on both phones. On the Pixel it pressed the button itself. On the iPhone it could only open them by a launch option, so the button has not been pressed there yet.
-- [x] **Commit, if you are happy.** Everything from 19 November is uncommitted on the `restructure` branch. One thing looks odd in the list of changes and is deliberate: 482 files under `maintaining/probes/android/views/build/` show as deleted. They are build output that was committed by mistake; they are still on disk and are now ignored.
+- [x] **Commit, if you are happy.** Everything from 19 November is uncommitted on the `restructure` branch. One thing looks odd in the list of changes and is deliberate: 482 files under `src/apps/android/views/build/` show as deleted. They are build output that was committed by mistake; they are still on disk and are now ignored.
 
 The iPhone apps stop opening on **25 November**. Ask Claude to reinstall them if you come back to this after then.
 
@@ -30,7 +30,7 @@ Each name below is one screen, and the same screen is in every app. We take them
 
 Under each name there are nine ticks, one for every place that screen can be heard:
 
-- **Mac:** the web example, with VoiceOver. Open `maintaining/probes/web/index.html` in Safari.
+- **Mac:** the web example, with VoiceOver. Open `src/apps/web/index.html` in Safari.
 - **iPhone:** ARIA SwiftUI, ARIA UIKit, ARIA RN and ARIA Flutter, with VoiceOver and the Caption Panel on.
 - **Pixel:** ARIA Compose, ARIA Views, ARIA RN and ARIA Flutter, with TalkBack and its on-screen speech output on.
 
@@ -1081,6 +1081,6 @@ aria-expanded: SwiftUI
 - Shortcuts are fine: "same as SwiftUI" for an app that said exactly the same, and "1 as recorded" when test 1 matches the Guidance screen word for word.
 - Send one screen at a time: all the apps for one name. Claude answers before you start the next.
 
-You do not need to give a verdict. Claude compares your words with the page and the recording, says where they differ, and asks before changing any rating. The longer guide to listening is [maintaining/reviewing.md](maintaining/reviewing.md).
+You do not need to give a verdict. Claude compares your words with the page and the recording, says where they differ, and asks before changing any rating. The longer guide to listening is [src/reviewing.md](src/reviewing.md).
 
-What was fixed on 19 November, and what the recordings showed, is in [maintaining/history.md](maintaining/history.md).
+What was fixed on 19 November, and what the recordings showed, is in [src/history.md](src/history.md).

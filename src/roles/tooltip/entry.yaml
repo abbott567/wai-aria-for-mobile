@@ -1,0 +1,12 @@
+number: 40
+name: '`tooltip`'
+notes: Mobile screen readers have no tooltip concept. Put the text in the hint or the label.
+press: [Info]
+slug: tooltip
+summary: A tooltip. The hint on iOS, the tooltip text on Android Views, nothing elsewhere.
+findings: The web says "Info Prices include VAT button" with the tooltip as a separate item too. iOS read the hint, "Info, Button, Prices include VAT". Android Views' tooltip text was spoken after the role with a long-press hint, which is better than the entry expected. Compose's tooltip box has no semantics role.
+web: Extra text shown on hover or focus and read as the control's description.
+hears:
+  web: Info Prices include VAT button
+  ios: Info, Button, Prices include VAT
+  android: Info, button, Prices include VAT (Views)

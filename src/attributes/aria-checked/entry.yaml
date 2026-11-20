@@ -1,0 +1,13 @@
+number: 6
+name: '`aria-checked`'
+notes: '`mixed` maps to `ToggleableState.Indeterminate` on Compose and to `checked: "mixed"` in RN. On iOS 17+ the toggle trait is announced as "switch button", so a checkbox never sounds like a checkbox, and a value of "mixed" is spoken as given; before iOS 17 there is no mixed state. RN speaks "mixed" as value text on iOS. On Android 17 with TalkBack 17 a checkable node whose class is not a real `CheckBox`, whether Compose `toggleable` or a Views node made checkable through a delegate, is announced as "Ticked" when checked and with no state at all when unchecked, and a toggle produces only a beep. Compare the native `CheckBox` in the checkbox role entry before trusting that.'
+appt: accessibility-state
+press: [Agree to terms]
+slug: aria-checked
+summary: A checked state. Real on Android Views and the web; a switch on iOS; silent when unchecked in Compose.
+findings: 'The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17''s toggle trait is announced as "switch button", so an iOS checkbox never sounds like a checkbox, though checked, unchecked and mixed are all spoken from the value. On Android the native `CheckBox` is exact: "ticked, tick box", then "not ticked" at once on toggle. A Compose `toggleable` with the checkbox role is not: TalkBack 17 said "ticked" when checked, nothing at all when unchecked, and only beeped on toggle. A custom Views node made checkable through a delegate behaved the same way, even with the `CheckBox` class name, so the real widget is the difference. Adding a state description for both states fixed the Compose checkbox: it then announced "not ticked" on toggle like the web, which is why the Compose cell is rated on that form. Flutter does something else again on iOS: it stands a native switch in for a checked node, so VoiceOver reads "switch button, on" or "off", reads the mixed state as "off", and ignores a `value:`. An earlier note here, taken from a UIKit re-creation of Flutter''s tree, said VoiceOver read a value of "1" or "0"; Flutter 3.50 itself does not.'
+web: The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change.
+hears:
+  web: Agree to terms ticked tickbox, then unticked
+  ios: Agree to terms, Switch button, checked, then Unchecked
+  android: ticked, Agree to terms, tick box; not ticked announced on toggle (Compose with a state description, or a Views CheckBox)

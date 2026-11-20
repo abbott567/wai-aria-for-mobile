@@ -1,0 +1,13 @@
+number: 24
+name: '`checkbox`'
+notes: iOS has no checkbox role; VoiceOver never says "checkbox". Pair with the `aria-checked` entry.
+appt: accessibility-state
+press: [Send me updates]
+slug: checkbox
+summary: A checkbox. Exact in Android Views and, with a state description, in Compose; a switch on iOS.
+findings: 'The web says "ticked tickbox" and "unticked" on toggle. The Android `CheckBox` matched it. iOS has no checkbox role: `Toggle` and the toggle trait are both spoken as "switch button" with "on" or "checked". Compose''s checkbox role on its own is the weak one: "ticked" when checked, nothing when unchecked, a beep on toggle. With a state description for both states it matched the web: "not ticked" announced at once on toggle and read on return.'
+web: A control with a checked, unchecked or mixed state.
+hears:
+  web: Send me updates ticked tickbox
+  ios: Send me updates, Switch button, on
+  android: ticked, Send me updates, tick box

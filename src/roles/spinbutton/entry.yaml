@@ -1,0 +1,12 @@
+number: 30
+name: '`spinbutton`'
+notes: Native platforms fold spinbutton into the same adjustable idiom as slider.
+appt: accessibility-value
+slug: spinbutton
+summary: A numeric stepper. Two buttons on iOS, a slider on Compose, a number field on the web.
+findings: The web says "Quantity incrementable number field". SwiftUI's `Stepper` was exposed as separate "Decrement" and "Increment" buttons, not an adjustable. Compose's value picker role was announced as "slider". Nothing says spin button.
+web: A numeric field stepped up and down with buttons or keys.
+hears:
+  web: Quantity incrementable number field
+  ios: 'Quantity: 2, Increment 2, Button, as two buttons'
+  android: 2, slider

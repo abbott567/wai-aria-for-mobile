@@ -1,0 +1,13 @@
+number: 25
+name: '`radio` / `radiogroup`'
+notes: iOS has no radio role or group container. Android and Compose have both.
+appt: accessibility-state
+press: [Express]
+slug: radio
+summary: Radio buttons and their group. Exact on Android; buttons with selection on iOS.
+findings: 'The web says "Standard selected radio button, 1 of 2" inside a named group. Android matched it in both Views and Compose, with the group giving "1 of 2". iOS has no radio role or group: the probe''s buttons read "Delivery speed, selected, Standard, Button", the container''s label spoken once on entry, which is the best iOS can do.'
+web: One choice from a set, inside a named group.
+hears:
+  web: Standard selected radio button, 1 of 2, in the Delivery speed group
+  ios: Delivery speed, selected, Standard, Button
+  android: Selected, Standard, radio button, 1 of 2

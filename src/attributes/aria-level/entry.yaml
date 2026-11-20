@@ -1,0 +1,12 @@
+number: 17
+name: '`aria-level` (with `role="heading"`)'
+notes: Only SwiftUI carries a level, for the rotor; VoiceOver speaks no level anywhere, and on iOS 26 `.accessibilityHeading()` alone was not even announced as a heading. Android has no heading levels at all. Appt's Compose sample uses `clearAndSetSemantics { heading() }`, which drops the text; use `semantics` instead.
+appt: screen-headers
+slug: aria-level
+summary: Heading levels. Headings everywhere; the level is spoken only on SwiftUI, and only with both modifiers.
+findings: 'The web says "heading level 2 Delivery". Every platform marks a heading, but only SwiftUI can speak a level, and only when the header trait and the heading-level modifier are both set: with the two together VoiceOver said "Delivery, Heading level 2". The level modifier on its own was not announced as a heading at all on iOS 26, and the header trait on its own gives "Heading" with no level. UIKit has a header trait and no level; Android has no levels at all.'
+web: The level of a heading, so headings read as a hierarchy.
+hears:
+  web: heading level 2 Delivery
+  ios: Delivery, Heading level 2 (SwiftUI, both modifiers); Returns, Heading (UIKit)
+  android: Delivery, heading, with no level

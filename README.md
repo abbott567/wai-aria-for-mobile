@@ -6,13 +6,13 @@ Every ARIA state, property and role that comes up in mobile work has a page here
 
 ## How to use it
 
-1. Start from the web term you would reach for. [index.md](index.md) lists every entry with a rating for each framework.
-2. Open the entry's page under [entries/](entries/) and find the framework the team is on under **What to ask for**. The first word under each framework is its rating, which sets the expectation.
+1. Start from the web term you would reach for. [dist/index.md](dist/index.md) lists every entry with a rating for each framework.
+2. Open the entry's page, under [dist/attributes/](dist/attributes/) if its name starts `aria-` and under [dist/roles/](dist/roles/) if not, and find the framework the team is on under **What to ask for**. The first word under each framework is its rating, which sets the expectation.
 3. Below that, each option is a paragraph written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one paragraph they are alternatives, and the first is the usual choice.
 4. Where the rating is Workaround or None, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
-5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the latest thing each screen reader said. Each page links to its evidence page under [evidence/](evidence/), which has every recording and every listening note.
+5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the latest thing each screen reader said. Each page links to its evidence page under [dist/evidence/](dist/evidence/), which has every recording and every listening note.
 
-If the whole team is on one framework, the [cheat sheets](cheat-sheets/) list every entry's rating and API for that framework on one page.
+If the whole team is on one framework, the [cheat sheets](dist/cheat-sheets/) list every entry's rating and API for that framework on one page.
 
 Every entry goes by its ARIA name, such as `aria-live`. The name is the same on its page, its evidence page and its screen in the probe apps.
 
@@ -53,4 +53,4 @@ The React Native and Flutter lines were written from the frameworks' documentati
 
 ## Maintaining this guide
 
-Everything outside [maintaining/](maintaining/) is generated from the data inside it, except this page and [TODO.md](TODO.md). Start at [maintaining/README.md](maintaining/README.md). To change a rating or some wording, follow [maintaining/changing-things.md](maintaining/changing-things.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [maintaining/STATUS.md](maintaining/STATUS.md) row by row.
+Everything in [dist/](dist/) is generated from the data in [src/](src/): one folder per attribute under `src/attributes/` and one per role under `src/roles/`. The six test apps and the recorders are in `src/apps/`. Start at [src/README.md](src/README.md). To change a rating or some wording, follow [src/changing-things.md](src/changing-things.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [src/STATUS.md](src/STATUS.md) row by row.

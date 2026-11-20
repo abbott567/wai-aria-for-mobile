@@ -1,0 +1,13 @@
+number: 26
+name: '`switch`'
+notes: Custom iOS switches are announced as toggle buttons ("On" / "Off"), not switches.
+appt: accessibility-state
+press: [Notifications]
+slug: switch
+summary: A switch. Exact everywhere except custom UIKit.
+findings: The web says "Notifications on switch" and "off" on toggle. SwiftUI's `Toggle`, `UISwitch`, Compose's switch role and the Views `Switch` all said "switch" with the state, and the Compose switch announced "Off" at once on toggle, where its checkbox role did not. A custom UIKit view cannot get the switch wording; it gets the toggle button trait.
+web: An on/off control.
+hears:
+  web: Notifications on switch
+  ios: Notifications, Switch button, on
+  android: On, Notifications, switch

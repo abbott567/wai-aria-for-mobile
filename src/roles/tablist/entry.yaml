@@ -1,0 +1,12 @@
+number: 36
+name: '`tablist` / `tab` / `tabpanel`'
+notes: '`tabpanel` has no native equivalent anywhere.'
+press: [Summary]
+slug: tablist
+summary: Tabs. Position and selection everywhere; a panel role nowhere.
+findings: The web says "Summary selected tab, 1 of 2" and names the panel. iOS 17's tab bar trait on a container gave "Order, selected, Summary, Tab, 1 of 2"; Compose's `TabRow` gave "selected, Summary, tab, 1 of 2" and announced "selected" on activation. No platform has a tab panel role; the panel was read as plain text. Flutter's tab roles reach only the web.
+web: A set of tabs, the selected one shown with its panel.
+hears:
+  web: Summary selected tab, 1 of 2; Summary tab panel
+  ios: Order, selected, Summary, Tab, 1 of 2
+  android: selected, Summary, tab, 1 of 2

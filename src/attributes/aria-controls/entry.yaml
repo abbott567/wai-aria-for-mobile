@@ -1,0 +1,13 @@
+number: 21
+name: '`aria-controls` / `aria-owns` / `aria-flowto`'
+notes: Reading-order APIs are the nearest thing, and they are not relationships.
+appt: accessibility-order
+press: [Toggle filters]
+slug: aria-controls
+summary: Relationships between elements. Nothing native; reading order is the nearest tool.
+findings: 'On the web, activating the button opened the panel silently, and the relationship is only reachable through the rotor. No native platform has a relationship between two elements. What they have is reading order: sort priority on SwiftUI, traversal order on Android. The probe''s Compose row read the panel before the button because the walker ignores traversal index; TalkBack''s own navigation would honour it.'
+web: Says that one element controls another, such as a button and the panel it opens; also owns and flowto for other relationships.
+hears:
+  web: Toggle filters button, the panel appearing silently
+  ios: Toggle filters, Button
+  android: Toggle filters, button

@@ -1,9 +1,9 @@
 .DS_Store
 .kotlin/
-maintaining/probes/ios/build/
-maintaining/probes/ios/*.xcodeproj/
-maintaining/probes/android/.gradle/
-maintaining/probes/android/app/build/
-maintaining/probes/android/build/
-maintaining/probes/android/local.properties
-maintaining/probes/android/views/build/
+src/apps/ios/build/
+src/apps/ios/*.xcodeproj/
+src/apps/android/.gradle/
+src/apps/android/app/build/
+src/apps/android/build/
+src/apps/android/local.properties
+src/apps/android/views/build/

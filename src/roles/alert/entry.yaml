@@ -1,0 +1,13 @@
+number: 39
+name: '`alert` / `status`'
+notes: These roles are implicit live regions. Android has real ones; iOS is announce-it-yourself.
+appt: accessibility-announcement
+press: [Save draft, Break connection]
+slug: alert
+summary: Alerts and status messages. Live regions on Android, announcements on iOS.
+findings: 'Every platform announced the new message at once: "Saved" and "Connection lost" on the web, iOS and Android. Android has polite and assertive live regions; iOS has announcements with a priority level; nothing says alert or status as a role.'
+web: A message announced at once (alert) or when convenient (status), without moving focus.
+hears:
+  web: Connection lost, announced at once
+  ios: Connection lost, announced at once
+  android: Connection lost, announced at once
