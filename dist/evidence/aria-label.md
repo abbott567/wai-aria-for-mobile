@@ -93,6 +93,16 @@ Search. Button
 
 ### Flutter on iOS
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the search button]
+Search, button
+
+[2. Double tap "Search"]
+Search
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
