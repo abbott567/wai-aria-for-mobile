@@ -1,7 +1,7 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-An email field that is invalid, with its error message linked.
+# An email field that is invalid, with its error message linked.
 Email
 craig@ Insertion at beginning of text. Email invalid data email field
 Enter an email address in the correct format

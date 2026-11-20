@@ -1,5 +1,5 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-A decorative star that screen readers should skip, then visible text.
+# A decorative star that screen readers should skip, then visible text.
  Featured item

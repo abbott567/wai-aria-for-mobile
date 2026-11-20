@@ -1,7 +1,7 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-Navigation where Home is the current page.
+# Navigation where Home is the current page.
 Site navigation
 current page link Home
 link Orders

@@ -1,7 +1,7 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-A region marked busy while it loads.
+# A region marked busy while it loads.
 Load results button
 Results region
 Not started

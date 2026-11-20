@@ -1,6 +1,6 @@
 # device: Safari on macOS 27.2.1, VoiceOver
 # date: 2026-11-18
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-A button that updates a polite live region.
+# A button that updates a polite live region.
 Add item button
 0 items in basket

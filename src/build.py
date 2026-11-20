@@ -211,11 +211,14 @@ def scaffolding_line(e, framework, system=None):
     if not walk or not walk[1]:
         return None
     first = walk[1][0]
-    if framework == "web":
-        return (first, "the section's heading") if first.startswith("heading level 2 ") else None
+    if framework == "web" and first.startswith("heading level 2 "):
+        return first, "the section's heading"
     caption = next((l for l in walk[1] if l in captions(framework)), None)
     if caption:
-        return caption, "one of the app's captions written as if it had been announced, where it should be a comment starting with #,"
+        whose = "the page's own sentence about the example" if framework == "web" else "one of the app's captions"
+        return caption, whose + " written as if it had been announced, where it should be a comment starting with #,"
+    if framework == "web":
+        return None
     is_title = re.fullmatch(rf"{re.escape(e['slug'])}(?:[,.] heading\.?)?", first, re.I)
     return (first, "the screen's title") if is_title else None
 
@@ -340,7 +343,7 @@ def render_evidence(e):
     out = [banner(f"the files under {source(e)}/"), "", f"# {title(e)}: evidence", "",
            f"What the screen readers said for [{title(e)}](../{page(e)}): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names or describes the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
     for framework, system, heading in HEARD_IN:
         walk, presses = recordings(e, framework, system)

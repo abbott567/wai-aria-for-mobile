@@ -23,8 +23,8 @@ The platforms, one per app and phone:
 
 A walk focuses every element of the entry in turn. A recording is of what the entry's own components announce: it
 leaves out the test app's scaffolding, which is the title, Back and Guidance in the bar at the top of an app's screen,
-and the section's heading on the web. A caption an app draws above an example is kept as a comment, a line that
-starts with #, to name the example below it. A press focuses one
+and the section's heading on the web. A caption an app draws above an example, or the sentence that opens a section
+of the web page, is kept as a comment, a line that starts with #, to name the example below it. A press focuses one
 control, activates it `presses` times, moves away and comes back. `nth` picks between controls that share a label.
 
 To record a lot at once, give `all` in place of the entry's name, and leave the label off a press:
@@ -298,7 +298,7 @@ def web_walk(raw, entry, caps=()):
         if "End of reference page" in l or l == f"end of {name} region":
             break
         out.append(l)
-    return dedupe(out)
+    return captions_as_comments(dedupe(out), caps)
 
 
 def web_press(raw, entry, caps=()):

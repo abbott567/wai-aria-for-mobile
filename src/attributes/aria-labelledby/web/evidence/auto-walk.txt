@@ -1,6 +1,6 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-A text field named by a separate visible text node.
+# A text field named by a separate visible text node.
 Postcode
 Postcode edit text

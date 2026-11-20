@@ -1,6 +1,6 @@
 # device: Safari on macOS, VoiceOver
 # date: 2026-10-13
 # method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-A required name field.
+# A required name field.
 Name
 Name required edit text
