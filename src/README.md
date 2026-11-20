@@ -138,12 +138,28 @@ What was heard for one entry in one framework. For React Native and Flutter thes
 
 | File | What it is |
 | --- | --- |
-| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is the test that was run, numbered and worded as in `TODO.md`; the lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar |
+| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is the test that was run, numbered as in `TODO.md` and saying in a few plain words what was done; the lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar |
 | `auto-walk.txt` | The recorder's walk through every element on the entry's screen |
 | `auto-press-<label>.txt` | The recorder focusing one control, activating it, leaving and coming back. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3` |
 | `notes.yaml` | The earlier listening notes, each with a `date`, a `device`, a `method` and the `text` heard, oldest first. The entry's page shows the newest; the evidence page shows them all |
 
 The three `.txt` files share one layout: header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
+
+A test by hand has a blank line after the header and between one test and the next, and its method line is always the same:
+
+```
+# device: iPhone 16e, iOS 27.0.1, VoiceOver
+# date: 2026-11-20
+# method: Swiping to focus and using double tap to activate
+
+[1. Focus the search button]
+Search, button
+
+[2. Double tap "Search"]
+Search
+```
+
+The evidence page prints it as it is laid out here. The app's Guidance screen prints the same lines without the blank ones, because there each line is a piece of text of its own.
 
 - **A walk is of the entry's own components.** It leaves out the wrapper every screen has: the title, Back and Guidance in the bar at the top of an app's screen, and on the web the section's heading and its "end of region" line. The walkers pass Back and Guidance by. They still stop on the title first, and `record.py` drops it as it tidies the raw output, going by the walker's own marker for it and not by what was said. The build refuses a walk that starts with a title or a section heading.
 - **A press still names the title on the Pixel.** After pressing a control the walker moves away and comes back, and the title is where it moves to, so an `auto-press-` file there has a line such as `[moved away] aria-label. Heading`.

@@ -84,7 +84,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] Web example
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 19 November. On focus "Search, button"; at a double tap "Search". Matches the page.
-  - [ ] ARIA UIKit
+  - [x] **ARIA UIKit.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.
   - [ ] ARIA RN
   - [ ] ARIA Flutter
 - **Pixel**

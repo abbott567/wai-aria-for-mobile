@@ -225,3 +225,7 @@ The folders were renamed to the usual split between source and output, and the d
 **The recorder, checked on both phones.** With both phones unlocked, the aria-label walk was recorded again in the Compose app on the Pixel and in the SwiftUI app on the iPhone. Each saved into its new folder and came back word for word the same as the walk on file; only the date differed. The walks on file, dated 19 November, were kept, so no page or version code changed.
 
 **An empty folder the old name left behind.** The first build of the Flutter app for the Pixel after the rename made an empty `maintaining/` folder again, with nothing in it but more empty folders: the build tool was tidying the place it used to write to. It was removed, and a second build did not bring it back.
+
+## The layout of a test by hand, 20 November 2026
+
+The tester asked for the `manual.txt` files to be easier to read: a blank line after the header and between one test and the next, the method given as "Swiping to focus and using double tap to activate", and each bracketed line saying plainly what was done, such as "Focus the search button", where it had repeated the wording of the test in `TODO.md`. The two files on record, aria-label in SwiftUI and UIKit, were rewritten, with the words heard unchanged. The build keeps the blank lines on the evidence page and leaves them out of the apps' Guidance screens, where every line is drawn as its own piece of text and a blank one would be an empty thing for a screen reader to land on.

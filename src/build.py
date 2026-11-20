@@ -156,14 +156,20 @@ def evidence_dir(name, framework, system=None):
 
 
 def read_recording(path):
-    """A recording file: '# key: value' header lines, then the transcript lines as they are printed."""
+    """A recording file: '# key: value' header lines, then the transcript lines as they are printed.
+
+    A blank line is spacing, which a test by hand has between its header and each of its steps. Those between the
+    steps are kept, for the evidence page; the ones before the first line and after the last are not.
+    """
     meta, lines = {}, []
     for l in path.read_text().splitlines():
         m = re.match(r"# ([a-z ]+): (.*)$", l)
         if m and not lines:
             meta[m.group(1)] = m.group(2)
-        else:
+        elif l.strip() or lines:
             lines.append(l)
+    while lines and not lines[-1].strip():
+        lines.pop()
     meta["date"] = datetime.date.fromisoformat(meta["date"])
     return meta, lines
 
@@ -181,9 +187,10 @@ def recordings(e, framework, system=None):
 def hand_test(e, framework, system=None):
     """(header, lines) of the test a person ran by hand, or None.
 
-    manual.txt sits beside the machine's recordings and is laid out the same way. A line in square brackets is
-    the step that was taken; the lines after it are what the screen reader said, as reported. The recorders
-    never write this file, so recording an entry again leaves it alone.
+    manual.txt sits beside the machine's recordings and is laid out the same way, with a blank line after the
+    header and between one step and the next. A line in square brackets is the step that was taken; the lines
+    after it are what the screen reader said, as reported. The recorders never write this file, so recording
+    an entry again leaves it alone.
     """
     f = evidence_dir(entry_key(e), framework, system) / "manual.txt"
     return read_recording(f) if f.exists() else None
@@ -438,7 +445,8 @@ def guidance_blocks(e, key):
         hand = hand_test(e, key, system)
         runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the screen", (walk[0], marked(e, key, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         for name, (meta, lines) in runs:
-            out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": lines}, **tag)]
+            # Each line is drawn as a piece of text of its own, so a blank one would be an empty thing on the screen.
+            out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": [l for l in lines if l.strip()]}, **tag)]
         if not runs:
             out.append(dict(para(spans("No recording yet.")), **tag))
 

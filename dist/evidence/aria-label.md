@@ -19,11 +19,12 @@ Search button
 
 ### SwiftUI
 
-**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. A real swipe and double tap; the words as the tester reported them.
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Swipe right through everything below the title]
+[1. Focus the search button]
 Search, button
+
 [2. Double tap "Search"]
 Search
 ```
@@ -35,6 +36,16 @@ Search, Button
 ```
 
 ### UIKit
+
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the search button]
+Search, button
+
+[2. Double tap "Search"]
+Search
+```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 

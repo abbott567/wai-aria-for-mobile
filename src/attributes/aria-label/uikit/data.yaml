@@ -1,6 +1,7 @@
 rating: Exact
 api: '`accessibilityLabel`'
 mechanism: state
+reviewed: 2026-11-20
 recommend: Set `accessibilityLabel`. It replaces whatever the element would otherwise be called.
 options:
 - name: Set the label
