@@ -253,3 +253,13 @@ The tester asked for none of the test app's scaffolding in the readouts or the p
 - **Tests by hand.** A step no longer names an example by its caption. It says "the first search button" and "the second", and the caption sits above that example's steps as a comment.
 
 **How it was checked.** With the changed recorder, the aria-label walk and one aria-expanded press were recorded again in the Compose app on the Pixel. Both matched the cleaned files, word for word, and after the change to comments the walk was recorded once more and came back with its two captions as `#` lines. The same check on the iPhone recorded nothing, because VoiceOver or its Caption Panel was off, and is still to do.
+
+## The American accent in the Flutter app, 20 November 2026
+
+Testing aria-label by hand in the Flutter app on the Pixel, the tester heard the label "Search" in an American accent and the rest, "button, double tap to activate", in the phone's British voice.
+
+**The cause, as far as it was traced.** The app lists no languages. Flutter then takes its one default, American English, as the language the app is in, and passes that to the phone: `Localizations` calls `setApplicationLocale` with it, which the framework describes as "the locale the Flutter app actually uses". The phone is set to British English. That TalkBack switches voice for text marked as another kind of English was not traced in code; it is what was heard.
+
+**The decision.** The app is left as Flutter makes it, so that it shows what a developer gets out of the box, and the trap is written up instead. It is the first of the `framework_notes` in `index.yaml`, which the build prints at the top of a framework's cheat sheet under "On every screen". The cure it names, `supportedLocales`, has therefore not been heard in this project.
+
+**Also heard there.** At a double tap the Flutter button made a click, where the Views, React Native and Compose buttons make a thud. It is recorded in the test by hand and has not been explained.

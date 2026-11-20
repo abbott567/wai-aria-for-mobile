@@ -46,6 +46,8 @@ That is 44 screens in nine places, so 396 ticks in all.
 
 **The Guidance button** at the top of every screen shows what the machine recorded there. A recording is only what the components themselves announce. It leaves out the bar at the top, with the title, Back and Guidance. A caption above an example is shown as a line starting with `#`, to name the example, not as something that was said. Leave all of those out of your readouts.
 
+**ARIA Flutter on the Pixel speaks the app's own words in an American accent**, on every screen, and TalkBack's own words in the phone's British voice. That is known and left as it is on purpose. No need to report it again.
+
 **ARIA RN on the iPhone takes turns with ARIA Flutter**, because the iPhone holds three of the four. Leave the RN tick on the iPhone until you reach the end of a section, then ask Claude to swap RN in and do that section's RN ticks in one go.
 
 ## What the machine did, and what it cannot do
@@ -91,7 +93,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
   - [x] **ARIA Views.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
   - [x] **ARIA RN.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
-  - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a click sound, where the other Pixel apps make a thud. The words match the page. "Search" was spoken in an American accent and the rest in the phone's British voice: the app does not say what language it is in, so Flutter tells the phone American English. To decide: whether to set the app to British English.
+  - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a click sound, where the other Pixel apps make a thud. The words match the page. "Search" was spoken in an American accent and the rest in the phone's British voice: the app does not say what language it is in, so Flutter tells the phone American English. Decided on 20 November: the app is left as Flutter makes it, and the trap is written up at the top of the Flutter cheat sheet.
 
 ### aria-labelledby
 

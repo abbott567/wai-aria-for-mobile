@@ -60,4 +60,4 @@ Every entry's rating and API for Jetpack Compose. The ratings are explained in t
 
 ---
 
-*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in `compose/data.yaml` inside that entry's folder under [src/attributes/](../../src/attributes/) or [src/roles/](../../src/roles/). Then rebuild. [How to change things](../../src/changing-things.md).*
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in `compose/data.yaml` inside that entry's folder under [src/attributes/](../../src/attributes/) or [src/roles/](../../src/roles/). The notes under "On every screen", where a sheet has them, are `framework_notes` in [src/index.yaml](../../src/index.yaml). Then rebuild. [How to change things](../../src/changing-things.md).*

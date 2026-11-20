@@ -372,13 +372,18 @@ def render_cheat_sheet(key, label, docs):
     """One framework on one page: every entry's rating and API line."""
     out = [banner(f"the {key}/data.yaml files under src/attributes/ and src/roles/"), "", f"# {label} cheat sheet", "",
            f"Every entry's rating and API for {label}. The ratings are explained in the [README](../../README.md#the-four-ratings). Each row links to the entry's page, which has the text to paste into a ticket.", ""]
+    notes = (read_yaml(HERE / "index.yaml").get("framework_notes") or {}).get(key) or []
+    if notes:      # what holds on every screen of this framework, whatever the entry
+        out += ["## On every screen", ""]
+        for n in notes:
+            out += [f"**{n['title']}.** {n['ask']}", "", f"Heard: {n['heard']}", ""]
     for doc in docs:
         out += [f"## {doc['title']}", "", f"| ARIA | Rating | {label} |", "| --- | --- | --- |"]
         for e in doc["entries"]:
             p = e["platforms"][key]
             out.append(f"| [{e['name']}](../{page(e)}#{anchor(label)}) | {p['rating']} | {p['api']} |")
         out.append("")
-    out += footer(f"{OUT}/cheat-sheets/{anchor(label)}.md", f"To change a row, edit the `rating` or `api` line in `{key}/data.yaml` inside that entry's folder under {BOTH}.")
+    out += footer(f"{OUT}/cheat-sheets/{anchor(label)}.md", f"To change a row, edit the `rating` or `api` line in `{key}/data.yaml` inside that entry's folder under {BOTH}. The notes under \"On every screen\", where a sheet has them, are `framework_notes` in [src/index.yaml](/src/index.yaml).")
     return "\n".join(out).rstrip("\n") + "\n"
 
 

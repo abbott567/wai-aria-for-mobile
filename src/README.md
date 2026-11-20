@@ -44,7 +44,7 @@ Each entry also has a `number` in its `entry.yaml`. It sets the order the entrie
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
 - `build.py` - writes everything in `../dist/` (`index.md`, `attributes/`, `roles/`, `evidence/`, `cheat-sheets/`), `STATUS.md` and each app's `guidance.json` from the data
-- `index.yaml` - the sections of `dist/index.md`, one for each of the two folders of entries, and the open items listed at the foot of `STATUS.md`
+- `index.yaml` - the sections of `dist/index.md`, one for each of the two folders of entries, the open items listed at the foot of `STATUS.md`, and `framework_notes`: things that hold on every screen of one framework, printed at the top of its cheat sheet
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
 - `attributes/` and `roles/` - one folder per entry: the aria- states and properties in the first, the roles in the second. The folder an entry is in says which it is, and so which section of the index lists it. Inside an entry's folder, `entry.yaml` and one folder per framework, each with a `data.yaml` and an `evidence/` folder. The layout is under "What is in an entry's folder" below
 - `apps/` - the probe apps and the scripts that record them

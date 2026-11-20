@@ -4,6 +4,12 @@
 
 Every entry's rating and API for Flutter. The ratings are explained in the [README](../../README.md#the-four-ratings). Each row links to the entry's page, which has the text to paste into a ticket.
 
+## On every screen
+
+**Say what language the app is in.** Ask the developer to list the languages the app is written in, in `supportedLocales` on `MaterialApp`. A Flutter app that lists none is treated as American English, whatever language its text is in, and a screen reader can then read the app's own words in an American voice. It is the app's counterpart of the `lang` attribute on a web page.
+
+Heard: Pixel 9a, Android 17, TalkBack 17.1.0, Flutter 3.50, 20 Nov 2026, by hand, on a phone set to British English: the label "Search" was spoken in an American accent, and TalkBack's own words after it, "button, double tap to activate", in the phone's British voice. The test app lists no languages, and is left that way on purpose, so that it shows what a developer gets out of the box. That means the cure has not been heard here. No change of voice was reported on the iPhone.
+
 ## States and properties
 
 | ARIA | Rating | Flutter |
@@ -60,4 +66,4 @@ Every entry's rating and API for Flutter. The ratings are explained in the [READ
 
 ---
 
-*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in `flutter/data.yaml` inside that entry's folder under [src/attributes/](../../src/attributes/) or [src/roles/](../../src/roles/). Then rebuild. [How to change things](../../src/changing-things.md).*
+*This page is generated, so do not edit it here. To change a row, edit the `rating` or `api` line in `flutter/data.yaml` inside that entry's folder under [src/attributes/](../../src/attributes/) or [src/roles/](../../src/roles/). The notes under "On every screen", where a sheet has them, are `framework_notes` in [src/index.yaml](../../src/index.yaml). Then rebuild. [How to change things](../../src/changing-things.md).*
