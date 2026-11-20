@@ -1,9 +1,9 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
 # date: 2026-11-19
 # method: TalkBack's own log; focus moved by the instrumentation walker
-Button
+# Button
 Save. Button
 (hint) Double-tap to activate.
-The button role
+# The button role
 Save. Button
 (hint) Double-tap to activate.

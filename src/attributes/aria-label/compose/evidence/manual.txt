@@ -1,0 +1,17 @@
+# device: Pixel 9a, Android 17, TalkBack 17.1.0
+# date: 2026-11-20
+# method: Swiping to focus and using double tap to activate
+
+# Replace the name
+[1. Focus the first search button]
+Search, button, double tap to activate
+
+[2. Double tap the first search button]
+[No announcement, but a thud sound]
+
+# Icon with a description
+[3. Focus the second search button]
+Search, button, double tap to activate
+
+[4. Double tap the second search button]
+[No announcement, but a thud sound]

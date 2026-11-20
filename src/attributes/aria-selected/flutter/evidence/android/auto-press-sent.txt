@@ -5,6 +5,5 @@
 [focused] Sent. Button
 (hint) Double-tap to activate.
 [activated] Sent
-[moved away] aria-selected
-[back] selected. Sent. Button
+[moved away and back] selected. Sent. Button
 (hint) Double-tap to activate.

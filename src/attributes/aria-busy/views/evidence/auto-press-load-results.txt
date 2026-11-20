@@ -6,6 +6,5 @@
 (hint) Double-tap to activate.
 [activated] Loading results
 3 results loaded
-[moved away] aria-busy
-[back] LOAD RESULTS. Button
+[moved away and back] LOAD RESULTS. Button
 (hint) Double-tap to activate.

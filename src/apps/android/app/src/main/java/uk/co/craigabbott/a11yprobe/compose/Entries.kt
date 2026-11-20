@@ -58,7 +58,9 @@ val roleEntries = listOf(
 
 @Composable fun Entry01() {   // aria-label
     Variant("Replace the name")
-    IconButton(onClick = {}, modifier = Modifier.clearAndSetSemantics { contentDescription = "Search"; role = Role.Button }) { Text("🔍") }
+    // The clearing call sits on the glyph, not the button. On the button it also wiped the button's tap action,
+    // and TalkBack gave no "double tap to activate" hint (heard by hand on 20 November 2026).
+    IconButton(onClick = {}) { Text("🔍", Modifier.clearAndSetSemantics { contentDescription = "Search" }) }
     Variant("Icon with a description")
     IconButton(onClick = {}) { Icon(Icons.Default.Search, contentDescription = "Search") }
 

@@ -6,7 +6,7 @@ What the screen readers said for [`aria-checked`](../attributes/aria-checked.md)
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -48,9 +48,9 @@ Select all, Switch button mixed, Double-tap to toggle setting.
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[caption] Toggle button trait with a value
+# Toggle button trait with a value
 Agree to terms, Switch button checked, Double-tap to toggle setting.
-[caption] Before iOS 17
+# Before iOS 17
 Agree to terms, checked, Button
 ```
 
@@ -87,8 +87,7 @@ Partially ticked. Select all. Tick box
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] aria-checked. Heading
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
 
@@ -97,10 +96,10 @@ Partially ticked. Select all. Tick box
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[caption] Use the CheckBox widget
+# Use the CheckBox widget
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
-[caption] Custom view
+# Custom view
 ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
@@ -111,8 +110,7 @@ ticked. Agree to terms. Tick box
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] aria-checked
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
 
@@ -122,8 +120,7 @@ ticked. Agree to terms. Tick box
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] aria-checked
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
 
@@ -161,8 +158,7 @@ Select all, mixed. Tick box
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated]
-[moved away] aria-checked. Heading
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
 
@@ -200,8 +196,7 @@ partially ticked. Select all. Tick box
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] aria-checked
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 ```
 

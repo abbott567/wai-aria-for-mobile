@@ -5,6 +5,5 @@
 [focused] Options. Button. Opens a menu
 (hint) Double-tap to activate.
 [activated]
-[moved away] aria-haspopup. Heading
-[back] Options. Button. Opens a menu
+[moved away and back] Options. Button. Opens a menu
 (hint) Double-tap to activate.

@@ -6,7 +6,7 @@ What the screen readers said for [`aria-busy`](../attributes/aria-busy.md): the 
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -79,8 +79,7 @@ Not started
 (hint) Double-tap to activate.
 [activated] Loading results
 3 results loaded
-[moved away] aria-busy. Heading
-[back] Load results. Button
+[moved away and back] Load results. Button
 (hint) Double-tap to activate.
 ```
 
@@ -101,8 +100,7 @@ Not started
 (hint) Double-tap to activate.
 [activated] Loading results
 3 results loaded
-[moved away] aria-busy
-[back] LOAD RESULTS. Button
+[moved away and back] LOAD RESULTS. Button
 (hint) Double-tap to activate.
 ```
 
@@ -139,8 +137,7 @@ Not started
 [focused] Load results. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] aria-busy. Heading
-[back] Load results. Button
+[moved away and back] Load results. Button
 (hint) Double-tap to activate.
 ```
 
@@ -177,8 +174,7 @@ Not started
 [focused] Load results. Button
 (hint) Double-tap to activate.
 [activated] Results loaded
-[moved away] aria-busy
-[back] Load results. Button
+[moved away and back] Load results. Button
 (hint) Double-tap to activate.
 ```
 

@@ -5,6 +5,5 @@
 [focused] SAVE DRAFT. Button
 (hint) Double-tap to activate.
 [activated] Saved
-[moved away] alert
-[back] SAVE DRAFT. Button
+[moved away and back] SAVE DRAFT. Button
 (hint) Double-tap to activate.

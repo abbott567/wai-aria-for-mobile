@@ -163,7 +163,7 @@ def read_recording(path):
     """
     meta, lines = {}, []
     for l in path.read_text().splitlines():
-        m = re.match(r"# ([a-z ]+): (.*)$", l)
+        m = re.match(r"# (device|date|method|target): (.*)$", l)      # any other line starting # is a comment in the transcript
         if m and not lines:
             meta[m.group(1)] = m.group(2)
         elif l.strip() or lines:
@@ -196,48 +196,28 @@ def hand_test(e, framework, system=None):
     return read_recording(f) if f.exists() else None
 
 
-# Where each probe app's captions are written: the folder under probes/ and the files in it.
-CAPTION_SOURCES = {"swiftui": ("ios/SwiftUI", "*.swift"), "uikit": ("ios/UIKit", "*.swift"),
-                   "compose": ("android/app/src/main", "*.kt"), "views": ("android/views/src/main", "*.kt"),
-                   "react-native": ("react-native", "entries.tsx"), "flutter": ("flutter/lib", "entries.dart")}
-_captions = {}
+sys.path.insert(0, str(HERE / "apps"))
+from captions import captions      # the apps' own labels above their examples, read from the apps' source
 
 
-def captions(framework):
-    """The captions one probe app draws above its examples, such as "Use Toggle", read from its source."""
-    if framework not in _captions:
-        folder, pattern = CAPTION_SOURCES[framework]
-        src = "".join(f.read_text() for f in sorted((HERE / "apps" / folder).rglob(pattern)) if "/build/" not in str(f))
-        _captions[framework] = set(re.findall(r"""\b[Vv]ariant\(\s*["']([^"']+)["']""", src)) | set(re.findall(r'<Variant name="([^"]+)"', src))
-    return _captions[framework]
+def scaffolding_line(e, framework, system=None):
+    """A line of a saved walk that belongs to the test app and not to the entry, with what it is; else None.
 
-
-def marked(e, framework, lines):
-    """A walk's lines as they are shown, with the app's captions marked.
-
-    A caption, such as "Use Toggle", is the app's own label above an example. It is text on the screen, so the
-    screen reader reads it and a walk records it, but it is not part of the component. The web reference has none.
-    """
-    if framework not in CAPTION_SOURCES:
-        return lines
-    return ["[caption] " + l if l in captions(framework) else l for l in lines]
-
-
-def wrapper_line(e, framework, system=None):
-    """The first line of a saved walk, if it is the wrapper every screen has and not part of the entry; else None.
-
-    A walk is of the entry's own components. The recorder leaves out the bar at the top of an app's screen (the
-    title, Back and Guidance) and the section's heading on the web. This catches a walk recorded before that, or
-    by a recorder that has stopped doing it.
+    A recording is of what the entry's own components announce. The recorder leaves out the bar at the top of an
+    app's screen (the title, Back and Guidance) and the section's heading on the web, and saves a caption an app
+    draws above an example as a comment, "# Use Toggle". This catches a walk recorded before that, or by a recorder that has stopped doing it.
     """
     walk, _ = recordings(e, framework, system)
     if not walk or not walk[1]:
         return None
     first = walk[1][0]
     if framework == "web":
-        return first if first.startswith("heading level 2 ") else None
+        return (first, "the section's heading") if first.startswith("heading level 2 ") else None
+    caption = next((l for l in walk[1] if l in captions(framework)), None)
+    if caption:
+        return caption, "one of the app's captions written as if it had been announced, where it should be a comment starting with #,"
     is_title = re.fullmatch(rf"{re.escape(e['slug'])}(?:[,.] heading\.?)?", first, re.I)
-    return first if is_title and first not in captions(framework) else None
+    return (first, "the screen's title") if is_title else None
 
 
 # ---- developer documentation links for the APIs an option names ---------------------------------
@@ -360,12 +340,12 @@ def render_evidence(e):
     out = [banner(f"the files under {source(e)}/"), "", f"# {title(e)}: evidence", "",
            f"What the screen readers said for [{title(e)}](../{page(e)}): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
     for framework, system, heading in HEARD_IN:
         walk, presses = recordings(e, framework, system)
         hand = hand_test(e, framework, system)
-        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the entry", (walk[0], marked(e, framework, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the entry", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         if not runs:
             continue
         any_ = True
@@ -435,15 +415,16 @@ def guidance_blocks(e, key):
         out += [heading("On the web"), para(spans(e["web"]))]
 
     out += [heading("Recorded in this app"),
-            small("A run marked Tested by hand is what a person heard with a real swipe and double tap, leaving out the top bar. "
-                  "The other runs are what a machine wrote down as it stepped through the components on this screen. The bar at the top, with the title, Back and Guidance, is left out. "
-                  "Words in square brackets are not spoken. [caption] is one of the app's labels above an example. "
-                  "Any other words in brackets are the step the machine took.")]
+            small("What the components on this screen announced, and nothing else. "
+                  "A run marked Tested by hand is what a person heard with a real swipe and double tap. "
+                  "The other runs are what a machine wrote down as it stepped through them. "
+                  "A line starting with # names the example below it. "
+                  "Words in square brackets are not spoken: they are the step that was taken.")]
     for system in systems(key):
         walk, presses = recordings(e, key, system)
         tag = {"os": system} if system else {}
         hand = hand_test(e, key, system)
-        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the screen", (walk[0], marked(e, key, walk[1])))] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
+        runs = ([("Tested by hand", hand)] if hand else []) + ([("Walking through the components", walk)] if walk else []) + [(f"Activating \"{m['target']}\"", (m, l)) for m, l in presses]
         for name, (meta, lines) in runs:
             # Each line is drawn as a piece of text of its own, so a blank one would be an empty thing on the screen.
             out += [dict(small(f"{name}. {meta['device']}, {fmt_date(meta['date'])}."), **tag), dict({"kind": "pre", "lines": [l for l in lines if l.strip()]}, **tag)]
@@ -723,10 +704,9 @@ def load_entry(folder, bad):
             c["heard"] = [h for n in found for h in n]
         e["platforms"][k] = c
     for framework, system, _ in HEARD_IN:
-        first = wrapper_line(e, framework, system)
-        if first:
-            what = "the section's heading" if framework == "web" else "the screen's title"
-            bad.append(f"{rel(evidence_dir(folder.name, framework, system) / 'auto-walk.txt')}: this walk starts with {what}, \"{first}\". A walk is of the entry's own components and leaves that out. Record it again")
+        found = scaffolding_line(e, framework, system)
+        if found:
+            bad.append(f"{rel(evidence_dir(folder.name, framework, system) / 'auto-walk.txt')}: this walk has {found[1]} in it, \"{found[0]}\". A walk is of what the entry's own components announce. Record it again")
     return e
 
 

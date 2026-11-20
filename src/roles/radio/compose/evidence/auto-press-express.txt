@@ -5,5 +5,5 @@
 [focused] Not selected. Express. Radio button. 2 of 2. In list. 2 items
 (hint) Double-tap to toggle.
 [activated] Selected
-[moved away] radio. Heading. Out of list
-[back] Selected. Express. Radio button. 2 of 2. In list. 2 items
+[moved away] Out of list
+[moved away and back] Selected. Express. Radio button. 2 of 2. In list. 2 items

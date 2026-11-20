@@ -6,6 +6,5 @@
 (hint) Double-tap to activate.
 [activated] SENT
 selected
-[moved away] aria-selected
-[back] selected. SENT. Button
+[moved away and back] selected. SENT. Button
 (hint) Double-tap to activate.

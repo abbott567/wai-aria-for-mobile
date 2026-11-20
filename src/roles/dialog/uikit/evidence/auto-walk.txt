@@ -1,7 +1,7 @@
 # device: iPhone 16e, iOS 27.0.1, VoiceOver
 # date: 2026-11-18
 # method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-Use UIAlertController for alerts
+# Use UIAlertController for alerts
 Open alert dialog, Button
-Custom dialog
+# Custom dialog
 Open dialog, Button

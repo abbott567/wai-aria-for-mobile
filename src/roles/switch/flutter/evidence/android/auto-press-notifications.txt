@@ -5,6 +5,5 @@
 [focused] on. Notifications. Switch
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] switch
-[back] off. Notifications. Switch
+[moved away and back] off. Notifications. Switch
 (hint) Double-tap to toggle.

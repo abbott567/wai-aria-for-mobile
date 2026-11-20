@@ -1,8 +1,9 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-19
+# date: 2026-11-20
 # method: TalkBack's own log; focus moved by the instrumentation walker
-Replace the name
+# Replace the name
 Search. Button
-Icon with a description
+(hint) Double-tap to activate.
+# Icon with a description
 Search. Button
 (hint) Double-tap to activate.

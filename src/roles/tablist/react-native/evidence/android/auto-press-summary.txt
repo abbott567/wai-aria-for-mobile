@@ -5,6 +5,5 @@
 [focused] selected. Summary. Tab
 (hint) Double-tap to activate.
 [activated] selected
-[moved away] tablist. Heading
-[back] selected. Summary. Tab
+[moved away and back] selected. Summary. Tab
 (hint) Double-tap to activate.

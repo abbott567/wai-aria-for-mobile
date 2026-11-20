@@ -5,6 +5,5 @@
 [focused] INFO. Button. Prices include VAT
 (hint) Double-tap to activate.
 [activated]
-[moved away] tooltip
-[back] INFO. Button. Prices include VAT
+[moved away and back] INFO. Button. Prices include VAT
 (hint) Double-tap to activate.

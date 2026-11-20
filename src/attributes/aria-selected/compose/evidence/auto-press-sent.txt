@@ -6,5 +6,5 @@
 (hint) Double-tap to activate.
 [activated] Sent
 selected
-[moved away] aria-selected. Heading. Out of list
-[back] selected. Sent. Tab. 2 of 2. In list. 2 items
+[moved away] Out of list
+[moved away and back] selected. Sent. Tab. 2 of 2. In list. 2 items

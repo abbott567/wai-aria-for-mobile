@@ -50,7 +50,7 @@ Docs: [View.setContentDescription](https://developer.android.com/reference/andro
 
 **Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Replace the name.** Use `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on this composable so TalkBack reads only the name and role. Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
+**Replace the name.** Put `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on the content inside the button, such as its glyph, so TalkBack reads only the name and role. Keep it off the button itself, where it also clears the button's role and its tap action, and TalkBack stops saying "double tap to activate". Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
 
 Docs: [clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
@@ -78,7 +78,7 @@ Docs: [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html),
 
 ## Why
 
-Every platform has a property that names an element, and every screen reader spoke the name and role and nothing else: "Search, Button" on iOS, "Search button" on the web, and the same on Android once the right Compose call was used. The trap is Compose: a content description set through the ordinary semantics modifier is added to the children's text rather than replacing it, so the Pixel read "Search, magnifying glass, button" for an icon button whose icon was an emoji. The clearing form of the modifier gave "Search, button".
+Every platform has a property that names an element, and every screen reader spoke the name and role and nothing else: "Search, Button" on iOS, "Search button" on the web, and the same on Android once the right Compose call was used. The trap is Compose: a content description set through the ordinary semantics modifier is added to the children's text rather than replacing it, so the Pixel read "Search, magnifying glass, button" for an icon button whose icon was an emoji. The clearing form of the modifier gave "Search, button". It has a trap of its own: placed on the button itself it also wipes the button's tap action, and TalkBack no longer said "double tap to activate", so it belongs on the content inside the button.
 
 ## Evidence
 
@@ -88,7 +88,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Search (UIKit), Button"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Search (Views), button" for an `ImageButton` with a `contentDescription`
-- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026, by hand, swiping to focus and double tapping: With `clearAndSetSemantics` on the button itself: "Search, button" with no "double tap to activate", and a click sound at the double tap. With an `Icon` that has a `contentDescription`: "Search, button, double tap to activate", and a thud sound at the double tap
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
 - **Flutter:** no listening note yet. The machine recording is on the evidence page.
 

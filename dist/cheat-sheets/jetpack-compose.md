@@ -8,7 +8,7 @@ Every entry's rating and API for Jetpack Compose. The ratings are explained in t
 
 | ARIA | Rating | Jetpack Compose |
 | --- | --- | --- |
-| [`aria-label`](../attributes/aria-label.md#jetpack-compose) | Exact | `clearAndSetSemantics { contentDescription }` to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children's text |
+| [`aria-label`](../attributes/aria-label.md#jetpack-compose) | Exact | `clearAndSetSemantics { contentDescription }` on the content inside the control, to replace the name; plain `semantics { contentDescription }` on a merged node is spoken in addition to the children's text |
 | [`aria-labelledby`](../attributes/aria-labelledby.md#jetpack-compose) | None | none; Appt confirms there is no way to link a label to another composable and points to an open Google issue |
 | [`aria-describedby`](../attributes/aria-describedby.md#jetpack-compose) | Workaround | none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause |
 | [`aria-hidden`](../attributes/aria-hidden.md#jetpack-compose) | Exact | `semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image` |

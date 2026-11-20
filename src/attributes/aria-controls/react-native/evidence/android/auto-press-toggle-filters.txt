@@ -5,6 +5,5 @@
 [focused] Toggle filters. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] aria-controls. Heading
-[back] Toggle filters. Button
+[moved away and back] Toggle filters. Button
 (hint) Double-tap to activate.

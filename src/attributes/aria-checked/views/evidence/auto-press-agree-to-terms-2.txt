@@ -5,6 +5,5 @@
 [focused] ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.
 [activated] not ticked
-[moved away] aria-checked
-[back] not ticked. Agree to terms. Tick box
+[moved away and back] not ticked. Agree to terms. Tick box
 (hint) Double-tap to toggle.

@@ -6,7 +6,7 @@ What the screen readers said for [`aria-expanded`](../attributes/aria-expanded.m
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -62,10 +62,10 @@ Show details, Collapsed, Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[caption] Add the expand and collapse actions
+# Add the expand and collapse actions
 collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-[caption] Also announce the change
+# Also announce the change
 collapsed. Collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
@@ -76,8 +76,7 @@ collapsed. Collapsed. Show details. Button
 [focused] collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated]
-[moved away] aria-expanded. Heading
-[back] expanded. Show details. Button
+[moved away and back] expanded. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -87,8 +86,7 @@ collapsed. Collapsed. Show details. Button
 [focused] collapsed. Collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated] Expanded
-[moved away] aria-expanded. Heading
-[back] expanded. Expanded. Show details. Button
+[moved away and back] expanded. Expanded. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -97,10 +95,10 @@ collapsed. Collapsed. Show details. Button
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[caption] Add the expand and collapse actions
+# Add the expand and collapse actions
 collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
-[caption] Also announce the change
+# Also announce the change
 collapsed. Collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
@@ -111,8 +109,7 @@ collapsed. Collapsed. SHOW DETAILS. Button
 [focused] collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated]
-[moved away] aria-expanded
-[back] expanded. SHOW DETAILS. Button
+[moved away and back] expanded. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -122,8 +119,7 @@ collapsed. Collapsed. SHOW DETAILS. Button
 [focused] collapsed. Collapsed. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated] Expanded
-[moved away] aria-expanded
-[back] expanded. Expanded. SHOW DETAILS. Button
+[moved away and back] expanded. Expanded. SHOW DETAILS. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -158,8 +154,7 @@ collapsed. Show details. Button
 [focused] collapsed. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated]
-[moved away] aria-expanded. Heading
-[back] expanded. Show details. Button
+[moved away and back] expanded. Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 
@@ -194,8 +189,7 @@ collapsed. collapsed, Show details. Button
 [focused] collapsed. collapsed, Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated] fully expanded
-[moved away] aria-expanded
-[back] fully expanded. expanded, Show details. Button
+[moved away and back] fully expanded. expanded, Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 ```
 

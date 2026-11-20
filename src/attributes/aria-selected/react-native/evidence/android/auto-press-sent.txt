@@ -6,6 +6,5 @@
 (hint) Double-tap to activate.
 [activated] Sent
 selected
-[moved away] aria-selected. Heading
-[back] selected. Sent. Tab
+[moved away and back] selected. Sent. Tab
 (hint) Double-tap to activate.

@@ -5,6 +5,5 @@
 [focused] TOGGLE FILTERS. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] aria-controls
-[back] TOGGLE FILTERS. Button
+[moved away and back] TOGGLE FILTERS. Button
 (hint) Double-tap to activate.

@@ -5,6 +5,5 @@
 [focused] Add item. Button
 (hint) Double-tap to activate.
 [activated] 1 items in basket
-[moved away] aria-live. Heading
-[back] Add item. Button
+[moved away and back] Add item. Button
 (hint) Double-tap to activate.

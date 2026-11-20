@@ -5,5 +5,4 @@
 [focused] not ticked. Express. Radio button
 (hint) Double-tap to select
 [activated]
-[moved away] radio. Heading
-[back] ticked. Express. Radio button
+[moved away and back] ticked. Express. Radio button

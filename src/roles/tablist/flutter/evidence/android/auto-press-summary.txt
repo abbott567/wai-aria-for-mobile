@@ -5,6 +5,5 @@
 [focused] selected. Summary. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] tablist
-[back] selected. Summary. Button
+[moved away and back] selected. Summary. Button
 (hint) Double-tap to activate.

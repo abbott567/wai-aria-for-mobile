@@ -5,6 +5,5 @@
 [focused] Save draft. Button
 (hint) Double-tap to activate.
 [activated] Saved at 72404
-[moved away] alert. Heading
-[back] Save draft. Button
+[moved away and back] Save draft. Button
 (hint) Double-tap to activate.

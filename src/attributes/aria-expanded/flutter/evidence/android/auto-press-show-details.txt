@@ -5,6 +5,5 @@
 [focused] collapsed. collapsed, Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.
 [activated] fully expanded
-[moved away] aria-expanded
-[back] fully expanded. expanded, Show details. Button
+[moved away and back] fully expanded. expanded, Show details. Button
 (hint) Double-tap to activate.. Actions available; use Tap with three fingers to view.

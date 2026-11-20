@@ -5,6 +5,5 @@
 [focused] Edit. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] menu. Heading
-[back] Edit. Button
+[moved away and back] Edit. Button
 (hint) Double-tap to activate.

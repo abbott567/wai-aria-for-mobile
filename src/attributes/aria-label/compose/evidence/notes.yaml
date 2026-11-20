@@ -1,3 +1,7 @@
 - date: 2026-09-25
   device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
   text: '"Search, magnifying glass, button" with `semantics { contentDescription }` on an icon button whose child text was the emoji; "Search, button" with `clearAndSetSemantics`'
+- date: 2026-11-20
+  device: 'Pixel 9a, Android 17, TalkBack 17.1.0'
+  method: 'by hand, swiping to focus and double tapping'
+  text: 'With `clearAndSetSemantics` on the button itself: "Search, button" with no "double tap to activate", and a click sound at the double tap. With an `Icon` that has a `contentDescription`: "Search, button, double tap to activate", and a thud sound at the double tap'

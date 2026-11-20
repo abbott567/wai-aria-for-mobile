@@ -6,7 +6,7 @@ What the screen readers said for [`tablist` / `tab` / `tabpanel`](../roles/tabli
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -82,8 +82,8 @@ Two items, £2.70. Out of list
 ```
 [focused] selected. Summary. Tab. 1 of 2. In list. 2 items
 [activated] selected
-[moved away] tablist. Heading. Out of list
-[back] selected. Summary. Tab. 1 of 2. In list. 2 items
+[moved away] Out of list
+[moved away and back] selected. Summary. Tab. 1 of 2. In list. 2 items
 ```
 
 ### Android Views
@@ -102,8 +102,8 @@ Two items, £2.70. Out of list
 ```
 [focused] selected. Summary. Tab. 1 of 2. In list. 2 items
 [activated] selected
-[moved away] tablist. Out of list
-[back] selected. Summary. Tab. 1 of 2. In list. 2 items
+[moved away] Out of list
+[moved away and back] selected. Summary. Tab. 1 of 2. In list. 2 items
 ```
 
 ### React Native on iOS
@@ -142,8 +142,7 @@ Two items, £2.70
 [focused] selected. Summary. Tab
 (hint) Double-tap to activate.
 [activated] selected
-[moved away] tablist. Heading
-[back] selected. Summary. Tab
+[moved away and back] selected. Summary. Tab
 (hint) Double-tap to activate.
 ```
 
@@ -183,8 +182,7 @@ Two items, £2.70
 [focused] selected. Summary. Button
 (hint) Double-tap to activate.
 [activated]
-[moved away] tablist
-[back] selected. Summary. Button
+[moved away and back] selected. Summary. Button
 (hint) Double-tap to activate.
 ```
 

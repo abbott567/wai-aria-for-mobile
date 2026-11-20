@@ -6,7 +6,7 @@ What the screen readers said for [`aria-haspopup`](../attributes/aria-haspopup.m
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -30,9 +30,9 @@ Options menu pop-up button
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[caption] Use Menu
+# Use Menu
 Options, Button, Pop-up button, Double-tap to activate the picker
-[caption] Say it in the hint
+# Say it in the hint
 Options, Button, Opens a menu
 ```
 
@@ -57,9 +57,9 @@ Options, Button, Opens a menu
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[caption] Use a system menu
+# Use a system menu
 Options, Button, Opens a menu
-[caption] Say it in the hint
+# Say it in the hint
 Options, Button, Opens a menu
 ```
 
@@ -146,8 +146,7 @@ Options. Button. Opens a menu
 [focused] Options. Button. Opens a menu
 (hint) Double-tap to activate.
 [activated]
-[moved away] aria-haspopup. Heading
-[back] Options. Button. Opens a menu
+[moved away and back] Options. Button. Opens a menu
 (hint) Double-tap to activate.
 ```
 
@@ -182,8 +181,7 @@ collapsed. Options, Opens a menu. Drop-down menu
 [focused] collapsed. Options, Opens a menu. Drop-down menu
 (hint) Double-tap to change.
 [activated] fully expanded
-[moved away] aria-haspopup
-[back] fully expanded. Options, Opens a menu. Drop-down menu
+[moved away and back] fully expanded. Options, Opens a menu. Drop-down menu
 (hint) Double-tap to change.
 ```
 

@@ -5,6 +5,5 @@
 [focused] Validate. Button
 (hint) Double-tap to activate.
 [activated] Enter an email address in the correct format
-[moved away] aria-invalid
-[back] Validate. Button
+[moved away and back] Validate. Button
 (hint) Double-tap to activate.

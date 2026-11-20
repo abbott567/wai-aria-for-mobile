@@ -6,7 +6,7 @@ What the screen readers said for [`group` / `region`](../roles/group.md): the te
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -27,10 +27,10 @@ end of Basket summary region
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[caption] Named group that keeps its children
+# Named group that keeps its children
 Standard, Button
 Express, Button
-[caption] Merge into one element
+# Merge into one element
 Two items,, £2.70
 ```
 
@@ -39,10 +39,10 @@ Two items,, £2.70
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
-[caption] Named group that keeps its children
+# Named group that keeps its children
 Standard, Button
 Express, Button
-[caption] Merge into one element
+# Merge into one element
 Two items, £2.70
 ```
 
@@ -51,14 +51,14 @@ Two items, £2.70
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[caption] Keep the children together
+# Keep the children together
 Standard. Button
 (hint) Double-tap to activate.
 Express. Button
 (hint) Double-tap to activate.
-[caption] Merge into one element
+# Merge into one element
 Two items, . £2.70
-[caption] Region
+# Region
 Region with a pane title
 ```
 
@@ -67,12 +67,12 @@ Region with a pane title
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
-[caption] Name the group, and accept it is not announced
+# Name the group, and accept it is not announced
 STANDARD. Button
 (hint) Double-tap to activate.
 EXPRESS. Button
 (hint) Double-tap to activate.
-[caption] Region
+# Region
 Two items, £2.70
 ```
 

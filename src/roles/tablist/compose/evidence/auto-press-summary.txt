@@ -4,5 +4,5 @@
 # target: Summary
 [focused] selected. Summary. Tab. 1 of 2. In list. 2 items
 [activated] selected
-[moved away] tablist. Heading. Out of list
-[back] selected. Summary. Tab. 1 of 2. In list. 2 items
+[moved away] Out of list
+[moved away and back] selected. Summary. Tab. 1 of 2. In list. 2 items

@@ -1,9 +1,9 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
 # date: 2026-11-18
 # method: TalkBack's own log; focus moved by the instrumentation walker
-Text field
+# Text field
 Town. Edit box
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.
-Search field
+# Search field
 Search. Edit box
 (hint) Double-tap to edit text.. Double-tap and hold to long press.. Actions available; use Tap with three fingers to view.

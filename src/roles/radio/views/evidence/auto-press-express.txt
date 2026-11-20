@@ -5,5 +5,4 @@
 [focused] not selected. Express. Radio button
 (hint) Double-tap to select
 [activated] selected
-[moved away] radio
-[back] selected. Express. Radio button
+[moved away and back] selected. Express. Radio button

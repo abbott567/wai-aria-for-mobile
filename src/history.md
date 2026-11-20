@@ -229,3 +229,26 @@ The folders were renamed to the usual split between source and output, and the d
 ## The layout of a test by hand, 20 November 2026
 
 The tester asked for the `manual.txt` files to be easier to read: a blank line after the header and between one test and the next, the method given as "Swiping to focus and using double tap to activate", and each bracketed line saying plainly what was done, such as "Focus the search button", where it had repeated the wording of the test in `TODO.md`. The two files on record, aria-label in SwiftUI and UIKit, were rewritten, with the words heard unchanged. The build keeps the blank lines on the evidence page and leaves them out of the apps' Guidance screens, where every line is drawn as its own piece of text and a blank one would be an empty thing for a screen reader to land on.
+
+## The Compose button that lost its tap action, 20 November 2026
+
+The test by hand of aria-label in the Compose app found that the first "Search" button, under "Replace the name", was announced as "Search, button" with no "double tap to activate", where the second button had it, and that the two made different sounds at a double tap. The machine's walk of 19 November had shown the same missing hint and nobody had read anything into it.
+
+**The cause.** That button carried `clearAndSetSemantics` on the button itself. The call clears everything the button tells TalkBack before setting the new name. The app had put the role back by hand, but not the tap action, so TalkBack no longer saw something it could activate. The page recommended the same call with no warning.
+
+**The fix.** The call moved to the glyph inside the button, which leaves the button's own role and tap action alone. A new walk then showed "Double-tap to activate" under both buttons. The page's Compose option now says to put the call on the content inside the control and to keep it off the control itself, and the words that showed the fault are kept as a listening note, since the retest replaces the test by hand. The cell went back to waiting to be heard.
+
+**The retest.** Tested by hand again the same day, both buttons said "Search, button, double tap to activate" on focus and made the same thud at a double tap, with nothing spoken. The cell is marked reviewed.
+
+**Still to do.** "Open report" in aria-describedby is built the same way in the Compose app, and its page recommends the same call. It is marked in `TODO.md` to be fixed before it is tested.
+
+## Only what the elements announce, 20 November 2026
+
+The tester asked for none of the test app's scaffolding in the readouts or the pages, only what the elements themselves announce, because the rest is noise for the developers who read them. The title, Back and Guidance had gone on 19 November. This took out what was left.
+
+- **Captions.** The apps draw a caption above each example, such as "Use Toggle", and a walk had recorded it as if it had been announced, shown on the pages with a `[caption]` mark. They were first removed altogether. The tester then asked for them back as comments, because they say which example is which: a caption is now a line starting with `#`, such as `# Use Toggle`, in the file itself. The recorder writes them that way, the 63 caption lines in 31 saved walks were changed, and the build refuses a walk that has a caption as an ordinary line.
+- **The title after a press.** On the Pixel a press recording had a line for the title, where the walker moves focus before coming back, such as `[moved away] aria-expanded. Heading`. It was removed from 67 files, and the line that follows is now tagged `[moved away and back]`, as on the iPhone and the web. In four files TalkBack had added "Out of list" as focus left a list; that is the entry's own and was kept.
+- **The words around a recording.** The paragraph at the top of each evidence page, and the small print on each Guidance screen, no longer explain the bar at the top or the captions. They say that a run is what the components announced.
+- **Tests by hand.** A step no longer names an example by its caption. It says "the first search button" and "the second", and the caption sits above that example's steps as a comment.
+
+**How it was checked.** With the changed recorder, the aria-label walk and one aria-expanded press were recorded again in the Compose app on the Pixel. Both matched the cleaned files, word for word, and after the change to comments the walk was recorded once more and came back with its two captions as `#` lines. The same check on the iPhone recorded nothing, because VoiceOver or its Caption Panel was off, and is still to do.

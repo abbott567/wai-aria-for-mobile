@@ -5,6 +5,5 @@
 [focused] collapsed. Options, Opens a menu. Drop-down menu
 (hint) Double-tap to change.
 [activated] fully expanded
-[moved away] aria-haspopup
-[back] fully expanded. Options, Opens a menu. Drop-down menu
+[moved away and back] fully expanded. Options, Opens a menu. Drop-down menu
 (hint) Double-tap to change.

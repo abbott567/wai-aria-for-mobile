@@ -6,7 +6,7 @@ What the screen readers said for [`aria-label`](../attributes/aria-label.md): th
 
 ## Recordings
 
-A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them; it leaves out the screen's title and the buttons in the top bar. The other runs are verbatim from the recorders. Words in square brackets are not spoken: they give the step taken, or say what a line is. A walk is of the entry's own components: it leaves out the bar at the top of the screen, which holds the title, Back and Guidance, and on the web the section's heading. [caption] marks one of the app's own labels above an example; (hint) marks TalkBack's hint. Captions on iOS come from VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment that names the example below it. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -55,12 +55,31 @@ Search, Button
 
 ### Jetpack Compose
 
-**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[caption] Replace the name
+# Replace the name
+[1. Focus the first search button]
+Search, button, double tap to activate
+
+[2. Double tap the first search button]
+[No announcement, but a thud sound]
+
+# Icon with a description
+[3. Focus the second search button]
+Search, button, double tap to activate
+
+[4. Double tap the second search button]
+[No announcement, but a thud sound]
+```
+
+**Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
+
+```
+# Replace the name
 Search. Button
-[caption] Icon with a description
+(hint) Double-tap to activate.
+# Icon with a description
 Search. Button
 (hint) Double-tap to activate.
 ```
@@ -120,6 +139,7 @@ Search. Button
 
 ## Listening log
 
+- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026, by hand, swiping to focus and double tapping: With `clearAndSetSemantics` on the button itself: "Search, button" with no "double tap to activate", and a click sound at the double tap. With an `Icon` that has a `contentDescription`: "Search, button, double tap to activate", and a thud sound at the double tap
 - **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Search (UIKit), Button"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Search (Views), button" for an `ImageButton` with a `contentDescription`
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"

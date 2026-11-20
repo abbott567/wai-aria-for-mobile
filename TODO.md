@@ -44,7 +44,7 @@ That is 44 screens in nine places, so 396 ticks in all.
 
 **Words after an app's name** are something already known about that screen in that app: a question the machine could not settle, a fault it recorded, or a place nobody has listened yet. The tests should settle most of them.
 
-**The Guidance button** at the top of every screen shows what the machine recorded there. A recording covers only the components on the screen. It leaves out the bar at the top, with the title, Back and Guidance, just as your readouts do. A line marked `[caption]` is one of the app's own labels above an example.
+**The Guidance button** at the top of every screen shows what the machine recorded there. A recording is only what the components themselves announce. It leaves out the bar at the top, with the title, Back and Guidance. A caption above an example is shown as a line starting with `#`, to name the example, not as something that was said. Leave all of those out of your readouts.
 
 **ARIA RN on the iPhone takes turns with ARIA Flutter**, because the iPhone holds three of the four. Leave the RN tick on the iPhone until you reach the end of a section, then ask Claude to swap RN in and do that section's RN ticks in one go.
 
@@ -88,7 +88,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] ARIA RN
   - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.
 - **Pixel**
-  - [ ] ARIA Compose
+  - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
   - [ ] ARIA Views
   - [ ] ARIA RN
   - [ ] ARIA Flutter
@@ -344,7 +344,7 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
   - [ ] ARIA RN
   - [ ] ARIA Flutter
 - **Pixel**
-  - [ ] ARIA Compose
+  - [ ] **ARIA Compose.** "Open report" is built the way the first aria-label button was, so expect no "double tap to activate". To be fixed the same way before you test it.
   - [ ] ARIA Views
   - [ ] ARIA RN
   - [ ] ARIA Flutter
@@ -1076,7 +1076,7 @@ aria-expanded: SwiftUI
 ```
 
 - Put a slash between one stop and the next. Write "nothing" when nothing was said.
-- Where an app has two examples, say which one by its caption.
+- Where an app has two examples, say which one by its place: "button 1" and "button 2", counting down the screen.
 - For RN and Flutter, say which phone, because the same app can behave differently on each.
 - Shortcuts are fine: "same as SwiftUI" for an app that said exactly the same, and "1 as recorded" when test 1 matches the Guidance screen word for word.
 - Send one screen at a time: all the apps for one name. Claude answers before you start the next.

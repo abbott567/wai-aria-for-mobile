@@ -21,8 +21,10 @@ The platforms, one per app and phone:
   rn-ios, rn-android               the React Native app on each phone
   flutter-ios, flutter-android     the Flutter app on each phone
 
-A walk focuses every element of the entry in turn. It leaves out the wrapper every screen has: the title, Back and
-Guidance in the bar at the top of an app's screen, and the section's heading on the web. A press focuses one
+A walk focuses every element of the entry in turn. A recording is of what the entry's own components announce: it
+leaves out the test app's scaffolding, which is the title, Back and Guidance in the bar at the top of an app's screen,
+and the section's heading on the web. A caption an app draws above an example is kept as a comment, a line that
+starts with #, to name the example below it. A press focuses one
 control, activates it `presses` times, moves away and comes back. `nth` picks between controls that share a label.
 
 To record a lot at once, give `all` in place of the entry's name, and leave the label off a press:
@@ -47,6 +49,8 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 SRC = HERE.parent
+sys.path.insert(0, str(HERE))
+from captions import captions      # the apps' own labels above their examples, which a walk keeps only as comments
 ENTRY_FOLDERS = ("attributes", "roles")      # the aria- states and properties, and the roles
 
 
@@ -157,17 +161,36 @@ def is_title(marker, entry):
     return bool(m) and m.group(1).strip().lower() == entry.lower()
 
 
-def android_walk(raw, entry):
+def captions_as_comments(lines, caps):
+    """A walk's lines with each of the app's captions turned into a comment: "# Use Toggle".
+
+    A caption is the app's own label above an example. The screen reader reads it as it passes, but it is not
+    something the component announced, so it is kept only as a comment that names the example below it.
+    Done last, after the lines are tidied.
+    """
+    return ["# " + l if l in caps else l for l in lines]
+
+
+def android_walk(raw, entry, caps=()):
     parts = groups(between(raw, "MARK walk start", "MARK walk end"))
-    # A walk is of the entry's own components. The bar at the top of the screen is the app's wrapper, the same on
+    # A walk is of the entry's own components. The bar at the top of the screen is the app's scaffolding, the same on
     # every screen: the walker already passes Back and Guidance by, and the title it stops on first is left out here.
     first = next((i for i, (marker, _) in enumerate(parts) if marker.startswith("MARK focus ")), None)
     if first is not None and is_title(parts[first][0], entry):
         del parts[first]
-    return dedupe([t for _, lines in parts for t in android_said(lines)])
+    return captions_as_comments(dedupe([t for _, lines in parts for t in android_said(lines)]), caps)
 
 
-def android_press(raw, entry):
+def without_title(said, entry):
+    """What TalkBack said on the screen's title, without the title itself: usually nothing, sometimes "Out of list".
+
+    After a press the walker moves focus away and back, and the title is where it moves to. The title is the app's
+    scaffolding, not the entry's, so it is left out. What TalkBack adds as focus leaves the control is kept.
+    """
+    return re.sub(rf"^{re.escape(entry)}(?:\. Heading)?(?:\. |$)", "", said, flags=re.I)
+
+
+def android_press(raw, entry, caps=()):
     start = next((i for i, l in enumerate(raw) if l.startswith("MARK click start")), None)
     if start is None or not any(l.startswith('MARK click "') for l in raw):
         return []
@@ -185,9 +208,13 @@ def android_press(raw, entry):
             tag = "[moved away]"
             lines += said            # anything still arriving from the press
         elif marker.startswith("MARK refocus target"):
-            tag = "[back]"
+            tag = "[moved away and back]"
             lines += said
         elif marker.startswith("MARK focus") and said:
+            if tag == "[moved away]" and is_title(marker, entry):
+                said = [without_title(said[0], entry)] + said[1:]
+                if not said[0]:
+                    continue         # only the title was said: nothing of the entry's own
             tagged = [f"{tag} {said[0]}"] + said[1:]
             if clicked:
                 lines += tagged
@@ -231,11 +258,11 @@ def ios_said(raw):
     return out
 
 
-def ios_walk(raw, entry):
+def ios_walk(raw, entry, caps=()):
     heard = ios_said(between(raw, "MARK walk start", "MARK walk end"))
     if not any(caption for _, caption in heard):          # every caption empty: VoiceOver or its Caption Panel is off
         return []
-    # The screen's title, which the driver stops on first, is the app's wrapper and not part of the entry: see android_walk.
+    # The screen's title, which the driver stops on first, is the app's scaffolding and not part of the entry: see android_walk.
     first = next((i for i, (marker, _) in enumerate(heard) if marker.startswith("MARK focus ")), None)
     if first is not None and is_title(heard[first][0], entry):
         last = first
@@ -247,10 +274,10 @@ def ios_walk(raw, entry):
         # The names are "ARIA SwiftUI" and so on. The captions are read by OCR, which can take an I for an l and a
         # capital for a small letter. Switching from one probe to another, VoiceOver can say both names.
         said[0] = re.sub(r"^(?:AR[il|]A (?:Sw[il|]ftU[il|]|U[il|]k[il|]t|RN|Flutter),? )+", "", said[0], flags=re.I)
-    return dedupe(said)
+    return captions_as_comments(dedupe(said), caps)
 
 
-def ios_press(raw, entry):
+def ios_press(raw, entry, caps=()):
     if any(l.startswith("MARK activate end, not found") for l in raw):
         return []
     tag = lambda marker: "[activated]" if marker.startswith("MARK press") else "[moved away and back]" if marker.startswith("MARK refocus") else "[focused]"
@@ -260,21 +287,21 @@ def ios_press(raw, entry):
     return [f"{tag(marker)} {caption}".rstrip() for marker, caption in said]
 
 
-def web_walk(raw, entry):
+def web_walk(raw, entry, caps=()):
     # With one entry on the page, the first level 2 heading is the entry's own; it runs to the end of its region.
     start = next((i for i, l in enumerate(raw) if l.startswith("heading level 2 ")), None)
     if start is None:
         return []
     name = raw[start][len("heading level 2 "):]
     out = []
-    for l in raw[start + 1:]:      # the section's heading and the end of its region are the page's wrapper, as a screen's title is
+    for l in raw[start + 1:]:      # the section's heading and the end of its region are the page's scaffolding, as a screen's title is
         if "End of reference page" in l or l == f"end of {name} region":
             break
         out.append(l)
     return dedupe(out)
 
 
-def web_press(raw, entry):
+def web_press(raw, entry, caps=()):
     lines = []
     for l in raw:
         m = re.match(r"(focused|after press \d+|refocus): ?(.*)", l)
@@ -347,7 +374,7 @@ def record(name, kind, entry, where, tunnel=None, label=None, presses=1, nth=1):
         return None, done.stderr.strip()[-600:] or "the recorder failed"
     if kind == "press" and any("target not found" in l or "activate end, not found" in l for l in raw):
         return None, NOT_THERE
-    lines = TIDY[platform, kind](raw, entry)
+    lines = TIDY[platform, kind](raw, entry, captions(FOLDERS[name][0]))
     if not lines:
         return None, ("nothing usable was recorded. Is the screen reader on, with its captions or log enabled? On the iPhone, empty lines after\n"
                       "each marker mean VoiceOver or its Caption Panel is switched off. The end of the raw output:\n" + "\n".join(raw[-25:]))

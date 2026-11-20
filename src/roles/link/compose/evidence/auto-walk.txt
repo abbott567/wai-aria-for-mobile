@@ -1,9 +1,9 @@
 # device: Pixel 9a, Android 17, TalkBack 17.1.0
 # date: 2026-11-18
 # method: TalkBack's own log; focus moved by the instrumentation walker
-Inline links with LinkAnnotation
+# Inline links with LinkAnnotation
 Read the delivery policy.
 (hint) Double-tap to open link. Actions available, swipe up or swipe down and double-tap to activate.
-Standalone link
+# Standalone link
 Delivery policy. Button
 (hint) Double-tap to activate.

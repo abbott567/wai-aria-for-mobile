@@ -5,6 +5,5 @@
 [focused] Break connection. Button
 (hint) Double-tap to activate.
 [activated] Connection lost
-[moved away] alert
-[back] Break connection. Button
+[moved away and back] Break connection. Button
 (hint) Double-tap to activate.

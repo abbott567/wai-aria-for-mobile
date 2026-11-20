@@ -5,6 +5,5 @@
 [focused] on. Bold. Switch
 (hint) Double-tap to toggle.
 [activated]
-[moved away] aria-pressed. Heading
-[back] off. Bold. Switch
+[moved away and back] off. Bold. Switch
 (hint) Double-tap to toggle.

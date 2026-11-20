@@ -1,8 +1,8 @@
 # device: iPhone 16e, iOS 27.0.1, VoiceOver
 # date: 2026-11-18
 # method: VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver
-Pair the label with the field
+# Pair the label with the field
 Text field, Double-tap to edit.
 Postcode
-Use LabeledContent
+# Use LabeledContent
 Postcode, Text field, Double-tap to edit.

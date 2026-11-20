@@ -7,6 +7,5 @@
 [activated] Bold off
 BOLD OFF
 Bold off
-[moved away] aria-pressed
-[back] Bold off. Switch
+[moved away and back] Bold off. Switch
 (hint) Double-tap to toggle.
