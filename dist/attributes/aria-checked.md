@@ -76,7 +76,7 @@ What the user hears with TalkBack: "ticked, Agree to terms, tick box; not ticked
 
 **Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum.
 
-**Set the checked state.** Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role. With `"mixed"`, also give the control an `aria-label`: on Android React Native 0.88 builds the description from that label and the word "mixed", so without one TalkBack reads "mixed, tick box" and no name.
+**Set the checked state.** Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role. With `"mixed"`, also give the control an `aria-label`: on Android React Native 0.88 builds the description from that label and the word "mixed", so without one TalkBack reads "mixed, tick box" and no name. On Android TalkBack says nothing at the moment the box is ticked or unticked; the new state is read only when focus comes back to it. If the change must be heard at once, announce it.
 
 Docs: [aria-checked](https://reactnative.dev/docs/accessibility#aria-checked), [accessibilityState](https://reactnative.dev/docs/accessibility#accessibilitystate), [aria-label](https://reactnative.dev/docs/accessibility#aria-label)
 
@@ -102,6 +102,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with `setStateDescription` added to the custom node: on toggle "not ticked" at once; on return "not ticked, Agree to terms (Views, custom), tick box"
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 - **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, checkbox, checked"; "Select all, checkbox, mixed"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Select all, mixed, tick box, double tap to activate"
 - **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 
 Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).
