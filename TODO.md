@@ -117,7 +117,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Compose.** Done on 21 November. One stop, "Edit box, Postcode", with TalkBack's hints. A double tap brought up the keyboard, "Showing English UK qwerty", and on coming back the field read "Editing, edit box, Postcode". Matches the page.
   - [ ] ARIA Views
   - [ ] ARIA RN
-  - [ ] ARIA Flutter
+  - [x] **ARIA Flutter.** Done on 21 November. The label is one stop, "Postcode", and the field the next, "Edit box, Postcode", with TalkBack's hints. A double tap brought up the keyboard, "Showing English UK qwerty, ARIA Flutter", and on coming back the field read "Editing, edit box, Postcode". Matches the page. The app's name being said with the keyboard is logged in the other observations.
 
 ### aria-hidden
 

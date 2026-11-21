@@ -21,6 +21,14 @@ Each one says where it was heard, what was heard, the likely cause where there i
 - **Recorded in:** [the test by hand](attributes/aria-label/flutter/evidence/android/manual.txt).
 - **Where it stands:** logged only.
 
+## Flutter on the Pixel: the app's name is said when the keyboard opens
+
+- **Where:** ARIA Flutter on the Pixel, the aria-labelledby screen, 21 November 2026. Pixel 9a, Android 17, TalkBack 17.1.0.
+- **What was heard:** double tapping the "Postcode" field brought up the keyboard, and TalkBack said "Showing English UK qwerty, ARIA Flutter". In the Compose app the same step gave "Showing English UK qwerty" and no app name.
+- **Likely cause:** not looked into.
+- **Recorded in:** [the test by hand](attributes/aria-labelledby/flutter/evidence/android/manual.txt).
+- **Where it stands:** logged only.
+
 ## Flutter on the Pixel: the app's own words in an American accent
 
 - **Where:** ARIA Flutter on the Pixel, the aria-label screen, 20 November 2026. Pixel 9a, Android 17, TalkBack 17.1.0, Flutter 3.50, on a phone set to British English.
