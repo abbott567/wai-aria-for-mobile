@@ -788,7 +788,7 @@ def main():
     out = pages(docs)
     strays = sorted(str(p.relative_to(ROOT)) for d in GENERATED_DIRS if (ROOT / d).is_dir()
                     for p in (ROOT / d).rglob("*.md") if str(p.relative_to(ROOT)) not in out)
-    by_hand = ["README.md", "TODO.md", HOW_TO, "src/README.md", "src/reviewing.md", "src/history.md"]   # checked for broken links too
+    by_hand = ["README.md", "TODO.md", HOW_TO, "src/README.md", "src/reviewing.md", "src/history.md", "src/other-observations.md"]   # checked for broken links too
     markdown = {rel: text for rel, text in out.items() if rel.endswith(".md")}      # the guidance files hold no links
     bad = broken_links(dict(markdown, **{rel: (ROOT / rel).read_text() for rel in by_hand if (ROOT / rel).exists()}))
     probes = probe_mismatches(docs)

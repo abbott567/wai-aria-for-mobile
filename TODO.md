@@ -111,7 +111,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 21 November. Under "Pair the label with the field" the field is not named: "Postcode" is one stop and "Text field, double tap to edit" the next. Under "Use LabeledContent" it is one stop, "Postcode, text field, double tap to edit". The page said the pairing names the field; it has been corrected to recommend LabeledContent. To decide: the rating, and whether the pairing example stays.
   - [x] **ARIA UIKit.** Done on 21 November. The label is one stop, "Postcode", and the field the next, "Postcode, text field, double tap to edit". The field is named, as the page says.
-  - [ ] ARIA RN
+  - [x] **ARIA RN.** Done on 21 November. The field is named, "Postcode, text field, double tap to edit", as the page says. The order is back to front: a swipe reaches the field before its label. That is not about aria-labelledby, so it is logged in the other observations and the app is left alone.
   - [ ] ARIA Flutter
 - **Pixel**
   - [ ] ARIA Compose
@@ -1063,6 +1063,7 @@ Nothing to listen to here. Tell Claude what you want.
   - use a paid Apple developer account. That removes the limit, and ends the weekly reinstalling too.
 - [ ] **Record the web examples by machine again.** All eight phone apps are recorded; the web examples are the part left. Recording them takes over this Mac's Safari and VoiceOver for about 45 minutes, so you cannot use the Mac while it runs. Say when.
 - [ ] **The public copy of the web examples** is now out of date. Should it be republished?
+- [ ] **Go through the other observations** when the testing is done. Things you noticed that were not about the screen being tested are logged in [src/other-observations.md](src/other-observations.md). Decide for each whether it goes in the guide, needs looking into, or can be dropped.
 
 ## How to tell Claude what you heard
 

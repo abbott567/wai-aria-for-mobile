@@ -1,0 +1,30 @@
+# Other observations
+
+Things noticed while testing that are not about the attribute or role being tested. They are logged here so they are not lost. Nothing is changed in the apps because of them. At the end of testing, go through the list and decide what to do with each: write it up in the guide, look into it further, or drop it.
+
+Each one says where it was heard, what was heard, the likely cause where there is one, and where it stands. A cause marked "not confirmed" was read from code, not checked on a phone.
+
+## React Native on the iPhone: a field is reached before its label
+
+- **Where:** ARIA RN on the iPhone, the aria-labelledby screen, 21 November 2026. iPhone 16e, iOS 27.0.1, VoiceOver.
+- **What was heard:** swiping right reached the "Postcode" text field first and the "Postcode" label after it. On screen, and in the app's code, the label comes first. Both were read correctly; only the order was back to front.
+- **Likely cause, not confirmed:** the label and the field sit side by side and are centred on each other, and the field is the taller of the two. VoiceOver works down the screen from the top, and the field's top edge is higher than the label's.
+- **Why it matters:** a label beside a field is an ordinary layout, so a real React Native app is likely to do the same. No cure has been heard to work.
+- **Recorded in:** [the test by hand](attributes/aria-labelledby/react-native/evidence/ios/manual.txt).
+- **Where it stands:** logged only.
+
+## Flutter on the Pixel: a click at a double tap, where the other apps thud
+
+- **Where:** ARIA Flutter on the Pixel, the aria-label screen, 20 November 2026. Pixel 9a, Android 17, TalkBack 17.1.0.
+- **What was heard:** double tapping the "Search" button made a click. The same button in the Compose, Views and React Native apps made TalkBack's usual thud.
+- **Likely cause, not confirmed:** the thud is TalkBack's own sound for a press, and the click is Flutter playing its own tap sound. Why TalkBack's sound is missing has not been looked into.
+- **Recorded in:** [the test by hand](attributes/aria-label/flutter/evidence/android/manual.txt).
+- **Where it stands:** logged only.
+
+## Flutter on the Pixel: the app's own words in an American accent
+
+- **Where:** ARIA Flutter on the Pixel, the aria-label screen, 20 November 2026. Pixel 9a, Android 17, TalkBack 17.1.0, Flutter 3.50, on a phone set to British English.
+- **What was heard:** the label "Search" in an American accent, then TalkBack's own words, "button, double tap to activate", in the phone's British voice. It happens on every screen of the app.
+- **Likely cause:** the app does not list the languages it is written in, so Flutter treats it as American English and tells the phone so. That much was read from Flutter's own code. That TalkBack then changes voice was heard, not traced.
+- **Recorded in:** [the test by hand](attributes/aria-label/flutter/evidence/android/manual.txt).
+- **Where it stands:** decided on 20 November. The app is left as Flutter makes it, and the trap is written up at the top of the [Flutter cheat sheet](../dist/cheat-sheets/flutter.md). It is listed here so that everything of this kind is in one place.

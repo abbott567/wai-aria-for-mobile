@@ -43,6 +43,7 @@ Each entry also has a `number` in its `entry.yaml`. It sets the order the entrie
 - `STATUS.md` - generated: what has been reviewed, what is waiting on a listen, and what comes next
 - `reviewing.md` - how to do a by-ear review and how to report it
 - `history.md` - the closed log: steps taken, facts checked, decisions settled, provenance and sources
+- `other-observations.md` - things noticed while testing that are not about the entry being tested, such as a field reached before its label. Written by hand, added to as they turn up, and gone through at the end of testing to decide what becomes of each
 - `build.py` - writes everything in `../dist/` (`index.md`, `attributes/`, `roles/`, `evidence/`, `cheat-sheets/`), `STATUS.md` and each app's `guidance.json` from the data
 - `index.yaml` - the sections of `dist/index.md`, one for each of the two folders of entries, the open items listed at the foot of `STATUS.md`, and `framework_notes`: things that hold on every screen of one framework, printed at the top of its cheat sheet
 - `docs.yaml` - the documentation link map, one table per framework from an API identifier to a title and URL. The build scans each option paragraph for backticked identifiers and adds a Docs line from this table; aliases map prose names such as `isChecked` to the documented setter
