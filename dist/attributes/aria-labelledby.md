@@ -6,7 +6,7 @@
 
 A web screen reader said: "Postcode edit text"
 
-**In short:** Naming one element from another. Real on Android Views and SwiftUI, absent on Compose, React Native's iOS side and Flutter.
+**In short:** Naming one element from another. Real on Android Views, and on SwiftUI when the field is inside `LabeledContent`; absent on Compose, React Native's iOS side and Flutter.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -28,15 +28,15 @@ Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/
 
 #### SwiftUI
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear. This holds only when the field sits inside `LabeledContent`. Pairing the label with the field, which is the other way SwiftUI offers, did not name the field.
 
-**Pair the label with the field.** Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. Do not rely on this to name the field. On iOS 27 VoiceOver read the paired field as "Text field", with no name, and "Postcode" as a separate stop before it. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
-
-Docs: [accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
-
-**Use LabeledContent.** `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work. VoiceOver reads one element, "Postcode, text field", and the label is not a separate stop.
+**Use LabeledContent.** Put the field inside `LabeledContent("Postcode") { TextField(...) }`. This is what makes SwiftUI Exact here. VoiceOver reads one element, "Postcode, text field", named from the label, and the label is not a separate stop.
 
 Docs: [LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent), [TextField](https://developer.apple.com/documentation/swiftui/textfield)
+
+**Warning: Pair the label with the field.** Do not rely on `.accessibilityLabeledPair(role:id:in:)` to name a field. With `role: .label` on the label and `role: .content` on the field, VoiceOver on iOS 27 read the field as "Text field", with no name, and "Postcode" as a separate stop before it. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
+
+Docs: [accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
 
 What the user hears with VoiceOver: "Postcode, Text field"
 

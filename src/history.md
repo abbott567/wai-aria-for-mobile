@@ -283,3 +283,11 @@ The first tests by hand wrote down the sound heard at a double tap, where the te
 ## The entry pages quote the tests by hand, 21 November 2026
 
 The Evidence section at the foot of each entry's page gave "the latest thing heard for each framework", but took it only from the older listening notes. A framework tested by hand since then still showed a note from September or October, some with labels from the earlier combined app such as "Search (UIKit), Button", or said "no listening note yet". The section now quotes a test by hand where it is as new as the newest note: the device, the date and what was said as each element took focus. For React Native and Flutter there is a line for each phone tested.
+
+## SwiftUI and aria-labelledby: Exact, on one condition, 21 November 2026
+
+Tested by hand, the two SwiftUI examples for aria-labelledby did different things. With the label and the field paired by `.accessibilityLabeledPair`, VoiceOver read the field as "Text field" with no name, where the page had said it would be named; the machine's walk of 18 November had shown the same. With the field inside `LabeledContent`, VoiceOver read one element, "Postcode, text field".
+
+**Why the pairing was thought to work.** It had been heard as "Postcode, text field" on 25 September, on iOS 26, in the earlier combined app, where the example was a row of a list. The code of the pairing is unchanged. iOS has gone to 27 since, and the example now sits on a screen of its own. Which of the two made the difference is not known.
+
+**The decision.** The rating stays Exact, and the page now says what earns it: the field has to be inside `LabeledContent`. That option is first. The pairing stays on the page as a warning. Two fields were added to `data.yaml` to say this: `rating_note`, printed after the rating's meaning, and `warning: true` on an option, which prints "Warning:" before its name. The app's screen is unchanged, with the pairing example still first.

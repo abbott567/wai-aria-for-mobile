@@ -124,7 +124,7 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 | App | Version |
 | --- | --- |
 | ARIA UIKit | `f462968` |
-| ARIA SwiftUI | `91ec5b9` |
+| ARIA SwiftUI | `1e23f4e` |
 | ARIA Views | `d0f18cf` |
 | ARIA Compose | `141f68a` |
 | ARIA RN | `6e9615c` |

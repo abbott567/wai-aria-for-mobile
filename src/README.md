@@ -108,7 +108,8 @@ One in each framework's folder.
 | Field | Meaning |
 | --- | --- |
 | `rating` | Exact, Similar, Workaround or None. The four words are defined in the root [README](../README.md#the-four-ratings). React Native and Flutter have one rating each, set by the phone that does worse |
-| `options` | The ticket paragraphs, each with a `name` and `text`. The first is the usual choice |
+| `options` | The ticket paragraphs, each with a `name` and `text`. The first is the usual choice. One that also has `warning: true` is something not to do: it is printed with "Warning:" before its name, and goes after the options that work |
+| `rating_note` | Optional. One or two sentences printed straight after the rating's meaning, for a rating that holds only if something is done a particular way, such as "This holds only when the field sits inside `LabeledContent`." |
 | `recommend` | The older one-line recommendation, used only when a cell has no options |
 | `api` | The one-line API summary printed on the cheat sheets |
 | `mechanism` | How the API carries the meaning. Kept in the data, not printed. See the tags below |

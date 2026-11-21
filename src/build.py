@@ -223,6 +223,11 @@ def scaffolding_line(e, framework, system=None):
     return (first, "the screen's title") if is_title else None
 
 
+def option_name(o):
+    """An option's name as it is printed. One marked `warning: true` is something not to do, and says so."""
+    return ("Warning: " if o.get("warning") else "") + o["name"]
+
+
 def hand_summary(test):
     """A test by hand in one line: the device, the date, and what was said as each element took focus.
 
@@ -316,10 +321,10 @@ def render_entry(e):
             p = e["platforms"][k]
             if len(frameworks) > 1:      # React Native and Flutter are their own heading already
                 out += [f"#### {label}", ""]
-            out += [f"**{p['rating']}.** {MEANS[p['rating']]}", ""]
+            out += [f"**{p['rating']}.** {MEANS[p['rating']]}" + (f" {p['rating_note'].strip()}" if p.get("rating_note") else ""), ""]
             options = p.get("options") or ([{"name": "Ask", "text": p["recommend"]}] if p.get("recommend") else [])
             for o in options:
-                out += [f"**{o['name']}.** {o['text'].strip()}", ""]
+                out += [f"**{option_name(o)}.** {o['text'].strip()}", ""]
                 links = doc_links(k, o["text"])
                 if links:
                     out += ["Docs: " + ", ".join(f"[{t}]({u})" for t, u in links), ""]
@@ -468,9 +473,9 @@ def guidance_blocks(e, key):
         if not runs:
             out.append(dict(para(spans("No recording yet.")), **tag))
 
-    out += [heading("What to ask for"), para(spans(MEANS[p["rating"]], bold=p["rating"] + "."))]
+    out += [heading("What to ask for"), para(spans(MEANS[p["rating"]] + (f" {p['rating_note'].strip()}" if p.get("rating_note") else ""), bold=p["rating"] + "."))]
     options = p.get("options") or ([{"name": "Ask", "text": p["recommend"]}] if p.get("recommend") else [])
-    out += [para(spans(o["text"], bold=o["name"] + ".")) for o in options]
+    out += [para(spans(o["text"], bold=option_name(o) + ".")) for o in options]
     if p.get("api"):
         out.append(para(spans(p["api"], bold="In code:")))
     for _, frameworks, hear_key, reader in OS_GROUPS:
