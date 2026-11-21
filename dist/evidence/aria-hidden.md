@@ -19,6 +19,17 @@ Each run is what the entry's own components announced, and nothing else from the
 
 ### SwiftUI
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the featured item]
+Featured item
+
+[2. Touch the star]
+Featured item
+# note: the star and label are focused as a single element, so touching the star focuses the whole element again, not the star. This is expected.
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```

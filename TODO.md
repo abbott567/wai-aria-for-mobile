@@ -133,7 +133,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 - **Mac**
   - [ ] Web example
 - **iPhone**
-  - [ ] ARIA SwiftUI
+  - [x] **ARIA SwiftUI.** Done on 21 November. One stop, "Featured item". The star and the text are one element, so a finger on the star focuses that element and says "Featured item", with the star silent. Matches the page.
   - [x] **ARIA UIKit.** Done on 21 November. Both examples read as one stop, "Featured item". A finger on either star, or on "New", found nothing, with the sound VoiceOver plays over empty space. Matches the page.
   - [ ] ARIA RN
   - [x] **ARIA Flutter.** Done on 21 November. One stop, "Featured item", with the star skipped. A finger on the star found nothing: no focus, nothing said, and a short sound. Matches the page.

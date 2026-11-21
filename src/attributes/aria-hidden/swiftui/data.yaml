@@ -1,6 +1,7 @@
 rating: Exact
 api: '`.accessibilityHidden(true)`'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Use `.accessibilityHidden(true)`.
 options:
 - name: Hide the view
