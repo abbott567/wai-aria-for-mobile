@@ -1,6 +1,7 @@
 rating: Similar
 api: '`aria-checked` / `accessibilityState={{ checked }}`'
 mechanism: state
+reviewed_ios: 2026-11-21
 recommend: 'Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role. With "mixed", give the control an `aria-label` too.'
 options:
 - name: Set the checked state

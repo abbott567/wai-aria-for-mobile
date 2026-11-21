@@ -126,6 +126,26 @@ ticked. Agree to terms. Tick box
 
 ### React Native on iOS
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Swipe through the checkboxes]
+Agree to terms, checkbox, checked
+Select all, checkbox, mixed
+
+[2. Double tap "Agree to terms"]
+Agree to terms, checkbox, unchecked
+
+[3. Move focus away and back to "Agree to terms"]
+Agree to terms, checkbox, unchecked
+
+[4. Double tap "Select all"]
+Select all, checkbox, mixed
+
+[5. Move focus away and back to "Select all"]
+Select all, checkbox, mixed
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
