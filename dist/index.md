@@ -17,7 +17,7 @@ If the team is on one framework, its cheat sheet lists every entry's rating and 
 | [`aria-describedby`](attributes/aria-describedby.md) | Attaches extra text to an element, read after its name and role: help text, a hint, or a note. | Similar / Similar | Workaround / Workaround | Similar | Similar |
 | [`aria-hidden`](attributes/aria-hidden.md) | Removes decoration from the screen reader entirely. | Exact / Exact | Exact / Exact | Exact | Exact |
 | [`aria-expanded`](attributes/aria-expanded.md) | Tells the user whether a disclosure or menu button is open, and announces the change when it opens. | Similar / Similar | Similar / Similar | Similar | None |
-| [`aria-checked`](attributes/aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Similar / Similar | Exact / Exact | Similar | Workaround |
+| [`aria-checked`](attributes/aria-checked.md) | The checked, unchecked or mixed state of a checkbox-like control, announced on focus and on change. | Similar / Similar | Exact / Exact | Similar | Similar |
 | [`aria-selected`](attributes/aria-selected.md) | Marks the selected item in a set such as tabs or options. | Exact / Exact | Exact / Exact | Exact | Exact |
 | [`aria-pressed`](attributes/aria-pressed.md) | Marks a toggle button as pressed, so the user hears a button with an on/off state rather than a checkbox. | Similar / Similar | Similar / Similar | Similar | Similar |
 | [`aria-disabled`](attributes/aria-disabled.md) | Marks a control as disabled while leaving it in the reading order. | Exact / Exact | Exact / Exact | Exact | Exact |

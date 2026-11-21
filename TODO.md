@@ -198,13 +198,13 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA SwiftUI.** Done on 21 November. "Agree to terms, switch button checked", and at a double tap "Unchecked" at once; on coming back "switch button unchecked". "Select all, switch button mixed", and "Mixed" at a double tap, which does nothing. Matches the page.
   - [x] **ARIA UIKit.** Done on 21 November. With the toggle trait, "Agree to terms, switch button checked", and "Unchecked" at a double tap. Without it, "Agree to terms, checked, button", and "Agree to terms, unchecked" at a double tap. Both read the new state on coming back. Matches the page.
   - [x] **ARIA RN.** Done on 21 November. "Agree to terms, checkbox, checked", and at a double tap "Agree to terms, checkbox, unchecked" at once. "Select all, checkbox, mixed" before and after a double tap, which does nothing. Matches the page.
-  - [ ] ARIA Flutter
+  - [x] **ARIA Flutter.** Done on 21 November. "Agree to terms, switch button, on", and "Off" at a double tap; on coming back "switch button, off". "Select all", the half-ticked one, reads "switch button, off", before and after a double tap: the mixed state is lost. Matches the page.
 - **Pixel**
   - [x] **ARIA Compose.** Done on 21 November. "Ticked, Agree to terms, tick box", and "Not ticked" at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Partially ticked, Select all, tick box", and nothing at a double tap, which does nothing. Matches the page.
   - [x] **ARIA Views.** Done on 21 November. Both, the widget and the custom view, read "Ticked, Agree to terms, tick box", say "Not ticked" at a double tap, and "Not ticked, Agree to terms, tick box" on coming back. Matches the page, which now says the custom view sounds the same as the widget.
   - [x] **ARIA RN.** Done on 21 November. "Ticked, Agree to terms, tick box", and nothing at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Select all, mixed, tick box". The silence at the double tap, which the machine had found, is confirmed, and the page now says so.
   - [x] **ARIA Flutter.** Done on 21 November. "Ticked, Agree to terms, tick box", and "Agree to terms, not ticked" at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Partially ticked, Select all, tick box", and nothing at a double tap, which does nothing. A working checkbox on the Pixel.
-- [ ] **Decide the rating.** Flutter is rated Workaround. On the iPhone it reads as a working switch, but a mixed checkbox reads as "off", so the mixed state is lost. Claude has not changed it.
+- [x] **Decide the rating.** Decided on 21 November: Flutter is Similar, as SwiftUI and UIKit are. The page warns that on the iPhone a half-ticked checkbox is read as "off".
 
 ### aria-required
 

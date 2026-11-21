@@ -10,7 +10,7 @@ A web screen reader said: "Agree to terms ticked tickbox, then unticked"
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
-| [Similar](#uikit) | [Similar](#swiftui) | [Exact](#android-views) | [Exact](#jetpack-compose) | [Similar](#react-native) | [Workaround](#flutter) |
+| [Similar](#uikit) | [Similar](#swiftui) | [Exact](#android-views) | [Exact](#jetpack-compose) | [Similar](#react-native) | [Similar](#flutter) |
 
 ## What to ask for
 
@@ -82,7 +82,7 @@ Docs: [aria-checked](https://reactnative.dev/docs/accessibility#aria-checked), [
 
 ### Flutter
 
-**Workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+**Similar.** It can be done, but the screen reader says it differently from the web: the state is spoken as a value or offered as an action rather than announced as a role or state, or part of the information is lost, such as a heading's level or a slider's minimum and maximum. The half-ticked state is the exception. On iOS it is read as "off", so a half-ticked checkbox tells the user it is not ticked at all. If the half-ticked state matters, put it in the label as well, such as "Select all, partly selected".
 
 **Set checked and enabled.** Pass `checked:` and `enabled: true` to `Semantics` (and `mixed:` for the third state). Android makes it a `CheckBox`. On iOS Flutter stands a native switch in for it, so VoiceOver reads "switch button, on" or "off" and never says checkbox; the mixed state is read as "off". Without `enabled: true` VoiceOver adds "dimmed". Do not add a `value:` for the state: iOS ignores it here, and TalkBack reads it as well as the state.
 
@@ -103,6 +103,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 - **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, checkbox, checked"; "Select all, checkbox, mixed"
 - **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Select all, mixed, tick box, double tap to activate"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, switch button, on, double tap to toggle setting"; "Select all, switch button, off, double tap to toggle setting"
 - **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 
 Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).

@@ -325,6 +325,26 @@ Select all, mixed. Tick box
 
 ### Flutter on iOS
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Swipe right through everything below the title.]
+Agree to terms, switch button, on, double tap to toggle setting
+Select all, switch button, off, double tap to toggle setting
+
+[2. Double tap "Agree to terms". Wait three seconds.]
+Off
+
+[3. Swipe away and come back to it.]
+Agree to terms, switch button, off, double tap to toggle setting
+
+[4. Double tap "Select all". Wait three seconds.]
+Off
+
+[5. Swipe away and come back to it.]
+Select all, switch button, off, double tap to toggle setting
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
