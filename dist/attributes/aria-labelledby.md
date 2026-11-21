@@ -91,6 +91,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
 - **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode, text field, double tap to edit"; "Postcode"
 - **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, text field, double tap to edit"
 - **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view"
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).

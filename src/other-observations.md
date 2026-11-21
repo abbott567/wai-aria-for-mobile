@@ -13,6 +13,14 @@ Each one says where it was heard, what was heard, the likely cause where there i
 - **Recorded in:** [the test by hand](attributes/aria-labelledby/react-native/evidence/ios/manual.txt).
 - **Where it stands:** logged only.
 
+## Flutter on the iPhone: a double tap on a text field says very little
+
+- **Where:** ARIA Flutter on the iPhone, the aria-labelledby screen, 21 November 2026. iPhone 16e, iOS 27.0.1, VoiceOver.
+- **What was heard:** double tapping the "Postcode" field gave only "Insertion point at end". The same step in the SwiftUI, UIKit and React Native apps gave the field again with "is editing, character mode, insertion point at start, use the rotor to access misspelled words". Moving away and back then gave "Postcode, text field, is editing, insertion point at start", so the insertion point was called the end at first and the start afterwards, in an empty field.
+- **Likely cause:** not looked into.
+- **Recorded in:** [the test by hand](attributes/aria-labelledby/flutter/evidence/ios/manual.txt).
+- **Where it stands:** logged only.
+
 ## Flutter on the Pixel: a click at a double tap, where the other apps thud
 
 - **Where:** ARIA Flutter on the Pixel, the aria-label screen, 20 November 2026. Pixel 9a, Android 17, TalkBack 17.1.0.
