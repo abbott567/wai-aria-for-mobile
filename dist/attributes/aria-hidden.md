@@ -95,6 +95,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
 - **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
 
 Source: [Appt accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable). Back to the [index](../index.md).
 

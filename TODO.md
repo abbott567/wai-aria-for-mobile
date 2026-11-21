@@ -141,7 +141,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Compose.** Done on 21 November. One stop, "Featured item". A finger on the star found nothing. Matches the page.
   - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
   - [ ] ARIA RN
-  - [ ] ARIA Flutter
+  - [x] **ARIA Flutter.** Done on 21 November. One stop, "Featured item". A finger on the star found nothing. Matches the page.
 
 ### aria-checked
 

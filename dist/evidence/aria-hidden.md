@@ -132,6 +132,16 @@ Featured item
 
 ### Flutter on Android
 
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the featured item]
+Featured item
+
+[2. Touch the star]
+[No announcement]
+```
+
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```
