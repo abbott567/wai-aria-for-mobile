@@ -65,6 +65,35 @@ Select all, Switch button mixed, Double-tap to toggle setting.
 
 ### UIKit
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Swipe right through everything below the title.]
+# Toggle button trait with a value
+Agree to terms, switch button checked, double tap to toggle setting
+# Before iOS 17
+Agree to terms, checked, button
+
+[2. Double tap "Agree to terms". Wait three seconds.]
+# Toggle button trait with a value
+Unchecked
+# Before iOS 17
+Agree to terms, unchecked
+
+[3. Swipe away and come back to it.]
+# Toggle button trait with a value
+Agree to terms, switch button unchecked, double tap to toggle setting
+# Before iOS 17
+Agree to terms, unchecked, button
+
+[4. Double tap "Select all". Wait three seconds.]
+[Not applicable]
+# note: this app has no "Select all"; its second "Agree to terms" is under tests 2 and 3
+
+[5. Swipe away and come back to it.]
+[Not applicable]
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```

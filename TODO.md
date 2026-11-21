@@ -196,7 +196,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] Web example
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 21 November. "Agree to terms, switch button checked", and at a double tap "Unchecked" at once; on coming back "switch button unchecked". "Select all, switch button mixed", and "Mixed" at a double tap, which does nothing. Matches the page.
-  - [ ] ARIA UIKit
+  - [x] **ARIA UIKit.** Done on 21 November. With the toggle trait, "Agree to terms, switch button checked", and "Unchecked" at a double tap. Without it, "Agree to terms, checked, button", and "Agree to terms, unchecked" at a double tap. Both read the new state on coming back. Matches the page.
   - [x] **ARIA RN.** Done on 21 November. "Agree to terms, checkbox, checked", and at a double tap "Agree to terms, checkbox, unchecked" at once. "Select all, checkbox, mixed" before and after a double tap, which does nothing. Matches the page.
   - [ ] ARIA Flutter
 - **Pixel**
