@@ -163,6 +163,35 @@ Partially ticked. Select all. Tick box
 
 ### Android Views
 
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Swipe right through everything below the title.]
+# Use the CheckBox widget
+Ticked, Agree to terms, tick box, double tap to toggle
+# Custom view
+Ticked, Agree to terms, tick box, double tap to toggle
+
+[2. Double tap "Agree to terms". Wait three seconds.]
+# Use the CheckBox widget
+Not ticked
+# Custom view
+Not ticked
+
+[3. Swipe away and come back to it.]
+# Use the CheckBox widget
+Not ticked, Agree to terms, tick box, double tap to toggle
+# Custom view
+Not ticked, Agree to terms, tick box, double tap to toggle
+
+[4. Double tap "Select all". Wait three seconds.]
+[Not applicable]
+# note: this app has no "Select all"; its second "Agree to terms" is under tests 2 and 3
+
+[5. Swipe away and come back to it.]
+[Not applicable]
+```
+
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```

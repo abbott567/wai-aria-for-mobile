@@ -201,7 +201,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] ARIA Flutter
 - **Pixel**
   - [x] **ARIA Compose.** Done on 21 November. "Ticked, Agree to terms, tick box", and "Not ticked" at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Partially ticked, Select all, tick box", and nothing at a double tap, which does nothing. Matches the page.
-  - [ ] ARIA Views
+  - [x] **ARIA Views.** Done on 21 November. Both, the widget and the custom view, read "Ticked, Agree to terms, tick box", say "Not ticked" at a double tap, and "Not ticked, Agree to terms, tick box" on coming back. Matches the page, which now says the custom view sounds the same as the widget.
   - [x] **ARIA RN.** Done on 21 November. "Ticked, Agree to terms, tick box", and nothing at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Select all, mixed, tick box". The silence at the double tap, which the machine had found, is confirmed, and the page now says so.
   - [x] **ARIA Flutter.** Done on 21 November. "Ticked, Agree to terms, tick box", and "Agree to terms, not ticked" at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Partially ticked, Select all, tick box", and nothing at a double tap, which does nothing. A working checkbox on the Pixel.
 - [ ] **Decide the rating.** Flutter is rated Workaround. On the iPhone it reads as a working switch, but a mixed checkbox reads as "off", so the mixed state is lost. Claude has not changed it.

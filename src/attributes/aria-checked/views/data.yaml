@@ -1,9 +1,10 @@
 rating: Exact
 api: '`isCheckable` + `isChecked` on the node'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Use the `CheckBox` widget, or give a custom node the `CheckBox` class name as well as checkable and checked. A checkable node of another class is silent when unchecked.
 options:
 - name: Use the CheckBox widget
   text: Use a `CheckBox` (or `MaterialCheckBox`). TalkBack reads "ticked, Agree to terms, tick box" and announces "not ticked" at the moment it is toggled.
 - name: Custom view
-  text: For a custom view, set the node's class name to `android.widget.CheckBox` with `isCheckable = true` and `isChecked` through an accessibility delegate, and also call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked. TalkBack read the checked custom node as "ticked, tick box" but said nothing for the unchecked state and nothing on toggle even with the class name, so the state description is what makes the unchecked state audible. The `CheckBox` widget needs none of this.
+  text: 'For a custom view, set the node''s class name to `android.widget.CheckBox` with `isCheckable = true` and `isChecked` through an accessibility delegate, and also call `ViewCompat.setStateDescription(view, "not ticked")` when unchecked. With all three, TalkBack reads it exactly as it reads the widget: "ticked, Agree to terms, tick box", "not ticked" at the moment it is toggled, and "not ticked" on return. Without the state description it said nothing for the unchecked state and nothing on toggle, even with the class name. The `CheckBox` widget needs none of this.'
