@@ -9,7 +9,7 @@ Every entry's rating and API for SwiftUI. The ratings are explained in the [READ
 | ARIA | Rating | SwiftUI |
 | --- | --- | --- |
 | [`aria-label`](../attributes/aria-label.md#swiftui) | Exact | `.accessibilityLabel()` |
-| [`aria-labelledby`](../attributes/aria-labelledby.md#swiftui) | Exact | `.accessibilityLabeledPair()` (iOS 14+), which names the content from the label; `LabeledContent` for an input and its label |
+| [`aria-labelledby`](../attributes/aria-labelledby.md#swiftui) | Exact | `LabeledContent` for an input and its label, which names the field; `.accessibilityLabeledPair()` (iOS 14+) links a label to its content but did not name the field on iOS 27 |
 | [`aria-describedby`](../attributes/aria-describedby.md#swiftui) | Similar | `.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)` |
 | [`aria-hidden`](../attributes/aria-hidden.md#swiftui) | Exact | `.accessibilityHidden(true)` |
 | [`aria-expanded`](../attributes/aria-expanded.md#swiftui) | Similar | `.accessibilityValue("Expanded")` |

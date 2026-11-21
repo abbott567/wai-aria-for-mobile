@@ -20,6 +20,28 @@ Postcode edit text
 
 ### SwiftUI
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+# Pair the label with the field
+[1. Focus the label]
+Postcode
+
+[2. Double tap the label]
+Postcode
+
+[3. Focus the text field]
+Text field, double tap to edit
+
+[4. Double tap the text field]
+Text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+# note: This example is not accessible, the text field is not announcing postcode
+
+# Use LabeledContent
+[5. Focus the element]
+Postcode, text field, double tap to edit
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```

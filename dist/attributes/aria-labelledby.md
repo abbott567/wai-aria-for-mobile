@@ -30,11 +30,11 @@ Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/
 
 **Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
 
-**Pair the label with the field.** Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. VoiceOver names the field from the label, "Postcode, text field".
+**Pair the label with the field.** Wrap both views in a namespace and add `.accessibilityLabeledPair(role: .label, id: "postcode", in: ns)` to the label and `.accessibilityLabeledPair(role: .content, id: "postcode", in: ns)` to the field. Do not rely on this to name the field. On iOS 27 VoiceOver read the paired field as "Text field", with no name, and "Postcode" as a separate stop before it. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
 
 Docs: [accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
 
-**Use LabeledContent.** In a form, `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work.
+**Use LabeledContent.** `LabeledContent("Postcode") { TextField(...) }` gives the field the label's name with no extra work. VoiceOver reads one element, "Postcode, text field", and the label is not a separate stop.
 
 Docs: [LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent), [TextField](https://developer.apple.com/documentation/swiftui/textfield)
 
@@ -78,7 +78,7 @@ Docs: [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html),
 
 ## Why
 
-The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple's documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. UIKit has no reference at all, so the label text has to be written into the field's own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native's prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.
+The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple's documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. In the current test app on iOS 27 it did not: the paired field was read as "Text field", and only `LabeledContent` gave "Postcode, text field". UIKit has no reference at all, so the label text has to be written into the field's own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native's prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.
 
 ## Evidence
 
