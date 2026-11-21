@@ -96,7 +96,7 @@ The web says "ticked, tickbox" and announces "unticked" on toggle. iOS 17's togg
 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-checked.md).
 
-- **Web:** Safari on macOS with VoiceOver, 11 Oct 2026, activation over AppleScript: "Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"
+- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, ticked, tick box"; "Select all, mixed, tick box"
 - **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, switch button checked, double tap to toggle setting"; "Agree to terms, checked, button"
 - **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, switch button checked, double tap to toggle setting"; "Select all, switch button mixed, double tap to toggle setting"
 - **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Ticked, Agree to terms, tick box, double tap to toggle"

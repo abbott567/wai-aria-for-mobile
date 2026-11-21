@@ -193,7 +193,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 **Good to know:** "Select all" is the half-ticked one. UIKit and Views do not have it, so skip tests 4 and 5 there. They have two "Agree to terms" each instead: do tests 2 and 3 on both.
 
 - **Mac**
-  - [ ] Web example
+  - [x] **Web example.** Done on 21 November. "Agree to terms, ticked, tick box", and "Unticked, Agree to terms, tick box" at once when pressed. "Select all, mixed, tick box", which does not change. Matches the page.
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 21 November. "Agree to terms, switch button checked", and at a double tap "Unchecked" at once; on coming back "switch button unchecked". "Select all, switch button mixed", and "Mixed" at a double tap, which does nothing. Matches the page.
   - [x] **ARIA UIKit.** Done on 21 November. With the toggle trait, "Agree to terms, switch button checked", and "Unchecked" at a double tap. Without it, "Agree to terms, checked, button", and "Agree to terms, unchecked" at a double tap. Both read the new state on coming back. Matches the page.
