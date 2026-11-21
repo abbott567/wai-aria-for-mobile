@@ -110,7 +110,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] Web example
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 21 November. Under "Pair the label with the field" the field is not named: "Postcode" is one stop and "Text field, double tap to edit" the next. Under "Use LabeledContent" it is one stop, "Postcode, text field, double tap to edit". The page said the pairing names the field; it has been corrected to recommend LabeledContent. To decide: the rating, and whether the pairing example stays.
-  - [ ] ARIA UIKit
+  - [x] **ARIA UIKit.** Done on 21 November. The label is one stop, "Postcode", and the field the next, "Postcode, text field, double tap to edit". The field is named, as the page says.
   - [ ] ARIA RN
   - [ ] ARIA Flutter
 - **Pixel**
