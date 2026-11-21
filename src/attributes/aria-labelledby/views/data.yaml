@@ -1,6 +1,7 @@
 rating: Exact
 api: '`labelFor` / `setLabeledBy()`'
 mechanism: ref
+reviewed: 2026-11-21
 recommend: Set `labelFor` on the label view, or `setLabeledBy()` on the node. TalkBack names the field "Edit box for Postcode".
 options:
 - name: Set labelFor

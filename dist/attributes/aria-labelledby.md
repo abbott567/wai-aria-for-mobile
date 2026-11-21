@@ -87,7 +87,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"
 - **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, text field, double tap to edit"
 - **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Text field, double tap to edit"; "Postcode, text field, double tap to edit"
-- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`
+- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view"
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view"
 - **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode, text field, double tap to edit"; "Postcode"
 - **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view"
