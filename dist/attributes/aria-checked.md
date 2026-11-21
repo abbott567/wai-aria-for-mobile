@@ -102,7 +102,7 @@ The latest thing heard for each framework. Every recording and the full listenin
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe, with `setStateDescription` added to the custom node: on toggle "not ticked" at once; on return "not ticked, Agree to terms (Views, custom), tick box"
 - **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 - **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Agree to terms, checkbox, checked"; "Select all, checkbox, mixed"
-- **Flutter:** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026, machine recording from the Caption Panel, in the Flutter app itself: "Agree to terms, Switch button, on", and "Agree to terms, Switch button, off" after the press; the mixed "Select all" read "Select all, Switch button, off". Nothing read "1" or "0"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Ticked, Agree to terms, tick box, double tap to toggle"; "Partially ticked, Select all, tick box, double tap to toggle"
 
 Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state). Back to the [index](../index.md).
 

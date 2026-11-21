@@ -1,6 +1,7 @@
 rating: Workaround
 api: '`Semantics(checked:, mixed:, enabled: true)`; Android `CheckBox` class + `setChecked()`, mixed on API 36+; iOS a hidden native `UISwitch` proxy, read as "switch button, on" or "off", with mixed read as "off"; `checked:` gives a radio button nothing on iOS'
 mechanism: state
+reviewed_android: 2026-11-21
 recommend: 'Set `checked:` and `enabled: true`; on Android it becomes a `CheckBox`. On iOS it is read as a switch that is on or off, and the mixed state is read as "off".'
 options:
 - name: Set checked and enabled

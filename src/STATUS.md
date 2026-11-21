@@ -8,9 +8,9 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 5 | 5 | 4 | 3 | 3 | 4 | 3 | 3 | 3 | 33 |
+| Reviewed | 5 | 5 | 4 | 3 | 3 | 4 | 3 | 4 | 3 | 34 |
 | To hear | 5 | 5 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 15 |
-| Not yet reviewed | 34 | 34 | 40 | 39 | 40 | 39 | 40 | 41 | 41 | 348 |
+| Not yet reviewed | 34 | 34 | 40 | 39 | 40 | 39 | 40 | 40 | 41 | 347 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
@@ -55,7 +55,7 @@ These cells have a machine recording but no listening note. Walk them and say wh
 - **Pixel, Views:** aria-current, aria-busy, aria-invalid, aria-required, table, landmarks, separator, presentation
 - **Pixel, Compose:** aria-controls, tooltip, landmarks
 - **Pixel, React Native:** aria-describedby, aria-expanded, aria-checked, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
-- **Pixel, Flutter:** aria-describedby, aria-expanded, aria-checked, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, checkbox, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
+- **Pixel, Flutter:** aria-describedby, aria-expanded, aria-selected, aria-pressed, aria-disabled, aria-current, aria-busy, aria-invalid, aria-live, aria-modal, aria-valuenow, aria-haspopup, aria-level, aria-posinset, aria-required, aria-roledescription, aria-controls, button, link, checkbox, radio, switch, textbox, combobox, slider, spinbutton, progressbar, heading, img, list, table, tablist, menu, dialog, alert, tooltip, group, landmarks, separator, presentation
 
 ## After that
 
@@ -76,7 +76,7 @@ None. Every framework's app has an example on every screen.
 | [aria-describedby](../dist/attributes/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-hidden](../dist/attributes/aria-hidden.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 |
 | [aria-expanded](../dist/attributes/aria-expanded.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-checked](../dist/attributes/aria-checked.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Not yet | Not yet | Reviewed 21 Nov 2026 | No quote yet | No quote yet | Not yet |
+| [aria-checked](../dist/attributes/aria-checked.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Not yet | Not yet | Reviewed 21 Nov 2026 | No quote yet | Reviewed 21 Nov 2026 | Not yet |
 | [aria-selected](../dist/attributes/aria-selected.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-pressed](../dist/attributes/aria-pressed.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-disabled](../dist/attributes/aria-disabled.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -127,7 +127,7 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 | ARIA Views | `dc5e891` |
 | ARIA Compose | `136fccb` |
 | ARIA RN | `d16a623` |
-| ARIA Flutter | `44b17fa` |
+| ARIA Flutter | `3ae6c7f` |
 
 ## Other open items
 
