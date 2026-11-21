@@ -1,6 +1,7 @@
 rating: Exact
 api: '`semantics { hideFromAccessibility() }`; `contentDescription = null` on an `Image`'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Use `semantics { hideFromAccessibility() }`, or give an `Image` a null `contentDescription`.
 options:
 - name: Hide the node

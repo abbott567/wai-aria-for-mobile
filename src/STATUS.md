@@ -8,9 +8,9 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 4 | 4 | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 23 |
+| Reviewed | 4 | 4 | 2 | 3 | 2 | 3 | 2 | 2 | 2 | 24 |
 | To hear | 5 | 6 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 16 |
-| Not yet reviewed | 35 | 34 | 42 | 39 | 41 | 41 | 41 | 42 | 42 | 357 |
+| Not yet reviewed | 35 | 34 | 42 | 39 | 41 | 40 | 41 | 42 | 42 | 356 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 React Native and Flutter each run on both phones, so each has a column under the iPhone and under the Pixel.
@@ -75,7 +75,7 @@ None. Every framework's app has an example on every screen.
 | [aria-label](../dist/attributes/aria-label.md) | Reviewed 20 Nov 2026 | Reviewed 19 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 | Reviewed 20 Nov 2026 |
 | [aria-labelledby](../dist/attributes/aria-labelledby.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 |
 | [aria-describedby](../dist/attributes/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-hidden](../dist/attributes/aria-hidden.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | No quote yet | Reviewed 21 Nov 2026 | No quote yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-hidden](../dist/attributes/aria-hidden.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | No quote yet | Reviewed 21 Nov 2026 | No quote yet | Reviewed 21 Nov 2026 | No quote yet | No quote yet | Not yet |
 | [aria-expanded](../dist/attributes/aria-expanded.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-checked](../dist/attributes/aria-checked.md) | Not yet | To hear | No quote yet | Not yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-selected](../dist/attributes/aria-selected.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -126,7 +126,7 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 | ARIA UIKit | `37966e4` |
 | ARIA SwiftUI | `3ac8d2f` |
 | ARIA Views | `d0f18cf` |
-| ARIA Compose | `141f68a` |
+| ARIA Compose | `5fff746` |
 | ARIA RN | `6e9615c` |
 | ARIA Flutter | `f3cbb21` |
 
