@@ -139,7 +139,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA Flutter.** Done on 21 November. One stop, "Featured item", with the star skipped. A finger on the star found nothing: no focus, nothing said, and a short sound. Matches the page.
 - **Pixel**
   - [x] **ARIA Compose.** Done on 21 November. One stop, "Featured item". A finger on the star found nothing. Matches the page.
-  - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.
+  - [x] **ARIA Views.** Done on 21 November, the first listen to this one. One stop, "Featured item". A finger on the star found nothing. Matches the page.
   - [x] **ARIA RN.** Done on 21 November. One stop, "Featured item". A finger on the star found nothing. Matches the page.
   - [x] **ARIA Flutter.** Done on 21 November. One stop, "Featured item". A finger on the star found nothing. Matches the page.
 
