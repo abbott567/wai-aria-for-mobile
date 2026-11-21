@@ -223,6 +223,24 @@ def scaffolding_line(e, framework, system=None):
     return (first, "the screen's title") if is_title else None
 
 
+def hand_summary(test):
+    """A test by hand in one line: the device, the date, and what was said as each element took focus.
+
+    The steps of a test are numbered lines in square brackets. Only the ones that begin "Focus" are quoted here,
+    since they are how the element reads; what a double tap gave is on the evidence page with the rest.
+    """
+    meta, lines = test
+    said, on = [], False
+    for l in lines:
+        step = re.match(r"\[\d+\. (.*)\]$", l)
+        if step:
+            on = step.group(1).startswith("Focus")
+        elif on and l.strip() and not l.startswith(("#", "[")):
+            said.append(l)
+    heard = "on focus " + "; ".join(f'"{l}"' for l in said) if said else "the steps and what was said are on the evidence page"
+    return f"tested by hand, {meta['device']}, {fmt_date(meta['date'])}: {heard}"
+
+
 # ---- developer documentation links for the APIs an option names ---------------------------------
 DOCS = yaml.safe_load((HERE / "docs.yaml").read_text())
 _PREFIXES = {"uikit": ["UIAccessibilityTraits.", "UIAccessibility.Notification.", "NSAttributedString.Key.", "UIControl."],
@@ -311,12 +329,23 @@ def render_entry(e):
         out += ["## Why", "", e["findings"].rstrip("\n"), ""]
     out += ["## Evidence", "",
             f"The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/{key}.md).", ""]
+    def by_hand(framework, note):
+        """A line for each test by hand of this framework that is as new as its newest listening note, or newer."""
+        tests = [(heading, hand_test(e, f, system)) for f, system, heading in HEARD_IN if f == framework]
+        return [f"- **{heading}:** {hand_summary(t)}" for heading, t in tests if t and (not note or t[0]["date"] >= note["date"])]
+
     h = latest(e.get("web_heard"))
-    if h:
+    tested = by_hand("web", h)
+    if tested:
+        out += [l.replace("**Web reference:**", "**Web:**") for l in tested]
+    elif h:
         out.append(f"- **Web:** {heard_line(h)}")
     for k, label in PLATFORMS:
         h = latest(e["platforms"][k].get("heard"))
-        if h:
+        tested = by_hand(k, h)
+        if tested:
+            out += tested
+        elif h:
             out.append(f"- **{label}:** {heard_line(h)}")
         elif e["platforms"][k].get("no_component"):
             out.append(f"- **{label}:** nothing to listen to yet. The probe app has no {label} component for this entry.")

@@ -170,7 +170,7 @@ The evidence page prints it as it is laid out here. The app's Guidance screen pr
 - **On the Pixel a line starting `(hint)` is TalkBack's usage hint,** printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
 - **Claude writes `manual.txt` from the tester's report,** and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. Its date and the `reviewed` line in `data.yaml` are set together.
 - **`record.py` writes the two `auto-` files** and overwrites the one of the same name. It never writes or removes `manual.txt` or `notes.yaml`.
-- **A test by hand is shown first.** Where an app has one, the evidence page and the app's Guidance screen put it above the machine's runs. The Guidance screen then drops its "Last listening note" if that note is older than the test.
+- **A test by hand is shown first.** Where an app has one, the evidence page and the app's Guidance screen put it above the machine's runs. The Evidence section at the foot of the entry's own page quotes it too, in place of an older listening note: one line per phone, with what was said as each element took focus. The Guidance screen then drops its "Last listening note" if that note is older than the test.
 - **Fourteen of the web's press recordings carry a number in their name,** such as `auto-press-01-open-dialog.txt`. They date from October, before the recorder named a press by its label alone. When the web reference is recorded again, remove them, or each of those presses will be listed twice.
 
 ## The Guidance screens in the apps

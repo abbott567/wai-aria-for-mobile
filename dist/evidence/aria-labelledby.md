@@ -138,6 +138,26 @@ Postcode
 
 ### React Native on Android
 
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the label]
+Postcode
+
+[2. Double tap the label]
+[No announcement]
+
+[3. Focus the text field]
+Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+
+[4. Double tap the text field]
+Postcode, showing English UK qwerty
+# note: "showing English UK qwerty" was about the keyboard, not the field
+
+[5. Move focus away and back]
+Editing, Postcode, edit box for Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+```
+
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```

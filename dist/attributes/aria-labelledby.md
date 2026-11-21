@@ -64,7 +64,7 @@ What the user hears with TalkBack: "Edit box for Postcode"
 
 **None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
 
-**Label by id on Android, label text on iOS.** Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too.
+**Label by id on Android, label text on iOS.** Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too. With both set, TalkBack says the name twice, "Postcode, edit box for Postcode", and VoiceOver says it once, "Postcode, text field".
 
 Docs: [nativeID](https://reactnative.dev/docs/view#nativeid), [aria-labelledby](https://reactnative.dev/docs/accessibility#aria-labelledby-android), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
@@ -85,12 +85,13 @@ The web, Android Views and SwiftUI all produced a field named by a separate labe
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-labelledby.md).
 
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Postcode, Postcode, edit text"
-- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field, double tap to edit" with the label written into `accessibilityLabel`
-- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Postcode, text field" for the `accessibilityLabeledPair` content; "Postcode, labelled content, text field, double tap to edit" for `LabeledContent` whose label text was "Postcode (LabeledContent)"
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, text field, double tap to edit"
+- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Text field, double tap to edit"; "Postcode, text field, double tap to edit"
 - **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available" with `labelFor`
-- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Edit box, Postcode" for `TextField(label = ...)`
-- **React Native:** no listening note yet. The machine recording is on the evidence page.
-- **Flutter:** no listening note yet. The machine recording is on the evidence page.
+- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view"
+- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode, text field, double tap to edit"; "Postcode"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Edit box, Postcode, double tap to edit text, actions available, tap with three fingers to view"
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).
 

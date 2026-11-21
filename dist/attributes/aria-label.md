@@ -84,13 +84,15 @@ Every platform has a property that names an element, and every screen reader spo
 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-label.md).
 
-- **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Search, button"
-- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 13 Oct 2026, from the Caption Panel, rebuilt probe: "Search (UIKit), Button"
-- **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Search, button"
-- **Android Views:** Pixel 9a, Android 17, TalkBack 17.0.1, 13 Oct 2026, from TalkBack's log, rebuilt probe: "Search (Views), button" for an `ImageButton` with a `contentDescription`
-- **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026, by hand, swiping to focus and double tapping: With `clearAndSetSemantics` on the button itself: "Search, button" with no "double tap to activate", and a click sound at the double tap. With an `Icon` that has a `contentDescription`: "Search, button, double tap to activate", and a thud sound at the double tap
-- **React Native:** no listening note yet. The machine recording is on the evidence page.
-- **Flutter:** no listening note yet. The machine recording is on the evidence page.
+- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
+- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026: on focus "Search, button"
+- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
+- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"; "Search, button, double tap to activate"
+- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Search, button"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).
 
