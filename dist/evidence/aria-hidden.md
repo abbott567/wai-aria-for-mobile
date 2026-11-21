@@ -27,6 +27,28 @@ Featured item
 
 ### UIKit
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+# Hide one view
+[1. Focus the first featured item]
+Featured item
+
+[2. Touch the first star]
+[No announcement]
+
+# Hide a subtree
+[3. Focus the second featured item]
+Featured item
+
+[4. Touch the second star]
+[No announcement]
+
+[5. Touch "New"]
+[No announcement]
+# note: touching the hidden elements made the same sound as on Flutter, which is also the sound played when tapping empty space in the view
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
@@ -69,6 +91,17 @@ Featured item
 ```
 
 ### Flutter on iOS
+
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the featured item]
+Featured item
+
+[2. Touch the star]
+[No announcement]
+# note: the star did not take focus; a short sound played, like the one for an action that is not allowed
+```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 

@@ -134,9 +134,9 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [ ] Web example
 - **iPhone**
   - [ ] ARIA SwiftUI
-  - [ ] ARIA UIKit
+  - [x] **ARIA UIKit.** Done on 21 November. Both examples read as one stop, "Featured item". A finger on either star, or on "New", found nothing, with the sound VoiceOver plays over empty space. Matches the page.
   - [ ] ARIA RN
-  - [ ] ARIA Flutter
+  - [x] **ARIA Flutter.** Done on 21 November. One stop, "Featured item", with the star skipped. A finger on the star found nothing: no focus, nothing said, and a short sound. Matches the page.
 - **Pixel**
   - [ ] ARIA Compose
   - [ ] **ARIA Views.** Nobody has listened to this one yet. Say what you hear, even if it matches.

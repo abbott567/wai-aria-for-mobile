@@ -89,12 +89,12 @@ Every platform skipped the hidden star and read the visible text alone: "Feature
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-hidden.md).
 
 - **Web:** Safari on macOS with VoiceOver, 25 Sep 2026: "Featured item"; the star was skipped
-- **UIKit:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: nothing; the image view with `isAccessibilityElement = false` was not focusable and was skipped
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"; "Featured item"
 - **SwiftUI:** iPhone 16e, iOS 26.0, VoiceOver, 25 Sep 2026: "Featured item"; the star with `accessibilityHidden(true)` was skipped
 - **Android Views:** no listening note yet. The machine recording is on the evidence page.
 - **Jetpack Compose:** Pixel 9a, Android 17, TalkBack 17.0.1, 25 Sep 2026: "Featured item"; the star with `hideFromAccessibility()` was skipped
 - **React Native:** no listening note yet. The machine recording is on the evidence page.
-- **Flutter:** no listening note yet. The machine recording is on the evidence page.
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
 
 Source: [Appt accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable). Back to the [index](../index.md).
 

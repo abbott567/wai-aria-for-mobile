@@ -1,6 +1,7 @@
 rating: Exact
 api: '`isAccessibilityElement = false` for one element, `accessibilityElementsHidden = true` for a subtree'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Set `isAccessibilityElement = false` on one view, or `accessibilityElementsHidden = true` on a container to hide a subtree.
 options:
 - name: Hide one view
