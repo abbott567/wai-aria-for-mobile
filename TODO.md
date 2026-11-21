@@ -200,7 +200,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA RN.** Done on 21 November. "Agree to terms, checkbox, checked", and at a double tap "Agree to terms, checkbox, unchecked" at once. "Select all, checkbox, mixed" before and after a double tap, which does nothing. Matches the page.
   - [ ] ARIA Flutter
 - **Pixel**
-  - [ ] ARIA Compose
+  - [x] **ARIA Compose.** Done on 21 November. "Ticked, Agree to terms, tick box", and "Not ticked" at a double tap; on coming back "Not ticked, Agree to terms, tick box". "Partially ticked, Select all, tick box", and nothing at a double tap, which does nothing. Matches the page.
   - [ ] ARIA Views
   - [ ] **ARIA RN.** Nothing was spoken at the moment of the press, though the new state was right on coming back. The other three Pixel apps say the new state at once.
   - [ ] ARIA Flutter

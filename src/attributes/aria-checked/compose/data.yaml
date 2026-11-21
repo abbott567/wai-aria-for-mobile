@@ -1,6 +1,7 @@
 rating: Exact
 api: '`Modifier.toggleable(role = Role.Checkbox)` plus `stateDescription` for both states; without the state description TalkBack 17 is silent when unchecked'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Use `Modifier.toggleable(role = Role.Checkbox)` but expect TalkBack 17 to say nothing for the unchecked state; add a `stateDescription` of "not ticked" if that matters, or embed a Views `CheckBox`.
 options:
 - name: Checkbox role with a state description
