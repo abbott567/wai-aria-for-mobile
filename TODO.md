@@ -87,12 +87,12 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 19 November. On focus "Search, button"; at a double tap "Search". Matches the page.
   - [x] **ARIA UIKit.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.
-  - [ ] ARIA RN
+  - [x] **ARIA RN.** Done on 21 November. On focus "Search, button"; at a double tap "Search". Matches the page. The app would not open at first: the folder rename had broken its iPhone build, which was regenerated and rebuilt.
   - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button"; at a double tap "Search". Matches the page.
 - **Pixel**
-  - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
-  - [x] **ARIA Views.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
-  - [x] **ARIA RN.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a thud sound. Matches the page.
+  - [x] **ARIA Compose.** Done on 20 November, after a fix. Both buttons: on focus "Search, button, double tap to activate"; at a double tap nothing said. Matches the page. The first button had lost its tap action and was rebuilt the same day, and the page now warns about the cause.
+  - [x] **ARIA Views.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said. Matches the page.
+  - [x] **ARIA RN.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said. Matches the page.
   - [x] **ARIA Flutter.** Done on 20 November. On focus "Search, button, double tap to activate"; at a double tap nothing said and a click sound, where the other Pixel apps make a thud. The words match the page. "Search" was spoken in an American accent and the rest in the phone's British voice: the app does not say what language it is in, so Flutter tells the phone American English. Decided on 20 November: the app is left as Flutter makes it, and the trap is written up at the top of the Flutter cheat sheet.
 
 ### aria-labelledby
@@ -1078,6 +1078,7 @@ aria-expanded: SwiftUI
 ```
 
 - Put a slash between one stop and the next. Write "nothing" when nothing was said.
+- Leave out the usual sound at a double tap: the pop on the iPhone and the thud on the Pixel. Mention a sound only when it is a different one, or missing.
 - Where an app has two examples, say which one by its place: "button 1" and "button 2", counting down the screen.
 - For RN and Flutter, say which phone, because the same app can behave differently on each.
 - Shortcuts are fine: "same as SwiftUI" for an app that said exactly the same, and "1 as recorded" when test 1 matches the Guidance screen word for word.

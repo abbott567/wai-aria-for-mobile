@@ -263,3 +263,19 @@ Testing aria-label by hand in the Flutter app on the Pixel, the tester heard the
 **The decision.** The app is left as Flutter makes it, so that it shows what a developer gets out of the box, and the trap is written up instead. It is the first of the `framework_notes` in `index.yaml`, which the build prints at the top of a framework's cheat sheet under "On every screen". The cure it names, `supportedLocales`, has therefore not been heard in this project.
 
 **Also heard there.** At a double tap the Flutter button made a click, where the Views, React Native and Compose buttons make a thud. It is recorded in the test by hand and has not been explained.
+
+## The React Native app that would not open, 21 November 2026
+
+Swapped onto the iPhone for the first time since the folders were renamed, the React Native app closed the moment it was opened.
+
+**The cause.** It was the rename again. The iPhone build keeps a generated list of the app's add-on libraries, each with the full path to it, and that list still named `maintaining/probes/react-native`, which no longer existed. Every build since the rename had found none of them and written an empty list. The build still succeeded and the app still carried the right version code, so both checks made at the time passed. On starting, the app met a library it had not registered and stopped.
+
+**The fix.** The generated folder, `ios/build/generated`, was deleted and `pod install` run again, which wrote the list from the new location with both entries in it. The app was rebuilt, installed and started from the Mac, and was still running afterwards.
+
+**What changed in how builds are checked.** "Build succeeded" and a matching version code say nothing about whether an app starts. After a build for the iPhone, the app is now started once before it is called ready. The README has the command, and what to clear if the project is ever moved again.
+
+## Sounds at a double tap, 21 November 2026
+
+The first tests by hand wrote down the sound heard at a double tap, where the tester had mentioned it: a thud on the Pixel, a pop on the iPhone. It was mentioned for some apps and not for others, and the tester confirmed that all four iPhone apps had popped. The sound is the screen reader's own and the same for every control, so it says nothing about the component, and the machine cannot hear it.
+
+**What changed.** The usual sound is no longer written down. A double tap with nothing spoken is `[No announcement]`. A sound that differs from the usual one is a note under the step, since a different sound has pointed at something twice: the Compose button that had lost its tap action clicked where it should have thudded, and the Flutter app on the Pixel clicks, which is still unexplained. Each evidence page says once what the usual sounds are. Six lines changed in five of the aria-label tests by hand.

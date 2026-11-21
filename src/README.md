@@ -138,7 +138,7 @@ What was heard for one entry in one framework. For React Native and Flutter thes
 
 | File | What it is |
 | --- | --- |
-| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is one step, numbered in the order the steps were done and saying in a few plain words what was done; where an app has two examples it says "the first" and "the second", and a comment line with the caption, such as `# Replace the name`, sits above each one's steps. The lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar. A sound or a silence the tester noted in place of speech goes in square brackets too, since it was not spoken. Any other remark of the tester's is a comment under the line it is about: `# note: The label "Search" was in an American accent` |
+| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is one step, numbered in the order the steps were done and saying in a few plain words what was done; where an app has two examples it says "the first" and "the second", and a comment line with the caption, such as `# Replace the name`, sits above each one's steps. The lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar. Where nothing was said, the line is `[No announcement]`. The sound a screen reader makes by itself at every double tap, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel, is not written down, because it says nothing about the component. A sound that differs from that, and any other remark of the tester's, is a comment under the line it is about: `# note: A click sound, where the other Pixel apps make a thud` |
 | `auto-walk.txt` | The recorder's walk through every element on the entry's screen |
 | `auto-press-<label>.txt` | The recorder focusing one control, activating it, leaving and coming back. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3` |
 | `notes.yaml` | The earlier listening notes, each with a `date`, a `device`, a `method` and the `text` heard, oldest first. The entry's page shows the newest; the evidence page shows them all |
@@ -232,6 +232,10 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID
 ```
 
 Both are release builds, so the app carries its own code and runs with the phone unplugged. `pod install` fails without the `LANG` setting. CocoaPods and Flutter were installed with Homebrew on 18 November 2026.
+
+**If the React Native project is ever moved or its folder renamed, clear what it generated before building.** Both of its builds keep generated files that give the full path to the project, and neither notices when the path stops existing. For the iPhone, delete `ios/build/generated` and run `pod install` again: otherwise the build succeeds, with none of the app's add-on libraries registered, and the app closes the moment it is opened. For the Pixel, delete `android/build`, `android/app/build`, `android/.gradle` and `android/app/.cxx`: otherwise the build fails outright.
+
+**A build that succeeds is not an app that starts.** After building the React Native or Flutter app for the iPhone, open it once before relying on it. From the Mac: `xcrun devicectl device process launch --console --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.rn` starts it and prints why it stopped, if it does.
 
 Installing what has been built, from the repo root:
 

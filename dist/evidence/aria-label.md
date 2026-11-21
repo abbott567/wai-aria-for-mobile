@@ -6,7 +6,7 @@ What the screen readers said for [`aria-label`](../attributes/aria-label.md): th
 
 ## Recordings
 
-Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or a sound or silence that was noted. (hint) marks TalkBack's hint. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or say that nothing was announced. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -74,14 +74,14 @@ Search, Button
 Search, button, double tap to activate
 
 [2. Double tap the first search button]
-[No announcement, but a thud sound]
+[No announcement]
 
 # Icon with a description
 [3. Focus the second search button]
 Search, button, double tap to activate
 
 [4. Double tap the second search button]
-[No announcement, but a thud sound]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -104,7 +104,7 @@ Search. Button
 Search, button, double tap to activate
 
 [2. Double tap "Search"]
-[No announcement, but a thud sound]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -115,6 +115,16 @@ Search. Button
 ```
 
 ### React Native on iOS
+
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the search button]
+Search, button
+
+[2. Double tap "Search"]
+Search
+```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
@@ -131,7 +141,7 @@ Search, Button
 Search, button, double tap to activate
 
 [2. Double tap "Search"]
-[No announcement, but a thud sound]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -169,7 +179,8 @@ Search, button, double tap to activate
 # note: The label "Search" was in an American accent; the rest was in the phone's British voice
 
 [2. Double tap "Search"]
-[No announcement, but a click sound]
+[No announcement]
+# note: A click sound, where the other Pixel apps make a thud
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 19 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.

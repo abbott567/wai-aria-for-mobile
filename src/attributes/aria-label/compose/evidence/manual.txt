@@ -7,11 +7,11 @@
 Search, button, double tap to activate
 
 [2. Double tap the first search button]
-[No announcement, but a thud sound]
+[No announcement]
 
 # Icon with a description
 [3. Focus the second search button]
 Search, button, double tap to activate
 
 [4. Double tap the second search button]
-[No announcement, but a thud sound]
+[No announcement]
