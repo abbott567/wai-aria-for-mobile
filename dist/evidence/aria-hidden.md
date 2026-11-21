@@ -10,6 +10,15 @@ Each run is what the entry's own components announced, and nothing else from the
 
 ### Web reference
 
+**Tested by hand.** Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026. Moving focus with VoiceOver and pressing the space bar to activate.
+
+```
+# A decorative star that screen readers should skip, then visible text.
+[1. Focus the featured item]
+Featured item
+# note: the star cannot be focused using the keyboard
+```
+
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
 
 ```

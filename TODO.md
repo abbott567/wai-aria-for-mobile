@@ -131,7 +131,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 **Good to know:** Write "nothing" if the star is silent, which is the right result. UIKit has two stars, under "Hide one view" and "Hide a subtree": do test 2 on both.
 
 - **Mac**
-  - [ ] Web example
+  - [x] **Web example.** Done on 21 November. One stop, "Featured item". The star cannot be reached with the keyboard. Matches the page.
 - **iPhone**
   - [x] **ARIA SwiftUI.** Done on 21 November. One stop, "Featured item". The star and the text are one element, so a finger on the star focuses that element and says "Featured item", with the star silent. Matches the page.
   - [x] **ARIA UIKit.** Done on 21 November. Both examples read as one stop, "Featured item". A finger on either star, or on "New", found nothing, with the sound VoiceOver plays over empty space. Matches the page.
