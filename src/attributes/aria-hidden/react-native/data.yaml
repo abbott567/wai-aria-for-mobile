@@ -1,6 +1,7 @@
 rating: Exact
 api: '`aria-hidden`; `accessibilityElementsHidden` on iOS, `importantForAccessibility` on Android'
 mechanism: state
+reviewed_ios: 2026-11-21
 reviewed_android: 2026-11-21
 recommend: Use `aria-hidden`; it maps to `accessibilityElementsHidden` on iOS and `importantForAccessibility` on Android.
 options:
