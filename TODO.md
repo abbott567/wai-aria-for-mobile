@@ -195,7 +195,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 - **Mac**
   - [ ] Web example
 - **iPhone**
-  - [ ] **ARIA SwiftUI.** Double tap "Agree to terms". Write down what is said, then swipe away and back and write down how it reads now.
+  - [x] **ARIA SwiftUI.** Done on 21 November. "Agree to terms, switch button checked", and at a double tap "Unchecked" at once; on coming back "switch button unchecked". "Select all, switch button mixed", and "Mixed" at a double tap, which does nothing. Matches the page.
   - [ ] ARIA UIKit
   - [x] **ARIA RN.** Done on 21 November. "Agree to terms, checkbox, checked", and at a double tap "Agree to terms, checkbox, unchecked" at once. "Select all, checkbox, mixed" before and after a double tap, which does nothing. Matches the page.
   - [ ] ARIA Flutter

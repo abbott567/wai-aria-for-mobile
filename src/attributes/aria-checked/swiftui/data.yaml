@@ -1,7 +1,7 @@
 rating: Similar
-to_hear: 'Double tap "Agree to terms", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
 api: '`.accessibilityAddTraits(.isToggle)` + value (iOS 17+); `Toggle` does it natively'
 mechanism: state
+reviewed: 2026-11-21
 recommend: Add the `.isToggle` trait and bind `.accessibilityValue` to "checked", "unchecked" or "mixed". A real checkbox role does not exist; `Toggle` is the native control.
 options:
 - name: Toggle trait with a value

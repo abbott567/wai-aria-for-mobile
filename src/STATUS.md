@@ -8,8 +8,8 @@ What has been reviewed by ear, what is waiting on a listen, and what comes next.
 
 | | iPhone: UIKit | iPhone: SwiftUI | iPhone: React Native | iPhone: Flutter | Pixel: Views | Pixel: Compose | Pixel: React Native | Pixel: Flutter | Mac: Web | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reviewed | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 30 |
-| To hear | 5 | 6 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 16 |
+| Reviewed | 4 | 5 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 31 |
+| To hear | 5 | 5 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | 15 |
 | Not yet reviewed | 35 | 34 | 40 | 39 | 40 | 40 | 40 | 41 | 41 | 350 |
 | No component in the app | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -21,17 +21,16 @@ Each of these is waiting on one specific listen.
 
 1. **aria-describedby, UIKit.** Focus the "Open report" button under the caption "Custom content for text that must be heard", using a finger. Write down what is spoken on focus, then swipe down once and write down whether "Opens in a new window" arrives then. The page says this wording is unverified. [Page](../dist/attributes/aria-describedby.md#uikit).
 2. **aria-expanded, SwiftUI.** Double tap "Show details", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/attributes/aria-expanded.md#swiftui).
-3. **aria-checked, SwiftUI.** Double tap "Agree to terms", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/attributes/aria-checked.md#swiftui).
-4. **aria-pressed, SwiftUI.** Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/attributes/aria-pressed.md#swiftui).
-5. **aria-haspopup, UIKit.** The "Options" button under the caption "Say it in the hint" now opens an action sheet. Double tap it and write down what is spoken when the sheet appears and how its items read. [Page](../dist/attributes/aria-haspopup.md#uikit).
-6. **checkbox, SwiftUI.** Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/roles/checkbox.md#swiftui).
-7. **checkbox, Flutter.** Double tap "Send me updates", wait three seconds and write down what is spoken. The machine heard "Send me updates, Switch button, on" before the press and "off" on coming back. [Page](../dist/roles/checkbox.md#flutter).
-8. **radio, Flutter.** Double tap "Express", wait three seconds and write down what is spoken. The machine heard nothing about the choice at the press, and "selected, Express, Button" on coming back. [Page](../dist/roles/radio.md#flutter).
-9. **switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/roles/switch.md#swiftui).
-10. **dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../dist/roles/dialog.md#uikit).
-11. **alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../dist/roles/alert.md#uikit).
-12. **tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../dist/roles/tooltip.md#uikit).
-13. **tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../dist/roles/tooltip.md#swiftui).
+3. **aria-pressed, SwiftUI.** Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/attributes/aria-pressed.md#swiftui).
+4. **aria-haspopup, UIKit.** The "Options" button under the caption "Say it in the hint" now opens an action sheet. Double tap it and write down what is spoken when the sheet appears and how its items read. [Page](../dist/attributes/aria-haspopup.md#uikit).
+5. **checkbox, SwiftUI.** Double tap "Send me updates" under the caption "Use Toggle", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/roles/checkbox.md#swiftui).
+6. **checkbox, Flutter.** Double tap "Send me updates", wait three seconds and write down what is spoken. The machine heard "Send me updates, Switch button, on" before the press and "off" on coming back. [Page](../dist/roles/checkbox.md#flutter).
+7. **radio, Flutter.** Double tap "Express", wait three seconds and write down what is spoken. The machine heard nothing about the choice at the press, and "selected, Express, Button" on coming back. [Page](../dist/roles/radio.md#flutter).
+8. **switch, SwiftUI.** Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026. [Page](../dist/roles/switch.md#swiftui).
+9. **dialog, UIKit.** Optional. "Open alert dialog" now has Keep and Discard buttons, as on the web. Listen only if you want the exact words on the page. [Page](../dist/roles/dialog.md#uikit).
+10. **alert, UIKit.** "Break connection" now shows "Connection lost" as its own row and posts the announcement one second after the tap. Double tap it and write down whether "Connection lost" is spoken. [Page](../dist/roles/alert.md#uikit).
+11. **tooltip, UIKit.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../dist/roles/tooltip.md#uikit).
+12. **tooltip, SwiftUI.** "Info" now reveals "Prices include VAT" as its own row when tapped. Double tap it and write down whether the revealed text is spoken. [Page](../dist/roles/tooltip.md#swiftui).
 
 ## Next on the Pixel
 
@@ -77,7 +76,7 @@ None. Every framework's app has an example on every screen.
 | [aria-describedby](../dist/attributes/aria-describedby.md) | To hear | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-hidden](../dist/attributes/aria-hidden.md) | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 |
 | [aria-expanded](../dist/attributes/aria-expanded.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
-| [aria-checked](../dist/attributes/aria-checked.md) | Not yet | To hear | Reviewed 21 Nov 2026 | Not yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
+| [aria-checked](../dist/attributes/aria-checked.md) | Not yet | Reviewed 21 Nov 2026 | Reviewed 21 Nov 2026 | Not yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-selected](../dist/attributes/aria-selected.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-pressed](../dist/attributes/aria-pressed.md) | Not yet | To hear | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
 | [aria-disabled](../dist/attributes/aria-disabled.md) | Not yet | Not yet | No quote yet | No quote yet | Not yet | Not yet | No quote yet | No quote yet | Not yet |
@@ -124,7 +123,7 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 | App | Version |
 | --- | --- |
 | ARIA UIKit | `cb5bcab` |
-| ARIA SwiftUI | `1c518b8` |
+| ARIA SwiftUI | `6aa927b` |
 | ARIA Views | `dc5e891` |
 | ARIA Compose | `2b1626f` |
 | ARIA RN | `d16a623` |

@@ -28,6 +28,26 @@ Select all mixed tickbox
 
 ### SwiftUI
 
+**Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Swipe right through everything below the title.]
+Agree to terms, switch button checked, double tap to toggle setting
+Select all, switch button mixed, double tap to toggle setting
+
+[2. Double tap "Agree to terms". Wait three seconds.]
+Unchecked
+
+[3. Swipe away and come back to it.]
+Agree to terms, switch button unchecked, double tap to toggle setting
+
+[4. Double tap "Select all". Wait three seconds.]
+Mixed
+
+[5. Swipe away and come back to it.]
+Select all, switch button mixed, double tap to toggle setting
+```
+
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
 
 ```
