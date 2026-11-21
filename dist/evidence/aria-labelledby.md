@@ -79,6 +79,20 @@ Postcode
 
 ### Jetpack Compose
 
+**Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
+
+```
+[1. Focus the text field]
+Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+
+[2. Double tap the text field]
+Showing English UK qwerty
+# note: the announcement was about the keyboard, not the field
+
+[3. Move focus away and back]
+Editing, edit box, Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+```
+
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
 
 ```

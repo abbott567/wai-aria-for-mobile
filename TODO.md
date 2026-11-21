@@ -114,7 +114,7 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
   - [x] **ARIA RN.** Done on 21 November. The field is named, "Postcode, text field, double tap to edit", as the page says. The order is back to front: a swipe reaches the field before its label. That is not about aria-labelledby, so it is logged in the other observations and the app is left alone.
   - [ ] ARIA Flutter
 - **Pixel**
-  - [ ] ARIA Compose
+  - [x] **ARIA Compose.** Done on 21 November. One stop, "Edit box, Postcode", with TalkBack's hints. A double tap brought up the keyboard, "Showing English UK qwerty", and on coming back the field read "Editing, edit box, Postcode". Matches the page.
   - [ ] ARIA Views
   - [ ] ARIA RN
   - [ ] ARIA Flutter

@@ -1,6 +1,7 @@
 rating: None
 api: none; Appt confirms there is no way to link a label to another composable and points to an open Google issue
 mechanism: none
+reviewed: 2026-11-21
 recommend: 'Put the label text in the field itself: `TextField(label = ...)`, or a `contentDescription`. Nothing links two composables.'
 options:
 - name: Put the label in the field
