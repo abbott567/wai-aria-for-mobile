@@ -1,0 +1,16 @@
+# device: Safari on macOS 27.2.1, VoiceOver
+# date: 2026-11-21
+# method: Moving focus with VoiceOver and pressing the space bar to activate
+
+# A text field named by a separate visible text node.
+[1. Focus the label]
+Postcode
+
+[2. Press space or enter on the label]
+[No announcement]
+
+[3. Focus the text field]
+Postcode, edit text
+
+[4. Move focus away and back]
+Postcode, edit text
