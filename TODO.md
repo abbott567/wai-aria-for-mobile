@@ -30,13 +30,13 @@ Each name below is one screen, and the same screen is in every app. We take them
 
 Under each name there are nine ticks, one for every place that screen can be heard:
 
-- **Mac:** the web example, with VoiceOver. Open `src/apps/web/index.html` in Safari.
+- **Mac:** the web example, with VoiceOver. Open `src/apps/web/index.html` in Safari. It has its own set of tests under each name, marked Web, worded for a keyboard: "move right" is Control-Option-Right Arrow, and "the heading" is the example's own heading on the page. A test that cannot be done on a Mac says "Not applicable" and why.
 - **iPhone:** ARIA SwiftUI, ARIA UIKit, ARIA RN and ARIA Flutter, with VoiceOver and the Caption Panel on.
 - **Pixel:** ARIA Compose, ARIA Views, ARIA RN and ARIA Flutter, with TalkBack and its on-screen speech output on.
 
 That is 44 screens in nine places, so 396 ticks in all.
 
-**Each name has a short set of numbered tests.** Do every test in every app, and write down what is said each time. The tests are the same in every app, so the apps can be compared like for like. Skip a test where the thing it names is not on that screen. On the Mac, "swipe right" is VO and the right arrow, and "double tap" is VO and Space. After a double tap, keep your finger off the screen for three seconds: some things are said late.
+**Each name has two short sets of numbered tests,** Mobile for the eight phone apps and Web for the Mac. Do every test in every app, and write down what is said each time. A test has the same number in both sets, so everything can be compared like for like. Skip a test where the thing it names is not on that screen. After a double tap, keep your finger off the screen for three seconds: some things are said late.
 
 **Leave the top bar out of what you report.** The screen's title, Back and Guidance are the same on every screen, so a readout starts at the first thing below them.
 
@@ -75,10 +75,17 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** Nothing was pressed. The machine only read the button in each app, so what is said at a double tap was never recorded.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Search". Wait three seconds.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Search". Wait three seconds.
 
 **Good to know:** The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Compose has two "Search" buttons, under "Replace the name" and "Icon with a description": do test 2 on both.
 
@@ -99,12 +106,23 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** Nothing was typed. The machine does not swipe, so it cannot say whether you hear "Postcode" once or twice on the way through: in most apps the visible word is its own stop as well as the field's name.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap the "Postcode" field and wait for the keyboard.
+3. Swipe away and come back to the field.
+4. Double tap the "Postcode" label. Wait three seconds.
 
-**Good to know:** In test 1, listen for "Postcode" being said twice: once on its own and once as the field's name. SwiftUI has two fields, under "Pair the label with the field" and "Use LabeledContent": do test 2 on both.
+**Web:**
+
+1. Move right through everything below the heading.
+2. Not applicable: there is no on-screen keyboard to wait for, and the field takes typing as soon as it has focus.
+3. Move away and come back to the field.
+4. Press the space bar or Enter on the "Postcode" label. Wait three seconds.
+
+**Good to know:** In test 1, listen for "Postcode" being said twice: once on its own and once as the field's name. SwiftUI has two fields, under "Pair the label with the field" and "Use LabeledContent": do tests 2 and 3 on both. Test 4 is for the apps where "Postcode" is a stop of its own; Compose has no separate label.
 
 - **Mac**
   - [x] **Web example.** Done on 21 November. The label is one stop, "Postcode", and the field the next, "Postcode, edit text". Matches the page.
@@ -123,12 +141,19 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** The machine could not touch the star to prove it stays silent under a finger. The recordings only show that swiping would skip it.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Put a finger on the star.
 
-**Good to know:** Write "nothing" if the star is silent, which is the right result. UIKit has two stars, under "Hide one view" and "Hide a subtree": do test 2 on both.
+**Web:**
+
+1. Move right through everything below the heading.
+2. Try to move focus onto the star with the keyboard.
+
+**Good to know:** Write "nothing" if the star is silent, which is the right result. UIKit has two stars, under "Hide one view" and "Hide a subtree": do test 2 on both, and touch "New" beside the second star as well, since it is hidden with it.
 
 - **Mac**
   - [x] **Web example.** Done on 21 November. One stop, "Featured item". The star cannot be reached with the keyboard. Matches the page.
@@ -147,13 +172,23 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded. "Select all", the half-ticked one, was read but never pressed in any app.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Agree to terms". Wait three seconds.
 3. Swipe away and come back to it.
 4. Double tap "Select all". Wait three seconds.
 5. Swipe away and come back to it.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Agree to terms". Wait three seconds.
+3. Move away and come back to it.
+4. Press the space bar or Enter on "Select all". Wait three seconds.
+5. Move away and come back to it.
 
 **Good to know:** "Select all" is the half-ticked one. UIKit and Views do not have it, so skip tests 4 and 5 there. They have two "Agree to terms" each instead: do tests 2 and 3 on both.
 
@@ -175,10 +210,17 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** Nothing was typed, and nothing on this screen checks the field, so there is no "this is required" error to record. The machine only read how the field is named.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap the "Name" field and wait for the keyboard.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Not applicable: there is no on-screen keyboard to wait for, and the field takes typing as soon as it has focus.
 
 - **Mac**
   - [ ] Web example
@@ -197,14 +239,23 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** After pressing "Validate" the machine went back to the button, not to the field. How the field reads once it is marked wrong, and whether the error message can be reached by swiping, is not recorded. Nothing was typed. The error being spoken at the press was recorded in all eight apps.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Validate". Wait three seconds.
 3. Swipe back to the field.
 4. Swipe right from the field, one stop at a time, to the end.
 
-**Good to know:** Test 3 is the one the machine missed: how the field reads once it is marked wrong. On the Mac there is no "Validate" button, because the field is wrong from the start: do test 1 only.
+**Web:**
+
+1. Move right through everything below the heading.
+2. Not applicable: the web example has no "Validate" button, because its field is wrong from the start.
+3. Not applicable: test 1 already reads the field marked wrong.
+4. Not applicable: test 1 already goes through to the end.
+
+**Good to know:** Test 3 is the one the machine missed: how the field reads once it is marked wrong.
 
 - **Mac**
   - [ ] Web example
@@ -223,10 +274,17 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** The machine placed the screen reader straight on "Submit". It did not prove you can reach a disabled button by swiping, and it did not press it.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Submit".
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Submit".
 
 **Good to know:** In test 1, say whether swiping reaches "Submit" at all. In test 2 nothing should happen. UIKit has two, under "Disable the control" and "Custom element": do test 2 on both.
 
@@ -247,13 +305,23 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** The machine did not read the details the button reveals, or check that they come next when you swipe. On the iPhone, what VoiceOver says at a real double tap is not recorded; only SwiftUI showed "Expanded" at the press. On the Pixel, TalkBack also offers expand and collapse through its actions, which the machine cannot use.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Show details". Wait three seconds.
 3. Swipe right once.
 4. Swipe left, back to "Show details".
 5. Double tap it again. Wait three seconds.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Show details". Wait three seconds.
+3. Move right once.
+4. Move left, back to "Show details".
+5. Press the space bar or Enter on it again. Wait three seconds.
 
 **Good to know:** Test 3 shows whether the details that appeared are the next stop. Compose and Views have two buttons each, under "Add the expand and collapse actions" and "Also announce the change": do tests 2 to 5 on both.
 
@@ -274,12 +342,21 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** After choosing "Sent" the machine went back to "Sent" only. It did not return to "Inbox" to hear that "selected" has gone. On the iPhone, what VoiceOver says at a real double tap is not recorded. On the Mac the example was read but never pressed.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Sent". Wait three seconds.
 3. Swipe left to "Inbox".
 4. Swipe right to "Sent".
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Sent". Wait three seconds.
+3. Move left to "Inbox".
+4. Move right to "Sent".
 
 **Good to know:** Test 3 is the one the machine missed: whether "Inbox" stops saying "selected".
 
@@ -300,12 +377,21 @@ Ten that turn up on nearly every screen: names, hidden things, form states and t
 
 **Not done by machine:** The machine pressed "Add item" once and recorded "1 items in basket" being spoken, in all eight apps and on the Mac. It cannot tell whether a message waits its turn or cuts in over other speech, and it did not press twice.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Add item". Keep still for three seconds.
 3. Double tap it again. Keep still for three seconds.
 4. Double tap it once more and swipe right at once.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Add item". Keep still for three seconds.
+3. Press it again. Keep still for three seconds.
+4. Press it once more and move right at once.
 
 **Good to know:** Test 4 shows whether the message survives when you move on straight away: say whether it was spoken, late or lost.
 
@@ -330,11 +416,19 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** The machine cannot swipe down, so the extra content on the second "Open report" in SwiftUI and UIKit was never asked for. It also cannot hear the pause before a description, which is how a listener tells a hint from part of the name.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Open report". Wait three seconds.
 3. Touch the second "Open report", then swipe down once.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Open report". Wait three seconds.
+3. Not applicable: the web example has one button, and nothing extra to ask for.
 
 **Good to know:** The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Test 3 is for SwiftUI and UIKit only. They have a second button below "Custom content for text that must be heard", and swiping down is how its extra content is asked for.
 
@@ -355,11 +449,19 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** On the iPhone, what VoiceOver says at the moment of a real double tap is not recorded, in any of the four apps.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Bold". Wait three seconds.
 3. Swipe away and come back to it.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Bold". Wait three seconds.
+3. Move away and come back to it.
 
 - **Mac**
   - [ ] Web example
@@ -378,11 +480,19 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** The machine read the three items and pressed none of them.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Orders". Wait three seconds.
 3. Swipe left to "Home".
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Orders". Wait three seconds.
+3. Move left to "Home".
 
 **Good to know:** In test 1, listen for how "Home" is marked as the current one, and for what the other two say. Nothing is expected to change when "Orders" is pressed; tests 2 and 3 confirm it.
 
@@ -403,12 +513,21 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** Where a menu opened, the machine wrote down only the first item, "Rename". It did not go through the menu, choose anything or close it, so where the screen reader lands afterwards is unknown. It could not open the UIKit button under "Use a system menu" at all: that one answers only to a real tap. In RN and Flutter the press makes "Rename" and "Delete" appear below the button; nothing was said, and the machine did not go to them.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Options". Wait three seconds.
 3. Swipe right, one stop at a time, through everything that appeared.
 4. Double tap "Rename".
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Options". Wait three seconds.
+3. Move right, one stop at a time, through everything that appeared.
+4. Press the space bar or Enter on "Rename".
 
 **Good to know:** Test 4 closes the menu: write down what is said next, which shows where you land. SwiftUI and UIKit have two "Options" each: do tests 2 to 4 on both. The second one in SwiftUI, under "Say it in the hint", opens nothing. The machine could not open the first one in UIKit, under "Use a system menu".
 
@@ -429,7 +548,9 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** This one is about being kept inside a pop-up, and that takes swiping. The machine opened the pop-up and wrote down the first thing said. It did not swipe around inside it, try to swipe out of it, or close it.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Delete item". Wait three seconds.
@@ -437,6 +558,15 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 4. Swipe left, one stop at a time, until nothing new comes.
 5. Double tap "Cancel".
 6. Open it again, then close it with the go-back gesture.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Delete item". Wait three seconds.
+3. Move right, one stop at a time, until nothing new comes.
+4. Move left, one stop at a time, until nothing new comes.
+5. Press the space bar or Enter on "Cancel".
+6. Open it again, then close it with Escape.
 
 **Good to know:** Tests 3 and 4 are the point of this one. Say if you ever land on anything behind the pop-up: the screen's title, Back, Guidance or "Delete item". Tests 5 and 6 show where you land when it closes. The go-back gesture is a two-finger scrub on the iPhone, swipe down then left on the Pixel, and Escape on the Mac.
 
@@ -457,12 +587,21 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** The machine pressed "Load results" and went back to the button. It did not read the results while they were loading, which takes about two seconds. On the iPhone it takes one reading about four seconds after a press, so "Loading results" was never caught there.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Load results". Keep still for five seconds.
 3. Double tap it again and swipe right at once, onto the text below.
 4. Wait five seconds, then swipe away and come back to the text.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Load results". Keep still for five seconds.
+3. Press it again and move right at once, onto the text below.
+4. Wait five seconds, then move away and come back to the text.
 
 **Good to know:** Loading takes about two seconds. Test 3 catches how the text reads while it is loading, which the machine missed: listen for "busy".
 
@@ -483,14 +622,23 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** The machine cannot swipe up or down, so the value was never changed. Only "40 percent" at rest is recorded.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Swipe up once on "Volume".
 3. Swipe down once.
 4. Keep swiping down until the value stops changing.
 
-**Good to know:** Test 4 shows whether a lowest value is ever said. On the Mac, go into the slider and use the arrow keys.
+**Web:**
+
+1. Move right through everything below the heading.
+2. Go into the "Volume" slider and press the Up Arrow once.
+3. Press the Down Arrow once.
+4. Keep pressing the Down Arrow until the value stops changing.
+
+**Good to know:** Test 4 shows whether a lowest value is ever said.
 
 - **Mac**
   - [ ] Web example
@@ -509,9 +657,16 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** The machine read the heading. It could not move through headings by level.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
+2. Move by headings until you reach "Delivery".
+
+**Web:**
+
+1. Move right through everything below the heading.
 2. Move by headings until you reach "Delivery".
 
 **Good to know:** To move by headings: on the iPhone turn the rotor to Headings and swipe down; on the Pixel set TalkBack's reading control to Headings and swipe down; on the Mac press VO, Command and H. Listen for a level, such as "heading level 2".
@@ -533,9 +688,15 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** Nothing to press here. The machine read each item in each app.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
+
+**Web:**
+
+1. Move right through everything below the heading.
 
 **Good to know:** Nothing here changes when pressed, so there is only the one test. Listen for each item's place: "1 of 3", "2 of 3", "3 of 3".
 
@@ -556,9 +717,15 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** Nothing to press here. The machine read the one element in each app.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
+
+**Web:**
+
+1. Move right through everything below the heading.
 
 **Good to know:** Nothing here changes when pressed, so there is only the one test. Listen for "slide" after "Welcome to the tour".
 
@@ -579,12 +746,21 @@ The other eleven: descriptions, pop-ups, values and the rarer ones.
 
 **Not done by machine:** After the press the machine went back to the button. It did not swipe on to see whether the panel comes next, which is all this one can offer on a phone.
 
-**Tests.** Do each one in every app, and write down what is said.
+**Tests.** Do each one and write down what is said. Use the Mobile set in the eight phone apps and the Web set on the Mac. A test has the same number in both.
+
+**Mobile:**
 
 1. Swipe right through everything below the title.
 2. Double tap "Toggle filters". Wait three seconds.
 3. Swipe right once.
 4. Go back to "Toggle filters" and swipe left once.
+
+**Web:**
+
+1. Move right through everything below the heading.
+2. Press the space bar or Enter on "Toggle filters". Wait three seconds.
+3. Move right once.
+4. Go back to "Toggle filters" and move left once.
 
 **Good to know:** Test 3 shows whether the panel that appeared is the very next stop. Test 4 shows whether it has landed before the button instead.
 

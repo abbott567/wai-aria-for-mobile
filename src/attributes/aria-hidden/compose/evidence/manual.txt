@@ -1,9 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-21
-# method: Swiping to focus and using double tap to activate
-
-[1. Focus the featured item]
-Featured item
-
-[2. Touch the star]
-[No announcement]

@@ -6,25 +6,26 @@ What the screen readers said for [`aria-labelledby`](../attributes/aria-labelled
 
 ## Recordings
 
-Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or say that nothing was announced. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the test that was done, or say that nothing was announced, or that a test was not done or does not apply there. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Tested by hand.** Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026. Moving focus with VoiceOver and pressing the space bar to activate.
 
 ```
+[1. Move right through everything below the heading.]
 # A text field named by a separate visible text node.
-[1. Focus the label]
 Postcode
+Postcode, edit text
 
-[2. Press space or enter on the label]
+[2. Not applicable: there is no on-screen keyboard to wait for, and the field takes typing as soon as it has focus.]
+[Not applicable]
+
+[3. Move away and come back to the field.]
+Postcode, edit text
+
+[4. Press the space bar or Enter on the "Postcode" label. Wait three seconds.]
 [No announcement]
-
-[3. Focus the text field]
-Postcode, edit text
-
-[4. Move focus away and back]
-Postcode, edit text
 ```
 
 **Walking through the entry.** Safari on macOS, VoiceOver, 13 Oct 2026. VoiceOver's last phrase, read over AppleScript as the cursor moved.
@@ -40,23 +41,29 @@ Postcode edit text
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
+[1. Swipe right through everything below the title.]
 # Pair the label with the field
-[1. Focus the label]
 Postcode
-
-[2. Double tap the label]
-Postcode
-
-[3. Focus the text field]
 Text field, double tap to edit
+# Use LabeledContent
+Postcode, text field, double tap to edit
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
+# Pair the label with the field
 Text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
 # note: This example is not accessible, the text field is not announcing postcode
-
 # Use LabeledContent
-[5. Focus the element]
-Postcode, text field, double tap to edit
+Insertion point at end
+
+[3. Swipe away and come back to the field.]
+# Pair the label with the field
+Text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+# Use LabeledContent
+Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+# Pair the label with the field
+Postcode
 ```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
@@ -74,17 +81,18 @@ Postcode, Text field, Double-tap to edit.
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the label]
+[1. Swipe right through everything below the title.]
 Postcode
-
-[2. Double tap the label]
-Postcode
-
-[3. Focus the text field]
 Postcode, text field, double tap to edit
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+
+[3. Swipe away and come back to the field.]
+Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+Postcode
 ```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
@@ -99,15 +107,18 @@ Postcode
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the text field]
+[1. Swipe right through everything below the title.]
 Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
-[2. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Showing English UK qwerty
 # note: the announcement was about the keyboard, not the field
 
-[3. Move focus away and back]
+[3. Swipe away and come back to the field.]
 Editing, edit box, Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -122,21 +133,19 @@ Edit box. Postcode
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the label]
+[1. Swipe right through everything below the title.]
 Postcode
-
-[2. Double tap the label]
-[No announcement]
-
-[3. Focus the text field]
 Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Showing English UK qwerty
 # note: the announcement was about the keyboard, not the field
 
-[5. Move focus away and back]
+[3. Swipe away and come back to the field.]
 Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -152,18 +161,19 @@ Edit box for Postcode
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the text field]
+[1. Swipe right through everything below the title.]
 Postcode, text field, double tap to edit
-
-[2. Double tap the text field]
-Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
-
-[3. Focus the label]
-Postcode
-
-[4. Double tap the label]
 Postcode
 # note: The focus order is back to front: the text field comes before its label
+
+[2. Double tap the "Postcode" field and wait for the keyboard.]
+Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+
+[3. Swipe away and come back to the field.]
+Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+Postcode
 ```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
@@ -178,21 +188,19 @@ Postcode
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the label]
+[1. Swipe right through everything below the title.]
 Postcode
-
-[2. Double tap the label]
-[No announcement]
-
-[3. Focus the text field]
 Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Postcode, showing English UK qwerty
 # note: "showing English UK qwerty" was about the keyboard, not the field
 
-[5. Move focus away and back]
+[3. Swipe away and come back to the field.]
 Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -208,20 +216,18 @@ Postcode. Edit box for Postcode
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the label]
+[1. Swipe right through everything below the title.]
 Postcode
-
-[2. Double tap the label]
-Postcode
-
-[3. Focus the text field]
 Postcode, text field, double tap to edit
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Insertion point at end
 
-[5. Move focus away and back]
+[3. Swipe away and come back to the field.]
 Postcode, text field, is editing, insertion point at start
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+Postcode
 ```
 
 **Walking through the entry.** iPhone 16e, iOS 27.0.1, VoiceOver, 18 Nov 2026. VoiceOver's Caption Panel, read by OCR; focus moved by the in-app driver.
@@ -236,21 +242,19 @@ Postcode
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the label]
+[1. Swipe right through everything below the title.]
 Postcode
-
-[2. Double tap the label]
-[No announcement]
-
-[3. Focus the text field]
 Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view
 
-[4. Double tap the text field]
+[2. Double tap the "Postcode" field and wait for the keyboard.]
 Showing English UK qwerty, ARIA Flutter
 # note: the announcement was about the keyboard and the app's name, not the field
 
-[5. Move focus away and back]
+[3. Swipe away and come back to the field.]
 Editing, edit box, Postcode, actions available, use tap with three fingers to view
+
+[4. Double tap the "Postcode" label. Wait three seconds.]
+[No announcement]
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -271,4 +275,4 @@ Edit box. Postcode
 
 ---
 
-*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-labelledby/](../../src/attributes/aria-labelledby/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-labelledby/](../../src/attributes/aria-labelledby/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.md`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*

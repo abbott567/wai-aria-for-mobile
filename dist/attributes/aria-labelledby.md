@@ -84,15 +84,15 @@ The web, Android Views and SwiftUI all produced a field named by a separate labe
 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-labelledby.md).
 
-- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, edit text"
-- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, text field, double tap to edit"
-- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Text field, double tap to edit"; "Postcode, text field, double tap to edit"
-- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
-- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
-- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode, text field, double tap to edit"; "Postcode"
-- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
-- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Postcode"; "Postcode, text field, double tap to edit"
-- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Postcode"; "Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view"
+- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026: swiping through, "Postcode"; "Postcode, edit text"
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Postcode"; "Postcode, text field, double tap to edit"
+- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Postcode"; "Text field, double tap to edit"; "Postcode, text field, double tap to edit"
+- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
+- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
+- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Postcode, text field, double tap to edit"; "Postcode"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Postcode"; "Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Postcode"; "Postcode, text field, double tap to edit"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Postcode"; "Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view"
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).
 

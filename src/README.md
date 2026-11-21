@@ -140,28 +140,51 @@ What was heard for one entry in one framework. For React Native and Flutter thes
 
 | File | What it is |
 | --- | --- |
-| `manual.txt` | A test of the entry in that app by hand, with a real swipe and double tap. A line in square brackets is one step, numbered in the order the steps were done and saying in a few plain words what was done; where an app has two examples it says "the first" and "the second", and a comment line with the caption, such as `# Replace the name`, sits above each one's steps. The lines after it are what was said, as the tester reported it, without the screen's title or the buttons in the top bar. Where nothing was said, the line is `[No announcement]`. The sound a screen reader makes by itself at every double tap, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel, is not written down, because it says nothing about the component. A sound that differs from that, and any other remark of the tester's, is a comment under the line it is about: `# note: A click sound, where the other Pixel apps make a thud` |
+| `manual.md` | A test of the entry in that app by hand, with a real swipe and double tap. It is Markdown, laid out as shown below this table: every numbered test of the entry from `TODO.md` is a heading, and under it is what was said, as the tester reported it, without the screen's title or the buttons in the top bar |
 | `auto-walk.txt` | The recorder's walk through every element on the entry's screen |
 | `auto-press-<label>.txt` | The recorder focusing one control, activating it, leaving and coming back. Its header also names the target. Where a screen has the same control more than once, one per option, the later ones are numbered in screen order: `-2`, `-3` |
 | `notes.yaml` | The earlier listening notes, each with a `date`, a `device`, a `method` and the `text` heard, oldest first. The entry's page shows the newest; the evidence page shows them all |
 
-The three `.txt` files share one layout: header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
+The two kinds of `auto-` file share one layout: header lines for the device, the date and the method, then the lines the screen reader spoke. A line in brackets is the step taken.
 
-A test by hand has a blank line after the header and between one test and the next, and its method line is always the same:
+A test by hand is laid out differently, as Markdown, so that it reads well in an editor or a preview and can be edited by hand:
 
 ```
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-20
-# method: Swiping to focus and using double tap to activate
+---
+device: Pixel 9a, Android 17, TalkBack 17.1.0
+date: 2026-11-20
+method: Swiping to focus and using double tap to activate
+---
 
-[1. Focus the search button]
-Search, button
+## 1. Swipe right through everything below the title.
 
-[2. Double tap "Search"]
-Search
+### Replace the name
+
+- Search, button, double tap to activate
+
+### Icon with a description
+
+- Search, button, double tap to activate
+
+> Note: The label "Search" was in an American accent
+
+## 2. Double tap "Search". Wait three seconds.
+
+*No announcement*
 ```
 
-The evidence page prints it as it is laid out here. The app's Guidance screen prints the same lines without the blank ones, because there each line is a piece of text of its own.
+| In the file | What it is |
+| --- | --- |
+| The lines between the two `---` | The device, the date and the method. The method line is always the same for the phones; on the Mac it is "Moving focus with VoiceOver and pressing the space bar to activate" |
+| `## 1. Swipe right ...` | One of the entry's numbered tests from `TODO.md`, word for word and with its number. `TODO.md` gives each entry two sets, Mobile and Web: a phone app's file uses the Mobile set and the web example's file uses the Web set, where the same test is worded for a keyboard ("Move right through everything below the heading.", "Press the space bar or Enter on ..."). Every test of the set is there. The build checks all of this against `TODO.md`, so if a test is reworded or added there, change that entry's hand tests to match |
+| `- Search, button` | Something the screen reader said. One line for each stop, in the order they were met |
+| `*No announcement*` | Nothing was said. `*Not tested*` means the test was not done. `*Not applicable*` goes under a Web test that cannot be done on a Mac; the test itself, in `TODO.md`, says why. Any line wholly in asterisks stands in for speech |
+| `### Replace the name` | The caption of an example, where an app has more than one. The lines below it belong to that example. On the web it is the page's own sentence about the example |
+| `> Note: ...` | A remark of the tester's about the line above it, such as a sound that was not the usual one |
+
+The build refuses anything else in the file and says which line. The sound a screen reader makes by itself at every double tap, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel, is not written down, because it says nothing about the component.
+
+The evidence page and the app's Guidance screen print a test by hand the way they print a recorder's file: the test in square brackets, a caption or a note as a line starting with `#`, silence as `[No announcement]`. The Guidance screen leaves out the blank lines, because there each line is a piece of text of its own.
 
 - **A recording is of what the entry's own components announce, and nothing else.** None of the test app's scaffolding is in it as a readout: not the title, Back and Guidance in the bar at the top of an app's screen, and on the web not the section's heading or its "end of region" line. Developers read these recordings, and to them the rest is noise.
 - **A caption is kept as a comment.** The apps draw a caption above each example, such as "Use Toggle", and the screen reader reads it on the way past. It is not something the component announced, so a walk has it as a line starting with `#`, which names the example below it: `# Use Toggle`. A test by hand has the same line above the steps for that example. The web reference has no captions, but half its sections open with a sentence saying what the example is, and a web walk keeps that sentence the same way: `# A button whose only content is an icon, named by aria-label.` The pages and the Guidance screens print these lines as they are.
@@ -169,8 +192,8 @@ The evidence page prints it as it is laid out here. The app's Guidance screen pr
 - **Only four header lines mean anything to the build:** `# device:`, `# date:`, `# method:` and, in a press, `# target:`, at the top of the file. Any other line starting with `#` is a comment in the transcript: a caption, or a tester's remark starting `# note:`.
 - **A press on the Pixel leaves the title out too.** After pressing a control the walker moves focus away and back, and the title is where it moves to. What TalkBack said there is dropped, so the file goes from `[activated]` to `[moved away and back]`, as it does on the iPhone and the web. Where TalkBack added something of the entry's own as focus left, such as "Out of list", that is kept on a `[moved away]` line.
 - **On the Pixel a line starting `(hint)` is TalkBack's usage hint,** printed under the control it belongs to. A bare `[activated]` means the press was followed by silence.
-- **Claude writes `manual.txt` from the tester's report,** and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. Its date and the `reviewed` line in `data.yaml` are set together.
-- **`record.py` writes the two `auto-` files** and overwrites the one of the same name. It never writes or removes `manual.txt` or `notes.yaml`.
+- **Claude writes `manual.md` from the tester's report,** and never puts the tester's name in it, because the file is shown on the evidence page and in the app. A later test of the same app replaces it. Its date and the `reviewed` line in `data.yaml` are set together.
+- **`record.py` writes the two `auto-` files** and overwrites the one of the same name. It never writes or removes `manual.md` or `notes.yaml`.
 - **A test by hand is shown first.** Where an app has one, the evidence page and the app's Guidance screen put it above the machine's runs. The Evidence section at the foot of the entry's own page quotes it too, in place of an older listening note: one line per phone, with what was said as each element took focus. The Guidance screen then drops its "Last listening note" if that note is older than the test.
 - **Fourteen of the web's press recordings carry a number in their name,** such as `auto-press-01-open-dialog.txt`. They date from October, before the recorder named a press by its label alone. When the web reference is recorded again, remove them, or each of those presses will be listed twice.
 

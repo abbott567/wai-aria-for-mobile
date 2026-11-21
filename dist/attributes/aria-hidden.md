@@ -88,15 +88,15 @@ Every platform skipped the hidden star and read the visible text alone: "Feature
 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-hidden.md).
 
-- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
-- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"; "Featured item"
-- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
-- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
-- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
-- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
-- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
-- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Featured item"
-- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: on focus "Featured item"
+- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026: swiping through, "Featured item"
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Featured item"; "Featured item"
+- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Featured item"
+- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Featured item"
+- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Featured item"
+- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Featured item"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Featured item"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Featured item"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026: swiping through, "Featured item"
 
 Source: [Appt accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable). Back to the [index](../index.md).
 

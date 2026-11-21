@@ -84,15 +84,15 @@ Every platform has a property that names an element, and every screen reader spo
 
 The latest thing heard for each framework. Every recording and the full listening log are on the [evidence page](../evidence/aria-label.md).
 
-- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
-- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
-- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026: on focus "Search, button"
-- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
-- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"; "Search, button, double tap to activate"
-- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: on focus "Search, button"
-- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
-- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: on focus "Search, button"
-- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: on focus "Search, button, double tap to activate"
+- **Web:** tested by hand, Safari on macOS 27.2.1, VoiceOver, 20 Nov 2026: swiping through, "Search, button"
+- **UIKit:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: swiping through, "Search, button"
+- **SwiftUI:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 19 Nov 2026: swiping through, "Search, button"
+- **Android Views:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: swiping through, "Search, button, double tap to activate"
+- **Jetpack Compose:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: swiping through, "Search, button, double tap to activate"; "Search, button, double tap to activate"
+- **React Native on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026: swiping through, "Search, button"
+- **React Native on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: swiping through, "Search, button, double tap to activate"
+- **Flutter on iOS:** tested by hand, iPhone 16e, iOS 27.0.1, VoiceOver, 20 Nov 2026: swiping through, "Search, button"
+- **Flutter on Android:** tested by hand, Pixel 9a, Android 17, TalkBack 17.1.0, 20 Nov 2026: swiping through, "Search, button, double tap to activate"
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label). Back to the [index](../index.md).
 

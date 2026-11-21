@@ -6,16 +6,19 @@ What the screen readers said for [`aria-hidden`](../attributes/aria-hidden.md): 
 
 ## Recordings
 
-Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or say that nothing was announced. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the test that was done, or say that nothing was announced, or that a test was not done or does not apply there. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
 **Tested by hand.** Safari on macOS 27.2.1, VoiceOver, 21 Nov 2026. Moving focus with VoiceOver and pressing the space bar to activate.
 
 ```
+[1. Move right through everything below the heading.]
 # A decorative star that screen readers should skip, then visible text.
-[1. Focus the featured item]
 Featured item
+
+[2. Try to move focus onto the star with the keyboard.]
+[No announcement]
 # note: the star cannot be focused using the keyboard
 ```
 
@@ -31,10 +34,10 @@ Featured item
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 Featured item
 # note: the star and label are focused as a single element, so touching the star focuses the whole element again, not the star. This is expected.
 ```
@@ -50,22 +53,18 @@ Featured item
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
+[1. Swipe right through everything below the title.]
 # Hide one view
-[1. Focus the first featured item]
 Featured item
-
-[2. Touch the first star]
-[No announcement]
-
 # Hide a subtree
-[3. Focus the second featured item]
 Featured item
 
-[4. Touch the second star]
+[2. Put a finger on the star.]
+# Hide one view
 [No announcement]
-
-[5. Touch "New"]
+# Hide a subtree
 [No announcement]
+# note: a finger on "New", which is hidden with the second star, also found nothing
 # note: touching the hidden elements made the same sound as on Flutter, which is also the sound played when tapping empty space in the view
 ```
 
@@ -83,10 +82,10 @@ Featured item
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 ```
 
@@ -101,10 +100,10 @@ Featured item
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 ```
 
@@ -119,10 +118,10 @@ Featured item
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 ```
 
@@ -137,10 +136,10 @@ Featured item
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 ```
 
@@ -155,10 +154,10 @@ Featured item
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 # note: the star did not take focus; a short sound played, like the one for an action that is not allowed
 ```
@@ -174,10 +173,10 @@ Featured item
 **Tested by hand.** Pixel 9a, Android 17, TalkBack 17.1.0, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Focus the featured item]
+[1. Swipe right through everything below the title.]
 Featured item
 
-[2. Touch the star]
+[2. Put a finger on the star.]
 [No announcement]
 ```
 
@@ -196,4 +195,4 @@ Featured item
 
 ---
 
-*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-hidden/](../../src/attributes/aria-hidden/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-hidden/](../../src/attributes/aria-hidden/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.md`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*

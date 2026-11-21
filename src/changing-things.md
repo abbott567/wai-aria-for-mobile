@@ -187,7 +187,7 @@ Rebuild. The note appears on the row's page under Evidence and at the top of its
 
 For React Native and Flutter, the note goes in `evidence/ios/notes.yaml` or `evidence/android/notes.yaml`, and the lines in `data.yaml` say which phone: `reviewed_ios`, `reviewed_android`, `to_hear_ios` and `to_hear_android`.
 
-A whole test by hand, with its numbered steps, is saved differently: as `manual.txt` in the same `evidence` folder. Claude writes that file from your report.
+A whole test by hand, with its numbered steps, is saved differently: as `manual.md` in the same `evidence` folder. Claude writes that file from your report, and you can edit it yourself: it is Markdown, and [the README](README.md#the-evidence-folder) says how it is laid out. Run the build afterwards.
 
 ## Rules for typing text
 

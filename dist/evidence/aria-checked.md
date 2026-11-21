@@ -6,7 +6,7 @@ What the screen readers said for [`aria-checked`](../attributes/aria-checked.md)
 
 ## Recordings
 
-Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or say that nothing was announced. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
+Each run is what the entry's own components announced, and nothing else from the screen. A run marked "Tested by hand" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after "note:", is a remark from the tester. Words in square brackets are not spoken: they give the test that was done, or say that nothing was announced, or that a test was not done or does not apply there. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.
 
 ### Web reference
 
@@ -129,20 +129,20 @@ ticked. Agree to terms. Tick box
 **Tested by hand.** iPhone 16e, iOS 27.0.1, VoiceOver, 21 Nov 2026. Swiping to focus and using double tap to activate.
 
 ```
-[1. Swipe through the checkboxes]
+[1. Swipe right through everything below the title.]
 Agree to terms, checkbox, checked
 Select all, checkbox, mixed
 
-[2. Double tap "Agree to terms"]
+[2. Double tap "Agree to terms". Wait three seconds.]
 Agree to terms, checkbox, unchecked
 
-[3. Move focus away and back to "Agree to terms"]
+[3. Swipe away and come back to it.]
 Agree to terms, checkbox, unchecked
 
-[4. Double tap "Select all"]
+[4. Double tap "Select all". Wait three seconds.]
 Select all, checkbox, mixed
 
-[5. Move focus away and back to "Select all"]
+[5. Swipe away and come back to it.]
 Select all, checkbox, mixed
 ```
 
@@ -239,4 +239,4 @@ partially ticked. Select all. Tick box
 
 ---
 
-*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-checked/](../../src/attributes/aria-checked/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*
+*This page is generated, so do not edit it here. Everything here comes from the `evidence` folders under [src/attributes/aria-checked/](../../src/attributes/aria-checked/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.md`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again. Then rebuild. [How to change things](../../src/changing-things.md).*

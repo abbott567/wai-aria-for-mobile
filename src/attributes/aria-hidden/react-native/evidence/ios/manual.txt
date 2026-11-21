@@ -1,9 +1,0 @@
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-21
-# method: Swiping to focus and using double tap to activate
-
-[1. Focus the featured item]
-Featured item
-
-[2. Touch the star]
-[No announcement]

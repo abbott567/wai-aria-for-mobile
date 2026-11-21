@@ -4,7 +4,7 @@
 Runs the platform's raw recorder, tidies its output into the lines the evidence page prints, and writes
 auto-walk.txt or auto-press-<label>.txt, with a header giving the device, the date and the method, into the
 entry's own folder: src/attributes/<name>/<framework>/evidence/, or under src/roles/ for a role. For React Native and Flutter, which run on both phones, the
-file goes one folder further in: evidence/ios/ or evidence/android/. A test by hand, manual.txt, lives in the same
+file goes one folder further in: evidence/ios/ or evidence/android/. A test by hand, manual.md, lives in the same
 folder and is never touched by this script. Then run `python3 src/build.py` to rebuild the pages.
 The entry is given by its name, the same as its folder under src/attributes or src/roles.
 

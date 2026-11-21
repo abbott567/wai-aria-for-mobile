@@ -291,3 +291,23 @@ Tested by hand, the two SwiftUI examples for aria-labelledby did different thing
 **Why the pairing was thought to work.** It had been heard as "Postcode, text field" on 25 September, on iOS 26, in the earlier combined app, where the example was a row of a list. The code of the pairing is unchanged. iOS has gone to 27 since, and the example now sits on a screen of its own. Which of the two made the difference is not known.
 
 **The decision.** The rating stays Exact, and the page now says what earns it: the field has to be inside `LabeledContent`. That option is first. The pairing stays on the page as a warning. Two fields were added to `data.yaml` to say this: `rating_note`, printed after the rating's meaning, and `warning: true` on an option, which prints "Warning:" before its name. The app's screen is unchanged, with the pairing example still first.
+
+## Tests by hand follow the numbered tests, 21 November 2026
+
+The hand tests had each been written with steps of their own, such as "Focus the label" and "Double tap the text field", worded from the tester's report. The tester then found the numbered tests under each entry in `TODO.md` and asked for the hand tests to follow them. Each `manual.txt` now has every test of its entry, word for word and with its number, and under each what was said. A test that was not done says `[Not tested]`. Where an app has two examples, each one's caption is a comment inside the test.
+
+**What it took.** All 28 files were rewritten. Two tests were added to aria-labelledby in `TODO.md`, coming back to the field and double tapping the label, because the tester had done both in most apps and they had no test to sit under. Every line that had been heard is still in its file. One became a note: in UIKit's aria-hidden test, the finger on "New" had been a step of its own and is now a note under the star test. The line each entry's page quotes from a hand test is now what was said in test 1, the swipe through.
+
+## Tests by hand become Markdown, 21 November 2026
+
+The tester asked for the hand tests to be Markdown, so that they are easier to read: the device, date and method as front matter at the top, and each test as a heading. Each `manual.txt` became `manual.md`. What was said is a list under the test's heading, an example's caption is a smaller heading, silence is `*No announcement*`, and a note is a quoted line starting "Note:".
+
+**What did not change.** The pages and the apps print a test by hand exactly as before, because the build turns the Markdown back into the lines it printed already. All 28 files were converted by script and each read back line for line the same as the file it replaced. After the change the six `guidance.json` files and `STATUS.md` were identical, and the pages differed only in the 44 footers that name the file. So no app needed rebuilding for it.
+
+**Checks the build now makes.** It refuses a line in a `manual.md` that is none of those things and says which line, and it refuses a `manual.txt` left behind.
+
+## A Mobile and a Web set of tests, 21 November 2026
+
+The tests in `TODO.md` were worded for a phone: swipe, double tap, put a finger on. On the Mac the tester moves with the keyboard and presses the space bar or Enter, and a few tests cannot be done at all. The Mac's hand tests had first copied the phone wording, then been reworded one by one. The tester asked for the two to be written out side by side.
+
+**What changed.** Each of the 21 attributes in `TODO.md` now has two numbered sets, Mobile and Web, with the same test under the same number in both. A Web test that cannot be done says "Not applicable" and why, in the list itself. A phone app's `manual.md` uses the Mobile set and the web example's uses the Web set, word for word, and the build now checks every hand test against `TODO.md`: a test worded differently, or missing, stops the build with the two wordings side by side. The roles have no numbered tests yet, so they are not checked.

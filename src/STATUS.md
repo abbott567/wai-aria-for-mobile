@@ -123,12 +123,12 @@ Each app carries its entries' guidance and recordings, and shows them from the G
 
 | App | Version |
 | --- | --- |
-| ARIA UIKit | `37966e4` |
-| ARIA SwiftUI | `3ac8d2f` |
-| ARIA Views | `cec737c` |
-| ARIA Compose | `5fff746` |
-| ARIA RN | `1053adb` |
-| ARIA Flutter | `c9d85d4` |
+| ARIA UIKit | `cb5bcab` |
+| ARIA SwiftUI | `1c518b8` |
+| ARIA Views | `dc5e891` |
+| ARIA Compose | `2b1626f` |
+| ARIA RN | `d16a623` |
+| ARIA Flutter | `44b17fa` |
 
 ## Other open items
 

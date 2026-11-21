@@ -9,7 +9,7 @@ src/roles/<name>/ for the roles. Inside it is one folder per framework:
 
   entry.yaml                    what every framework shares: the web meaning, the summary, the findings
   <framework>/data.yaml         the claim for one framework: its rating, what to ask for, the code
-  <framework>/evidence/         what was heard there: manual.txt (a test by hand), auto-walk.txt and
+  <framework>/evidence/         what was heard there: manual.md (a test by hand), auto-walk.txt and
                                 auto-press-*.txt (the recorders), notes.yaml (earlier listening notes)
   web/evidence/                 the same for the web reference, which has no rating
 
@@ -184,16 +184,110 @@ def recordings(e, framework, system=None):
     return (read_recording(walk) if walk.exists() else None), [read_recording(p) for p in sorted(d.glob("auto-press-*.txt"), key=in_screen_order)]
 
 
+def read_hand_test(path):
+    """A test by hand, manual.md: (header, its lines as the evidence page and the apps print them).
+
+    The file is Markdown, so that it reads well by itself. Between two lines of --- at the top are the device,
+    the date and the method. After that each of the entry's numbered tests is a heading, and under it:
+
+      ## 1. Swipe right through ...   the test, word for word from TODO.md
+      - Search, button                something the screen reader said
+      *No announcement*               nothing was said. *Not tested* says the test was not done. Any line wholly
+                                      in asterisks stands in for speech
+      ### Use Toggle                  the caption of the example that the lines below it belong to
+      > Note: ...                     a remark of the tester's about the line above
+
+    It is printed the way a recorder's file is: the test in square brackets, a caption or a note as a line
+    starting with #. Anything else in the file is a mistake, and this says which line.
+    """
+    text = path.read_text()
+    where = str(path.relative_to(ROOT))
+    m = re.match(r"---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise ValueError(f"{where}: this should start with the device, the date and the method between two lines of ---")
+    try:
+        meta = yaml.safe_load(m.group(1))
+    except yaml.YAMLError:
+        meta = None
+    if not isinstance(meta, dict) or not all(meta.get(k) for k in ("device", "date", "method")) or not isinstance(meta.get("date"), datetime.date):
+        raise ValueError(f"{where}: between the two lines of --- there should be `device:`, `date:` (as 2026-11-21) and `method:`, one to a line")
+    lines, in_test = [], False
+    for n, l in enumerate(m.group(2).splitlines(), start=m.group(1).count("\n") + 4):
+        l = l.rstrip()
+        test, caption = re.fullmatch(r"## (\d+\. .+)", l), re.fullmatch(r"### (.+)", l)
+        said, remark, note = re.fullmatch(r"- (.+)", l), re.fullmatch(r"\*([^*].*)\*", l), re.fullmatch(r"> [Nn]ote: (.+)", l)
+        if not l:
+            continue
+        if test:
+            lines += ([""] if lines else []) + [f"[{test.group(1)}]"]
+            in_test = True
+        elif not in_test:
+            raise ValueError(f"{where}, line {n}: \"{l}\" comes before the first test. A test is a heading such as `## 1. Swipe right through everything below the title.`")
+        elif caption:
+            lines.append("# " + caption.group(1))
+        elif said:
+            lines.append(said.group(1))
+        elif remark:
+            lines.append(f"[{remark.group(1)}]")
+        elif note:
+            lines.append("# note: " + note.group(1))
+        else:
+            raise ValueError(f"{where}, line {n}: the build does not know what \"{l}\" is. Something that was said starts `- `; `*No announcement*` is for silence; a caption starts `### `; a note starts `> Note: `")
+    return dict(meta), lines
+
+
+_todo_tests = None
+
+
+def todo_tests(name):
+    """The numbered tests TODO.md gives for one entry: {"mobile": [...], "web": [...]}, or None if it has none yet.
+
+    Under an entry's heading in TODO.md are two lists, after "**Mobile:**" and "**Web:**". The phone apps' tests
+    by hand use the first and the web example's the second, word for word.
+    """
+    global _todo_tests
+    if _todo_tests is None:
+        _todo_tests = {}
+        text = (ROOT / "TODO.md").read_text()
+        for section in re.split(r"^### ", text, flags=re.M)[1:]:
+            title, _, body = section.partition("\n")
+            sets = {}
+            for label, key in (("Mobile", "mobile"), ("Web", "web")):
+                m = re.search(rf"^\*\*{label}:\*\*\n\n((?:\d+\. .*\n)+)", body, re.M)
+                if m:
+                    sets[key] = [l.strip() for l in m.group(1).splitlines()]
+            if sets:
+                _todo_tests[title.strip()] = sets
+    return _todo_tests.get(name)
+
+
+def wrong_tests(e, framework, system=None):
+    """What is wrong with the headings of a test by hand, set against the entry's tests in TODO.md; None if nothing."""
+    test, sets = hand_test(e, framework, system), todo_tests(entry_key(e))
+    if not test or not sets:
+        return None
+    which = "web" if framework == "web" else "mobile"
+    want = sets.get(which)
+    if not want:
+        return None
+    have = [l[1:-1] for l in test[1] if re.fullmatch(r"\[\d+\. .*\]", l)]
+    where = str((evidence_dir(entry_key(e), framework, system) / "manual.md").relative_to(ROOT))
+    for h, w in zip(have, want):
+        if h != w:
+            return f"{where}: its test \"{h}\" is not one of this entry's {which.capitalize()} tests in TODO.md, where that test reads \"{w}\". Make the two the same"
+    if len(have) != len(want):
+        return f"{where}: it has {len(have)} tests and TODO.md lists {len(want)} under {which.capitalize()} for this entry. Every test should be there, with *Not tested* under one that was not done"
+    return None
+
+
 def hand_test(e, framework, system=None):
     """(header, lines) of the test a person ran by hand, or None.
 
-    manual.txt sits beside the machine's recordings and is laid out the same way, with a blank line after the
-    header and between one step and the next. A line in square brackets is the step that was taken; the lines
-    after it are what the screen reader said, as reported. The recorders never write this file, so recording
-    an entry again leaves it alone.
+    manual.md sits beside the machine's recordings. read_hand_test says how it is laid out. The recorders
+    never write this file, so recording an entry again leaves it alone.
     """
-    f = evidence_dir(entry_key(e), framework, system) / "manual.txt"
-    return read_recording(f) if f.exists() else None
+    f = evidence_dir(entry_key(e), framework, system) / "manual.md"
+    return read_hand_test(f) if f.exists() else None
 
 
 sys.path.insert(0, str(HERE / "apps"))
@@ -229,20 +323,21 @@ def option_name(o):
 
 
 def hand_summary(test):
-    """A test by hand in one line: the device, the date, and what was said as each element took focus.
+    """A test by hand in one line: the device, the date, and what was said on the way through the entry.
 
-    The steps of a test are numbered lines in square brackets. Only the ones that begin "Focus" are quoted here,
-    since they are how the element reads; what a double tap gave is on the evidence page with the rest.
+    The steps of a test are the entry's numbered tests from TODO.md, each on a line in square brackets. The first
+    is always the swipe through everything, which is how the elements read, so that is what is quoted here;
+    what a double tap gave is on the evidence page with the rest.
     """
     meta, lines = test
     said, on = [], False
     for l in lines:
-        step = re.match(r"\[\d+\. (.*)\]$", l)
+        step = re.match(r"\[(\d+)\. .*\]$", l)
         if step:
-            on = step.group(1).startswith("Focus")
+            on = step.group(1) == "1"
         elif on and l.strip() and not l.startswith(("#", "[")):
             said.append(l)
-    heard = "on focus " + "; ".join(f'"{l}"' for l in said) if said else "the steps and what was said are on the evidence page"
+    heard = "swiping through, " + "; ".join(f'"{l}"' for l in said) if said else "the steps and what was said are on the evidence page"
     return f"tested by hand, {meta['device']}, {fmt_date(meta['date'])}: {heard}"
 
 
@@ -377,7 +472,7 @@ def render_evidence(e):
     out = [banner(f"the files under {source(e)}/"), "", f"# {title(e)}: evidence", "",
            f"What the screen readers said for [{title(e)}](../{page(e)}): the tests by hand and the machine recordings first, then every listening note, newest first.", "",
            "## Recordings", "",
-           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after \"note:\", is a remark from the tester. Words in square brackets are not spoken: they give the step taken, or say that nothing was announced. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
+           "Each run is what the entry's own components announced, and nothing else from the screen. A run marked \"Tested by hand\" is a person's own test with a real swipe and double tap, the words as they reported them. The other runs are verbatim from the recorders. A line starting with # is a comment: it names or describes the example below it, or, after \"note:\", is a remark from the tester. Words in square brackets are not spoken: they give the test that was done, or say that nothing was announced, or that a test was not done or does not apply there. (hint) marks TalkBack's hint. At a double tap the screen reader makes a sound of its own, a pop from VoiceOver on the iPhone and a thud from TalkBack on the Pixel. It is the same for every control, so it is not written down; a different sound is given in a note. On iOS the recorders read VoiceOver's Caption Panel by OCR, so a stray character is possible. Activations in the recordings were made by the recorder, not by a double tap, so they show what the app announced and how the control read afterwards, but not always what the screen reader says at the moment of a real double tap.", ""]
     any_ = False
     for framework, system, heading in HEARD_IN:
         walk, presses = recordings(e, framework, system)
@@ -398,7 +493,7 @@ def render_evidence(e):
     notes.sort(key=lambda t: (-t[0]["date"].toordinal(), t[1], -t[2]))     # newest first; within a day by framework, latest written first
     out += [f"- **{label}:** {heard_line(h)}" for h, _, _, label in notes] or ["No listening note yet."]
     out.append("")
-    out += footer(f"{OUT}/evidence/{key}.md", f"Everything here comes from the `evidence` folders under [{source(e)}/](/{source(e)}/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.txt`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again.")
+    out += footer(f"{OUT}/evidence/{key}.md", f"Everything here comes from the `evidence` folders under [{source(e)}/](/{source(e)}/), one for each framework: the listening notes are `notes.yaml`, a test by hand is `manual.md`, and the machine's recordings are the `auto-` files. Edit the notes there; to replace a machine recording, record it again.")
     return "\n".join(out)
 
 
@@ -642,7 +737,7 @@ def read_yaml(path):
                  f"(In the reader's own words: {getattr(err, 'problem', None) or err}.)")
 
 
-EVIDENCE_FILES = re.compile(r"manual\.txt|auto-walk\.txt|auto-press-.+\.txt|notes\.yaml")
+EVIDENCE_FILES = re.compile(r"manual\.md|auto-walk\.txt|auto-press-.+\.txt|notes\.yaml")
 
 
 def misplaced(folder):
@@ -663,7 +758,7 @@ def misplaced(folder):
             if f.parent in wanted and EVIDENCE_FILES.fullmatch(f.name):
                 continue
             where = " or ".join(rel(d) + "/" for d in sorted(wanted))
-            bad.append(f"{rel(f)}: the build does not read a file here. Evidence for this framework goes in {where}, and is named manual.txt, auto-walk.txt, auto-press-<label>.txt or notes.yaml")
+            bad.append(f"{rel(f)}: the build does not read a file here. Evidence for this framework goes in {where}, and is named manual.md, auto-walk.txt, auto-press-<label>.txt or notes.yaml")
     return bad
 
 
@@ -746,6 +841,12 @@ def load_entry(folder, bad):
             c["heard"] = [h for n in found for h in n]
         e["platforms"][k] = c
     for framework, system, _ in HEARD_IN:
+        try:
+            mismatch = wrong_tests(e, framework, system)
+            if mismatch:
+                bad.append(mismatch)
+        except ValueError as mistake:
+            bad.append(str(mistake))
         found = scaffolding_line(e, framework, system)
         if found:
             bad.append(f"{rel(evidence_dir(folder.name, framework, system) / 'auto-walk.txt')}: this walk has {found[1]} in it, \"{found[0]}\". A walk is of what the entry's own components announce. Record it again")

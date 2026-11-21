@@ -74,7 +74,7 @@ The minimum useful line, when you are short of time, is `<entry> <framework> <la
 
 ## What happens to each report
 
-For each report, Claude saves a test by hand as `manual.txt`, or a single observation as a note in `notes.yaml`, in that framework's `evidence` folder for the entry, marks the cell reviewed in its `data.yaml`, changes the rating where you say it is wrong, corrects the option paragraph where you say the option is wrong, and rebuilds the pages. Where you say a component is broken, Claude fixes the app, reinstalls it, and puts the cell back under "Next" in [STATUS.md](STATUS.md) with what to listen for.
+For each report, Claude saves a test by hand as `manual.md`, or a single observation as a note in `notes.yaml`, in that framework's `evidence` folder for the entry, marks the cell reviewed in its `data.yaml`, changes the rating where you say it is wrong, corrects the option paragraph where you say the option is wrong, and rebuilds the pages. Where you say a component is broken, Claude fixes the app, reinstalls it, and puts the cell back under "Next" in [STATUS.md](STATUS.md) with what to listen for.
 
 After each batch, check:
 
