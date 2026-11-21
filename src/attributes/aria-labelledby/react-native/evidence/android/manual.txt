@@ -9,11 +9,11 @@ Postcode
 [No announcement]
 
 [3. Focus the text field]
-Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 [4. Double tap the text field]
 Postcode, showing English UK qwerty
 # note: "showing English UK qwerty" was about the keyboard, not the field
 
 [5. Move focus away and back]
-Editing, Postcode, edit box for Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view

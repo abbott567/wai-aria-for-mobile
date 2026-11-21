@@ -83,14 +83,14 @@ Postcode
 
 ```
 [1. Focus the text field]
-Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+Edit box, Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 [2. Double tap the text field]
 Showing English UK qwerty
 # note: the announcement was about the keyboard, not the field
 
 [3. Move focus away and back]
-Editing, edit box, Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+Editing, edit box, Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -112,14 +112,14 @@ Postcode
 [No announcement]
 
 [3. Focus the text field]
-Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 [4. Double tap the text field]
 Showing English UK qwerty
 # note: the announcement was about the keyboard, not the field
 
 [5. Move focus away and back]
-Editing, edit box for Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -168,14 +168,14 @@ Postcode
 [No announcement]
 
 [3. Focus the text field]
-Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, tap with three fingers to view
+Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 [4. Double tap the text field]
 Postcode, showing English UK qwerty
 # note: "showing English UK qwerty" was about the keyboard, not the field
 
 [5. Move focus away and back]
-Editing, Postcode, edit box for Postcode, double tap and hold to long press, actions available, tap with three fingers to view
+Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
@@ -207,14 +207,14 @@ Postcode
 [No announcement]
 
 [3. Focus the text field]
-Edit box, Postcode, double tap to edit text, actions available, tap with three fingers to view
+Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view
 
 [4. Double tap the text field]
 Showing English UK qwerty, ARIA Flutter
 # note: the announcement was about the keyboard and the app's name, not the field
 
 [5. Move focus away and back]
-Editing, edit box, Postcode, actions available, tap with three fingers to view
+Editing, edit box, Postcode, actions available, use tap with three fingers to view
 ```
 
 **Walking through the entry.** Pixel 9a, Android 17, TalkBack 17.1.0, 18 Nov 2026. TalkBack's own log; focus moved by the instrumentation walker.
