@@ -4,7 +4,7 @@ date: 2026-11-21
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
 ### Use the CheckBox widget
 
@@ -14,7 +14,7 @@ method: Swiping to focus and using double tap to activate
 
 - Ticked, Agree to terms, tick box, double tap to toggle
 
-## 2. Double tap "Agree to terms". Wait three seconds.
+## 2. Double tap "Agree to terms" and wait three seconds
 
 ### Use the CheckBox widget
 
@@ -24,7 +24,7 @@ method: Swiping to focus and using double tap to activate
 
 - Not ticked
 
-## 3. Swipe away and come back to it.
+## 3. Swipe away and come back to it
 
 ### Use the CheckBox widget
 
@@ -34,12 +34,12 @@ method: Swiping to focus and using double tap to activate
 
 - Not ticked, Agree to terms, tick box, double tap to toggle
 
-## 4. Double tap "Select all". Wait three seconds.
+## 4. Double tap "Select all" and wait three seconds
 
 *Not applicable*
 
 > Note: this app has no "Select all"; its second "Agree to terms" is under tests 2 and 3
 
-## 5. Swipe away and come back to it.
+## 5. Swipe away and come back to it
 
 *Not applicable*

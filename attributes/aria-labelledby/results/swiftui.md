@@ -4,7 +4,7 @@ date: 2026-11-21
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
 ### Pair the label with the field
 
@@ -15,7 +15,7 @@ method: Swiping to focus and using double tap to activate
 
 - Postcode, text field, double tap to edit
 
-## 2. Double tap the "Postcode" field and wait for the keyboard.
+## 2. Double tap the "Postcode" field and wait for the keyboard
 
 ### Pair the label with the field
 
@@ -27,7 +27,7 @@ method: Swiping to focus and using double tap to activate
 
 - Insertion point at end
 
-## 3. Swipe away and come back to the field.
+## 3. Swipe away and come back to the field
 
 ### Pair the label with the field
 
@@ -37,7 +37,7 @@ method: Swiping to focus and using double tap to activate
 
 - Postcode, text field, is editing, character mode, insertion point at start, use the rotor to access misspelled words
 
-## 4. Double tap the "Postcode" label. Wait three seconds.
+## 4. Double tap the "Postcode" label and wait three seconds
 
 ### Pair the label with the field
 

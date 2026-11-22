@@ -11,22 +11,22 @@ The order is the order below. Work on one at a time.
 3. **Tests.** You run the tests in `tests.md` in each place that changed and say what you heard. Claude writes it into `results/`.
 4. **Page.** Claude brings the page into line with what you heard, and proposes a rating for each framework. You decide.
 
-## aria-label
+## aria-label: done
 
 [Page](attributes/aria-label/README.md) · [Tests](attributes/aria-label/tests.md) · [Results](attributes/aria-label/results/)
 
-This page is the model for the others. Its layout was set on 22 November: Why, Overview, Values, Test examples, Developer guidance with "Do" and "Don't" code, Test results.
+Finished on 22 November. Its page is the model for the others.
 
-- [x] **Values.** The value is a string. Agreed on 22 November: every app shows two examples, "An icon with no text" (the "Search" button) and "Visible text replaced" (a button showing "X", named "Close").
-- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order. The Compose app also has a third, under a caption that starts "Don't": a mistake shown on purpose, so that you can hear it go wrong.
-- [x] **Tested by hand in all nine places.** All three tests, in all nine places, on 22 November, including the Compose "Don't" example.
-- [ ] **Page and ratings.** The page has the code for every example. Each "Not tested yet" on it is waiting for the tests above. Every framework is rated Exact; to confirm once "Close" has been heard.
+- [x] **Values.** The value is a string. Every app shows two examples, "An icon with no text" (the "Search" button) and "Visible text replaced" (a button showing "X", named "Close").
+- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order. The Compose app also has a third, under a caption that starts "Don't": a mistake shown on purpose.
+- [x] **Tested by hand in all nine places.** All three tests, on 22 November, including the Compose "Don't" example.
+- [x] **Page and ratings.** Agreed on 22 November: Exact for all six frameworks.
 
 ## aria-labelledby
 
 [Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
 
-- [ ] **Values.** The specification's value is on the page: a list of one or more ids. The list of examples is still to agree. No app shows a field named from more than one label yet.
+- [ ] **Values.** The specification's value is on the page: a list of one or more ids. The test examples are still to agree. No app shows a field named from more than one label yet.
 - [ ] **Every app shows every value.** To check against that list.
 - [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
 - [ ] **Page and ratings.** To confirm once the examples are settled.
@@ -40,7 +40,7 @@ Found in testing, and already on the page:
 
 [Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/results/)
 
-- [ ] **Values.** The specification's three values are on the page. The list of examples is still to agree. Every app shows `true` only.
+- [ ] **Values.** The specification's three values are on the page. The test examples are still to agree. Every app shows `true` only.
 - [ ] **Every app shows every value.** To check against that list.
 - [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
 - [ ] **Page and ratings.** Every framework is rated Exact, and the star was hidden everywhere. To confirm once the examples are settled.
@@ -49,19 +49,26 @@ Found in testing, and already on the page:
 
 [Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/results/)
 
-- [ ] **Values.** The specification's four values are on the page. The list of examples is still to agree.
+- [ ] **Values.** The specification's four values are on the page. The test examples are still to agree.
 - [ ] **Every app shows every value.** Known gap: UIKit and Views have no half-ticked "Select all", so the mixed value has never been heard there.
 - [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
 - [ ] **Page and ratings.** To confirm once the examples are settled.
 
 Found in testing, and already on the page:
 
-- **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The page also suggests putting the half-ticked state in the label; nobody has heard that work, so say if it should come out.
+- **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The untested suggestion to put the half-ticked state in the label came off the page on 22 November, under the rule that the page gives only what was tested.
 - **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked.
 
-## After aria-label
+## The other three pages
 
-- [ ] **Redo the other three pages to match.** aria-labelledby, aria-hidden and aria-checked still have the earlier layout. Once aria-label is finished, each gets the same sections, with its test examples agreed first.
+On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label, using what the apps show today. Nothing in the apps changed, and no result was lost. Each page says under "Test examples" that its examples have not been agreed.
+
+For each of the three, in order, what is left is the same:
+
+1. Agree the test examples, so that every value is covered.
+2. Change the apps to show them, with the same content in the same order.
+3. Test what changed.
+4. Finish the page and agree the ratings.
 
 ## Decisions only you can make
 

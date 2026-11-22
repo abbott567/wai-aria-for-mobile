@@ -1,10 +1,14 @@
 # `aria-labelledby`
 
-**On the web:** Names an element from the text of another element, such as a visible label beside a field.
+## Why
 
-A web screen reader said: "Postcode edit text"
+A field or control often has its name written beside it as visible text. Linking the two means a screen reader announces that text as the element's name, so the name people see and the name people hear are the same, and stay the same if the text changes.
 
-**In short:** Naming one element from another. Real on Android Views, and on SwiftUI when the field is inside `LabeledContent`; absent on Compose, React Native's iOS side and Flutter.
+## Overview
+
+**On the web:** Names an element from the text of one or more other elements, such as a visible label beside a field.
+
+**On mobile:** Only Android Views has a real link between a label and a field. SwiftUI gives the same result when the field is inside `LabeledContent`. Everywhere else the name has to be written into the field itself.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -18,95 +22,197 @@ Taken from the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#
 | --- | --- |
 | A list of one or more ids | The elements whose text names this element. There is no default and no fixed list of values |
 
-The specification adds two things. Where no visible label is possible, authors should use `aria-label` instead. And where an element has both, `aria-labelledby` wins.
+The specification adds two things.
 
-**Still to do:** agree the examples every app must show so that each of these values is covered, and check the apps against that list.
+1. Where no visible label is possible, authors should use `aria-label` instead.
 
-## What to ask for
+2. Where an element has both, `aria-labelledby` wins.
 
-Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+## Test examples
+
+The test examples for `aria-labelledby` have not been agreed yet. This is what the test apps show today:
+
+1. **A field named by one label**: A text field beside the visible text "Postcode", which should announce its name as "Postcode".
+
+The SwiftUI app builds this two ways, each under its own caption. No app shows a field named by more than one label, which the value allows.
+
+## Developer guidance
+
+Each option below is guidance on how to implement similar behaviours to `aria-labelledby` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
 ### iOS
 
 #### UIKit
 
-**Workaround.** There is no API for this. The meaning can be carried another way, such as in the label, the hint or the reading order, and the result sounds different from the web.
+**Workaround**: There is no API that links one element to another. The name has to be written into the field by hand.
 
-**Write the label into the field.** There is no reference between elements in UIKit, so set the field's `accessibilityLabel` to the text of the visible label, for example "Postcode". VoiceOver then reads "Postcode, text field". Keep the two in sync if the label text can change.
+Set the field's `accessibilityLabel` to the text of the visible label. Keep the two in sync if the label text can change.
 
-Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+**A field named by one label**
+
+VoiceOver announces "Postcode" for the label, then "Postcode, text field, double tap to edit" for the field.
+
+Do:
+```swift
+let label = UILabel()
+label.text = "Postcode"
+
+let field = UITextField()
+field.borderStyle = .roundedRect
+field.accessibilityLabel = "Postcode"
+```
+
+Docs: [UIKit: accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
 
 #### SwiftUI
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear. This holds only when the field sits inside `LabeledContent`. Pairing the label with the field, which is the other way SwiftUI offers, did not name the field.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-labelledby` on the web. This holds only when the field sits inside `LabeledContent`.
 
-**Use LabeledContent.** Put the field inside `LabeledContent("Postcode") { TextField(...) }`. This is what makes SwiftUI Exact here. VoiceOver reads one element, "Postcode, text field", named from the label, and the label is not a separate stop.
+Put the field inside `LabeledContent`. VoiceOver names the field from the label, and reads the two as one element.
 
-Docs: [LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent), [TextField](https://developer.apple.com/documentation/swiftui/textfield)
+**A field named by one label**
 
-**Warning: Pair the label with the field.** Do not rely on `.accessibilityLabeledPair(role:id:in:)` to name a field. With `role: .label` on the label and `role: .content` on the field, VoiceOver on iOS 27 read the field as "Text field", with no name, and "Postcode" as a separate stop before it. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
+VoiceOver announces "Postcode, text field, double tap to edit". The label is not a separate stop.
 
-Docs: [accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
+Do:
+```swift
+LabeledContent("Postcode") {
+    TextField("", text: $postcode)
+}
+```
 
-What the user hears with VoiceOver: "Postcode, Text field"
+Do not rely on `.accessibilityLabeledPair(role:id:in:)` to name the field. Heard on 21 November 2026: VoiceOver announced "Postcode" for the label, then "Text field, double tap to edit" for the field, with no name. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
+
+Don't:
+```swift
+HStack {
+    Text("Postcode")
+        .accessibilityLabeledPair(role: .label, id: "postcode", in: namespace)
+    TextField("", text: $postcode)
+        .accessibilityLabeledPair(role: .content, id: "postcode", in: namespace)
+}
+```
+
+Docs:
+- [SwiftUI: LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent)
+- [SwiftUI: TextField](https://developer.apple.com/documentation/swiftui/textfield)
+- [SwiftUI: accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
 
 ### Android
 
 #### Android Views
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-labelledby` on the web.
 
-**Set labelFor.** On the label `TextView`, set `labelFor` to the id of the field (or call `setLabeledBy()` on the field's node). TalkBack reads the field as "Postcode, edit box for Postcode".
+On the label, set `labelFor` to the id of the field. TalkBack then names the field from the label.
 
-Docs: [TextView](https://developer.android.com/reference/android/widget/TextView), [View.setLabelFor](https://developer.android.com/reference/android/view/View#setLabelFor(int)), [AccessibilityNodeInfoCompat.setLabeledBy](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setLabeledBy(android.view.View))
+**A field named by one label**
+
+TalkBack announces "Postcode" for the label, then "Postcode, edit box for Postcode, double tap to edit text" for the field, followed by its usual hints.
+
+Do:
+```kotlin
+val field = EditText(context).apply { id = View.generateViewId() }
+
+val label = TextView(context).apply {
+    text = "Postcode"
+    labelFor = field.id
+}
+```
+
+Docs: [Android Views: View.setLabelFor](https://developer.android.com/reference/android/view/View#setLabelFor(int))
 
 #### Jetpack Compose
 
-**None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+**None**: Nothing links one composable to another. Put the label in the field itself.
 
-**Put the label in the field.** Compose has no way to link two composables, so pass the visible label text as the field's own `label` parameter, `TextField(label = { Text("Postcode") })`, or set `contentDescription` on the field. TalkBack reads "Edit box, Postcode".
+Pass the visible label text as the field's own `label`. The label is then part of the field, not a separate element.
 
-Docs: [TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+**A field named by one label**
 
-What the user hears with TalkBack: "Edit box for Postcode"
+TalkBack announces "Edit box, Postcode, double tap to edit text", followed by its usual hints. There is one stop: the label is not announced on its own.
+
+Do:
+```kotlin
+TextField(
+    value = postcode,
+    onValueChange = { postcode = it },
+    label = { Text("Postcode") }
+)
+```
+
+Docs: [Jetpack Compose: TextField](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 
 ### React Native
 
-**None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+**None**: `aria-labelledby` exists, but it works on Android only. On iOS nothing links a label to a field, and the rating is set by the phone that does worse.
 
-**Label by id on Android, label text on iOS.** Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too. With both set, TalkBack says the name twice, "Postcode, edit box for Postcode", and VoiceOver says it once, "Postcode, text field".
+Give the label a `nativeID` and set `aria-labelledby` to it on the field, which names the field on Android. Also set `accessibilityLabel` on the field to the same text, which names it on iOS.
 
-Docs: [nativeID](https://reactnative.dev/docs/view#nativeid), [aria-labelledby](https://reactnative.dev/docs/accessibility#aria-labelledby-android), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
+**A field named by one label**
+
+VoiceOver announces "Postcode, text field, double tap to edit" for the field. TalkBack announces "Postcode, edit box for Postcode, double tap to edit text", followed by its usual hints. On Android both settings apply, so the name is said twice.
+
+Do:
+```tsx
+<Text nativeID="postcode-label">Postcode</Text>
+<TextInput
+  aria-labelledby="postcode-label"
+  accessibilityLabel="Postcode"
+  value={postcode}
+  onChangeText={setPostcode}
+/>
+```
+
+Docs:
+- [React Native: nativeID](https://reactnative.dev/docs/view#nativeid)
+- [React Native: aria-labelledby](https://reactnative.dev/docs/accessibility#aria-labelledby-android)
+- [React Native: accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-**None.** Nothing carries this. Ask for the meaning to be in the visible text or the label instead.
+**None**: Nothing links one widget to another. Put the label in the field itself.
 
-**Put the label in the field.** Give the field its own `Semantics(label:)` with the visible label's text. There is no element reference in Flutter's mobile bridges.
+Wrap the field in `Semantics(label: ...)` with the visible label's text.
 
-Docs: [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
+**A field named by one label**
 
-## Why
+VoiceOver announces "Postcode" for the label, then "Postcode, text field, double tap to edit" for the field. TalkBack announces "Postcode", then "Edit box, Postcode, double tap to edit text", followed by its usual hints.
 
-The web, Android Views and SwiftUI all produced a field named by a separate label: "Postcode edit text", "Edit box for Postcode" and "Postcode, text field". The SwiftUI result went beyond Apple's documentation, which describes the labelled pair as a navigation aid; on iOS 26 it named the field. In the current test app on iOS 27 it did not: the paired field was read as "Text field", and only `LabeledContent` gave "Postcode, text field". UIKit has no reference at all, so the label text has to be written into the field's own label. Compose has no way to link two composables, which Appt confirms with an open Google issue; React Native's prop is Android only; Flutter has no reference. The entry rates None overall because three platforms have nothing, not because the idea fails where it exists.
+Do:
+```dart
+Row(
+  children: [
+    const Text('Postcode'),
+    Semantics(
+      label: 'Postcode',
+      child: const TextField(),
+    ),
+  ],
+)
+```
 
-## Tested by hand
+Docs:
+- [Flutter: Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+- [Flutter: SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
 
-Every result below is a person's own test with a real screen reader. The tests are in [tests.md](tests.md).
+## Test results
 
-| Where | What was said | Tested |
+Every result below is a real test, by a real person, using a real screen reader. The tests are in [tests.md](tests.md), and what was announced in each place is in its results file.
+
+The tests cover screen readers only. Voice control has not been tested.
+
+| Platform | Results | Date |
 | --- | --- | --- |
-| Web example, Safari on the Mac | [results/web.md](results/web.md) | 21 Nov 2026 |
-| ARIA SwiftUI, iPhone | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
-| ARIA UIKit, iPhone | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
-| ARIA RN, iPhone | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
-| ARIA Flutter, iPhone | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
-| ARIA Compose, Pixel | [results/compose.md](results/compose.md) | 21 Nov 2026 |
-| ARIA Views, Pixel | [results/views.md](results/views.md) | 21 Nov 2026 |
-| ARIA RN, Pixel | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
-| ARIA Flutter, Pixel | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
-
-Earlier listening notes and the machine's recordings for this attribute are in the archive, on its [old evidence page](../../archive/before-reset/dist/evidence/aria-labelledby.md). They have not been checked against these tests.
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label).
 

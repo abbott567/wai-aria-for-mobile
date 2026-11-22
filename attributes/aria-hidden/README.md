@@ -1,10 +1,14 @@
 # `aria-hidden`
 
-**On the web:** Removes decoration from the screen reader entirely.
+## Why
 
-A web screen reader said: "Featured item, with the star skipped"
+Decoration, such as an icon beside text that already says the same thing, is noise to someone using a screen reader. Hiding it means they hear the content once, and do not land on something that tells them nothing.
 
-**In short:** Hiding decoration from the screen reader. Exact everywhere.
+## Overview
+
+**On the web:** Removes an element, and everything inside it, from what a screen reader can reach.
+
+**On mobile:** Behaviour can be replicated exactly on every framework.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -20,99 +24,176 @@ Taken from the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#
 | `false` | "The element is exposed to the accessibility API as if it was rendered." |
 | `undefined` (the default) | "The element's hidden state is determined by the user agent based on whether it is rendered." |
 
-The specification warns that `aria-hidden="false"` "is known to work inconsistently in browsers". It also says that authors who hide visible content must make sure the same meaning and function is still given to assistive technology another way.
+The specification adds two things.
 
-**Still to do:** agree the examples every app must show so that each of these values is covered, and check the apps against that list.
+1. `aria-hidden="false"` "is known to work inconsistently in browsers".
 
-## What to ask for
+2. Authors who hide visible content must make sure the same meaning and function is still given to assistive technology another way.
 
-Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+## Test examples
+
+The test examples for `aria-hidden` have not been agreed yet. This is what the test apps show today:
+
+1. **A hidden star**: A decorative star beside the text "Featured item". Only "Featured item" should be announced, and the star should not be reachable by touch.
+
+That covers the value `true` only. The UIKit app also shows a second way, which hides a container and everything in it. No app shows `false` or the default.
+
+## Developer guidance
+
+Each option below is guidance on how to implement similar behaviours to `aria-hidden` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
 ### iOS
 
 #### UIKit
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Hide one view.** Set `isAccessibilityElement = false` on the decorative view so VoiceOver skips it.
+Set `isAccessibilityElement = false` on the decorative view. To hide a container and everything inside it, set `accessibilityElementsHidden = true` on the container.
 
-Docs: [isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+**Hide one view**
 
-**Hide a subtree.** Set `accessibilityElementsHidden = true` on the container to hide everything inside it.
+VoiceOver announces "Featured item". Touching the star announces nothing.
 
-Docs: [accessibilityElementsHidden](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementshidden)
+Do:
+```swift
+let star = UIImageView(image: UIImage(systemName: "star.fill"))
+star.isAccessibilityElement = false
+```
+
+**Hide a subtree**
+
+VoiceOver announces "Featured item". Touching the star, or the word "New" beside it, announces nothing.
+
+Do:
+```swift
+let badge = UIStackView(arrangedSubviews: [star, newLabel])
+badge.accessibilityElementsHidden = true
+```
+
+Docs:
+- [UIKit: isAccessibilityElement](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/isaccessibilityelement)
+- [UIKit: accessibilityElementsHidden](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementshidden)
 
 #### SwiftUI
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Hide the view.** Add `.accessibilityHidden(true)` to the decorative view. VoiceOver skips it and reads the next element.
+Add `.accessibilityHidden(true)` to the decorative view.
 
-Docs: [accessibilityHidden](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:))
+**A hidden star**
 
-What the user hears with VoiceOver: "Featured item, with the star skipped"
+VoiceOver announces "Featured item". Touching the star announces "Featured item" again: SwiftUI treats the star and the text as one element, and the star itself is never announced.
+
+Do:
+```swift
+HStack {
+    Image(systemName: "star.fill")
+        .accessibilityHidden(true)
+    Text("Featured item")
+}
+```
+
+Docs: [SwiftUI: accessibilityHidden](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:))
 
 ### Android
 
 #### Android Views
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Mark it not important.** Set `importantForAccessibility` to `no` on the view (`noHideDescendants` for a whole subtree). TalkBack skips it.
+Set `importantForAccessibility` to `no` on the decorative view.
 
-Docs: [View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
+**A hidden star**
+
+TalkBack announces "Featured item". Touching the star announces nothing.
+
+Do:
+```kotlin
+TextView(context).apply {
+    text = "★"
+    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+}
+```
+
+Docs: [Android Views: View.setImportantForAccessibility](https://developer.android.com/reference/android/view/View#setImportantForAccessibility(int))
 
 #### Jetpack Compose
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Hide the node.** Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`.
+Add `Modifier.semantics { hideFromAccessibility() }` to the decorative composable. This replaced the older `invisibleToUser()`.
 
-Docs: [semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+**A hidden star**
 
-**Decorative image.** Pass `contentDescription = null` to the `Image` or `Icon`; it is then skipped.
+TalkBack announces "Featured item". Touching the star announces nothing.
 
-Docs: [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary), [Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [Icon](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
+Do:
+```kotlin
+Row {
+    Text("★", Modifier.semantics { hideFromAccessibility() })
+    Text(" Featured item")
+}
+```
 
-What the user hears with TalkBack: "Featured item, with the star skipped"
+Docs: [Jetpack Compose: semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 ### React Native
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Hide it.** Add `aria-hidden` to the element. It becomes `accessibilityElementsHidden` on iOS and `importantForAccessibility="no"` on Android.
+Add `aria-hidden` to the decorative element.
 
-Docs: [aria-hidden](https://reactnative.dev/docs/accessibility#aria-hidden), [accessibilityElementsHidden](https://reactnative.dev/docs/accessibility#accessibilityelementshidden-ios), [importantForAccessibility](https://reactnative.dev/docs/accessibility#importantforaccessibility-android)
+**A hidden star**
+
+VoiceOver and TalkBack both announce "Featured item". Touching the star announces nothing on either phone.
+
+Do:
+```tsx
+<Text aria-hidden>★</Text>
+<Text>Featured item</Text>
+```
+
+Docs: [React Native: aria-hidden](https://reactnative.dev/docs/accessibility#aria-hidden)
 
 ### Flutter
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-**Exclude it.** Wrap the decoration in `ExcludeSemantics`, or set `excludeSemantics: true` on its `Semantics`.
+Wrap the decoration in `ExcludeSemantics`.
 
-Docs: [ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html), [Semantics.excludeSemantics](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html), [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+**A hidden star**
 
-## Why
+VoiceOver and TalkBack both announce "Featured item". Touching the star announces nothing on either phone.
 
-Every platform skipped the hidden star and read the visible text alone: "Featured item" on the web, iOS and Android. The UIKit image with `isAccessibilityElement = false` was not focusable at all. The only history here is naming: Compose renamed `invisibleToUser()` to `hideFromAccessibility()`, and Appt's samples use the new name.
+Do:
+```dart
+Row(
+  children: [
+    ExcludeSemantics(child: Text('★')),
+    Text(' Featured item'),
+  ],
+)
+```
 
-## Tested by hand
+Docs: [Flutter: ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html)
 
-Every result below is a person's own test with a real screen reader. The tests are in [tests.md](tests.md).
+## Test results
 
-| Where | What was said | Tested |
+Every result below is a real test, by a real person, using a real screen reader. The tests are in [tests.md](tests.md), and what was announced in each place is in its results file.
+
+The tests cover screen readers only. Voice control has not been tested.
+
+| Platform | Results | Date |
 | --- | --- | --- |
-| Web example, Safari on the Mac | [results/web.md](results/web.md) | 21 Nov 2026 |
-| ARIA SwiftUI, iPhone | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
-| ARIA UIKit, iPhone | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
-| ARIA RN, iPhone | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
-| ARIA Flutter, iPhone | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
-| ARIA Compose, Pixel | [results/compose.md](results/compose.md) | 21 Nov 2026 |
-| ARIA Views, Pixel | [results/views.md](results/views.md) | 21 Nov 2026 |
-| ARIA RN, Pixel | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
-| ARIA Flutter, Pixel | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
-
-Earlier listening notes and the machine's recordings for this attribute are in the archive, on its [old evidence page](../../archive/before-reset/dist/evidence/aria-hidden.md). They have not been checked against these tests.
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
 
 Source: [Appt accessibility-focusable](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-focusable).
 

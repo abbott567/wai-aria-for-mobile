@@ -4,7 +4,7 @@ date: 2026-11-21
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
 ### Toggle button trait with a value
 
@@ -14,7 +14,7 @@ method: Swiping to focus and using double tap to activate
 
 - Agree to terms, checked, button
 
-## 2. Double tap "Agree to terms". Wait three seconds.
+## 2. Double tap "Agree to terms" and wait three seconds
 
 ### Toggle button trait with a value
 
@@ -24,7 +24,7 @@ method: Swiping to focus and using double tap to activate
 
 - Agree to terms, unchecked
 
-## 3. Swipe away and come back to it.
+## 3. Swipe away and come back to it
 
 ### Toggle button trait with a value
 
@@ -34,12 +34,12 @@ method: Swiping to focus and using double tap to activate
 
 - Agree to terms, unchecked, button
 
-## 4. Double tap "Select all". Wait three seconds.
+## 4. Double tap "Select all" and wait three seconds
 
 *Not applicable*
 
 > Note: this app has no "Select all"; its second "Agree to terms" is under tests 2 and 3
 
-## 5. Swipe away and come back to it.
+## 5. Swipe away and come back to it
 
 *Not applicable*

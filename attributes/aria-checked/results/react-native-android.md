@@ -4,23 +4,23 @@ date: 2026-11-21
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
 - Ticked, Agree to terms, tick box, double tap to toggle
 - Select all, mixed, tick box, double tap to activate
 
-## 2. Double tap "Agree to terms". Wait three seconds.
+## 2. Double tap "Agree to terms" and wait three seconds
 
 *No announcement*
 
-## 3. Swipe away and come back to it.
+## 3. Swipe away and come back to it
 
 - Not ticked, Agree to terms, tick box, double tap to toggle
 
-## 4. Double tap "Select all". Wait three seconds.
+## 4. Double tap "Select all" and wait three seconds
 
 *No announcement*
 
-## 5. Swipe away and come back to it.
+## 5. Swipe away and come back to it
 
 - Select all, mixed, tick box, double tap to activate

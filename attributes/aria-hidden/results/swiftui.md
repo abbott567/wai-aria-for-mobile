@@ -4,11 +4,11 @@ date: 2026-11-21
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
 - Featured item
 
-## 2. Put a finger on the star.
+## 2. Put a finger on the star
 
 - Featured item
 

@@ -8,7 +8,7 @@ That is the whole purpose of this guide. Anything that does not serve it does no
 
 The guide was reset on 21 November 2026. It had grown to 44 pages of uneven reliability, and the ones tested properly by hand all turned up faults. It now covers four attributes, which are being finished before anything else is started:
 
-1. [`aria-label`](attributes/aria-label/README.md)
+1. [`aria-label`](attributes/aria-label/README.md), finished on 22 November 2026
 2. [`aria-labelledby`](attributes/aria-labelledby/README.md)
 3. [`aria-hidden`](attributes/aria-hidden/README.md)
 4. [`aria-checked`](attributes/aria-checked/README.md)
@@ -26,7 +26,7 @@ Roles are out of scope for now.
 5. Under **Developer guidance**, find the framework the team is on. The first word is its rating, which sets the expectation. Below it, each test example has what the screen reader announces and a "Do" block of code. A "Don't" block is a mistake that was heard to go wrong.
 6. Under **Test results**, each file shows exactly what the screen reader said, test by test.
 
-The page for [`aria-label`](attributes/aria-label/README.md) is the model. The other three still have the earlier layout, and will be redone to match it once `aria-label` is finished.
+All four pages follow this layout. [`aria-label`](attributes/aria-label/README.md) is finished, and is the model. For the other three the test examples have not been agreed yet, and each page says so under **Test examples**.
 
 ## What goes on an attribute's page
 

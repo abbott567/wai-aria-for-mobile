@@ -2,7 +2,8 @@
 
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
-- **In progress (4):** being finished now, to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
+- **Done (1):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
+- **In progress (3):** being finished now, to the same four points.
 - **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. Each comes back one at a time, starting with its values.
 - **Not started (18):** nothing has been written.
 
@@ -30,7 +31,7 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 | `aria-hidden` | In progress | [aria-hidden/](aria-hidden/README.md) |
 | `aria-invalid` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-invalid.md) |
 | `aria-keyshortcuts` | Not started |  |
-| `aria-label` | In progress | [aria-label/](aria-label/README.md) |
+| `aria-label` | Done | [aria-label/](aria-label/README.md) |
 | `aria-labelledby` | In progress | [aria-labelledby/](aria-labelledby/README.md) |
 | `aria-level` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-level.md) |
 | `aria-live` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-live.md) |
@@ -59,12 +60,12 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 
 ## The order of work
 
-1. `aria-label`
+1. `aria-label`, done on 22 November 2026
 2. `aria-labelledby`
 3. `aria-hidden`
 4. `aria-checked`
 
-Nothing else is started until these four are done.
+Nothing else is started until all four are done.
 
 ## Roles
 
