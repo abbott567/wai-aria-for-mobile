@@ -1,6 +1,6 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: 2026-11-20
+date: 2026-11-22
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -12,11 +12,11 @@ method: Swiping to focus and using double tap to activate
 
 ### Visible text replaced
 
-*Not tested*
+- Close, button, double tap to activate
 
 ### Don't: the ordinary semantics modifier
 
-*Not tested*
+- Close, capital x, button, double tap to activate
 
 ## 2. Double tap "Search" and wait three seconds
 
@@ -24,4 +24,10 @@ method: Swiping to focus and using double tap to activate
 
 ## 3. Double tap "Close" and wait three seconds
 
-*Not tested*
+### Visible text replaced
+
+*No announcement*
+
+### Don't: the ordinary semantics modifier
+
+*No announcement*

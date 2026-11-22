@@ -113,7 +113,7 @@ method: Swiping to focus and using double tap to activate
 Three rules for results:
 
 - **Only what the elements announce.** The app's own title, its Back button and anything else that is not the example are left out.
-- **The usual sound is left out.** VoiceOver makes a pop and TalkBack a thud at every double tap. Only a different sound, or a missing one, is noted.
+- **Sounds are not recorded.** A result is what the screen reader announced, in words. Earlier results note a few sounds; those notes stand, but no new ones are added.
 - **The tester is never named.**
 
 ## What is in this repo

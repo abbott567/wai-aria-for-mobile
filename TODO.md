@@ -19,11 +19,7 @@ This page is the model for the others. Its layout was set on 22 November: Why, O
 
 - [x] **Values.** The value is a string. Agreed on 22 November: every app shows two examples, "An icon with no text" (the "Search" button) and "Visible text replaced" (a button showing "X", named "Close").
 - [x] **Every app shows every value.** All six apps and the web page have both examples, in that order. The Compose app also has a third, under a caption that starts "Don't": a mistake shown on purpose, so that you can hear it go wrong.
-- [ ] **Tested by hand in all nine places.** There are three tests. What is left:
-  - **Everywhere:** the new "Close" button. That is test 1 again, to hear it on the way through, and test 3.
-  - **Web example, ARIA RN on the iPhone, ARIA RN on the Pixel:** all three tests. Their "Search" button was an emoji and is now a real icon, so the earlier result no longer counts.
-  - **ARIA Compose:** in test 1, also what the "Don't" example announces.
-  - **The other six** keep their "Search" results from 19 to 21 November.
+- [x] **Tested by hand in all nine places.** All three tests, in all nine places, on 22 November, including the Compose "Don't" example.
 - [ ] **Page and ratings.** The page has the code for every example. Each "Not tested yet" on it is waiting for the tests above. Every framework is rated Exact; to confirm once "Close" has been heard.
 
 ## aria-labelledby
@@ -90,7 +86,7 @@ Unchecked
 
 - Leave out the app's title and its Back button.
 - Write "nothing" when nothing was said.
-- Leave out the usual sound at a double tap: the pop on the iPhone and the thud on the Pixel. Mention a sound only when it is a different one, or missing.
+- Give the announcements only. Sounds are not recorded.
 - Where an app has two examples, put each one's caption above what it said.
 - For React Native and Flutter, say which phone.
 - Anything that is not about the attribute, say so, and it goes in the observations log.

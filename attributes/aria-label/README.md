@@ -61,7 +61,7 @@ search.accessibilityLabel = "Search"
 
 **Visible text replaced**
 
-Not tested yet.
+VoiceOver announces "Close, button". The "X" is not read.
 
 Do:
 ```swift
@@ -90,7 +90,7 @@ Button { } label: { Image(systemName: "magnifyingglass") }
 
 **Visible text replaced**
 
-Not tested yet.
+VoiceOver announces "Close, button". The "X" is not read.
 
 Do:
 ```swift
@@ -122,7 +122,7 @@ ImageButton(context).apply {
 
 **Visible text replaced**
 
-Not tested yet.
+TalkBack announces "Close, button, double tap to activate". The "X" is not read.
 
 Do:
 ```kotlin
@@ -155,7 +155,7 @@ IconButton(onClick = { }) {
 
 Put `Modifier.clearAndSetSemantics { contentDescription = "Close" }` on the text inside the button. It clears the text's own name and sets the new one, so that TalkBack announces only the new name and the button's role.
 
-Not tested yet with "X" and "Close". The same call on a "Search" button was announced as "Search, button, double tap to activate" on 20 November 2026.
+TalkBack announces "Close, button, double tap to activate". The "X" is not read.
 
 Do:
 ```kotlin
@@ -176,7 +176,7 @@ IconButton(
 }
 ```
 
-Also, avoid setting `contentDescription` through the ordinary `semantics` modifier on a button with text inside it. It adds the description to the text rather than replacing it, so both are read. Heard on 25 September 2026 in an earlier test app, on a "Search" button whose text was a magnifying glass emoji: TalkBack announced "Search, magnifying glass, button". The Compose test app now has this mistake as a third example, so that it can be heard again; that test has not been done yet.
+Also, avoid setting `contentDescription` through the ordinary `semantics` modifier on a button with text inside it. It adds the description to the text rather than replacing it, so both are read. Heard on 22 November 2026: TalkBack announced "Close, capital x, button, double tap to activate".
 
 Don't:
 ```kotlin
@@ -202,7 +202,7 @@ Add `aria-label`, or `accessibilityLabel`, to the element. It becomes the iOS la
 
 **An icon with no text**
 
-Not tested yet. The icon in the test app was an emoji until 22 November 2026, which is text, so the earlier result no longer counts.
+VoiceOver announces "Search, button". TalkBack announces "Search, button, double tap to activate".
 
 Do:
 ```tsx
@@ -213,7 +213,7 @@ Do:
 
 **Visible text replaced**
 
-Not tested yet.
+VoiceOver announces "Close, button". TalkBack announces "Close, button, double tap to activate". Neither reads the "X".
 
 Do:
 ```tsx
@@ -250,7 +250,7 @@ Semantics(
 
 **Visible text replaced**
 
-Not tested yet.
+VoiceOver announces "Close, button". TalkBack announces "Close, button, double tap to activate". Neither reads the "X".
 
 Do:
 ```dart
@@ -277,17 +277,15 @@ The tests cover screen readers only. Voice control has not been tested.
 
 | Platform | Results | Date |
 | --- | --- | --- |
-| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 20 Nov 2026 |
-| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 19 Nov 2026 |
-| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 20 Nov 2026 |
-| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
-| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 20 Nov 2026 |
-| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 20 Nov 2026 |
-| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 20 Nov 2026 |
-| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 20 Nov 2026 |
-| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 20 Nov 2026 |
-
-Still to test: the "Close" example everywhere, the "Search" example on the web and in React Native, where the icon was rebuilt on 22 November 2026, and the "Don't" example in the Jetpack Compose app.
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 22 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 22 Nov 2026 |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 22 Nov 2026 |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 22 Nov 2026 |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 22 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 22 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 22 Nov 2026 |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 22 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 22 Nov 2026 |
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label).
 

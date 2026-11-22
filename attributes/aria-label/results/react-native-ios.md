@@ -1,6 +1,6 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: 2026-11-21
+date: 2026-11-22
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -8,16 +8,16 @@ method: Swiping to focus and using double tap to activate
 
 ### An icon with no text
 
-*Not tested*
+- Search, button
 
 ### Visible text replaced
 
-*Not tested*
+- Close, button
 
 ## 2. Double tap "Search" and wait three seconds
 
-*Not tested*
+- Search
 
 ## 3. Double tap "Close" and wait three seconds
 
-*Not tested*
+- Close
