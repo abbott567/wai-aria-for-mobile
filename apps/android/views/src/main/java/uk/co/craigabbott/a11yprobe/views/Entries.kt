@@ -36,7 +36,10 @@ import com.google.android.material.tabs.TabLayout
 val entries = listOf(
     // Set the content description
     Entry(1, "aria-label") { ctx ->
-        listOf(ImageButton(ctx).apply { setImageResource(android.R.drawable.ic_menu_search); contentDescription = "Search" })
+        listOf(ctx.variant("An icon with no text"),
+               ImageButton(ctx).apply { setImageResource(android.R.drawable.ic_menu_search); contentDescription = "Search" },
+               ctx.variant("Visible text replaced"),
+               ctx.button("X").apply { contentDescription = "Close" })
     },
     // Set labelFor
     Entry(2, "aria-labelledby") { ctx ->

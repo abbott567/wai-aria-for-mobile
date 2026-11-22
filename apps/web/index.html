@@ -28,8 +28,10 @@
 <p id="intro">The web examples for the ARIA to native guide. Choose an attribute to see it on its own. Listen to it with a screen reader, then compare with the screen of the same name in the test apps.</p>
 
 <section data-entry="1" data-name="aria-label" aria-labelledby="s1"><h2 id="s1">aria-label</h2>
-<p class="what">A button whose only content is an icon, named by aria-label.</p>
-<button aria-label="Search">&#128269;</button></section>
+<p class="what">An icon with no text</p>
+<button aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<p class="what">Visible text replaced</p>
+<button aria-label="Close">X</button></section>
 
 <section data-entry="2" data-name="aria-labelledby" aria-labelledby="s2"><h2 id="s2">aria-labelledby</h2>
 <p class="what">A text field named by a separate visible text node.</p>

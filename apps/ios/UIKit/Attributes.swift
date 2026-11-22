@@ -6,8 +6,9 @@ import UIKit
 let entries: [Entry] = [
     // Set the label
     Entry(1, "aria-label") { _ in
-        let b = UIButton(type: .system); b.setImage(UIImage(systemName: "magnifyingglass"), for: .normal); b.accessibilityLabel = "Search"
-        return [b]
+        let search = UIButton(type: .system); search.setImage(UIImage(systemName: "magnifyingglass"), for: .normal); search.accessibilityLabel = "Search"
+        let close = button("X"); close.accessibilityLabel = "Close"
+        return [variant("An icon with no text"), search, variant("Visible text replaced"), close]
     },
     // Write the label into the field
     Entry(2, "aria-labelledby") { _ in

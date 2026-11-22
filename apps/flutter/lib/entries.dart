@@ -18,10 +18,17 @@ class AriaLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack12([
+      const Variant('An icon with no text'),
       Semantics(
         label: 'Search',
         button: true,
         child: GestureDetector(onTap: () {}, child: const ExcludeSemantics(child: Padding(padding: EdgeInsets.all(10), child: Icon(Icons.search, size: 28)))),
+      ),
+      const Variant('Visible text replaced'),
+      Semantics(
+        label: 'Close',
+        button: true,
+        child: GestureDetector(onTap: () {}, child: const ExcludeSemantics(child: Padding(padding: EdgeInsets.all(10), child: Text('X', style: TextStyle(fontSize: 28))))),
       ),
     ]);
   }

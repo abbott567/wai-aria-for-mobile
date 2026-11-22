@@ -1,10 +1,14 @@
 # `aria-label`
 
-**On the web:** Gives an element a name that replaces its content. A screen reader says the name and the role.
+## Why
 
-A web screen reader said: "Search button"
+Every platform has a property that gives an element an accessible name. This allows screen readers to announce something meaningful for people who are visually impaired, and allows people using voice controllers to use "say what you see" features.
 
-**In short:** A name that replaces the content. Exact everywhere, with one Compose trap.
+## Overview
+
+**On the web:** Gives an element an accessible name that replaces its content. The name is announced by screen readers and used for "say what you see" features when using voice recognition.
+
+**On mobile:** Behaviour can be replicated exactly, though it can be a little trickier on Jetpack Compose.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -18,95 +22,272 @@ Taken from the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#
 | --- | --- |
 | A string | The text that names the element. There is no default and no fixed list of values |
 
-The specification adds two things. If the label text is already visible on the screen, authors should name the element from it with `aria-labelledby` and not repeat it in `aria-label`. And where an element has both, `aria-labelledby` wins.
+The specification adds two things.
 
-**Still to do:** agree the examples every app must show so that each of these values is covered, and check the apps against that list.
+1. If the label text is already visible on the screen, authors should name the element from it with `aria-labelledby` and not repeat it in `aria-label`.
 
-## What to ask for
+2. Where an element has both, `aria-labelledby` wins.
 
-Each option below is written to be pasted into a ticket for the developer. Where there is more than one option, they are alternatives unless the text says otherwise.
+## Test examples
+
+A string has no list of values to cover. What matters is the two things a label can do, so every test app has the following two examples:
+
+1. **An icon with no text**: An icon-only button which should announce its name as "Search".
+
+2. **Visible text replaced**: A button that shows the letter "X", but should announce its name as "Close".
+
+## Developer guidance
+
+Each option below is guidance on how to implement similar behaviours to `aria-label` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
 ### iOS
 
 #### UIKit
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web.
 
-**Set the label.** Give this element an `accessibilityLabel` that names it, for example "Search" for an icon-only button. VoiceOver will read the label and the role, "Search, button", and nothing else.
+Give the element a descriptive `accessibilityLabel`. VoiceOver will announce the assigned label along with the element's role.
 
-Docs: [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
+**An icon with no text**
+
+VoiceOver announces "Search, button".
+
+Do:
+```swift
+let search = UIButton(type: .system)
+search.setImage(UIImage(systemName: "magnifyingglass"), for: .normal)
+search.accessibilityLabel = "Search"
+```
+
+**Visible text replaced**
+
+Not tested yet.
+
+Do:
+```swift
+let close = UIButton(type: .system)
+close.setTitle("X", for: .normal)
+close.accessibilityLabel = "Close"
+```
+
+Docs: [UIKit: accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel)
 
 #### SwiftUI
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web.
 
-**Set the label.** Add `.accessibilityLabel("Search")` to this view. VoiceOver reads the label and the role, "Search, button", in place of whatever the view would otherwise be called.
+Add `.accessibilityLabel()` to the element. VoiceOver will announce the assigned label along with the element's role.
 
-Docs: [accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
+**An icon with no text**
 
-What the user hears with VoiceOver: "Search, Button"
+VoiceOver announces "Search, button".
+
+Do:
+```swift
+Button { } label: { Image(systemName: "magnifyingglass") }
+    .accessibilityLabel("Search")
+```
+
+**Visible text replaced**
+
+Not tested yet.
+
+Do:
+```swift
+Button("X") { }
+    .accessibilityLabel("Close")
+```
+
+Docs: [SwiftUI: accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 
 ### Android
 
 #### Android Views
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web.
 
-**Set the content description.** Set `contentDescription` on this view to the name, for example "Search". On a text view it replaces the text, which is what aria-label does on the web; TalkBack reads "Search, button".
+Set `contentDescription` on the element. TalkBack will announce the assigned label along with the element's role.
 
-Docs: [View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence))
+**An icon with no text**
+
+TalkBack announces "Search, button, double tap to activate".
+
+Do:
+```kotlin
+ImageButton(context).apply {
+    setImageResource(android.R.drawable.ic_menu_search)
+    contentDescription = "Search"
+}
+```
+
+**Visible text replaced**
+
+Not tested yet.
+
+Do:
+```kotlin
+Button(context).apply {
+    text = "X"
+    contentDescription = "Close"
+}
+```
+
+Docs: [Android Views: View.setContentDescription](https://developer.android.com/reference/android/view/View#setContentDescription(java.lang.CharSequence))
 
 #### Jetpack Compose
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web. It takes more care than the other frameworks, because the two examples need two different calls.
 
-**Replace the name.** Put `Modifier.clearAndSetSemantics { contentDescription = "Search" }` on the content inside the button, such as its glyph, so TalkBack reads only the name and role. Keep it off the button itself, where it also clears the button's role and its tap action, and TalkBack stops saying "double tap to activate". Setting `contentDescription` through the ordinary `semantics` modifier on a node with text children adds the description to the text rather than replacing it, so an icon button with a text glyph reads the glyph as well.
+**An icon with no text**
 
-Docs: [clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child. There is nothing to clear, so TalkBack reads only the description and the role.
 
-**Icon with a description.** If the control is an `Icon` or `Image`, pass `contentDescription = "Search"` to it and leave no text child. TalkBack then reads only the description and the role, "Search, button", with nothing to clear.
+TalkBack announces "Search, button, double tap to activate".
 
-Docs: [Icon](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary), [Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary), [contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+Do:
+```kotlin
+IconButton(onClick = { }) {
+    Icon(Icons.Default.Search, contentDescription = "Search")
+}
+```
 
-What the user hears with TalkBack: "Search, button"
+**Visible text replaced**
+
+Put `Modifier.clearAndSetSemantics { contentDescription = "Close" }` on the text inside the button. It clears the text's own name and sets the new one, so that TalkBack announces only the new name and the button's role.
+
+Not tested yet with "X" and "Close". The same call on a "Search" button was announced as "Search, button, double tap to activate" on 20 November 2026.
+
+Do:
+```kotlin
+IconButton(onClick = { }) {
+    Text("X", Modifier.clearAndSetSemantics { contentDescription = "Close" })
+}
+```
+
+Do not add the modifier to the button itself, because it also clears the button's role and its tap action. TalkBack then stops announcing "double tap to activate". Heard on 20 November 2026, on a "Search" button built this way: TalkBack announced "Search, button" and nothing more.
+
+Don't:
+```kotlin
+IconButton(
+    onClick = { },
+    modifier = Modifier.clearAndSetSemantics { contentDescription = "Close"; role = Role.Button }
+) {
+    Text("X")
+}
+```
+
+Also, avoid setting `contentDescription` through the ordinary `semantics` modifier on a button with text inside it. It adds the description to the text rather than replacing it, so both are read. Heard on 25 September 2026 in an earlier test app, on a "Search" button whose text was a magnifying glass emoji: TalkBack announced "Search, magnifying glass, button". The Compose test app now has this mistake as a third example, so that it can be heard again; that test has not been done yet.
+
+Don't:
+```kotlin
+IconButton(
+    onClick = { },
+    modifier = Modifier.semantics { contentDescription = "Close" }
+) {
+    Text("X")
+}
+```
+
+Docs:
+- [Jetpack Compose: Icon](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
+- [Jetpack Compose: Image](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary)
+- [Jetpack Compose: contentDescription](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+- [Jetpack Compose: clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 ### React Native
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web.
 
-**Set the label.** Add `aria-label="Search"` (or `accessibilityLabel`) to the element. It becomes the iOS label and the Android content description.
+Add `aria-label`, or `accessibilityLabel`, to the element. It becomes the iOS label and the Android content description.
 
-Docs: [aria-label](https://reactnative.dev/docs/accessibility#aria-label), [accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
+**An icon with no text**
+
+Not tested yet. The icon in the test app was an emoji until 22 November 2026, which is text, so the earlier result no longer counts.
+
+Do:
+```tsx
+<Pressable role="button" aria-label="Search" onPress={search}>
+  <SearchIcon />
+</Pressable>
+```
+
+**Visible text replaced**
+
+Not tested yet.
+
+Do:
+```tsx
+<Pressable role="button" aria-label="Close" onPress={close}>
+  <Text>X</Text>
+</Pressable>
+```
+
+Docs:
+- [React Native: aria-label](https://reactnative.dev/docs/accessibility#aria-label)
+- [React Native: accessibilityLabel](https://reactnative.dev/docs/accessibility#accessibilitylabel)
 
 ### Flutter
 
-**Exact.** There is a dedicated API, and the user hears what a web screen reader user would hear.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-label` on the web.
 
-**Set the label.** Wrap the widget in `Semantics(label: "Search")`. It becomes the iOS label and the Android content description.
+Wrap the element in `Semantics(label: ...)`. It becomes the iOS label and the Android content description. Wrap what is inside it in `ExcludeSemantics`, so that the label is the only name the element has.
 
-Docs: [Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html), [SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
+**An icon with no text**
 
-## Why
+VoiceOver announces "Search, button". TalkBack announces "Search, button, double tap to activate".
 
-Every platform has a property that names an element, and every screen reader spoke the name and role and nothing else: "Search, Button" on iOS, "Search button" on the web, and the same on Android once the right Compose call was used. The trap is Compose: a content description set through the ordinary semantics modifier is added to the children's text rather than replacing it, so the Pixel read "Search, magnifying glass, button" for an icon button whose icon was an emoji. The clearing form of the modifier gave "Search, button". It has a trap of its own: placed on the button itself it also wipes the button's tap action, and TalkBack no longer said "double tap to activate", so it belongs on the content inside the button.
+Do:
+```dart
+Semantics(
+  label: 'Search',
+  button: true,
+  child: GestureDetector(
+    onTap: search,
+    child: const ExcludeSemantics(child: Icon(Icons.search)),
+  ),
+)
+```
 
-## Tested by hand
+**Visible text replaced**
 
-Every result below is a person's own test with a real screen reader. The tests are in [tests.md](tests.md).
+Not tested yet.
 
-| Where | What was said | Tested |
+Do:
+```dart
+Semantics(
+  label: 'Close',
+  button: true,
+  child: GestureDetector(
+    onTap: close,
+    child: const ExcludeSemantics(child: Text('X')),
+  ),
+)
+```
+
+Docs:
+- [Flutter: Semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+- [Flutter: SemanticsProperties.label](https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html)
+- [Flutter: ExcludeSemantics](https://api.flutter.dev/flutter/widgets/ExcludeSemantics-class.html)
+
+## Test results
+
+Every result below is a real test, by a real person, using a real screen reader. The tests are in [tests.md](tests.md), and what was announced in each place is in its results file.
+
+The tests cover screen readers only. Voice control has not been tested.
+
+| Platform | Results | Date |
 | --- | --- | --- |
-| Web example, Safari on the Mac | [results/web.md](results/web.md) | 20 Nov 2026 |
-| ARIA SwiftUI, iPhone | [results/swiftui.md](results/swiftui.md) | 19 Nov 2026 |
-| ARIA UIKit, iPhone | [results/uikit.md](results/uikit.md) | 20 Nov 2026 |
-| ARIA RN, iPhone | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
-| ARIA Flutter, iPhone | [results/flutter-ios.md](results/flutter-ios.md) | 20 Nov 2026 |
-| ARIA Compose, Pixel | [results/compose.md](results/compose.md) | 20 Nov 2026 |
-| ARIA Views, Pixel | [results/views.md](results/views.md) | 20 Nov 2026 |
-| ARIA RN, Pixel | [results/react-native-android.md](results/react-native-android.md) | 20 Nov 2026 |
-| ARIA Flutter, Pixel | [results/flutter-android.md](results/flutter-android.md) | 20 Nov 2026 |
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 20 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 19 Nov 2026 |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 20 Nov 2026 |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 20 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 20 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 20 Nov 2026 |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 20 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 20 Nov 2026 |
 
-Earlier listening notes and the machine's recordings for this attribute are in the archive, on its [old evidence page](../../archive/before-reset/dist/evidence/aria-label.md). They have not been checked against these tests.
+Still to test: the "Close" example everywhere, the "Search" example on the web and in React Native, where the icon was rebuilt on 22 November 2026, and the "Don't" example in the Jetpack Compose app.
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label).
 

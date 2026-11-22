@@ -4,12 +4,20 @@ date: 2026-11-20
 method: Moving focus with VoiceOver and pressing the space bar to activate
 ---
 
-## 1. Move right through everything below the heading.
+## 1. Move right through everything that makes up each element
 
-### A button whose only content is an icon, named by aria-label.
+### An icon with no text
 
-- Search, button
+*Not tested*
 
-## 2. Press the space bar or Enter on "Search". Wait three seconds.
+### Visible text replaced
 
-*No announcement*
+*Not tested*
+
+## 2. Press the space bar or Enter on "Search" and wait three seconds
+
+*Not tested*
+
+## 3. Press the space bar or Enter on "Close" and wait three seconds
+
+*Not tested*

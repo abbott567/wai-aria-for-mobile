@@ -42,13 +42,16 @@ val entries = listOf(
 )
 
 @Composable fun Entry01() {   // aria-label
-    Variant("Replace the name")
-    // The clearing call sits on the glyph, not the button. On the button it also wiped the button's tap action,
-    // and TalkBack gave no "double tap to activate" hint (heard by hand on 20 November 2026).
-    IconButton(onClick = {}) { Text("🔍", Modifier.clearAndSetSemantics { contentDescription = "Search" }) }
-    Variant("Icon with a description")
+    Variant("An icon with no text")
     IconButton(onClick = {}) { Icon(Icons.Default.Search, contentDescription = "Search") }
-
+    Variant("Visible text replaced")
+    // The clearing call sits on the text, not the button. On the button it also wiped the button's tap action,
+    // and TalkBack gave no "double tap to activate" hint (heard by hand on 20 November 2026).
+    IconButton(onClick = {}) { Text("X", Modifier.clearAndSetSemantics { contentDescription = "Close" }) }
+    // A mistake, shown on purpose so that it can be heard: the page says not to do this. The description is added
+    // to the button's text here, not put in its place.
+    Variant("Don't: the ordinary semantics modifier")
+    IconButton(onClick = {}, modifier = Modifier.semantics { contentDescription = "Close" }) { Text("X") }
 }
 
 @Composable fun Entry02() {   // aria-labelledby

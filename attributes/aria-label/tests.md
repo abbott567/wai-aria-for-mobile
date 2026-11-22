@@ -4,18 +4,37 @@ Do each test and write down what is said. Use the Mobile set in the eight phone 
 
 ## Mobile
 
-1. Swipe right through everything below the title.
-2. Double tap "Search". Wait three seconds.
+1. Swipe right through everything that makes up each element
+2. Double tap "Search" and wait three seconds
+3. Double tap "Close" and wait three seconds
 
 ## Web
 
-1. Move right through everything below the heading.
-2. Press the space bar or Enter on "Search". Wait three seconds.
+1. Move right through everything that makes up each element
+2. Press the space bar or Enter on "Search" and wait three seconds
+3. Press the space bar or Enter on "Close" and wait three seconds
 
-## Good to know
+## Notes
 
-The button does nothing when pressed, so test 2 shows what the screen reader says by itself at a double tap. Compose has two "Search" buttons, under "Replace the name" and "Icon with a description": do test 2 on both.
+Every app has the same two examples:
 
-## Where the results go
+1. Search: A button with an icon and no text
+2. Close: A button with an "X" character as text
 
-One file for each place tested, in [results/](results/). Each test is a heading there, word for word as it is above, with what was said under it. The layout is explained in the [README](../../README.md#how-a-result-is-written-down).
+In test 1, listen for whether "X", or any similar word for it, is incorrectly announced. For example, "ex", "times" or "multiplication". The button should only announce "Close".
+
+Neither button in the example apps is wired up to do anything when pressed, so tests 2 and 3 show what the screen readers announce by default when pressed.
+
+The Jetpack Compose app has a third example, under a caption that starts "Don't". It is a mistake shown on purpose, so that what goes wrong can be heard. In test 1, write down what it announces as well. It does not need a double tap.
+
+## Logging the results
+
+Log one file for each platform in [aria-label/results/](results/). To see a full example of a test file, see the [README](../../README.md#how-a-result-is-written-down).
+
+Log:
+
+1. The technical information in the frontmatter
+
+2. Each test as a heading
+
+3. What was announced, word-for-word

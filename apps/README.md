@@ -15,7 +15,7 @@ Six apps, one for each framework, and a web page with the same examples in plain
 Three rules for what goes in them:
 
 - **Nothing in one framework's app is built with another.** What a screen reader says in the UIKit app is what UIKit does.
-- **Every app shows every value of an attribute,** with the same content in the same order. Where a framework has more than one way to do it, each way is an example with a caption above it.
+- **Every app shows every value of an attribute,** with the same content in the same order, each example under a caption. Where the attribute's page has a "Don't" for one framework, that app can show the mistake as an extra example, under a caption that starts "Don't", so that what goes wrong can be heard.
 - **The apps are left as a developer would get them out of the box.** If a default sounds wrong, that is a finding for the guide, not something to fix quietly. The Flutter app, for one, does not say what language it is in.
 
 ## Where the screens are

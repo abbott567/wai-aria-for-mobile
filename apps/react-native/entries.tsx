@@ -2,17 +2,28 @@
 // The comment on each is the option's name on the attribute's page.
 
 import React, {useState} from 'react';
-import {Pressable, Text, TextInput} from 'react-native';
-import {Row, styles, tap} from './parts';
+import {Pressable, Text, TextInput, View} from 'react-native';
+import {Row, styles, tap, Variant} from './parts';
 
 export type Entry = {number: number; name: string; screen: React.ComponentType};
 
 // Set the label
 function AriaLabel() {
   return (
-    <Pressable role="button" aria-label="Search" {...tap(() => {})} style={styles.button}>
-      <Text style={styles.buttonText}>🔍</Text>
-    </Pressable>
+    <>
+      <Variant name="An icon with no text" />
+      {/* The magnifying glass is drawn with two plain views, so the button has no text of its own. */}
+      <Pressable role="button" aria-label="Search" {...tap(() => {})} style={styles.button}>
+        <View style={styles.icon}>
+          <View style={styles.lens} />
+          <View style={styles.handle} />
+        </View>
+      </Pressable>
+      <Variant name="Visible text replaced" />
+      <Pressable role="button" aria-label="Close" {...tap(() => {})} style={styles.button}>
+        <Text style={styles.buttonText}>X</Text>
+      </Pressable>
+    </>
   );
 }
 

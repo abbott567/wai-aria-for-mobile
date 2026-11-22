@@ -4,10 +4,20 @@ date: 2026-11-19
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
+
+### An icon with no text
 
 - Search, button
 
-## 2. Double tap "Search". Wait three seconds.
+### Visible text replaced
+
+*Not tested*
+
+## 2. Double tap "Search" and wait three seconds
 
 - Search
+
+## 3. Double tap "Close" and wait three seconds
+
+*Not tested*

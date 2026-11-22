@@ -20,10 +20,30 @@ Roles are out of scope for now.
 ## How to use it
 
 1. Open the attribute's page.
-2. Under **Values**, check which value you are dealing with.
-3. Under **What to ask for**, find the framework the team is on. The first word is its rating, which sets the expectation.
-4. Each paragraph below the rating is written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one they are alternatives, and the first is the usual choice. One that starts "Warning:" is something not to do.
-5. Under **Tested by hand**, each result shows exactly what the screen reader said.
+2. **Why** and **Overview** say what the attribute is for on the web, and how close each framework gets, with a rating for each.
+3. Under **Values**, check which value you are dealing with.
+4. **Test examples** lists what every test app shows for the attribute, so that each value is covered.
+5. Under **Developer guidance**, find the framework the team is on. The first word is its rating, which sets the expectation. Below it, each test example has what the screen reader announces and a "Do" block of code. A "Don't" block is a mistake that was heard to go wrong.
+6. Under **Test results**, each file shows exactly what the screen reader said, test by test.
+
+The page for [`aria-label`](attributes/aria-label/README.md) is the model. The other three still have the earlier layout, and will be redone to match it once `aria-label` is finished.
+
+## What goes on an attribute's page
+
+| Section | What it holds |
+| --- | --- |
+| Why | What the attribute is for |
+| Overview | What it does on the web, a line on mobile, and the rating for each framework |
+| Values | Every value it can take, from the WAI-ARIA specification |
+| Test examples | The examples every test app shows, with the same names as the captions in the apps |
+| Developer guidance | For each framework: the rating, then for each test example what is announced and the code. Each "Do" is the code in the test app. Each "Don't" says when it was heard to fail |
+| Test results | A link to the results file for each of the nine places tested |
+
+Three rules for the guidance:
+
+- **A "Do" is code that was tested.** It is taken from the test app, cut down to the lines that matter.
+- **What is announced is quoted from a results file,** separately for VoiceOver and TalkBack where they differ. Where an example has not been tested, the page says "Not tested yet".
+- **A "Don't" was heard to go wrong.** It gives the date it was heard. If it has not been heard in the current apps, it says so.
 
 ## What "done" means for one attribute
 
@@ -55,26 +75,26 @@ There is one test app for each, in [apps/](apps/), and a web page with the same 
 
 ## How a result is written down
 
-Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file under `results/`:
+Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file under `results/`. This one is made up, to show the layout:
 
-```
+```md
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
 date: 2026-11-20
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
-### Replace the name
-
-- Search, button, double tap to activate
-
-### Icon with a description
+### An icon with no text
 
 - Search, button, double tap to activate
 
-## 2. Double tap "Search". Wait three seconds.
+### Visible text replaced
+
+- Close, button, double tap to activate
+
+## 2. Double tap "Search" and wait three seconds
 
 *No announcement*
 
@@ -87,7 +107,7 @@ method: Swiping to focus and using double tap to activate
 | `## 1. Swipe right ...` | A test from `tests.md`, word for word and with its number. Every test is there. The Mac's file uses the Web set |
 | `- Search, button` | Something the screen reader said. One line for each stop, in the order they were met |
 | `*No announcement*` | Nothing was said. `*Not tested*` means the test was not done, and `*Not applicable*` that it cannot be done there |
-| `### Replace the name` | The caption of an example, where an app has more than one. The lines below it belong to that example |
+| `### An icon with no text` | The caption of an example, where an app has more than one. The lines below it belong to that example |
 | `> Note: ...` | A remark of the tester's about the line above |
 
 Three rules for results:

@@ -15,12 +15,16 @@ The order is the order below. Work on one at a time.
 
 [Page](attributes/aria-label/README.md) · [Tests](attributes/aria-label/tests.md) · [Results](attributes/aria-label/results/)
 
-- [ ] **Values.** The specification's value is on the page: a string. The list of examples each app must show is still to agree.
-- [ ] **Every app shows every value.** To check against that list.
-- [x] **Tested by hand in all nine places,** with the examples as they are now, on 19 to 21 November.
-- [ ] **Page and ratings.** Every framework is rated Exact, and nothing you heard argues against it. To confirm once the examples are settled.
+This page is the model for the others. Its layout was set on 22 November: Why, Overview, Values, Test examples, Developer guidance with "Do" and "Don't" code, Test results.
 
-Found in testing, and already on the page: in Compose, the call that replaces a button's name wiped its tap action when it was put on the button itself. The app was fixed and retested.
+- [x] **Values.** The value is a string. Agreed on 22 November: every app shows two examples, "An icon with no text" (the "Search" button) and "Visible text replaced" (a button showing "X", named "Close").
+- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order. The Compose app also has a third, under a caption that starts "Don't": a mistake shown on purpose, so that you can hear it go wrong.
+- [ ] **Tested by hand in all nine places.** There are three tests. What is left:
+  - **Everywhere:** the new "Close" button. That is test 1 again, to hear it on the way through, and test 3.
+  - **Web example, ARIA RN on the iPhone, ARIA RN on the Pixel:** all three tests. Their "Search" button was an emoji and is now a real icon, so the earlier result no longer counts.
+  - **ARIA Compose:** in test 1, also what the "Don't" example announces.
+  - **The other six** keep their "Search" results from 19 to 21 November.
+- [ ] **Page and ratings.** The page has the code for every example. Each "Not tested yet" on it is waiting for the tests above. Every framework is rated Exact; to confirm once "Close" has been heard.
 
 ## aria-labelledby
 
@@ -58,6 +62,10 @@ Found in testing, and already on the page:
 
 - **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The page also suggests putting the half-ticked state in the label; nobody has heard that work, so say if it should come out.
 - **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked.
+
+## After aria-label
+
+- [ ] **Redo the other three pages to match.** aria-labelledby, aria-hidden and aria-checked still have the earlier layout. Once aria-label is finished, each gets the same sections, with its test examples agreed first.
 
 ## Decisions only you can make
 

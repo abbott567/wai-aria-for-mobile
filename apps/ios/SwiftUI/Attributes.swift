@@ -12,7 +12,10 @@ let entries: [Entry] = [
 
 struct Entry01: View {   // aria-label
     var body: some View {
+        Variant("An icon with no text")
         Button { } label: { Image(systemName: "magnifyingglass") }.accessibilityLabel("Search")
+        Variant("Visible text replaced")
+        Button("X") { }.accessibilityLabel("Close")
     }
 }
 

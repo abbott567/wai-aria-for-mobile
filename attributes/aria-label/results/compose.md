@@ -4,22 +4,24 @@ date: 2026-11-20
 method: Swiping to focus and using double tap to activate
 ---
 
-## 1. Swipe right through everything below the title.
+## 1. Swipe right through everything that makes up each element
 
-### Replace the name
-
-- Search, button, double tap to activate
-
-### Icon with a description
+### An icon with no text
 
 - Search, button, double tap to activate
 
-## 2. Double tap "Search". Wait three seconds.
+### Visible text replaced
 
-### Replace the name
+*Not tested*
+
+### Don't: the ordinary semantics modifier
+
+*Not tested*
+
+## 2. Double tap "Search" and wait three seconds
 
 *No announcement*
 
-### Icon with a description
+## 3. Double tap "Close" and wait three seconds
 
-*No announcement*
+*Not tested*
