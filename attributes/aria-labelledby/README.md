@@ -2,17 +2,17 @@
 
 ## Why
 
-A field or control often has visible text nearby which could act as it's name. Assigning the visible text as the name means a screen reader announces it when focusing the element. So, the label people see and the name people hear are the same, and they stay in sync if the visible text changes.
+A field or control often has visible text nearby which could act as its name. Assigning the visible text as the name means a screen reader announces it when focusing the element. So, the label people see and the name people hear are the same, and they stay in sync if the visible text changes.
 
 ## Overview
 
 **On the web:** Names an element from the text of one or more other elements, such as a visible label beside a field.
 
-**On mobile:** Only Android Views has a real link between a label and a field. SwiftUI gives the same result when the field is inside `LabeledContent`. Everywhere else the name has to be written into the field itself.
+**On mobile:** Only Android Views has a real link between a label and a field. In SwiftUI, `LabeledContent` names a field from one label, but not from two. Everywhere else the name has to be written into the field itself.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
-| [Workaround](#uikit) | [Exact](#swiftui) | [Exact](#android-views) | [None](#jetpack-compose) | [None](#react-native) | [None](#flutter) |
+| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [None](#jetpack-compose) | [None](#react-native) | [None](#flutter) |
 
 ## Values
 
@@ -36,7 +36,7 @@ The value is a list of one or more ids, so every test app has the following two 
 
 2. **Named by two text elements**: A text field with the visible text "Amount" before it and "in pounds" after it, which should announce its name as "Amount in pounds".
 
-The SwiftUI app also shows a mistake, under a caption that starts "Don't", so that the incorrect implementation goes wrong can be heard.
+The SwiftUI app also shows two mistakes, each under a caption that starts "Don't", so that what goes wrong can be heard.
 
 ## Developer guidance
 
@@ -79,9 +79,11 @@ Docs: [UIKit: accessibilityLabel](https://developer.apple.com/documentation/obje
 
 #### SwiftUI
 
-**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-labelledby` on the web. This holds only when the field sits inside `LabeledContent`.
+**Workaround**: There is an API for connecting a single label, but not for connecting more than one. You can use `LabeledContent` for a single label and it will name the field from it, as `aria-labelledby` does, but a name made up of several text elements has to be written into the field by hand.
 
-Put the field inside `LabeledContent`. VoiceOver names the field from the label, and reads the two as one element.
+Where there is one label, put the field inside `LabeledContent`. VoiceOver names the field from the label, and announces the two as a single element. This is slightly different, as using `aria-labelledby` on the web will still keep them as separate nodes in the accessibility tree.
+
+When combining more than one text element, set the field's `accessibilityLabel` to the whole name.
 
 **Named by one text element**
 
@@ -94,23 +96,7 @@ LabeledContent("Postcode") {
 }
 ```
 
-**Named by two text elements**
-
-Not tested yet. `LabeledContent` takes one label, so the second text is put beside the field, inside it.
-
-Do:
-```swift
-LabeledContent {
-    HStack {
-        TextField("", text: $amount)
-        Text("in pounds")
-    }
-} label: {
-    Text("Amount")
-}
-```
-
-Do not rely on `.accessibilityLabeledPair(role:id:in:)` to name the field. Heard on 21 November 2026: VoiceOver announced "Postcode" for the label, then "Text field, double tap to edit" for the field, with no name. In September, on iOS 26 and in an earlier test app, the same pairing had been heard as "Postcode, text field".
+Do not rely on `.accessibilityLabeledPair(role:id:in:)` to name the field. When tested in November 2026, VoiceOver announced "Postcode" for the label, then "Text field, double tap to edit" for the field, with no name.
 
 Don't:
 ```swift
@@ -122,9 +108,44 @@ HStack {
 }
 ```
 
+**Named by two text elements**
+
+`LabeledContent` takes one label, so the name is written into the field. Keep the name in sync with the visible text if it can change.
+
+VoiceOver announces each element separately, as three separate stops:
+
+1. "Amount"
+2. "Amount in pounds, text field, double tap to edit"
+3. "In pounds"
+
+Do:
+```swift
+HStack {
+    Text("Amount")
+    TextField("", text: $amount)
+        .accessibilityLabel("Amount in pounds")
+    Text("in pounds")
+}
+```
+
+Do not put anything beside the field inside `LabeledContent`, such as the second text. The field will then not be named at all. When tested in November 2026, VoiceOver announced "Text field, double tap to edit" for the field, meaning the text did not label the field as expected.
+
+Don't:
+```swift
+LabeledContent {
+    HStack {
+        TextField("", text: $amount)
+        Text("in pounds")
+    }
+} label: {
+    Text("Amount")
+}
+```
+
 Docs:
 - [SwiftUI: LabeledContent](https://developer.apple.com/documentation/swiftui/labeledcontent)
 - [SwiftUI: TextField](https://developer.apple.com/documentation/swiftui/textfield)
+- [SwiftUI: accessibilityLabel](https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:))
 - [SwiftUI: accessibilityLabeledPair](https://developer.apple.com/documentation/swiftui/view/accessibilitylabeledpair(role:id:in:))
 
 ### Android
@@ -297,12 +318,12 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example everywhere.
+Still to test: the "Named by two text elements" example everywhere except SwiftUI.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
-| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 22 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |

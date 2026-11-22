@@ -15,22 +15,26 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 *Not tested*
 
-## 2. Not applicable: there is no on-screen keyboard to wait for, and the field takes typing as soon as it has focus
+## 2. Not applicable: there is no on-screen keyboard to wait for, and a field takes typing as soon as it has focus
 
 *Not applicable*
 
-## 3. Move away and come back to the "Postcode" field
+## 3. Move away and come back to each field
+
+### Named by one text element
 
 - Postcode, edit text
 
-## 4. Press the space bar or Enter on the "Postcode" label and wait three seconds
+### Named by two text elements
+
+*Not tested*
+
+## 4. Press the space bar or Enter on each label that can be focused on its own, and wait three seconds
+
+### Named by one text element
 
 *No announcement*
 
-## 5. Not applicable: there is no on-screen keyboard to wait for, and the field takes typing as soon as it has focus
-
-*Not applicable*
-
-## 6. Move away and come back to the "Amount" field
+### Named by two text elements
 
 *Not tested*

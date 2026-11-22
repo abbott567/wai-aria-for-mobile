@@ -15,24 +15,34 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
-## 2. Double tap the "Postcode" field and wait for the keyboard
+## 2. Double tap each field and wait for the keyboard
+
+### Named by one text element
 
 - Postcode, showing English UK qwerty
 
 > Note: "showing English UK qwerty" was about the keyboard, not the field
 
-## 3. Swipe away and come back to the "Postcode" field
-
-- Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
-
-## 4. Double tap the "Postcode" label and wait three seconds
-
-*No announcement*
-
-## 5. Double tap the "Amount" field and wait for the keyboard
+### Named by two text elements
 
 *Not tested*
 
-## 6. Swipe away and come back to the "Amount" field
+## 3. Swipe away and come back to each field
+
+### Named by one text element
+
+- Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
+
+### Named by two text elements
+
+*Not tested*
+
+## 4. Double tap each label that can be focused on its own, and wait three seconds
+
+### Named by one text element
+
+*No announcement*
+
+### Named by two text elements
 
 *Not tested*

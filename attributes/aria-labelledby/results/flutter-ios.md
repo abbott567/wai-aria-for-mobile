@@ -15,22 +15,32 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
-## 2. Double tap the "Postcode" field and wait for the keyboard
+## 2. Double tap each field and wait for the keyboard
+
+### Named by one text element
 
 - Insertion point at end
 
-## 3. Swipe away and come back to the "Postcode" field
-
-- Postcode, text field, is editing, insertion point at start
-
-## 4. Double tap the "Postcode" label and wait three seconds
-
-- Postcode
-
-## 5. Double tap the "Amount" field and wait for the keyboard
+### Named by two text elements
 
 *Not tested*
 
-## 6. Swipe away and come back to the "Amount" field
+## 3. Swipe away and come back to each field
+
+### Named by one text element
+
+- Postcode, text field, is editing, insertion point at start
+
+### Named by two text elements
+
+*Not tested*
+
+## 4. Double tap each label that can be focused on its own, and wait three seconds
+
+### Named by one text element
+
+- Postcode
+
+### Named by two text elements
 
 *Not tested*

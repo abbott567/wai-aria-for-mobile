@@ -27,14 +27,15 @@ Finished on 22 November. Its page is the model for the others.
 [Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
 
 - [x] **Values.** The value is a list of one or more ids. Agreed on 22 November: every app shows two examples, "Named by one text element" (the "Postcode" field) and "Named by two text elements" (an "Amount" field with "in pounds" after it).
-- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows the pairing that does not work, under a caption that starts "Don't".
-- [ ] **Tested by hand in all nine places.** There are now six tests. What is left, everywhere: the "Amount" field. That is test 1 again, to hear it on the way through, and tests 5 and 6. The "Postcode" results from 21 November stand.
+- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows two ways that do not work, each under a caption that starts "Don't".
+- [ ] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. SwiftUI is done: tested in full on 22 November, and its rebuilt "Amount" field tested the same day. What is left, in the other eight places: the "Amount" field, in all four tests (three on the Mac). The "Postcode" results from 21 November stand.
 - [ ] **Page and ratings.** The page has the code for both examples. Each "Not tested yet" on it is waiting for the tests above. Ratings to confirm once "Amount" has been heard.
 
 Found in testing, and already on the page:
 
-- **SwiftUI:** pairing a label with a field does not name the field. Decided on 21 November: the rating stays Exact, on the condition that the field is inside `LabeledContent`, and the pairing stays as a warning.
+- **SwiftUI:** pairing a label with a field does not name the field. Decided on 21 November: the pairing stays as a warning.
 - **React Native:** on the Pixel the field says its name twice, because the advice sets it two ways. The page says so.
+- **SwiftUI, two text elements:** putting "in pounds" beside the field inside `LabeledContent` leaves the field with no name. Heard on 22 November. It is now a "Don't", in the app and on the page. Agreed on 22 November: the app's "Named by two text elements" now writes the name into the field, as UIKit does. Heard working on 22 November. Decided the same day: SwiftUI is rated "Workaround", not "Exact", because it does not behave exactly like `aria-labelledby`.
 
 ## aria-hidden
 

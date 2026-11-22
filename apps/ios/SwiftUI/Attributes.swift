@@ -23,21 +23,29 @@ struct Entry02: View {   // aria-labelledby
     @State private var postcode = ""
     @State private var amount = ""
     @State private var paired = ""
+    @State private var amountInside = ""
     @Namespace private var pairNS
     var body: some View {
         Variant("Named by one text element")
         LabeledContent("Postcode") { TextField("", text: $postcode).textFieldStyle(.roundedBorder) }
         Variant("Named by two text elements")
-        LabeledContent {
-            HStack { TextField("", text: $amount).textFieldStyle(.roundedBorder); Text("in pounds") }
-        } label: { Text("Amount") }
-        // A mistake, shown on purpose so that it can be heard: the page says not to do this. On iOS 27 the paired
-        // field was read with no name (heard by hand on 21 November 2026).
+        HStack {
+            Text("Amount")
+            TextField("", text: $amount).textFieldStyle(.roundedBorder).accessibilityLabel("Amount in pounds")
+            Text("in pounds")
+        }
+        // Two mistakes, shown on purpose so that they can be heard: the page says not to do either. On iOS 27 the
+        // paired field was read with no name (heard by hand on 21 and 22 November 2026), and so was the field with
+        // the second text beside it inside LabeledContent (heard by hand on 22 November 2026).
         Variant("Don't: pair the label with the field")
         HStack {
             Text("Postcode").accessibilityLabeledPair(role: .label, id: "pc", in: pairNS)
             TextField("", text: $paired).textFieldStyle(.roundedBorder).accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
         }
+        Variant("Don't: put the second text inside LabeledContent")
+        LabeledContent {
+            HStack { TextField("", text: $amountInside).textFieldStyle(.roundedBorder); Text("in pounds") }
+        } label: { Text("Amount") }
     }
 }
 
