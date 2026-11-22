@@ -12,7 +12,8 @@ let entries: [Entry] = [
     },
     // Write the label into the field
     Entry(2, "aria-labelledby") { _ in
-        [row(text("Postcode"), field(label: "Postcode"))]
+        [variant("Named by one text element"), row(text("Postcode"), field(label: "Postcode")),
+         variant("Named by two text elements"), row(text("Amount"), field(label: "Amount in pounds", width: 120), text("in pounds"))]
     },
     Entry(4, "aria-hidden") { _ in
         let star = symbol("star.fill"); star.isAccessibilityElement = false

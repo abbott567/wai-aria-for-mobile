@@ -21,15 +21,23 @@ struct Entry01: View {   // aria-label
 
 struct Entry02: View {   // aria-labelledby
     @State private var postcode = ""
+    @State private var amount = ""
+    @State private var paired = ""
     @Namespace private var pairNS
     var body: some View {
-        Variant("Pair the label with the field")
+        Variant("Named by one text element")
+        LabeledContent("Postcode") { TextField("", text: $postcode).textFieldStyle(.roundedBorder) }
+        Variant("Named by two text elements")
+        LabeledContent {
+            HStack { TextField("", text: $amount).textFieldStyle(.roundedBorder); Text("in pounds") }
+        } label: { Text("Amount") }
+        // A mistake, shown on purpose so that it can be heard: the page says not to do this. On iOS 27 the paired
+        // field was read with no name (heard by hand on 21 November 2026).
+        Variant("Don't: pair the label with the field")
         HStack {
             Text("Postcode").accessibilityLabeledPair(role: .label, id: "pc", in: pairNS)
-            TextField("", text: $postcode).textFieldStyle(.roundedBorder).accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
+            TextField("", text: $paired).textFieldStyle(.roundedBorder).accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
         }
-        Variant("Use LabeledContent")
-        LabeledContent("Postcode") { TextField("", text: $postcode).textFieldStyle(.roundedBorder) }
     }
 }
 

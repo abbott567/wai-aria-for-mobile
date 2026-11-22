@@ -34,8 +34,10 @@
 <button aria-label="Close">X</button></section>
 
 <section data-entry="2" data-name="aria-labelledby" aria-labelledby="s2"><h2 id="s2">aria-labelledby</h2>
-<p class="what">A text field named by a separate visible text node.</p>
-<div class="row"><span id="pc-label">Postcode</span><input type="text" aria-labelledby="pc-label"></div></section>
+<p class="what">Named by one text element</p>
+<div class="row"><span id="pc-label">Postcode</span><input type="text" aria-labelledby="pc-label"></div>
+<p class="what">Named by two text elements</p>
+<div class="row"><span id="amount-label">Amount</span><input type="text" size="8" aria-labelledby="amount-label amount-unit"><span id="amount-unit">in pounds</span></div></section>
 
 <section data-entry="4" data-name="aria-hidden" aria-labelledby="s4"><h2 id="s4">aria-hidden</h2>
 <p class="what">A decorative star that screen readers should skip, then visible text.</p>

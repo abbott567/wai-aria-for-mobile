@@ -56,8 +56,11 @@ val entries = listOf(
 
 @Composable fun Entry02() {   // aria-labelledby
     var postcode by remember { mutableStateOf("") }
+    var amount by remember { mutableStateOf("") }
+    Variant("Named by one text element")
     TextField(value = postcode, onValueChange = { postcode = it }, label = { Text("Postcode") })
-
+    Variant("Named by two text elements")
+    TextField(value = amount, onValueChange = { amount = it }, label = { Text("Amount") }, suffix = { Text("in pounds") })
 }
 
 @Composable fun Entry04() {   // aria-hidden

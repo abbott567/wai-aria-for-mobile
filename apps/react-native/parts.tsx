@@ -45,5 +45,6 @@ export const styles = StyleSheet.create({
   handle: {position: 'absolute', left: 13, top: 17, width: 10, height: 2, backgroundColor: '#0a58ca', transform: [{rotate: '45deg'}]},
   row: {flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap'},
   text: {fontSize: 17, color: '#111'},
+  inputShort: {minWidth: 120},
   input: {borderWidth: 1, borderColor: '#888', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 8, fontSize: 17, minWidth: 220, color: '#111'},
 });

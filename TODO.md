@@ -26,15 +26,15 @@ Finished on 22 November. Its page is the model for the others.
 
 [Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
 
-- [ ] **Values.** The specification's value is on the page: a list of one or more ids. The test examples are still to agree. No app shows a field named from more than one label yet.
-- [ ] **Every app shows every value.** To check against that list.
-- [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
-- [ ] **Page and ratings.** To confirm once the examples are settled.
+- [x] **Values.** The value is a list of one or more ids. Agreed on 22 November: every app shows two examples, "Named by one text element" (the "Postcode" field) and "Named by two text elements" (an "Amount" field with "in pounds" after it).
+- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows the pairing that does not work, under a caption that starts "Don't".
+- [ ] **Tested by hand in all nine places.** There are now six tests. What is left, everywhere: the "Amount" field. That is test 1 again, to hear it on the way through, and tests 5 and 6. The "Postcode" results from 21 November stand.
+- [ ] **Page and ratings.** The page has the code for both examples. Each "Not tested yet" on it is waiting for the tests above. Ratings to confirm once "Amount" has been heard.
 
 Found in testing, and already on the page:
 
 - **SwiftUI:** pairing a label with a field does not name the field. Decided on 21 November: the rating stays Exact, on the condition that the field is inside `LabeledContent`, and the pairing stays as a warning.
-- **React Native:** on the Pixel the field says its name twice, because the advice sets it two ways. The page says so. Whether to change the advice is open.
+- **React Native:** on the Pixel the field says its name twice, because the advice sets it two ways. The page says so.
 
 ## aria-hidden
 

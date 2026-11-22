@@ -40,12 +40,24 @@ class AriaLabelledby extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack12([
+      const Variant('Named by one text element'),
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text('Postcode', style: textStyle),
           const SizedBox(width: 8),
           Semantics(label: 'Postcode', child: const SizedBox(width: 220, child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), isDense: true)))),
+        ],
+      ),
+      const Variant('Named by two text elements'),
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('Amount', style: textStyle),
+          const SizedBox(width: 8),
+          Semantics(label: 'Amount in pounds', child: const SizedBox(width: 120, child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), isDense: true)))),
+          const SizedBox(width: 8),
+          const Text('in pounds', style: textStyle),
         ],
       ),
     ]);

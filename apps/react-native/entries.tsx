@@ -30,13 +30,34 @@ function AriaLabel() {
 // Label by id on Android, label text on iOS
 function AriaLabelledby() {
   const [postcode, setPostcode] = useState('');
+  const [amount, setAmount] = useState('');
   return (
-    <Row>
-      <Text nativeID="postcode-label" style={styles.text}>
-        Postcode
-      </Text>
-      <TextInput aria-labelledby="postcode-label" accessibilityLabel="Postcode" value={postcode} onChangeText={setPostcode} style={styles.input} />
-    </Row>
+    <>
+      <Variant name="Named by one text element" />
+      <Row>
+        <Text nativeID="postcode-label" style={styles.text}>
+          Postcode
+        </Text>
+        <TextInput aria-labelledby="postcode-label" accessibilityLabel="Postcode" value={postcode} onChangeText={setPostcode} style={styles.input} />
+      </Row>
+      <Variant name="Named by two text elements" />
+      {/* aria-labelledby takes one id, so the list goes in accessibilityLabelledBy. */}
+      <Row>
+        <Text nativeID="amount-label" style={styles.text}>
+          Amount
+        </Text>
+        <TextInput
+          accessibilityLabelledBy={['amount-label', 'amount-unit']}
+          accessibilityLabel="Amount in pounds"
+          value={amount}
+          onChangeText={setAmount}
+          style={[styles.input, styles.inputShort]}
+        />
+        <Text nativeID="amount-unit" style={styles.text}>
+          in pounds
+        </Text>
+      </Row>
+    </>
   );
 }
 

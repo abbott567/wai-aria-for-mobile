@@ -44,7 +44,11 @@ val entries = listOf(
     // Set labelFor
     Entry(2, "aria-labelledby") { ctx ->
         val edit = EditText(ctx).apply { id = View.generateViewId(); minWidth = ctx.dp(200) }
-        listOf(ctx.row(ctx.text("Postcode ").apply { labelFor = edit.id }, edit))
+        val amount = EditText(ctx).apply { id = View.generateViewId(); minWidth = ctx.dp(120) }
+        listOf(ctx.variant("Named by one text element"),
+               ctx.row(ctx.text("Postcode ").apply { labelFor = edit.id }, edit),
+               ctx.variant("Named by two text elements"),
+               ctx.row(ctx.text("Amount ").apply { labelFor = amount.id }, amount, ctx.text(" in pounds").apply { labelFor = amount.id }))
     },
     // Mark it not important
     Entry(4, "aria-hidden") { ctx ->

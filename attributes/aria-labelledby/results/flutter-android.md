@@ -6,8 +6,14 @@ method: Swiping to focus and using double tap to activate
 
 ## 1. Swipe right through everything that makes up each element
 
+### Named by one text element
+
 - Postcode
 - Edit box, Postcode, double tap to edit text, actions available, use tap with three fingers to view
+
+### Named by two text elements
+
+*Not tested*
 
 ## 2. Double tap the "Postcode" field and wait for the keyboard
 
@@ -15,10 +21,18 @@ method: Swiping to focus and using double tap to activate
 
 > Note: the announcement was about the keyboard and the app's name, not the field
 
-## 3. Swipe away and come back to the field
+## 3. Swipe away and come back to the "Postcode" field
 
 - Editing, edit box, Postcode, actions available, use tap with three fingers to view
 
 ## 4. Double tap the "Postcode" label and wait three seconds
 
 *No announcement*
+
+## 5. Double tap the "Amount" field and wait for the keyboard
+
+*Not tested*
+
+## 6. Swipe away and come back to the "Amount" field
+
+*Not tested*
