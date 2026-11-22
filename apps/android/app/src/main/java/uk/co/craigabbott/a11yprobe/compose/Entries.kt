@@ -1,0 +1,75 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
+package uk.co.craigabbott.a11yprobe.compose
+
+import android.widget.Button
+import android.widget.Switch
+import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.progressSemantics
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.triStateToggleable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+
+// The attributes the guide covers so far. One composable for each, with its own state, in Jetpack Compose only.
+// An entry's name is the attribute's name, the same as its folder under attributes/ in the repo.
+
+val entries = listOf(
+    Entry(1, "aria-label") { Entry01() },
+    Entry(2, "aria-labelledby") { Entry02() },
+    Entry(4, "aria-hidden") { Entry04() },
+    Entry(6, "aria-checked") { Entry06() },
+)
+
+@Composable fun Entry01() {   // aria-label
+    Variant("Replace the name")
+    // The clearing call sits on the glyph, not the button. On the button it also wiped the button's tap action,
+    // and TalkBack gave no "double tap to activate" hint (heard by hand on 20 November 2026).
+    IconButton(onClick = {}) { Text("🔍", Modifier.clearAndSetSemantics { contentDescription = "Search" }) }
+    Variant("Icon with a description")
+    IconButton(onClick = {}) { Icon(Icons.Default.Search, contentDescription = "Search") }
+
+}
+
+@Composable fun Entry02() {   // aria-labelledby
+    var postcode by remember { mutableStateOf("") }
+    TextField(value = postcode, onValueChange = { postcode = it }, label = { Text("Postcode") })
+
+}
+
+@Composable fun Entry04() {   // aria-hidden
+    Row { Text("★", Modifier.semantics { hideFromAccessibility() }); Text(" Featured item") }
+
+}
+
+@Composable fun Entry06() {   // aria-checked
+    var agreed by remember { mutableStateOf(true) }
+    Row(Modifier.toggleable(value = agreed, role = Role.Checkbox, onValueChange = { agreed = it })
+        .semantics { stateDescription = if (agreed) "ticked" else "not ticked" }, verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked = agreed, onCheckedChange = null); Text("Agree to terms")
+    }
+    Row(Modifier.triStateToggleable(state = ToggleableState.Indeterminate, role = Role.Checkbox, onClick = {}), verticalAlignment = Alignment.CenterVertically) {
+        TriStateCheckbox(state = ToggleableState.Indeterminate, onClick = null); Text("Select all")
+    }
+
+}

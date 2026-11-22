@@ -1,0 +1,46 @@
+import SwiftUI
+
+// The attributes the guide covers so far. One view per attribute, each with its own state, in SwiftUI only.
+// An entry's name is the attribute's name, the same as its folder under attributes/ in the repo.
+
+let entries: [Entry] = [
+    Entry(1, "aria-label") { Entry01() },
+    Entry(2, "aria-labelledby") { Entry02() },
+    Entry(4, "aria-hidden") { Entry04() },
+    Entry(6, "aria-checked") { Entry06() },
+]
+
+struct Entry01: View {   // aria-label
+    var body: some View {
+        Button { } label: { Image(systemName: "magnifyingglass") }.accessibilityLabel("Search")
+    }
+}
+
+struct Entry02: View {   // aria-labelledby
+    @State private var postcode = ""
+    @Namespace private var pairNS
+    var body: some View {
+        Variant("Pair the label with the field")
+        HStack {
+            Text("Postcode").accessibilityLabeledPair(role: .label, id: "pc", in: pairNS)
+            TextField("", text: $postcode).textFieldStyle(.roundedBorder).accessibilityLabeledPair(role: .content, id: "pc", in: pairNS)
+        }
+        Variant("Use LabeledContent")
+        LabeledContent("Postcode") { TextField("", text: $postcode).textFieldStyle(.roundedBorder) }
+    }
+}
+
+struct Entry04: View {   // aria-hidden
+    var body: some View {
+        HStack { Image(systemName: "star.fill").accessibilityHidden(true); Text("Featured item") }
+    }
+}
+
+struct Entry06: View {   // aria-checked
+    @State private var agreed = true
+    var body: some View {
+        Button { agreed.toggle() } label: { Label("Agree to terms", systemImage: agreed ? "checkmark.square" : "square") }
+            .accessibilityAddTraits(.isToggle).accessibilityValue(agreed ? "checked" : "unchecked")
+        Button { } label: { Label("Select all", systemImage: "minus.square") }.accessibilityAddTraits(.isToggle).accessibilityValue("mixed")
+    }
+}

@@ -1,0 +1,38 @@
+name: A11yProbe
+options:
+  bundleIdPrefix: uk.co.craigabbott
+  deploymentTarget:
+    iOS: "17.0"
+# Two apps, one per framework, so that nothing in the SwiftUI app is UIKit and nothing in the UIKit app is SwiftUI.
+targets:
+  A11yProbeSwiftUI:
+    type: application
+    platform: iOS
+    sources: [SwiftUI]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.swiftui
+        INFOPLIST_KEY_CFBundleDisplayName: ARIA SwiftUI
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: Q48Y7VRZ99
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  A11yProbeUIKit:
+    type: application
+    platform: iOS
+    sources: [UIKit]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.craigabbott.a11yprobe.uikit
+        INFOPLIST_KEY_CFBundleDisplayName: ARIA UIKit
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: Q48Y7VRZ99
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"

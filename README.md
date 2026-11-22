@@ -1,20 +1,36 @@
-# ARIA to native: what to ask a mobile team for
+# ARIA to native mobile
 
-A guide for people who know web accessibility and are asked to help on iOS and Android. You find an issue on a mobile app, you know what you would say on the web ("this field needs its help text linked like aria-describedby"), and you need to know whether that is possible on the platform, what to ask the developer for, and what the user will actually hear afterwards.
+> For every ARIA attribute, and each value it can take, tell a developer exactly what to build on their mobile platform to get the same behaviour, and show what the screen reader then says.
 
-Every ARIA state, property and role that comes up in mobile work has a page here. Each page says what the attribute does on the web, whether the same thing can be asked for on iOS, Android, React Native and Flutter, the exact API to name in the ticket, and what VoiceOver and TalkBack said when it was tried on real devices.
+That is the whole purpose of this guide. Anything that does not serve it does not belong here.
+
+## Where it stands
+
+The guide was reset on 21 November 2026. It had grown to 44 pages of uneven reliability, and the ones tested properly by hand all turned up faults. It now covers four attributes, which are being finished before anything else is started:
+
+1. [`aria-label`](attributes/aria-label/README.md)
+2. [`aria-labelledby`](attributes/aria-labelledby/README.md)
+3. [`aria-hidden`](attributes/aria-hidden/README.md)
+4. [`aria-checked`](attributes/aria-checked/README.md)
+
+[attributes/README.md](attributes/README.md) lists all 48 ARIA attributes and where each stands. What is left to do is in [TODO.md](TODO.md).
+
+Roles are out of scope for now.
 
 ## How to use it
 
-1. Start from the web term you would reach for. [dist/index.md](dist/index.md) lists every entry with a rating for each framework.
-2. Open the entry's page, under [dist/attributes/](dist/attributes/) if its name starts `aria-` and under [dist/roles/](dist/roles/) if not, and find the framework the team is on under **What to ask for**. The first word under each framework is its rating, which sets the expectation.
-3. Below that, each option is a paragraph written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one paragraph they are alternatives, and the first is the usual choice.
-4. Where the rating is Workaround or None, the paragraph says what to ask for instead, which is usually the visible text or the label carrying the meaning.
-5. If a developer pushes back, **Why** and **Evidence** on the same page hold the reasoning and the latest thing each screen reader said. Each page links to its evidence page under [dist/evidence/](dist/evidence/), which has every recording and every listening note.
+1. Open the attribute's page.
+2. Under **Values**, check which value you are dealing with.
+3. Under **What to ask for**, find the framework the team is on. The first word is its rating, which sets the expectation.
+4. Each paragraph below the rating is written to be pasted into a ticket: it names the API, says what to do with it, and says what the user will hear. Where there is more than one they are alternatives, and the first is the usual choice. One that starts "Warning:" is something not to do.
+5. Under **Tested by hand**, each result shows exactly what the screen reader said.
 
-If the whole team is on one framework, the [cheat sheets](dist/cheat-sheets/) list every entry's rating and API for that framework on one page.
+## What "done" means for one attribute
 
-Every entry goes by its ARIA name, such as `aria-live`. The name is the same on its page, its evidence page and its screen in the probe apps.
+1. **Values first.** Every value the attribute can take is listed and understood, from the WAI-ARIA specification, before any other work on it.
+2. **Every app shows every value,** with the same content in the same order.
+3. **The same tests are done by hand in all nine places:** the web example on a Mac, four apps on an iPhone and four on a Pixel.
+4. **The page says, for each framework,** what to build, what is heard, and a rating that has been agreed.
 
 ## The four ratings
 
@@ -27,30 +43,80 @@ Every framework on every page carries one of four ratings. They answer one quest
 
 React Native and Flutter each run on both the iPhone and Android, and each has one rating. People choose those frameworks to ship one codebase to both phones, so the rating is set by the phone that does worse, and the text beneath it says how the two differ.
 
-## Five things to know before asking
+A rating is the tester's verdict. It changes only when the tester says so.
 
-**iOS has traits, not roles.** A VoiceOver element carries a set of flags: button, link, header, selected, not enabled, adjustable, and a few more. There is no checkbox, radio, list, tab panel or dialog role. A custom control that is not a system control is usually a button plus a value string, and VoiceOver reads the value string out, so "checked", "collapsed" and "mixed" are things the developer writes. Since iOS 17 a toggle trait exists, which VoiceOver announces as "switch button".
+## The six frameworks
 
-**Android reads the role from a class name.** TalkBack calls a node what its class says it is: Button, CheckBox, Switch, SeekBar, Spinner. In Views that is the widget used or a class name set on the node; in Compose it is a small set of `Role` values. The native widgets behave best. A Compose checkbox role, for example, is silent when unchecked where a Views `CheckBox` says "not ticked".
+- **UIKit** and **SwiftUI** are the two iOS frameworks.
+- **Android Views** and **Jetpack Compose** are the two Android frameworks.
+- **React Native** and **Flutter** are cross-platform frameworks that run on both.
 
-**There are no relationships.** Nothing native links one element to another the way aria-labelledby, aria-describedby and aria-controls do, with two exceptions: Android Views can name a field from a label, and SwiftUI can pair a label with its content. Everything else is done by putting the text into the element itself, or by reading order.
+There is one test app for each, in [apps/](apps/), and a web page with the same examples in plain HTML and ARIA. Nothing in one framework's app is built with another, so what the screen reader says there is that framework's own behaviour. The apps are left as a developer would get them out of the box.
 
-**Live regions exist only on Android.** iOS has no region that announces its own changes; the app posts an announcement when the content changes, and since iOS 17 can mark it high or low priority. Android has polite and assertive regions in both Views and Compose.
+## How a result is written down
 
-**Mobile screen readers have no landmarks, no heading levels and no list on iOS.** Headings exist everywhere and are the main way to navigate, but no level is spoken. TalkBack announces lists and positions; VoiceOver never does. Landmark roles do nothing on either, so a page is structured with headings instead.
+Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file under `results/`:
 
-## What the platforms are
+```
+---
+device: Pixel 9a, Android 17, TalkBack 17.1.0
+date: 2026-11-20
+method: Swiping to focus and using double tap to activate
+---
 
-- **UIKit** and **SwiftUI** are the two iOS frameworks; a SwiftUI app can embed UIKit views. The page gives both.
-- **Android Views** and **Jetpack Compose** are the two Android frameworks, likewise.
-- **React Native** and **Flutter** are cross-platform frameworks that run on both operating systems; their lines say what reaches each one. React Native has two role props, `role` with web names and `accessibilityRole` with its own, and on iOS only the older names produce traits. Flutter's vocabulary looks like ARIA but most of it stops at the Flutter layer on mobile.
+## 1. Swipe right through everything below the title.
 
-## Where the recordings come from
+### Replace the name
 
-The probe apps implement exactly what the pages recommend, one screen per entry, and where a recording contradicted a page, the page changed. There are six apps, one per framework: SwiftUI and UIKit on the iPhone, Jetpack Compose and Android Views on the Pixel, and React Native and Flutter on both. Nothing in one framework's app is built with another, so what the screen reader says there is that framework's own behaviour. The quotes on each page were recorded, not remembered: TalkBack's own log on a Pixel 9a, VoiceOver's Caption Panel on an iPhone 16e, and macOS VoiceOver in Safari for the web reference. Each entry's evidence page gives the device, the operating system version and the date of every recording and listening note.
+- Search, button, double tap to activate
 
-The React Native and Flutter lines were written from the frameworks' documentation and source, and say what the source shows reaches each operating system. Their probe apps were built on 18 November 2026, so most of those lines have not yet been checked on a device. An entry's evidence page shows whether its React Native and Flutter recordings exist yet.
+### Icon with a description
 
-## Maintaining this guide
+- Search, button, double tap to activate
 
-Everything in [dist/](dist/) is generated from the data in [src/](src/): one folder per attribute under `src/attributes/` and one per role under `src/roles/`. The six test apps and the recorders are in `src/apps/`. Start at [src/README.md](src/README.md). To change a rating or some wording, follow [src/changing-things.md](src/changing-things.md). What is left to do is in [TODO.md](TODO.md) in plain English, and in [src/STATUS.md](src/STATUS.md) row by row.
+## 2. Double tap "Search". Wait three seconds.
+
+*No announcement*
+
+> Note: A click sound, where the other Pixel apps make a thud
+```
+
+| In the file | What it is |
+| --- | --- |
+| Between the two `---` | The device, the date and the method |
+| `## 1. Swipe right ...` | A test from `tests.md`, word for word and with its number. Every test is there. The Mac's file uses the Web set |
+| `- Search, button` | Something the screen reader said. One line for each stop, in the order they were met |
+| `*No announcement*` | Nothing was said. `*Not tested*` means the test was not done, and `*Not applicable*` that it cannot be done there |
+| `### Replace the name` | The caption of an example, where an app has more than one. The lines below it belong to that example |
+| `> Note: ...` | A remark of the tester's about the line above |
+
+Three rules for results:
+
+- **Only what the elements announce.** The app's own title, its Back button and anything else that is not the example are left out.
+- **The usual sound is left out.** VoiceOver makes a pop and TalkBack a thud at every double tap. Only a different sound, or a missing one, is noted.
+- **The tester is never named.**
+
+## What is in this repo
+
+```
+README.md               this page
+TODO.md                 what is left, per attribute
+other-observations.md   things noticed that are not about the attribute under test
+attributes/
+  README.md             every ARIA attribute and where it stands
+  <attribute>/
+    README.md           values, and for each framework: what to build, what is heard, the rating
+    tests.md            the Mobile and Web tests
+    results/            one file for each place tested
+apps/                   the six test apps and the web page
+archive/                everything from before the reset
+```
+
+Everything is plain Markdown, written and edited directly. There is no build step.
+
+## Working on the guide
+
+- **One attribute at a time, values first.** Nothing is built or tested for an attribute until its values are written down.
+- **Tests are done by hand.** There are no machine recordings.
+- **Something noticed that is not about the attribute** goes in [other-observations.md](other-observations.md), and the app is left alone.
+- **The archive is a reference, not part of the guide.** [archive/README.md](archive/README.md) says what is in it. An archived page comes back one at a time, through the four points of "done".

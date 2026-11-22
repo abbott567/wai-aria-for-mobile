@@ -1,0 +1,26 @@
+---
+device: Pixel 9a, Android 17, TalkBack 17.1.0
+date: 2026-11-21
+method: Swiping to focus and using double tap to activate
+---
+
+## 1. Swipe right through everything below the title.
+
+- Ticked, Agree to terms, tick box, double tap to toggle
+- Select all, mixed, tick box, double tap to activate
+
+## 2. Double tap "Agree to terms". Wait three seconds.
+
+*No announcement*
+
+## 3. Swipe away and come back to it.
+
+- Not ticked, Agree to terms, tick box, double tap to toggle
+
+## 4. Double tap "Select all". Wait three seconds.
+
+*No announcement*
+
+## 5. Swipe away and come back to it.
+
+- Select all, mixed, tick box, double tap to activate

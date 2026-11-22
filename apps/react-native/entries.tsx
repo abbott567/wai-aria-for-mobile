@@ -1,0 +1,72 @@
+// The attributes the guide covers so far. One component for each, with its own state, in React Native.
+// The comment on each is the option's name on the attribute's page.
+
+import React, {useState} from 'react';
+import {Pressable, Text, TextInput} from 'react-native';
+import {Row, styles, tap} from './parts';
+
+export type Entry = {number: number; name: string; screen: React.ComponentType};
+
+// Set the label
+function AriaLabel() {
+  return (
+    <Pressable role="button" aria-label="Search" {...tap(() => {})} style={styles.button}>
+      <Text style={styles.buttonText}>🔍</Text>
+    </Pressable>
+  );
+}
+
+// Label by id on Android, label text on iOS
+function AriaLabelledby() {
+  const [postcode, setPostcode] = useState('');
+  return (
+    <Row>
+      <Text nativeID="postcode-label" style={styles.text}>
+        Postcode
+      </Text>
+      <TextInput aria-labelledby="postcode-label" accessibilityLabel="Postcode" value={postcode} onChangeText={setPostcode} style={styles.input} />
+    </Row>
+  );
+}
+
+// Hide it
+function AriaHidden() {
+  return (
+    <Row>
+      <Text aria-hidden style={styles.text}>
+        ★
+      </Text>
+      <Text style={styles.text}>Featured item</Text>
+    </Row>
+  );
+}
+
+// Set the checked state
+function AriaChecked() {
+  const [agreed, setAgreed] = useState(true);
+  return (
+    <>
+      <Pressable role="checkbox" aria-checked={agreed} {...tap(() => setAgreed(!agreed))} style={styles.row}>
+        <Text aria-hidden style={styles.text}>
+          {agreed ? '☑' : '☐'}
+        </Text>
+        <Text style={styles.text}>Agree to terms</Text>
+      </Pressable>
+      {/* The label is given outright here. For "mixed", Android builds the description from the label prop and the
+          word "mixed"; with no label prop TalkBack read only "mixed, tick box" (React Native 0.88). */}
+      <Pressable role="checkbox" aria-checked="mixed" aria-label="Select all" {...tap(() => {})} style={styles.row}>
+        <Text aria-hidden style={styles.text}>
+          ▭
+        </Text>
+        <Text style={styles.text}>Select all</Text>
+      </Pressable>
+    </>
+  );
+}
+
+export const entries: Entry[] = [
+  {number: 1, name: 'aria-label', screen: AriaLabel},
+  {number: 2, name: 'aria-labelledby', screen: AriaLabelledby},
+  {number: 4, name: 'aria-hidden', screen: AriaHidden},
+  {number: 6, name: 'aria-checked', screen: AriaChecked},
+];
