@@ -82,10 +82,19 @@ Found in testing:
 
 [Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/results/)
 
-- [ ] **Values.** The specification's four values are on the page. The test examples are still to agree.
-- [ ] **Every app shows every value.** Known gap: UIKit and Views have no half-ticked "Select all", so the mixed value has never been heard there.
-- [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
-- [ ] **Page and ratings.** To confirm once the examples are settled.
+- [x] **Values.** The values are `true`, `false`, `mixed` and not set. Agreed on 23 November: every app shows "Ticked or not ticked" ("Agree to terms", which starts ticked), "Half ticked" ("Select all", which starts half ticked and ticks when pressed), "Not set" ("Read the terms", a plain button) and "Don't: leave the state off" ("Remember me", a tick drawn with no state given). UIKit's version for iOS 16 and earlier, and Views' hand-built checkbox, were taken out the same day, so each app shows one way.
+- [x] **Every app shows every value.** All six apps and the web page have all four examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
+- [ ] **Tested by hand in all nine places.** Four tests, each going through every checkbox in the order they are on the screen:
+  - [ ] iPhone, SwiftUI
+  - [ ] iPhone, UIKit
+  - [ ] iPhone, React Native
+  - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
+  - [ ] Pixel, Jetpack Compose
+  - [ ] Pixel, Android Views
+  - [ ] Pixel, React Native
+  - [ ] Pixel, Flutter
+  - [ ] Mac, Safari
+- [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". The ratings are still those from 21 November. To confirm once the new examples have been heard.
 
 Found in testing, and already on the page:
 
@@ -94,7 +103,7 @@ Found in testing, and already on the page:
 
 ## The other pages
 
-On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby and aria-hidden are now done. aria-checked's page still says under "Test examples" that its examples have not been agreed.
+On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby and aria-hidden are now done, and aria-checked has its examples in every app.
 
 For each one still to finish, in order, what is left is the same:
 

@@ -59,15 +59,25 @@
 <div class="row"><button aria-hidden="true">Save</button><span>Featured item</span></div></section>
 
 <section data-entry="6" data-name="aria-checked" aria-labelledby="s6"><h2 id="s6">aria-checked</h2>
-<p class="what">A custom checkbox that is checked, and one that is mixed.</p>
+<p class="what">Ticked or not ticked</p>
 <div class="row"><div role="checkbox" aria-checked="true" tabindex="0" data-toggle><span aria-hidden="true">&#9745;</span> Agree to terms</div></div>
-<div class="row"><div role="checkbox" aria-checked="mixed" tabindex="0"><span aria-hidden="true">&#9645;</span> Select all</div></div></section>
+<!-- Half ticked to start with. A press ticks it, and after that it ticks and unticks. -->
+<p class="what">Half ticked</p>
+<div class="row"><div role="checkbox" aria-checked="mixed" tabindex="0" data-toggle><span aria-hidden="true">&#9645;</span> Select all</div></div>
+<p class="what">Not set</p>
+<div class="row"><button>Read the terms</button></div>
+<!-- A mistake, shown on purpose so that it can be heard: the tick is drawn, but no role or state is given. -->
+<p class="what">Don't: leave the state off</p>
+<div class="row"><div tabindex="0" data-toggle data-visual-only><span aria-hidden="true">&#9745;</span> Remember me</div></div></section>
 
 <footer role="contentinfo"><p>End of reference page.</p></footer>
 
 <script>
-  // Custom toggles: click, Space and Enter flip the state; the mixed checkbox stays mixed by design.
-  function flip(el){ var a=el.dataset.toggle||'aria-checked', v=el.getAttribute(a); if(v==='mixed')return; var on=v!=='true'; el.setAttribute(a, on?'true':'false'); var g=el.querySelector('[aria-hidden]'); if(g && el.getAttribute('role')==='checkbox') g.textContent = on ? '\u2611' : '\u2610'; }
+  // Custom toggles: click, Space and Enter flip the state. A mixed checkbox becomes checked. One marked
+  // data-visual-only changes its drawn tick and nothing else, so no state is given.
+  function flip(el){ var g=el.querySelector('[aria-hidden]');
+    if(el.hasAttribute('data-visual-only')){ g.textContent = g.textContent==='\u2611' ? '\u2610' : '\u2611'; return; }
+    var a=el.dataset.toggle||'aria-checked', v=el.getAttribute(a); var on=v!=='true'; el.setAttribute(a, on?'true':'false'); if(g && el.getAttribute('role')==='checkbox') g.textContent = on ? '\u2611' : '\u2610'; }
   document.querySelectorAll('[data-toggle]').forEach(function(el){
     el.addEventListener('click', function(){ flip(el); });
     el.addEventListener('keydown', function(ev){ if(ev.key===' '||ev.key==='Enter'){ ev.preventDefault(); flip(el); } });

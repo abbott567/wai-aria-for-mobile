@@ -119,21 +119,42 @@ function AriaHidden() {
 // Set the checked state
 function AriaChecked() {
   const [agreed, setAgreed] = useState(true);
+  const [selectAll, setSelectAll] = useState<boolean | 'mixed'>('mixed');
+  const [remember, setRemember] = useState(true);
+  const box = (on: boolean | 'mixed') => (on === 'mixed' ? '▭' : on ? '☑' : '☐');
   return (
     <>
+      <Variant name="Ticked or not ticked" />
       <Pressable role="checkbox" aria-checked={agreed} {...tap(() => setAgreed(!agreed))} style={styles.row}>
         <Text aria-hidden style={styles.text}>
-          {agreed ? '☑' : '☐'}
+          {box(agreed)}
         </Text>
         <Text style={styles.text}>Agree to terms</Text>
       </Pressable>
-      {/* The label is given outright here. For "mixed", Android builds the description from the label prop and the
-          word "mixed"; with no label prop TalkBack read only "mixed, tick box" (React Native 0.88). */}
-      <Pressable role="checkbox" aria-checked="mixed" aria-label="Select all" {...tap(() => {})} style={styles.row}>
+      {/* Half ticked to start with. A press ticks it, and after that it ticks and unticks. The label is given
+          outright: for "mixed", Android builds the description from the label prop and the word "mixed"; with no
+          label prop TalkBack read only "mixed, tick box" (React Native 0.88). */}
+      <Variant name="Half ticked" />
+      <Pressable
+        role="checkbox"
+        aria-checked={selectAll}
+        aria-label="Select all"
+        {...tap(() => setSelectAll(selectAll !== true))}
+        style={styles.row}>
         <Text aria-hidden style={styles.text}>
-          ▭
+          {box(selectAll)}
         </Text>
         <Text style={styles.text}>Select all</Text>
+      </Pressable>
+      <Variant name="Not set" />
+      <Btn label="Read the terms" />
+      {/* A mistake, shown on purpose so that it can be heard: the tick is drawn, but no role or state is given. */}
+      <Variant name="Don't: leave the state off" />
+      <Pressable {...tap(() => setRemember(!remember))} style={styles.row}>
+        <Text aria-hidden style={styles.text}>
+          {box(remember)}
+        </Text>
+        <Text style={styles.text}>Remember me</Text>
       </Pressable>
     </>
   );

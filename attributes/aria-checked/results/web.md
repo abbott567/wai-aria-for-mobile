@@ -1,30 +1,65 @@
 ---
 device: Safari on macOS 27.2.1, VoiceOver
-date: 2026-11-21
+date: not tested yet
 method: Moving focus with VoiceOver and pressing the space bar to activate
 ---
 
 ## 1. Move right through everything that makes up each element
 
-### A custom checkbox that is checked, and one that is mixed.
+### Ticked or not ticked
 
-- Agree to terms, ticked, tick box
-- Select all, mixed, tick box
+*Not tested*
 
-## 2. Press the space bar or Enter on "Agree to terms" and wait three seconds
+### Half ticked
 
-- Unticked, Agree to terms, tick box
+*Not tested*
 
-## 3. Move away and come back to it
+### Not set
 
-- Agree to terms, unticked, tick box
+*Not tested*
 
-## 4. Press the space bar or Enter on "Select all" and wait three seconds
+### Don't: leave the state off
 
-*No announcement*
+*Not tested*
 
-> Note: nothing happens
+## 2. Press the space bar on each checkbox and wait three seconds
 
-## 5. Move away and come back to it
+### Ticked or not ticked
 
-- Select all, mixed, tick box
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*
+
+## 3. Move away and come back to each checkbox
+
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*
+
+## 4. Press the space bar on each checkbox again and wait three seconds
+
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*

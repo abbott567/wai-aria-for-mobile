@@ -1,45 +1,65 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: 2026-11-21
+date: not tested yet
 method: Swiping to focus and using double tap to activate
 ---
 
 ## 1. Swipe right through everything that makes up each element
 
-### Toggle button trait with a value
+### Ticked or not ticked
 
-- Agree to terms, switch button checked, double tap to toggle setting
+*Not tested*
 
-### Before iOS 17
+### Half ticked
 
-- Agree to terms, checked, button
+*Not tested*
 
-## 2. Double tap "Agree to terms" and wait three seconds
+### Not set
 
-### Toggle button trait with a value
+*Not tested*
 
-- Unchecked
+### Don't: leave the state off
 
-### Before iOS 17
+*Not tested*
 
-- Agree to terms, unchecked
+## 2. Double tap each checkbox and wait three seconds
 
-## 3. Swipe away and come back to it
+### Ticked or not ticked
 
-### Toggle button trait with a value
+*Not tested*
 
-- Agree to terms, switch button unchecked, double tap to toggle setting
+### Half ticked
 
-### Before iOS 17
+*Not tested*
 
-- Agree to terms, unchecked, button
+### Don't: leave the state off
 
-## 4. Double tap "Select all" and wait three seconds
+*Not tested*
 
-*Not applicable*
+## 3. Swipe away and come back to each checkbox
 
-> Note: this app has no "Select all"; its second "Agree to terms" is under tests 2 and 3
+### Ticked or not ticked
 
-## 5. Swipe away and come back to it
+*Not tested*
 
-*Not applicable*
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*
+
+## 4. Double tap each checkbox again and wait three seconds
+
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*

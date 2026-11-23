@@ -31,17 +31,21 @@ The specification adds one thing.
 
 ## Test examples
 
-The test examples for `aria-checked` have not been agreed yet. This is what the test apps show today:
+The values are `true`, `false`, `mixed` and not set, so every test app has the following examples, agreed on 23 November 2026.
 
-1. **Agree to terms**: A checkbox that starts ticked, and becomes unticked when it is pressed. It covers `true` and `false`.
+1. **Ticked or not ticked** (`true` and `false`): "Agree to terms", a checkbox that starts ticked. Each press unticks or ticks it. Its state should be announced when it is reached, and again each time it changes.
 
-2. **Select all**: A half-ticked checkbox, which does not change when it is pressed. It covers `mixed`.
+2. **Half ticked** (`mixed`): "Select all", a checkbox that starts half ticked. A press ticks it, and after that it ticks and unticks like the first. Half ticked should be announced, and so should the change out of it.
 
-The UIKit and Android Views apps have no "Select all", so `mixed` has never been tested there. Each of them shows two ways to build "Agree to terms" instead, under its own captions.
+3. **Not set** (the default): "Read the terms", a plain button that cannot be ticked. It should be announced as a button, with nothing about being ticked.
+
+Every app also shows a mistake, under the caption "Don't: leave the state off": "Remember me", a checkbox with a tick drawn on it but no state given to the screen reader, so that what goes wrong can be heard.
 
 ## Developer guidance
 
 Each option below is guidance on how to implement similar behaviours to `aria-checked` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
+
+None of the examples below has been tested yet. The ratings are from 21 November 2026, when the apps showed "Agree to terms" and, in most of them, a "Select all" that did not change, and are to be confirmed.
 
 ### iOS
 
@@ -49,35 +53,57 @@ Each option below is guidance on how to implement similar behaviours to `aria-ch
 
 **Similar**: It can be done, but VoiceOver announces a switch button, never a checkbox.
 
-Add the `.toggleButton` trait and set `accessibilityValue` to "checked" or "unchecked", changing it whenever the state changes. The half-ticked state has not been tested in UIKit.
+Add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", changing it whenever the state changes.
 
-**Toggle button trait with a value**
+**Ticked or not ticked**
 
-VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked".
+Not tested yet.
 
 Do:
 ```swift
 let agree = UIButton(type: .system)
 agree.setTitle("Agree to terms", for: .normal)
+agree.setImage(UIImage(systemName: "checkmark.square"), for: .normal)
 agree.accessibilityTraits = [.toggleButton]
 agree.accessibilityValue = "checked"   // "unchecked" once it is unticked
 ```
 
-**Before iOS 17**
+**Half ticked**
 
-On iOS 16 and earlier there is no toggle trait. Use the `.button` trait with the same value. The user is not told it is a toggle, but the state is read.
-
-VoiceOver announces "Agree to terms, checked, button". After a double tap it announces "Agree to terms, unchecked".
+Not tested yet.
 
 Do:
 ```swift
-agree.accessibilityTraits = [.button]
-agree.accessibilityValue = "checked"   // "unchecked" once it is unticked
+let selectAll = UIButton(type: .system)
+selectAll.setTitle("Select all", for: .normal)
+selectAll.setImage(UIImage(systemName: "minus.square"), for: .normal)
+selectAll.accessibilityTraits = [.toggleButton]
+selectAll.accessibilityValue = "mixed"   // "checked" or "unchecked" once it is pressed
+```
+
+**Not set**
+
+Not tested yet.
+
+Do:
+```swift
+let read = UIButton(type: .system)
+read.setTitle("Read the terms", for: .normal)
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```swift
+let remember = UIButton(type: .system)
+remember.setTitle("Remember me", for: .normal)
+remember.setImage(UIImage(systemName: "checkmark.square"), for: .normal)
 ```
 
 Docs:
 - [UIKit: UIAccessibilityTraits.toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton)
-- [UIKit: UIAccessibilityTraits.button](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/button)
 - [UIKit: accessibilityValue](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalue)
 
 #### SwiftUI
@@ -86,9 +112,9 @@ Docs:
 
 Add `.accessibilityAddTraits(.isToggle)` and set `.accessibilityValue()` to "checked", "unchecked" or "mixed".
 
-**Agree to terms**
+**Ticked or not ticked**
 
-VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked".
+Not tested yet.
 
 Do:
 ```swift
@@ -99,17 +125,37 @@ Button { agreed.toggle() } label: {
 .accessibilityValue(agreed ? "checked" : "unchecked")
 ```
 
-**Select all**
+**Half ticked**
 
-VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Mixed".
+Not tested yet. `selectAll` starts as `nil`, which stands for half ticked.
 
 Do:
 ```swift
-Button { } label: {
-    Label("Select all", systemImage: "minus.square")
+Button { selectAll = !(selectAll ?? false) } label: {
+    Label("Select all", systemImage: selectAll == nil ? "minus.square" : (selectAll! ? "checkmark.square" : "square"))
 }
 .accessibilityAddTraits(.isToggle)
-.accessibilityValue("mixed")
+.accessibilityValue(selectAll == nil ? "mixed" : (selectAll! ? "checked" : "unchecked"))
+```
+
+**Not set**
+
+Not tested yet.
+
+Do:
+```swift
+Button("Read the terms") { }
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```swift
+Button { remember.toggle() } label: {
+    Label("Remember me", systemImage: remember ? "checkmark.square" : "square")
+}
 ```
 
 Docs:
@@ -123,11 +169,11 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-checked` on the web.
 
-Use the `CheckBox` element. A custom element can be made to announce the same way, but needs three things set by hand. The half-ticked state has not been tested in Android Views.
+Use the `CheckBox` element. Android's own checkbox has no half-ticked state, so for "Select all" use Material's `MaterialCheckBox`, which has.
 
-**Use the CheckBox widget**
+**Ticked or not ticked**
 
-TalkBack announces "Ticked, Agree to terms, tick box, double tap to toggle". After a double tap it announces "Not ticked".
+Not tested yet.
 
 Do:
 ```kotlin
@@ -137,44 +183,58 @@ CheckBox(context).apply {
 }
 ```
 
-**Custom view**
+**Half ticked**
 
-Give the element's node the `CheckBox` class name, make it checkable and checked, and set a state description whenever the state changes.
-
-TalkBack announces exactly what it announces for the `CheckBox` element: "Ticked, Agree to terms, tick box, double tap to toggle", and "Not ticked" after a double tap.
+Not tested yet. `MaterialCheckBox` needs a Material theme. The test app does not use one, so this checkbox is given one of its own, with `ContextThemeWrapper(context, R.style.Theme_Material3_Light)`.
 
 Do:
 ```kotlin
-ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
-    override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-        super.onInitializeAccessibilityNodeInfo(host, info)
-        info.className = "android.widget.CheckBox"
-        info.isCheckable = true
-        info.isChecked = checked
-    }
-})
-
-// whenever the state changes
-ViewCompat.setStateDescription(view, if (checked) "ticked" else "not ticked")
+MaterialCheckBox(context).apply {
+    text = "Select all"
+    checkedState = MaterialCheckBox.STATE_INDETERMINATE
+}
 ```
 
-In an earlier test app, a custom element without the state description said nothing when it was unticked and nothing when it changed. That has not been tested in the current app.
+**Not set**
+
+Not tested yet.
+
+Do:
+```kotlin
+Button(context).apply {
+    text = "Read the terms"
+}
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```kotlin
+val tick = ImageView(context).apply {
+    setImageResource(android.R.drawable.checkbox_on_background)
+}
+LinearLayout(context).apply {
+    addView(tick)
+    addView(TextView(context).apply { text = "Remember me" })
+    setOnClickListener { /* swap the tick's image */ }
+}
+```
 
 Docs:
 - [Android Views: CheckBox](https://developer.android.com/reference/android/widget/CheckBox)
-- [Android Views: AccessibilityNodeInfoCompat.setCheckable](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setCheckable(boolean))
-- [Android Views: AccessibilityNodeInfoCompat.setChecked](https://developer.android.com/reference/androidx/core/view/accessibility/AccessibilityNodeInfoCompat#setChecked(boolean))
-- [Android Views: ViewCompat.setStateDescription](https://developer.android.com/reference/androidx/core/view/ViewCompat#setStateDescription(android.view.View,java.lang.CharSequence))
+- [Android Views: MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)
 
 #### Jetpack Compose
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-checked` on the web.
 
-Use `Modifier.toggleable` with `Role.Checkbox`, and set a `stateDescription` for both states. For a half-ticked checkbox use `Modifier.triStateToggleable`.
+Use `Modifier.toggleable` with `Role.Checkbox`, and set a `stateDescription` for every state. For a half-ticked checkbox use `Modifier.triStateToggleable`.
 
-**Agree to terms**
+**Ticked or not ticked**
 
-TalkBack announces "Ticked, Agree to terms, tick box, double tap to toggle". After a double tap it announces "Not ticked".
+Not tested yet.
 
 Do:
 ```kotlin
@@ -190,17 +250,52 @@ Row(
 
 In an earlier test app, the same checkbox without the state description said nothing when it was unticked and only beeped when it changed. That has not been tested in the current app.
 
-**Select all**
+**Half ticked**
 
-TalkBack announces "Partially ticked, Select all, tick box, double tap to toggle".
+Not tested yet. `selectAll` starts as `ToggleableState.Indeterminate`.
 
 Do:
 ```kotlin
 Row(
-    Modifier.triStateToggleable(state = ToggleableState.Indeterminate, role = Role.Checkbox, onClick = { })
+    Modifier
+        .triStateToggleable(
+            state = selectAll,
+            role = Role.Checkbox,
+            onClick = { selectAll = if (selectAll == ToggleableState.On) ToggleableState.Off else ToggleableState.On }
+        )
+        .semantics {
+            stateDescription = when (selectAll) {
+                ToggleableState.On -> "ticked"
+                ToggleableState.Off -> "not ticked"
+                else -> "partially ticked"
+            }
+        }
 ) {
-    TriStateCheckbox(state = ToggleableState.Indeterminate, onClick = null)
+    TriStateCheckbox(state = selectAll, onClick = null)
     Text("Select all")
+}
+```
+
+**Not set**
+
+Not tested yet.
+
+Do:
+```kotlin
+Button(onClick = { }) {
+    Text("Read the terms")
+}
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```kotlin
+Row(Modifier.clickable { rememberMe = !rememberMe }) {
+    Checkbox(checked = rememberMe, onCheckedChange = null)
+    Text("Remember me")
 }
 ```
 
@@ -215,11 +310,9 @@ Docs:
 
 Give the control `role="checkbox"` and set `aria-checked` to `true`, `false` or `"mixed"`.
 
-**Agree to terms**
+**Ticked or not ticked**
 
-VoiceOver announces "Agree to terms, checkbox, checked". After a double tap it announces "Agree to terms, checkbox, unchecked".
-
-TalkBack announces "Ticked, Agree to terms, tick box, double tap to toggle". After a double tap it announces nothing. The new state is read only when focus comes back to it: "Not ticked, Agree to terms, tick box, double tap to toggle".
+Not tested yet.
 
 Do:
 ```tsx
@@ -228,20 +321,45 @@ Do:
 </Pressable>
 ```
 
-**Select all**
+**Half ticked**
 
-With `"mixed"`, give the control an `aria-label` as well.
-
-VoiceOver announces "Select all, checkbox, mixed". TalkBack announces "Select all, mixed, tick box, double tap to activate".
+Not tested yet. `selectAll` starts as `"mixed"`. With `"mixed"`, give the control an `aria-label` as well.
 
 Do:
 ```tsx
-<Pressable role="checkbox" aria-checked="mixed" aria-label="Select all" onPress={selectAll}>
+<Pressable
+  role="checkbox"
+  aria-checked={selectAll}
+  aria-label="Select all"
+  onPress={() => setSelectAll(selectAll !== true)}>
   <Text>Select all</Text>
 </Pressable>
 ```
 
 In an earlier test app, a mixed checkbox with no `aria-label` was announced by TalkBack as "mixed, tick box", with no name. That has not been tested in the current app.
+
+**Not set**
+
+Not tested yet.
+
+Do:
+```tsx
+<Pressable role="button" onPress={readTerms}>
+  <Text>Read the terms</Text>
+</Pressable>
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```tsx
+<Pressable onPress={() => setRemember(!remember)}>
+  <Text aria-hidden>{remember ? '☑' : '☐'}</Text>
+  <Text>Remember me</Text>
+</Pressable>
+```
 
 Docs:
 - [React Native: aria-checked](https://reactnative.dev/docs/accessibility#aria-checked)
@@ -254,11 +372,9 @@ Docs:
 
 Wrap the control in `Semantics` with `checked:` and `enabled: true`, and `mixed: true` for a half-ticked checkbox.
 
-**Agree to terms**
+**Ticked or not ticked**
 
-VoiceOver announces "Agree to terms, switch button, on, double tap to toggle setting". After a double tap it announces "Off".
-
-TalkBack announces "Ticked, Agree to terms, tick box, double tap to toggle". After a double tap it announces "Agree to terms, not ticked".
+Not tested yet.
 
 Do:
 ```dart
@@ -269,19 +385,41 @@ Semantics(
 )
 ```
 
-**Select all**
+**Half ticked**
 
-TalkBack announces "Partially ticked, Select all, tick box, double tap to toggle".
-
-VoiceOver announces "Select all, switch button, off, double tap to toggle setting". It says "off" where it should say the checkbox is half-ticked.
+Not tested yet. `selectAll` starts as `null`, which stands for half ticked.
 
 Do:
 ```dart
 Semantics(
-  checked: false,
-  mixed: true,
+  checked: selectAll ?? false,
+  mixed: selectAll == null,
   enabled: true,
-  child: selectAll,   // the visible checkbox
+  child: selectAllCheckbox,   // the visible checkbox
+)
+```
+
+**Not set**
+
+Not tested yet.
+
+Do:
+```dart
+Semantics(
+  button: true,
+  child: readTheTerms,   // the visible button
+)
+```
+
+**Don't: leave the state off**
+
+Not tested yet.
+
+Don't:
+```dart
+GestureDetector(
+  onTap: () => setState(() => remember = !remember),
+  child: rememberMe,   // the visible checkbox, with its tick drawn
 )
 ```
 
@@ -297,17 +435,21 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
+Still to test: every example, in all nine places.
+
 | Platform | Results | Date |
 | --- | --- | --- |
-| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
-| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 21 Nov 2026 |
-| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
-| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
-| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
-| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
-| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
-| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
-| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | Not tested yet |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | Not tested yet |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | Not tested yet |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | Not tested yet |
+
+The results from 21 November 2026, for the examples the apps showed then, are in the repository's history.
 
 Source: [Appt accessibility-state](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-state).
 

@@ -30,6 +30,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat
+import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.tabs.TabLayout
 
 // The attributes the guide covers so far, in Android Views only. Each entry builds the views for its screen.
@@ -94,18 +95,23 @@ val entries = listOf(
                ctx.row(ctx.button("Save").important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")))
     },
     Entry(6, "aria-checked") { ctx ->
-        val custom = TextView(ctx).apply {
-            var checked = true
-            text = "Agree to terms"; isClickable = true; isFocusable = true; textSize = 18f
-            ViewCompat.setAccessibilityDelegate(this, object : AccessibilityDelegateCompat() {
-                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-                    super.onInitializeAccessibilityNodeInfo(host, info); info.className = "android.widget.CheckBox"; info.isCheckable = true; info.isChecked = checked
-                }
-                override fun onInitializeAccessibilityEvent(host: View, event: AccessibilityEvent) { super.onInitializeAccessibilityEvent(host, event); event.className = "android.widget.CheckBox"; event.isChecked = checked }
-            })
-            setOnClickListener { checked = !checked; ViewCompat.setStateDescription(this, if (checked) "ticked" else "not ticked"); sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_CLICKED) }
+        // Android's own checkbox has no half-ticked state. Material's has, but needs Material's theme, which this
+        // app does not use, so that one checkbox is given it. Half ticked to start with: a press ticks it, and
+        // after that it ticks and unticks.
+        val selectAll = MaterialCheckBox(ContextThemeWrapper(ctx, com.google.android.material.R.style.Theme_Material3_Light)).apply {
+            text = "Select all"; checkedState = MaterialCheckBox.STATE_INDETERMINATE
         }
-        listOf(ctx.variant("Use the CheckBox widget"), CheckBox(ctx).apply { text = "Agree to terms"; isChecked = true },
-               ctx.variant("Custom view"), custom)
+        // A mistake, shown on purpose so that it can be heard: the tick is drawn, but the row is only clickable, so
+        // no state is given.
+        var remember = true
+        val tick = ImageView(ctx).apply { setImageResource(android.R.drawable.checkbox_on_background) }
+        val rememberMe = ctx.row(tick, ctx.text("Remember me")).apply {
+            isClickable = true
+            setOnClickListener { remember = !remember; tick.setImageResource(if (remember) android.R.drawable.checkbox_on_background else android.R.drawable.checkbox_off_background) }
+        }
+        listOf(ctx.variant("Ticked or not ticked"), CheckBox(ctx).apply { text = "Agree to terms"; isChecked = true },
+               ctx.variant("Half ticked"), selectAll,
+               ctx.variant("Not set"), ctx.button("Read the terms"),
+               ctx.variant("Don't: leave the state off"), rememberMe)
     },
 )

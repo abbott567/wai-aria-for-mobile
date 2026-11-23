@@ -1,28 +1,65 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: 2026-11-21
+date: not tested yet
 method: Swiping to focus and using double tap to activate
 ---
 
 ## 1. Swipe right through everything that makes up each element
 
-- Ticked, Agree to terms, tick box, double tap to toggle
-- Partially ticked, Select all, tick box, double tap to toggle
+### Ticked or not ticked
 
-## 2. Double tap "Agree to terms" and wait three seconds
+*Not tested*
 
-- Not ticked
+### Half ticked
 
-## 3. Swipe away and come back to it
+*Not tested*
 
-- Not ticked, Agree to terms, tick box, double tap to toggle
+### Not set
 
-## 4. Double tap "Select all" and wait three seconds
+*Not tested*
 
-*No announcement*
+### Don't: leave the state off
 
-> Note: nothing happened
+*Not tested*
 
-## 5. Swipe away and come back to it
+## 2. Double tap each checkbox and wait three seconds
 
-- Partially ticked, Select all, tick box, double tap to toggle
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*
+
+## 3. Swipe away and come back to each checkbox
+
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*
+
+## 4. Double tap each checkbox again and wait three seconds
+
+### Ticked or not ticked
+
+*Not tested*
+
+### Half ticked
+
+*Not tested*
+
+### Don't: leave the state off
+
+*Not tested*

@@ -31,11 +31,21 @@ let entries: [Entry] = [
                 variant("Don't: hide a control"), row(hidden(button("Save"), true), text("Featured item"))]
     },
     Entry(6, "aria-checked") { _ in
-        func check(_ traits: UIAccessibilityTraits) -> UIButton {
-            let b = button("Agree to terms") { b in b.accessibilityValue = b.accessibilityValue == "checked" ? "unchecked" : "checked" }
-            b.accessibilityTraits = traits; b.accessibilityValue = "checked"
-            return b
-        }
-        return [variant("Toggle button trait with a value"), check([.toggleButton]), variant("Before iOS 17"), check([.button])]
+        // nil is half ticked.
+        func box(_ b: UIButton, _ on: Bool?) { b.setImage(UIImage(systemName: on == nil ? "minus.square" : (on! ? "checkmark.square" : "square")), for: .normal) }
+        func value(_ on: Bool?) -> String { on == nil ? "mixed" : (on! ? "checked" : "unchecked") }
+        var agreed = true
+        let agree = button("Agree to terms") { b in agreed.toggle(); b.accessibilityValue = value(agreed); box(b, agreed) }
+        agree.accessibilityTraits = [.toggleButton]; agree.accessibilityValue = value(agreed); box(agree, agreed)
+        // Half ticked to start with. A press ticks it, and after that it ticks and unticks.
+        var selectAll: Bool? = nil
+        let all = button("Select all") { b in selectAll = !(selectAll ?? false); b.accessibilityValue = value(selectAll); box(b, selectAll) }
+        all.accessibilityTraits = [.toggleButton]; all.accessibilityValue = value(selectAll); box(all, selectAll)
+        // A mistake, shown on purpose so that it can be heard: the tick is drawn, but no state is given.
+        var remember = true
+        let rememberMe = button("Remember me") { b in remember.toggle(); box(b, remember) }
+        box(rememberMe, remember)
+        return [variant("Ticked or not ticked"), agree, variant("Half ticked"), all,
+                variant("Not set"), button("Read the terms"), variant("Don't: leave the state off"), rememberMe]
     },
 ]
