@@ -26,6 +26,8 @@ Every app has the same six examples, each with the text "Featured item":
 
 Every star apart from the one in example 6 has the name "Star", so it would be read if nothing hid it.
 
+The Jetpack Compose app has one more example, last on the screen, under "Don't: hide a group with hideFromAccessibility". It is a mistake shown on purpose, so that what goes wrong can be heard.
+
 Every test covers every example, in the order they are on the screen, with each example under its caption.
 
 In examples 1 to 3, only "Featured item" should be announced, and putting a finger on what is hidden should say nothing.

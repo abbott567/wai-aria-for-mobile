@@ -62,10 +62,10 @@ Found in testing, and already on the page:
   - [x] iPhone, UIKit: done on 23 November
   - [ ] iPhone, React Native: not on the phone at the moment, so ask Claude to swap it in
   - [x] iPhone, Flutter: done on 23 November
-  - [ ] Pixel, Jetpack Compose
+  - [x] Pixel, Jetpack Compose: done on 23 November, with the rebuilt "Hidden with everything inside it"
   - [ ] Pixel, Android Views
   - [ ] Pixel, React Native
-  - [ ] Pixel, Flutter
+  - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
 - [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". Every framework is still rated Exact, from the hidden star tested on 21 November. To confirm once the new examples have been heard.
 
@@ -74,6 +74,7 @@ Found in testing:
 - **Web:** the hidden "Save" button is skipped when moving through with VoiceOver, but Tab still reaches it, and VoiceOver then says "Save, button". Heard on 23 November. This is the mistake ARIA in HTML warns about. `aria-hidden="false"` sounded the same as not set, so Safari did not show the inconsistency the specification warns of. An image with no `alt` was read by its file name, "Star png, image", so on the web a decorative image does need hiding.
 - **SwiftUI:** a star icon with no name was read as "Favourite, image", a name SwiftUI gives the icon itself. So in SwiftUI, too, a decorative image needs hiding. Heard on 23 November. Touching the star said nothing, as with the "Not set" star, while the "Set to not hidden" star answered to touch.
 - **UIKit:** a star with no name was silent, by swiping and by touch, as Apple's documentation says. So in UIKit a decorative image needs nothing doing to it. Heard on 23 November.
+- **Jetpack Compose:** `hideFromAccessibility()` hides only the composable it is on, not what is inside it. The hidden group was read in full, "Star, image" then "New", and the hidden "Save" button could still be found by touch, which said "Save". Heard on 23 November. It is now a "Don't", in the app and on the page. Agreed the same day: the app's "Hidden with everything inside it" now uses an empty `clearAndSetSemantics { }`, which wipes everything inside the group. Heard working on 23 November: only "Featured item", and touching the star or "New" said nothing.
 
 ## aria-checked
 

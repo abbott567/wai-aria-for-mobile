@@ -50,7 +50,7 @@ The values are `true`, `false` and not set, so every test app has the following 
 
 6. **Not set, with no name** (the default): A star with no name and nothing set, like an image with no `alt` on the web. Whether it is read shows whether a decorative image needs hiding at all.
 
-Every app also shows a mistake, under the caption "Don't: hide a control": a "Save" button that is hidden, so that what goes wrong can be heard.
+Every app also shows a mistake, under the caption "Don't: hide a control": a "Save" button that is hidden, so that what goes wrong can be heard. The Jetpack Compose app shows one more, under "Don't: hide a group with hideFromAccessibility".
 
 ## Developer guidance
 
@@ -64,13 +64,7 @@ An example that has not been tested yet says so. The ratings are from 21 Novembe
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Set `accessibilityElementsHidden` on the view. It hides the view and everything inside it. An image view is not read at all unless it is made an accessibility element, so every star here is one, with a name:
-
-```swift
-let star = UIImageView(image: UIImage(systemName: "star.fill"))
-star.isAccessibilityElement = true
-star.accessibilityLabel = "Star"
-```
+Set `accessibilityElementsHidden` on the view. It hides the view and everything inside it. An image view is not read at all unless it is made an accessibility element, so every star here is one, with a name.
 
 **Hidden image**
 
@@ -78,6 +72,9 @@ VoiceOver announces "Featured item". Touching the star announces nothing.
 
 Do:
 ```swift
+let star = UIImageView(image: UIImage(systemName: "star.fill"))
+star.isAccessibilityElement = true
+star.accessibilityLabel = "Star"
 star.accessibilityElementsHidden = true
 ```
 
@@ -108,6 +105,9 @@ VoiceOver announces "Star, image", then "Featured item". Touching the star annou
 
 Do:
 ```swift
+let star = UIImageView(image: UIImage(systemName: "star.fill"))
+star.isAccessibilityElement = true
+star.accessibilityLabel = "Star"
 star.accessibilityElementsHidden = false
 ```
 
@@ -128,6 +128,7 @@ star.accessibilityLabel = "Star"
 
 A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing. An image view in UIKit is silent until it is made an accessibility element, so a decorative image needs nothing doing to it.
 
+Do:
 ```swift
 let star = UIImageView(image: UIImage(systemName: "star.fill"))
 ```
@@ -213,6 +214,9 @@ Image(systemName: "star.fill")
 
 A star with no name and nothing set. VoiceOver announces "Favourite, image", then "Featured item". SwiftUI reads an icon with no name, using a name of its own for the icon, so a decorative image needs hiding, as on the web. Touching the star announced nothing.
 
+Do not leave a decorative image like this. Hide it, as in "Hidden image".
+
+Don't:
 ```swift
 Image(systemName: "star.fill")
 ```
@@ -316,11 +320,11 @@ Docs: [Android Views: View.setImportantForAccessibility](https://developer.andro
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`. There is no setting for "not hidden": leaving the modifier off is the only way to say it.
+Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`. There is no setting for "not hidden", leaving the modifier off is the only way to expose it.
 
 **Hidden image**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching the star announces nothing.
 
 Do:
 ```kotlin
@@ -333,7 +337,7 @@ Icon(
 
 **Hidden text**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching "New" announces nothing.
 
 Do:
 ```kotlin
@@ -342,11 +346,13 @@ Text("New", Modifier.semantics { hideFromAccessibility() })
 
 **Hidden with everything inside it**
 
-Not tested yet.
+`hideFromAccessibility()` hides only the composable it is on, so for a group, use an empty `clearAndSetSemantics { }`. It wipes everything inside the group.
+
+TalkBack announces "Featured item". Touching the star or "New" announces nothing.
 
 Do:
 ```kotlin
-Row(Modifier.semantics { hideFromAccessibility() }) {
+Row(Modifier.clearAndSetSemantics { }) {
     Icon(Icons.Filled.Star, contentDescription = "Star")
     Text(" New")
 }
@@ -354,7 +360,7 @@ Row(Modifier.semantics { hideFromAccessibility() }) {
 
 **Set to not hidden** and **Not set**
 
-Not tested yet. Both are the same code.
+Both are the same code. TalkBack announces "Star, image", then "Featured item". Touching the star announces "Star, image".
 
 Do:
 ```kotlin
@@ -363,17 +369,18 @@ Icon(Icons.Filled.Star, contentDescription = "Star")
 
 **Not set, with no name**
 
-Not tested yet. A star with no name and nothing set.
+A star with no name and nothing set. TalkBack announces only "Featured item", and touching the star announces nothing, so a decorative icon with no description needs nothing doing to it.
 
 Compose asks for a description on every icon. `null` gives it none.
 
+Do:
 ```kotlin
 Icon(Icons.Filled.Star, contentDescription = null)
 ```
 
 **Don't: hide a control**
 
-Not tested yet.
+Do not hide a control. In Compose it is only partly hidden, because `hideFromAccessibility()` does not hide the text inside the button. When tested in November 2026, swiping skipped the "Save" button, but touching it announced "Save", with no sign that it is a button.
 
 Don't:
 ```kotlin
@@ -385,7 +392,21 @@ Button(
 }
 ```
 
-Docs: [Jetpack Compose: semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+**Don't: hide a group with hideFromAccessibility**
+
+Do not rely on `hideFromAccessibility()` to hide what is inside a composable. It hides that composable only. When tested in November 2026, TalkBack announced "Star, image", then "New", then "Featured item", and touching the star or "New" announced them too.
+
+Don't:
+```kotlin
+Row(Modifier.semantics { hideFromAccessibility() }) {
+    Icon(Icons.Filled.Star, contentDescription = "Star")
+    Text(" New")
+}
+```
+
+Docs:
+- [Jetpack Compose: semantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
+- [Jetpack Compose: clearAndSetSemantics](https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/package-summary)
 
 ### React Native
 
@@ -472,7 +493,7 @@ Wrap the widget in `ExcludeSemantics`. It hides the widget and everything inside
 
 **Hidden image**
 
-VoiceOver announces "Featured item". Touching the star announces nothing. TalkBack has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching the star announces nothing on either phone.
 
 Do:
 ```dart
@@ -483,7 +504,7 @@ const ExcludeSemantics(
 
 **Hidden text**
 
-VoiceOver announces "Featured item". Touching "New" announces nothing. TalkBack has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching "New" announces nothing on either phone.
 
 Do:
 ```dart
@@ -494,7 +515,7 @@ const ExcludeSemantics(
 
 **Hidden with everything inside it**
 
-VoiceOver announces "Featured item". Touching the star or "New" announces nothing. TalkBack has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching the star or "New" announces nothing on either phone.
 
 Do:
 ```dart
@@ -510,7 +531,7 @@ const ExcludeSemantics(
 
 **Set to not hidden**
 
-VoiceOver announces "Star", then "Featured item". Touching the star announces "Star". The star is read by its name only, without "image". TalkBack has not been tested yet.
+VoiceOver and TalkBack both announce "Star", then "Featured item". Touching the star announces "Star". On both phones the star is read by its name only, without "image".
 
 Do:
 ```dart
@@ -522,7 +543,7 @@ const ExcludeSemantics(
 
 **Not set**
 
-VoiceOver announces "Star", then "Featured item", the same as when set to not hidden. Touching the star announces "Star". TalkBack has not been tested yet.
+VoiceOver and TalkBack both announce "Star", then "Featured item", the same as when set to not hidden. Touching the star announces "Star".
 
 Do:
 ```dart
@@ -531,15 +552,16 @@ const Icon(Icons.star, semanticLabel: 'Star')
 
 **Not set, with no name**
 
-A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing, so on the iPhone a decorative icon needs nothing doing to it. TalkBack has not been tested yet.
+A star with no name and nothing set. VoiceOver and TalkBack both announce only "Featured item", and touching the star announces nothing, so a decorative icon needs nothing doing to it on either phone.
 
+Do:
 ```dart
 const Icon(Icons.star)
 ```
 
 **Don't: hide a control**
 
-Do not hide a control, as VoiceOver cannot reach it at all, so all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and touching the "Save" button announced nothing. TalkBack has not been tested yet.
+Do not hide a control, as neither screen reader can reach it at all, so all of its functionality is lost for screen reader users. When tested in November 2026, VoiceOver and TalkBack both announced only "Featured item", and touching the "Save" button announced nothing.
 
 Don't:
 ```dart
@@ -559,7 +581,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example in five of the phone apps.
+Still to test: every example in three of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -568,10 +590,10 @@ Still to test: every example in five of the phone apps.
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
-| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | Not tested yet |
-| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | Not tested yet |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 
 The results from 21 November 2026, for the hidden star the apps showed then, are in the repository's history.
 

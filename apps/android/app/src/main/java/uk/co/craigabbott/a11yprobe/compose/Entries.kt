@@ -73,9 +73,10 @@ val entries = listOf(
     Row(row, verticalAlignment = Alignment.CenterVertically) { Star(hidden); Text(" Featured item") }
     Variant("Hidden text")
     Row(row, verticalAlignment = Alignment.CenterVertically) { Text("New", hidden); Text(" Featured item") }
+    // An empty clearAndSetSemantics wipes everything inside the group, so nothing in it can be reached.
     Variant("Hidden with everything inside it")
     Row(row, verticalAlignment = Alignment.CenterVertically) {
-        Row(hidden, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" New") }
+        Row(Modifier.clearAndSetSemantics { }, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" New") }
         Text(" Featured item")
     }
     // Compose has no setting for "not hidden": leaving hideFromAccessibility off is the only way to say it.
@@ -90,6 +91,13 @@ val entries = listOf(
     // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
     Variant("Don't: hide a control")
     Row(row, verticalAlignment = Alignment.CenterVertically) { Button(onClick = {}, modifier = hidden) { Text("Save") }; Text(" Featured item") }
+    // A mistake, shown on purpose so that it can be heard: hideFromAccessibility hid the group only, and TalkBack
+    // still read the star and "New" inside it (heard by hand on 23 November 2026).
+    Variant("Don't: hide a group with hideFromAccessibility")
+    Row(row, verticalAlignment = Alignment.CenterVertically) {
+        Row(hidden, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" New") }
+        Text(" Featured item")
+    }
 }
 
 @Composable fun Entry06() {   // aria-checked
