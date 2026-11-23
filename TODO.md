@@ -84,7 +84,7 @@ Found in testing:
 
 - [x] **Values.** The values are `true`, `false`, `mixed` and not set. Agreed on 23 November: every app shows "Ticked or not ticked" ("Agree to terms", which starts ticked), "Half ticked" ("Select all", which starts half ticked and ticks when pressed), "Not set" ("Read the terms", a plain button) and "Don't: leave the state off" ("Remember me", a tick drawn with no state given). UIKit's version for iOS 16 and earlier, and Views' hand-built checkbox, were taken out the same day, so each app shows one way.
 - [x] **Every app shows every value.** All six apps and the web page have all four examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
-- [ ] **Tested by hand in all nine places.** Four tests, each going through every checkbox in the order they are on the screen:
+- [ ] **Tested by hand in all nine places.** Four tests, each going through every example in the order they are on the screen:
   - [ ] iPhone, SwiftUI
   - [ ] iPhone, UIKit
   - [ ] iPhone, React Native
@@ -93,7 +93,7 @@ Found in testing:
   - [ ] Pixel, Android Views
   - [ ] Pixel, React Native
   - [ ] Pixel, Flutter
-  - [ ] Mac, Safari
+  - [x] Mac, Safari: done on 23 November
 - [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". The ratings are still those from 21 November. To confirm once the new examples have been heard.
 
 Found in testing, and already on the page:

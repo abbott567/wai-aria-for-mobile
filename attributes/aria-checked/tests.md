@@ -5,16 +5,16 @@ Do each test and write down what is said. Use the Mobile set in the eight phone 
 ## Mobile
 
 1. Swipe right through everything that makes up each element
-2. Double tap each checkbox and wait three seconds
-3. Swipe away and come back to each checkbox
-4. Double tap each checkbox again and wait three seconds
+2. Double tap each example and wait three seconds
+3. Swipe away and come back to each example
+4. Double tap each example again and wait three seconds
 
 ## Web
 
 1. Move right through everything that makes up each element
-2. Press the space bar on each checkbox and wait three seconds
-3. Move away and come back to each checkbox
-4. Press the space bar on each checkbox again and wait three seconds
+2. Press the space bar on each example and wait three seconds
+3. Move away and come back to each example
+4. Press the space bar on each example again and wait three seconds
 
 ## Notes
 
@@ -27,13 +27,13 @@ Every app has the same four examples:
 
 Every test covers every example, in the order they are on the screen, with each example under its caption.
 
-"Each checkbox" means "Agree to terms", "Select all" and "Remember me". "Read the terms" is not a checkbox, so it is in test 1 only.
+"Read the terms" does nothing when pressed, so in tests 2 and 4 it should say nothing about being ticked.
 
 In test 1, listen for whether each checkbox says whether it is ticked, and whether "Read the terms" says nothing about being ticked.
 
 In tests 2 and 4, listen for whether the new state is announced when it changes.
 
-Do tests 2, 3 and 4 on one checkbox before moving on to the next, so that each test follows on from the one before.
+Do tests 2, 3 and 4 on one example before moving on to the next, so that each test follows on from the one before.
 
 ## Logging the results
 

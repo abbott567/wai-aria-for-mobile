@@ -22,13 +22,17 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
-## 2. Double tap each checkbox and wait three seconds
+## 2. Double tap each example and wait three seconds
 
 ### Ticked or not ticked
 
 *Not tested*
 
 ### Half ticked
+
+*Not tested*
+
+### Not set
 
 *Not tested*
 
@@ -36,13 +40,17 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
-## 3. Swipe away and come back to each checkbox
+## 3. Swipe away and come back to each example
 
 ### Ticked or not ticked
 
 *Not tested*
 
 ### Half ticked
+
+*Not tested*
+
+### Not set
 
 *Not tested*
 
@@ -50,13 +58,17 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
-## 4. Double tap each checkbox again and wait three seconds
+## 4. Double tap each example again and wait three seconds
 
 ### Ticked or not ticked
 
 *Not tested*
 
 ### Half ticked
+
+*Not tested*
+
+### Not set
 
 *Not tested*
 

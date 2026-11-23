@@ -435,11 +435,11 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in all nine places.
+Still to test: every example, in all eight phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
-| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | Not tested yet |
+| Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | Not tested yet |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
