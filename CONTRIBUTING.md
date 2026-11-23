@@ -19,6 +19,40 @@ The guide has one purpose, given at the top of the README. Anything that does no
 3. **The same tests are done by hand in all nine places:** the web example on a Mac, four apps on an iPhone and four on a Pixel.
 4. **The page says, for each framework,** what to build, what is heard, and a rating that has been agreed.
 
+## How a step works
+
+1. **Values.** Claude writes down every value the attribute can take, from the specification, then lists the examples each app needs so that every value is shown. You agree the list.
+2. **Apps.** Claude changes the apps where they fall short of the list, and installs them.
+3. **Tests.** You run the tests in `tests.md` in each place that changed and say what you heard. Claude writes it into `results/`.
+4. **Page.** Claude brings the page into line with what you heard, and proposes a rating for each framework. You decide.
+
+## How to tell Claude what you heard
+
+Name the attribute and the app, then give what was said for each test, by its number. Use the Mobile set on the phones and the Web set on the Mac:
+
+```
+ios swiftui: aria-labelledby
+
+1. Swipe right through everything that makes up each element
+# Named by one text element
+Postcode, text field, double tap to edit
+
+# Named by two text elements
+Amount
+Amount in pounds, text field, double tap to edit
+In pounds
+```
+
+- Leave out the app's title and its Back button.
+- Write "nothing" when nothing was said.
+- Give the announcements only. Sounds are not recorded.
+- Put each example's caption above what it said, on a line starting "#".
+- Add a remark on a line starting "# note:".
+- For React Native and Flutter, say which phone.
+- Anything that is not about the attribute, say so, and it goes in the observations log.
+
+You do not need to give a verdict. Claude compares your words with the page, says where they differ, and asks before changing any rating.
+
 ## The test apps
 
 There is one test app for each framework, in [apps/](apps/), and a web page with the same examples in plain HTML and ARIA. Nothing in one framework's app is built with another, so what the screen reader says there is that framework's own behaviour. The apps are left as a developer would get them out of the box. [apps/README.md](apps/README.md) says how to build and install them.

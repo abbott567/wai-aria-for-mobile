@@ -93,7 +93,7 @@ python3 apps/install.py ios uikit
 python3 apps/install.py ios react-native    # or: ios flutter
 ```
 
-**The iPhone holds only three of its four apps at once.** Apple allows three apps signed with a free developer account on a device. When the iPhone is full, installing one removes another: the Flutter or React Native one first. Installing an app again takes seconds. The Pixel has no limit.
+**The iPhone holds only three of its four apps at once.** Apple allows three apps signed with a free developer account on a device. A paid developer account would remove the limit. When the iPhone is full, installing one removes another: the Flutter or React Native one first. Installing an app again takes seconds. The Pixel has no limit.
 
 ## Checking an app starts
 

@@ -82,4 +82,4 @@ All four were done on 23 November 2026. Which attribute comes next is still to b
 
 ## Roles
 
-Roles are out of scope for now. The guide covers attributes only.
+Roles are not covered yet. The guide covers attributes only. [TODO.md](../TODO.md) lists every role.
