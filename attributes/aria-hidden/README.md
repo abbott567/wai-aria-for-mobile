@@ -54,7 +54,7 @@ Every app also shows a mistake, under the caption "Don't: hide a control": a "Sa
 
 Each option below is guidance on how to implement similar behaviours to `aria-hidden` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
-None of the examples below has been tested yet. The ratings are from 21 November 2026, when the apps showed a hidden star only.
+An example that has not been tested yet says so. The ratings are from 21 November 2026, when the apps showed a hidden star only.
 
 ### iOS
 
@@ -128,11 +128,11 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Add `.accessibilityHidden()` to the view, with `true` or `false`.
+Add `.accessibilityHidden()` to the element, with an arg of `true` or `false`.
 
 **Hidden image**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star announces "Featured item" too, as VoiceOver focuses the whole element. The star itself is never announced.
 
 Do:
 ```swift
@@ -143,7 +143,7 @@ Image(systemName: "star.fill")
 
 **Hidden text**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching "New" announces "Featured item" too, as VoiceOver focuses the whole element. The text which reads "New" is never announced.
 
 Do:
 ```swift
@@ -153,7 +153,7 @@ Text("New")
 
 **Hidden with everything inside it**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star announces "Featured item" too, as VoiceOver focuses the whole element. The star itself is never announced.
 
 Do:
 ```swift
@@ -167,7 +167,7 @@ HStack {
 
 **Set to not hidden**
 
-Not tested yet.
+VoiceOver announces "Star, image", then "Featured item". Touching the star announces "Star, image" as VoiceOver focuses it as its own element.
 
 Do:
 ```swift
@@ -178,13 +178,15 @@ Image(systemName: "star.fill")
 
 **Not set**
 
-Not tested yet.
+VoiceOver announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announced nothing, as it appears it can only be targeted by swiping.
 
 Do:
 ```swift
 Image(systemName: "star.fill")
     .accessibilityLabel("Star")
 ```
+
+Do not hide a control, as VoiceOver cannot reach it at all, and all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and the "Save" button could not be reached by swiping or by touch.
 
 Don't:
 ```swift
@@ -477,7 +479,7 @@ Still to test: every example, in all eight phone apps.
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
-| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | Not tested yet |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |

@@ -1,6 +1,6 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: not tested yet
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -8,50 +8,62 @@ method: Swiping to focus and using double tap to activate
 
 ### Hidden image
 
-*Not tested*
+- Featured item
 
 ### Hidden text
 
-*Not tested*
+- Featured item
 
 ### Hidden with everything inside it
 
-*Not tested*
+- Featured item
 
 ### Set to not hidden
 
-*Not tested*
+- Star, image
+- Featured item
 
 ### Not set
 
-*Not tested*
+- Star, image
+- Featured item
 
 ### Don't: hide a control
 
-*Not tested*
+- Featured item
 
 ## 2. Put a finger on each star, each "New" and the "Save" button
 
 ### Hidden image
 
-*Not tested*
+- Featured item
+
+> Note: focuses the entire element and announces the text label rather than the image
 
 ### Hidden text
 
-*Not tested*
+- Featured item
+
+> Note: focuses the entire element and announces the non-hidden text label rather than the hidden text
 
 ### Hidden with everything inside it
 
-*Not tested*
+- Featured item
+
+> Note: focuses the entire element and announces the text label rather than the image
 
 ### Set to not hidden
 
-*Not tested*
+- Star, image
 
 ### Not set
 
-*Not tested*
+*No announcement*
+
+> Note: cannot be focused by tapping, only by swiping
 
 ### Don't: hide a control
 
-*Not tested*
+- Featured item
+
+> Note: the "Save" button cannot be focused by tapping or swiping
