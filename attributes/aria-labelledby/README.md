@@ -66,7 +66,7 @@ field.accessibilityLabel = "Postcode"
 
 **Named by two text elements**
 
-Not tested yet.
+VoiceOver announces "Amount", then "Amount in pounds, text field, double tap to edit" for the field, then "In pounds".
 
 Do:
 ```swift
@@ -318,13 +318,13 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example everywhere except SwiftUI.
+Still to test: the "Named by two text elements" example everywhere except SwiftUI and UIKit.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 22 Nov 2026 |
-| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 21 Nov 2026 |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |

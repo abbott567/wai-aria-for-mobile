@@ -28,7 +28,16 @@ Finished on 22 November. Its page is the model for the others.
 
 - [x] **Values.** The value is a list of one or more ids. Agreed on 22 November: every app shows two examples, "Named by one text element" (the "Postcode" field) and "Named by two text elements" (an "Amount" field with "in pounds" after it).
 - [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows two ways that do not work, each under a caption that starts "Don't".
-- [ ] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. SwiftUI is done: tested in full on 22 November, and its rebuilt "Amount" field tested the same day. What is left, in the other eight places: the "Amount" field, in all four tests (three on the Mac). The "Postcode" results from 21 November stand.
+- [ ] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. The "Postcode" field was tested everywhere on 21 November, and those results stand. What is left is the "Amount" field, in all four tests (three on the Mac):
+  - [x] iPhone, SwiftUI: done on 22 November
+  - [x] iPhone, UIKit: done on 23 November
+  - [ ] iPhone, React Native
+  - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
+  - [ ] Pixel, Jetpack Compose
+  - [ ] Pixel, Android Views
+  - [ ] Pixel, React Native
+  - [ ] Pixel, Flutter
+  - [ ] Mac, Safari
 - [ ] **Page and ratings.** The page has the code for both examples. Each "Not tested yet" on it is waiting for the tests above. Ratings to confirm once "Amount" has been heard.
 
 Found in testing, and already on the page:
@@ -82,20 +91,23 @@ For each of the three, in order, what is left is the same:
 Name the attribute and the app, then give what was said for each test, by its number. Use the Mobile set on the phones and the Web set on the Mac:
 
 ```
-swiftui: aria-checked
+ios swiftui: aria-labelledby
 
-1. Swipe right through everything below the title.
-Agree to terms, switch button checked, double tap to toggle setting
-Select all, switch button mixed, double tap to toggle setting
+1. Swipe right through everything that makes up each element
+# Named by one text element
+Postcode, text field, double tap to edit
 
-2. Double tap "Agree to terms". Wait three seconds.
-Unchecked
+# Named by two text elements
+Amount
+Amount in pounds, text field, double tap to edit
+In pounds
 ```
 
 - Leave out the app's title and its Back button.
 - Write "nothing" when nothing was said.
 - Give the announcements only. Sounds are not recorded.
-- Where an app has two examples, put each one's caption above what it said.
+- Put each example's caption above what it said, on a line starting "#".
+- Add a remark on a line starting "# note:".
 - For React Native and Flutter, say which phone.
 - Anything that is not about the attribute, say so, and it goes in the observations log.
 
