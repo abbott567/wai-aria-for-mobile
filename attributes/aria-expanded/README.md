@@ -43,6 +43,12 @@ Not written yet. Each framework's page is written once the tests have been done.
 
 ## Test results
 
-Not tested yet. The tests are in [tests.md](tests.md).
+Every result below is a real test, by a real person, using a real screen reader. The tests are in [tests.md](tests.md), and what was announced in each place is in its results file.
+
+The tests cover screen readers only. Voice control has not been tested.
+
+| Platform | Results | Date |
+| --- | --- | --- |
+| Web, macOS, Safari, VoiceOver | [web/results/web.md](web/results/web.md) | 23 Nov 2026 |
 
 Back to [all attributes](../README.md).
