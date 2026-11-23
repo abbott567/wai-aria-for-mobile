@@ -9,7 +9,7 @@ The guide has one purpose, given at the top of the README. Anything that does no
 - **One attribute at a time, values first.** Nothing is built or tested for an attribute until its values are written down.
 - **Tests are done by hand.** There are no machine recordings.
 - **A rating is the tester's verdict.** It changes only when the tester says so.
-- **Something noticed that is not about the attribute** goes in `other-observations.md`, and the app is left alone.
+- **Something noticed that is not about the attribute** goes in `other-observations.md`, a working log kept locally and not in the repo, and the app is left alone.
 - **Everything is plain Markdown,** written and edited directly. There is no build step.
 
 ## What "done" means for one attribute
@@ -97,8 +97,3 @@ Three rules for results:
 - **Only what the elements announce.** The app's own title, its Back button and anything else that is not the example are left out.
 - **Sounds are not recorded.** A result is what the screen reader announced, in words. Earlier results note a few sounds; those notes stand, but no new ones are added.
 - **The tester is never named.**
-
-## Kept locally, not in the repo
-
-- **`other-observations.md`** is a working log of things noticed that are not about the attribute under test.
-- **`archive/`** holds everything from before the reset on 21 November 2026. It is a reference, not part of the guide, and `archive/README.md` says what is in it. An archived page comes back one at a time, through the four points of "done".

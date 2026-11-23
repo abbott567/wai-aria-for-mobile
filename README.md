@@ -15,7 +15,7 @@ Four attributes, each tested by hand on an iPhone, a Pixel and a Mac:
 
 Six frameworks: **UIKit** and **SwiftUI** on iOS, **Android Views** and **Jetpack Compose** on Android, and **React Native** and **Flutter** on both.
 
-Roles are not covered yet. [attributes/README.md](attributes/README.md) shows where all 48 ARIA attributes stand, and [TODO.md](TODO.md) what is left to do. The guide was reset on 21 November 2026, after its 44 earlier pages turned up faults when tested properly by hand.
+Roles are not covered yet. [attributes/README.md](attributes/README.md) shows where all 48 ARIA attributes stand, and [TODO.md](TODO.md) what is left to do.
 
 ## How to use it
 

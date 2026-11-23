@@ -3,8 +3,7 @@
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
 - **Done (4):** finished to the four points of "done" in [CONTRIBUTING.md](../CONTRIBUTING.md#what-done-means-for-one-attribute).
-- **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. The archive is kept locally, and is not in the repo. Each comes back one at a time, starting with its values.
-- **Not started (18):** nothing has been written.
+- **Not started (44):** nothing has been written.
 
 ## Ratings by framework
 
@@ -24,53 +23,53 @@ What each rating means is in the [README](../README.md#the-four-ratings).
 | Attribute | Status | Where |
 | --- | --- | --- |
 | `aria-activedescendant` | Not started |  |
-| `aria-atomic` | Archived draft | part of the old aria-live page |
+| `aria-atomic` | Not started |  |
 | `aria-autocomplete` | Not started |  |
-| `aria-busy` | Archived draft | old page |
+| `aria-busy` | Not started |  |
 | `aria-checked` | Done | [aria-checked/](aria-checked/README.md) |
 | `aria-colcount` | Not started |  |
 | `aria-colindex` | Not started |  |
 | `aria-colspan` | Not started |  |
-| `aria-controls` | Archived draft | old page |
-| `aria-current` | Archived draft | old page |
-| `aria-describedby` | Archived draft | old page |
+| `aria-controls` | Not started |  |
+| `aria-current` | Not started |  |
+| `aria-describedby` | Not started |  |
 | `aria-details` | Not started |  |
-| `aria-disabled` | Archived draft | old page |
+| `aria-disabled` | Not started |  |
 | `aria-dropeffect` | Not started | Deprecated in the specification |
-| `aria-errormessage` | Archived draft | part of the old aria-invalid page |
-| `aria-expanded` | Archived draft | old page |
-| `aria-flowto` | Archived draft | part of the old aria-controls page |
+| `aria-errormessage` | Not started |  |
+| `aria-expanded` | Not started |  |
+| `aria-flowto` | Not started |  |
 | `aria-grabbed` | Not started | Deprecated in the specification |
-| `aria-haspopup` | Archived draft | old page |
+| `aria-haspopup` | Not started |  |
 | `aria-hidden` | Done | [aria-hidden/](aria-hidden/README.md) |
-| `aria-invalid` | Archived draft | old page |
+| `aria-invalid` | Not started |  |
 | `aria-keyshortcuts` | Not started |  |
 | `aria-label` | Done | [aria-label/](aria-label/README.md) |
 | `aria-labelledby` | Done | [aria-labelledby/](aria-labelledby/README.md) |
-| `aria-level` | Archived draft | old page |
-| `aria-live` | Archived draft | old page |
-| `aria-modal` | Archived draft | old page |
+| `aria-level` | Not started |  |
+| `aria-live` | Not started |  |
+| `aria-modal` | Not started |  |
 | `aria-multiline` | Not started |  |
 | `aria-multiselectable` | Not started |  |
 | `aria-orientation` | Not started |  |
-| `aria-owns` | Archived draft | part of the old aria-controls page |
+| `aria-owns` | Not started |  |
 | `aria-placeholder` | Not started |  |
-| `aria-posinset` | Archived draft | old page |
-| `aria-pressed` | Archived draft | old page |
+| `aria-posinset` | Not started |  |
+| `aria-pressed` | Not started |  |
 | `aria-readonly` | Not started |  |
-| `aria-relevant` | Archived draft | part of the old aria-live page |
-| `aria-required` | Archived draft | old page |
-| `aria-roledescription` | Archived draft | old page |
+| `aria-relevant` | Not started |  |
+| `aria-required` | Not started |  |
+| `aria-roledescription` | Not started |  |
 | `aria-rowcount` | Not started |  |
 | `aria-rowindex` | Not started |  |
 | `aria-rowspan` | Not started |  |
-| `aria-selected` | Archived draft | old page |
-| `aria-setsize` | Archived draft | part of the old aria-posinset page |
+| `aria-selected` | Not started |  |
+| `aria-setsize` | Not started |  |
 | `aria-sort` | Not started |  |
-| `aria-valuemax` | Archived draft | part of the old aria-valuenow page |
-| `aria-valuemin` | Archived draft | part of the old aria-valuenow page |
-| `aria-valuenow` | Archived draft | old page |
-| `aria-valuetext` | Archived draft | part of the old aria-valuenow page |
+| `aria-valuemax` | Not started |  |
+| `aria-valuemin` | Not started |  |
+| `aria-valuenow` | Not started |  |
+| `aria-valuetext` | Not started |  |
 
 ## The order of work
 
@@ -83,4 +82,4 @@ All four were done on 23 November 2026. Which attribute comes next is still to b
 
 ## Roles
 
-Roles are out of scope for now. The guide covers attributes only. Twenty-three earlier role pages are kept in the archive, under `archive/before-reset/dist/roles/`, as unverified drafts.
+Roles are out of scope for now. The guide covers attributes only.

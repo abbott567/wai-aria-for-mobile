@@ -116,7 +116,3 @@ open -a Safari "apps/web/index.html#aria-label"
 ```
 
 The iPhone line works for all four apps there. React Native on the Pixel has no such shortcut.
-
-## What was taken out
-
-Until 21 November 2026 the apps had 44 screens, a Guidance screen behind every one, and a driver that let a script on the Mac move the screen reader and record what it said. All of that is in the archive, kept locally, source included, for when the other attributes come back.

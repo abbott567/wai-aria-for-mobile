@@ -106,7 +106,7 @@ Found in testing, and already on the page:
 
 ## What comes next
 
-All four attributes are done. What to work on next is your decision, together with the decisions below. When the next attribute is chosen, it follows the same four steps as these: agree its examples from its values, change the apps, test by hand in all nine places, then finish the page and agree the ratings. The [register](attributes/README.md) shows which attributes have an earlier draft in the archive to start from.
+All four attributes are done. What to work on next is your decision, together with the decisions below. When the next attribute is chosen, it follows the same four steps as these: agree its examples from its values, change the apps, test by hand in all nine places, then finish the page and agree the ratings. The [register](attributes/README.md) lists every attribute and where it stands.
 
 ## Decisions only you can make
 
