@@ -40,7 +40,7 @@ In example 7, listen for whether the "Save" button can be reached at all, by swi
 
 ## Logging the results
 
-Log one file for each place tested, in the `results` folder of its framework, such as [flutter/results/](flutter/results/). The Mac's file goes in [web/results/](web/results/). To see a full example of a test file, see the [README](../../README.md#how-a-result-is-written-down).
+Log one file for each place tested, in the `results` folder of its framework, such as [flutter/results/](flutter/results/). The Mac's file goes in [web/results/](web/results/). To see a full example of a test file, see [CONTRIBUTING.md](../../CONTRIBUTING.md#how-a-result-is-written-down).
 
 Log:
 

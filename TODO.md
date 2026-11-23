@@ -1,6 +1,6 @@
 # To do
 
-Four attributes, finished properly, before anything else is started. All four were finished on 23 November. For each one the four points of "done" from the [README](README.md#what-done-means-for-one-attribute) are listed, with what is ticked and what is not.
+Four attributes, finished properly, before anything else is started. All four were finished on 23 November. For each one the four points of "done" from [CONTRIBUTING.md](CONTRIBUTING.md#what-done-means-for-one-attribute) are listed, with what is ticked and what is not.
 
 The order is the order below. Work on one at a time.
 

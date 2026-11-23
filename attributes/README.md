@@ -2,7 +2,7 @@
 
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
-- **Done (4):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
+- **Done (4):** finished to the four points of "done" in [CONTRIBUTING.md](../CONTRIBUTING.md#what-done-means-for-one-attribute).
 - **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. The archive is kept locally, and is not in the repo. Each comes back one at a time, starting with its values.
 - **Not started (18):** nothing has been written.
 
