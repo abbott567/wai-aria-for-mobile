@@ -57,7 +57,7 @@ Add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchec
 
 **Ticked or not ticked**
 
-Not tested yet.
+VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked", and after another, "Checked".
 
 Do:
 ```swift
@@ -70,7 +70,7 @@ agree.accessibilityValue = "checked"   // "unchecked" once it is unticked
 
 **Half ticked**
 
-Not tested yet.
+VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Checked", and after another, "Unchecked".
 
 Do:
 ```swift
@@ -83,7 +83,7 @@ selectAll.accessibilityValue = "mixed"   // "checked" or "unchecked" once it is 
 
 **Not set**
 
-Not tested yet.
+VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms".
 
 Do:
 ```swift
@@ -93,7 +93,7 @@ read.setTitle("Read the terms", for: .normal)
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is ticked.
 
 Don't:
 ```swift
@@ -435,13 +435,13 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in seven of the phone apps.
+Still to test: every example, in six of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
-| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |

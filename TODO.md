@@ -86,7 +86,7 @@ Found in testing:
 - [x] **Every app shows every value.** All six apps and the web page have all four examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
 - [ ] **Tested by hand in all nine places.** Four tests, each going through every example in the order they are on the screen:
   - [x] iPhone, SwiftUI: done on 23 November
-  - [ ] iPhone, UIKit
+  - [x] iPhone, UIKit: done on 23 November
   - [ ] iPhone, React Native
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
   - [ ] Pixel, Jetpack Compose
