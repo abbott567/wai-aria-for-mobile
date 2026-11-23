@@ -18,9 +18,11 @@ The rest of the top 10 attributes. The other three, `aria-label`, `aria-hidden` 
 - [ ] `aria-atomic` (18%)
 - [ ] `aria-describedby` (17%)
 
-## Next: common roles (13)
+## Next (17)
 
-The top 10 roles, then three that are on almost every app screen. Web pages seldom give these as a role, because HTML elements such as `<h2>`, `<a>` and `<input type="checkbox">` already have them, so their figures are low.
+The top 10 roles, then the ones just outside the top 10 that go with them: the three tab roles, and `aria-modal`, which goes with `dialog`. Then three roles that are on almost every app screen. Web pages seldom give these as a role, because HTML elements such as `<h2>`, `<a>` and `<input type="checkbox">` already have them, so their figures are low.
+
+### Roles (16)
 
 - [ ] `button` (54%)
 - [ ] `presentation` (42%)
@@ -32,13 +34,20 @@ The top 10 roles, then three that are on almost every app screen. Web pages seld
 - [ ] `region` (20%)
 - [ ] `group` (17%)
 - [ ] `status` (15%)
+- [ ] `tablist` (11%)
+- [ ] `tab` (10%)
+- [ ] `tabpanel` (10%)
 - [ ] `heading` (6%)
 - [ ] `link` (5%)
 - [ ] `checkbox` (under 1%)
 
+### Attributes (1)
+
+- [ ] `aria-modal` (15%)
+
 ## Later
 
-### Attributes (35)
+### Attributes (34)
 
 - [ ] `aria-activedescendant`
 - [ ] `aria-autocomplete`
@@ -53,7 +62,6 @@ The top 10 roles, then three that are on almost every app screen. Web pages seld
 - [ ] `aria-invalid`
 - [ ] `aria-keyshortcuts`
 - [ ] `aria-level`
-- [ ] `aria-modal`
 - [ ] `aria-multiline`
 - [ ] `aria-multiselectable`
 - [ ] `aria-orientation`
@@ -76,11 +84,11 @@ The top 10 roles, then three that are on almost every app screen. Web pages seld
 - [ ] `aria-valuenow`
 - [ ] `aria-valuetext`
 
-### Roles (68)
+### Roles (65)
 
 Grouped as the [specification](https://www.w3.org/TR/wai-aria-1.2/#roles_categorization) groups them. `separator` is in two groups, as it is there. The abstract roles are left out, as they are not for use in content.
 
-#### Widgets (17)
+#### Widgets (15)
 
 - [ ] `gridcell`
 - [ ] `menuitem`
@@ -95,12 +103,10 @@ Grouped as the [specification](https://www.w3.org/TR/wai-aria-1.2/#roles_categor
 - [ ] `slider`
 - [ ] `spinbutton`
 - [ ] `switch`
-- [ ] `tab`
-- [ ] `tabpanel`
 - [ ] `textbox`
 - [ ] `treeitem`
 
-#### Composite widgets (9)
+#### Composite widgets (8)
 
 - [ ] `combobox`
 - [ ] `grid`
@@ -108,7 +114,6 @@ Grouped as the [specification](https://www.w3.org/TR/wai-aria-1.2/#roles_categor
 - [ ] `menu`
 - [ ] `menubar`
 - [ ] `radiogroup`
-- [ ] `tablist`
 - [ ] `tree`
 - [ ] `treegrid`
 
