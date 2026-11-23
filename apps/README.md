@@ -2,15 +2,17 @@
 
 Six apps, one for each framework, and a web page with the same examples in plain HTML and ARIA. Each has a home list of the attributes the guide covers and one screen for each attribute.
 
+Each app's folder has the same name as its framework's folder in each attribute under [attributes/](../attributes/). Each folder holds the whole app, with its own project to build it.
+
 | App | Framework | Runs on | Folder |
 | --- | --- | --- | --- |
-| ARIA SwiftUI | SwiftUI | iPhone | `ios/SwiftUI/` |
-| ARIA UIKit | UIKit | iPhone | `ios/UIKit/` |
-| ARIA Compose | Jetpack Compose | Pixel | `android/app/` |
-| ARIA Views | Android Views | Pixel | `android/views/` |
+| ARIA SwiftUI | SwiftUI | iPhone | `swiftui/` |
+| ARIA UIKit | UIKit | iPhone | `uikit/` |
+| ARIA Compose | Jetpack Compose | Pixel | `jetpack-compose/` |
+| ARIA Views | Android Views | Pixel | `android-views/` |
 | ARIA RN | React Native | iPhone and Pixel | `react-native/` |
 | ARIA Flutter | Flutter | iPhone and Pixel | `flutter/` |
-| Web example | HTML and ARIA | Safari on the Mac | `web/index.html` |
+| ARIA Web | HTML and ARIA | Safari on the Mac | `web/` |
 
 Three rules for what goes in them:
 
@@ -22,10 +24,10 @@ Three rules for what goes in them:
 
 | App | The screens | The list and the frame around a screen |
 | --- | --- | --- |
-| SwiftUI | `ios/SwiftUI/Attributes.swift` | `ios/SwiftUI/App.swift` |
-| UIKit | `ios/UIKit/Attributes.swift` | `ios/UIKit/App.swift` |
-| Compose | `android/app/src/main/java/.../compose/Entries.kt` | `MainActivity.kt` beside it |
-| Views | `android/views/src/main/java/.../views/Entries.kt` | `MainActivity.kt` beside it |
+| SwiftUI | `swiftui/Attributes.swift` | `swiftui/App.swift` |
+| UIKit | `uikit/Attributes.swift` | `uikit/App.swift` |
+| Compose | `jetpack-compose/src/main/java/.../compose/Entries.kt` | `MainActivity.kt` beside it |
+| Views | `android-views/src/main/java/.../views/Entries.kt` | `MainActivity.kt` beside it |
 | React Native | `react-native/entries.tsx` | `react-native/App.tsx` |
 | Flutter | `flutter/lib/entries.dart` | `flutter/lib/main.dart` |
 | Web | `web/index.html` | the same file |
@@ -36,18 +38,24 @@ A screen's name is the attribute's name, the same as its folder under [attribute
 
 Both phones must be plugged in and unlocked. The identifiers below are those of the Pixel 9a and iPhone 16e used so far; `adb devices` and `xcrun devicectl list devices` show the current ones.
 
-Compose and Views, from `apps/android/`:
+Compose, from `apps/jetpack-compose/`, and Views, from `apps/android-views/`. The same command in each:
 
 ```
-JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle :app:assembleDebug :views:assembleDebug
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk /opt/homebrew/opt/gradle@8/bin/gradle assembleDebug
 ```
 
-SwiftUI and UIKit, from `apps/ios/`:
+SwiftUI, from `apps/swiftui/`:
 
 ```
 /opt/homebrew/bin/xcodegen
-xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeSwiftUI -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
-xcodebuild -project A11yProbe.xcodeproj -scheme A11yProbeUIKit -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
+xcodebuild -project A11yProbeSwiftUI.xcodeproj -scheme A11yProbeSwiftUI -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
+```
+
+UIKit, from `apps/uikit/`:
+
+```
+/opt/homebrew/bin/xcodegen
+xcodebuild -project A11yProbeUIKit.xcodeproj -scheme A11yProbeUIKit -destination 'id=00008140-000535A40203801C' -derivedDataPath build -allowProvisioningUpdates build
 ```
 
 React Native, from `apps/react-native/`. The first build of each takes several minutes:
@@ -82,7 +90,7 @@ From the repo root:
 python3 apps/install.py android all
 python3 apps/install.py ios swiftui
 python3 apps/install.py ios uikit
-python3 apps/install.py ios rn          # or: ios flutter
+python3 apps/install.py ios react-native    # or: ios flutter
 ```
 
 **The iPhone holds only three of its four apps at once.** Apple allows three apps signed with a free developer account on a device. When the iPhone is full, installing one removes another: the Flutter or React Native one first. Installing an app again takes seconds. The Pixel has no limit.
@@ -95,7 +103,7 @@ python3 apps/install.py ios rn          # or: ios flutter
 xcrun devicectl device process launch --console --device B672D7B9-BC06-58A4-994D-00837D5FA865 uk.co.craigabbott.a11yprobe.rn
 ```
 
-The bundle ends in `swiftui`, `uikit`, `rn` or `flutter`. With `--console` it prints why the app stopped, if it does.
+The bundle ends in `swiftui`, `uikit`, `rn` or `flutter`. Three bundles are not named after their folders: React Native's ends in `rn`, and on the Pixel, Compose's and Views' end in `compose` and `views`. They keep the names the apps were first installed under, so that the phones do not get a second copy of each app. With `--console` it prints why the app stopped, if it does.
 
 ## Opening one screen directly
 

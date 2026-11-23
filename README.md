@@ -144,7 +144,7 @@ attributes/
     jetpack-compose/    README.md for Jetpack Compose, and results/jetpack-compose.md
     react-native/       README.md for React Native, and results for iOS and Android
     flutter/            README.md for Flutter, and results for iOS and Android
-apps/                   the six test apps and the web page
+apps/                   the six test apps and the web page, each in a folder named as in an attribute above
 archive/                everything from before the reset (kept locally, not in the repo)
 ```
 
