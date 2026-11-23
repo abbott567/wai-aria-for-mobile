@@ -23,7 +23,7 @@ Every app has the same two examples:
 1. Named by one text element: A text field with the visible text "Postcode" beside it. It should announce its name as "Postcode".
 2. Named by two text elements: A text field with the visible text "Amount" before it and "in pounds" after it. It should announce its name as "Amount in pounds".
 
-The SwiftUI app has two more examples, each under a caption that starts "Don't". They are mistakes shown on purpose, so that what goes wrong can be heard.
+The SwiftUI app has two more examples, and the Android Views app one, each under a caption that starts "Don't". They are mistakes shown on purpose, so that what goes wrong can be heard.
 
 Every test covers every example, in the order they are on the screen, with each example under its caption. The "Don't" examples are last on the screen, so they are last in every test.
 

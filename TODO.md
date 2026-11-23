@@ -34,7 +34,7 @@ Finished on 22 November. Its page is the model for the others.
   - [x] iPhone, React Native: done on 23 November
   - [x] iPhone, Flutter: done on 23 November
   - [x] Pixel, Jetpack Compose: done on 23 November
-  - [ ] Pixel, Android Views
+  - [x] Pixel, Android Views: done on 23 November, with the rebuilt "Amount" field
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [ ] Mac, Safari
@@ -45,6 +45,7 @@ Found in testing, and already on the page:
 - **SwiftUI:** pairing a label with a field does not name the field. Decided on 21 November: the pairing stays as a warning.
 - **React Native:** on the Pixel the field says its name twice, because the advice sets it two ways. The page says so.
 - **React Native, two text elements:** on the Pixel only the first text is linked: "Amount in pounds, edit box for Amount". Heard on 23 November. Decided the same day: React Native is rated "Workaround", not "None", because the name is carried on both phones by writing it in, as in UIKit. Decided on 23 November, for the same reason: Flutter is rated "Workaround", not "None", because `Semantics(label: ...)` carries the name on both phones.
+- **Android Views, two text elements:** pointing both "Amount" and "in pounds" at the field with `labelFor` links only the first. Heard on 23 November: "Edit box for Amount". It is now a "Don't", in the app and on the page. Agreed the same day: the app's "Named by two text elements" now tries Android 16's `addLabeledBy`, which lets a field have more than one label. Heard working on 23 November: "Edit box for Amount in pounds". Decided the same day: Views stays "Exact", with the page saying that more than one label needs Android 16 or later.
 - **Jetpack Compose, two text elements:** "in pounds" is the field's `suffix`, which Material shows only while the field is being edited (seen on the phone), and only then is it part of the name. Heard on 23 November: "Edit box, Amount" before editing, "Editing, edit box, Amount in pounds" during. Decided the same day: Compose is rated "Workaround", not "None", because the name is carried in the field's own label.
 - **SwiftUI, two text elements:** putting "in pounds" beside the field inside `LabeledContent` leaves the field with no name. Heard on 22 November. It is now a "Don't", in the app and on the page. Agreed on 22 November: the app's "Named by two text elements" now writes the name into the field, as UIKit does. Heard working on 22 November. Decided the same day: SwiftUI is rated "Workaround", not "Exact", because it does not behave exactly like `aria-labelledby`.
 

@@ -8,7 +8,7 @@ A field or control often has visible text nearby which could act as its name. As
 
 **On the web:** Names an element from the text of one or more other elements, such as a visible label beside a field.
 
-**On mobile:** Android Views has a real link between a label and a field, and React Native has one on Android for a single label. In SwiftUI, `LabeledContent` names a field from one label, but not from two. Everywhere else the name has to be written into the field itself.
+**On mobile:** Android Views has a real link between a label and a field, and from Android 16 it can link a field to more than one label. React Native has a link on Android for a single label. In SwiftUI, `LabeledContent` names a field from one label, but not from two. Everywhere else the name has to be written into the field itself.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ The value is a list of one or more ids, so every test app has the following two 
 
 2. **Named by two text elements**: A text field with the visible text "Amount" before it and "in pounds" after it, which should announce its name as "Amount in pounds".
 
-The SwiftUI app also shows two mistakes, each under a caption that starts "Don't", so that what goes wrong can be heard.
+The SwiftUI app also shows two mistakes, and the Android Views app one, each under a caption that starts "Don't", so that what goes wrong can be heard.
 
 ## Developer guidance
 
@@ -152,13 +152,13 @@ Docs:
 
 #### Android Views
 
-**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-labelledby` on the web.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-labelledby` on the web. For one label, use `labelFor`, which works on every version of Android. For more than one, use `addLabeledBy`, which needs Android 16 or later. On older phones, only one label can be linked.
 
 On the label, set `labelFor` to the id of the field. TalkBack then names the field from the label.
 
 **Named by one text element**
 
-TalkBack announces "Postcode" for the label, then "Postcode, edit box for Postcode, double tap to edit text" for the field, followed by its usual hints.
+TalkBack announces "Postcode" for the label, then "Edit box for Postcode, double tap to edit text" for the field, followed by its usual hints.
 
 Do:
 ```kotlin
@@ -172,9 +172,31 @@ val label = TextView(context).apply {
 
 **Named by two text elements**
 
-Not tested yet. Both texts point at the field with `labelFor`.
+Android 16 added a way for a field to have more than one label: add each text to the field's list of labels with `addLabeledBy`. It works only on phones running Android 16 or later, and the app has to be built against Android 16.
+
+TalkBack announces "Amount" for the first text, then "Edit box for Amount in pounds, double tap to edit text" for the field, followed by its usual hints, then "In pounds".
 
 Do:
+```kotlin
+val before = TextView(context).apply { text = "Amount" }
+val after = TextView(context).apply { text = "in pounds" }
+
+val amount = EditText(context).apply {
+    accessibilityDelegate = object : View.AccessibilityDelegate() {
+        override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                info.addLabeledBy(before)
+                info.addLabeledBy(after)
+            }
+        }
+    }
+}
+```
+
+Do not point more than one text element at the field with `labelFor`. Android links the field to one of them only. When tested in November 2026, TalkBack announced "Edit box for Amount" only, it did not announce "in pounds" as part of the field's name.
+
+Don't:
 ```kotlin
 val amount = EditText(context).apply { id = View.generateViewId() }
 
@@ -188,7 +210,9 @@ val after = TextView(context).apply {
 }
 ```
 
-Docs: [Android Views: View.setLabelFor](https://developer.android.com/reference/android/view/View#setLabelFor(int))
+Docs:
+- [Android Views: View.setLabelFor](https://developer.android.com/reference/android/view/View#setLabelFor(int))
+- [Android Views: AccessibilityNodeInfo.addLabeledBy](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#addLabeledBy(android.view.View))
 
 #### Jetpack Compose
 
@@ -324,7 +348,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example in Android Views and on the web.
+Still to test: the "Named by two text elements" example on the web.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -334,7 +358,7 @@ Still to test: the "Named by two text elements" example in Android Views and on 
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
-| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 23 Nov 2026 |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 

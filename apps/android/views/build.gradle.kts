@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "uk.co.craigabbott.a11yprobe.views"
-    compileSdk = 35
+    compileSdk = 36     // Android 16, for addLabeledBy on the aria-labelledby screen; the app still targets 35
     defaultConfig { applicationId = "uk.co.craigabbott.a11yprobe.views"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "1" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

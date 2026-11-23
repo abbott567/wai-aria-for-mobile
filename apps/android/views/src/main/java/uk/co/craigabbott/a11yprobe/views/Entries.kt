@@ -1,11 +1,13 @@
 package uk.co.craigabbott.a11yprobe.views
 
 import android.app.AlertDialog
+import android.os.Build
 import android.text.Html
 import android.text.method.LinkMovementMethod
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
@@ -44,11 +46,30 @@ val entries = listOf(
     // Set labelFor
     Entry(2, "aria-labelledby") { ctx ->
         val edit = EditText(ctx).apply { id = View.generateViewId(); minWidth = ctx.dp(200) }
-        val amount = EditText(ctx).apply { id = View.generateViewId(); minWidth = ctx.dp(120) }
+        // Android 16 (API 36) lets a field have more than one label: each text is added to the field's list of labels.
+        val amountLabel = ctx.text("Amount ")
+        val unitLabel = ctx.text(" in pounds")
+        val amount = EditText(ctx).apply {
+            id = View.generateViewId(); minWidth = ctx.dp(120)
+            accessibilityDelegate = object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                        info.addLabeledBy(amountLabel)
+                        info.addLabeledBy(unitLabel)
+                    }
+                }
+            }
+        }
+        // A mistake, shown on purpose so that it can be heard: the page says not to do this. Android linked the
+        // field to the first text only (heard by hand on 23 November 2026).
+        val amountBoth = EditText(ctx).apply { id = View.generateViewId(); minWidth = ctx.dp(120) }
         listOf(ctx.variant("Named by one text element"),
                ctx.row(ctx.text("Postcode ").apply { labelFor = edit.id }, edit),
                ctx.variant("Named by two text elements"),
-               ctx.row(ctx.text("Amount ").apply { labelFor = amount.id }, amount, ctx.text(" in pounds").apply { labelFor = amount.id }))
+               ctx.row(amountLabel, amount, unitLabel),
+               ctx.variant("Don't: point both texts at the field with labelFor"),
+               ctx.row(ctx.text("Amount ").apply { labelFor = amountBoth.id }, amountBoth, ctx.text(" in pounds").apply { labelFor = amountBoth.id }))
     },
     // Mark it not important
     Entry(4, "aria-hidden") { ctx ->

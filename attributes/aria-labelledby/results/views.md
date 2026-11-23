@@ -1,6 +1,6 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: 2026-11-21
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -9,11 +9,19 @@ method: Swiping to focus and using double tap to activate
 ### Named by one text element
 
 - Postcode
-- Postcode, edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
+- Edit box for Postcode, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ### Named by two text elements
 
-*Not tested*
+- Amount
+- Edit box for Amount in pounds, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
+- In pounds
+
+### Don't: point both texts at the field with labelFor
+
+- Amount
+- Edit box for Amount, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
+- In pounds
 
 ## 2. Double tap each field and wait for the keyboard
 
@@ -25,7 +33,11 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Showing English UK qwerty
+
+### Don't: point both texts at the field with labelFor
+
+- Showing English UK qwerty
 
 ## 3. Swipe away and come back to each field
 
@@ -35,7 +47,11 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Editing, edit box for Amount in pounds, double tap and hold to long press, actions available, use tap with three fingers to view
+
+### Don't: point both texts at the field with labelFor
+
+- Editing, edit box for Amount, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ## 4. Double tap each label that can be focused on its own, and wait three seconds
 
@@ -45,4 +61,12 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+*No announcement*
+
+> Note: double tapping "Amount" and double tapping "in pounds" both gave no announcement
+
+### Don't: point both texts at the field with labelFor
+
+*No announcement*
+
+> Note: double tapping "Amount" and double tapping "in pounds" both gave no announcement
