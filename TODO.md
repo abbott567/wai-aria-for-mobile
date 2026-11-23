@@ -31,7 +31,7 @@ Finished on 22 November. Its page is the model for the others.
 - [ ] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. The "Postcode" field was tested everywhere on 21 November, and those results stand. What is left is the "Amount" field, in all four tests (three on the Mac):
   - [x] iPhone, SwiftUI: done on 22 November
   - [x] iPhone, UIKit: done on 23 November
-  - [ ] iPhone, React Native
+  - [x] iPhone, React Native: done on 23 November
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
   - [ ] Pixel, Jetpack Compose
   - [ ] Pixel, Android Views

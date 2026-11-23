@@ -227,7 +227,7 @@ Docs: [Jetpack Compose: TextField](https://developer.android.com/reference/kotli
 
 ### React Native
 
-**None**: `aria-labelledby` exists, but it works on Android only. On iOS nothing links a label to a field, and the rating is set by the phone that does worse.
+**None**: `aria-labelledby` exists, but it works on Android only. On iOS nothing links a label to a field. For this reason, the rating is marked as "none", as support is not available on both platforms.
 
 Give the label a `nativeID` and set `aria-labelledby` to it on the field, which names the field on Android. Also set `accessibilityLabel` on the field to the same text, which names it on iOS.
 
@@ -248,7 +248,9 @@ Do:
 
 **Named by two text elements**
 
-Not tested yet. `aria-labelledby` takes one id, so the list of two goes in `accessibilityLabelledBy`. React Native's own source says that on Android only the first id in the list is used.
+`aria-labelledby` takes one id, so the list of two goes in `accessibilityLabelledBy`. React Native's own source says that on Android only the first id in the list is used.
+
+VoiceOver announces "Amount in pounds, text field, double tap to edit" for the field. TalkBack has not been tested yet.
 
 Do:
 ```tsx
@@ -318,14 +320,14 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example everywhere except SwiftUI and UIKit.
+Still to test: the "Named by two text elements" example in Flutter on the iPhone, in all four Android apps and on the web.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 21 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 22 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
-| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 21 Nov 2026 |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
