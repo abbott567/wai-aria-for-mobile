@@ -1,6 +1,6 @@
 ---
 device: Safari on macOS 27.2.1, VoiceOver
-date: 2026-11-21
+date: 2026-11-23
 method: Moving focus with VoiceOver and pressing the space bar to activate
 ---
 
@@ -13,7 +13,9 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount
+- Amount in pounds, edit text
+- In pounds
 
 ## 2. Not applicable: there is no on-screen keyboard to wait for, and a field takes typing as soon as it has focus
 
@@ -27,7 +29,7 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount in pounds, edit text
 
 ## 4. Press the space bar or Enter on each label that can be focused on its own, and wait three seconds
 
@@ -37,4 +39,6 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ### Named by two text elements
 
-*Not tested*
+*No announcement*
+
+> Note: pressing on "Amount" and pressing on "in pounds" both gave no announcement

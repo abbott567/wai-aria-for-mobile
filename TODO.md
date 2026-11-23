@@ -27,8 +27,8 @@ Finished on 22 November. Its page is the model for the others.
 [Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
 
 - [x] **Values.** The value is a list of one or more ids. Agreed on 22 November: every app shows two examples, "Named by one text element" (the "Postcode" field) and "Named by two text elements" (an "Amount" field with "in pounds" after it).
-- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows two ways that do not work, each under a caption that starts "Don't".
-- [ ] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. The "Postcode" field was tested everywhere on 21 November, and those results stand. What is left is the "Amount" field, in all four tests (three on the Mac):
+- [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows two ways that do not work, and the Android Views app one, each under a caption that starts "Don't".
+- [x] **Tested by hand in all nine places.** There are four tests, and each one goes through the examples in the order they are on the screen. The "Postcode" field was first tested everywhere on 21 November. The "Amount" field, and everything again, was tested in all nine places on 22 and 23 November:
   - [x] iPhone, SwiftUI: done on 22 November
   - [x] iPhone, UIKit: done on 23 November
   - [x] iPhone, React Native: done on 23 November
@@ -37,8 +37,8 @@ Finished on 22 November. Its page is the model for the others.
   - [x] Pixel, Android Views: done on 23 November, with the rebuilt "Amount" field
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
-  - [ ] Mac, Safari
-- [ ] **Page and ratings.** The page has the code for both examples. Each "Not tested yet" on it is waiting for the tests above. Ratings to confirm once "Amount" has been heard.
+  - [x] Mac, Safari: done on 23 November
+- [ ] **Page and ratings.** Every rating is agreed: Android Views is Exact, and the other five are Workaround. Every example on the page now quotes what was heard. Left: you agree the page as a whole.
 
 Found in testing, and already on the page:
 
