@@ -72,7 +72,7 @@ star.accessibilityLabel = "Star"
 
 **Hidden image**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star announces nothing.
 
 Do:
 ```swift
@@ -81,7 +81,7 @@ star.accessibilityElementsHidden = true
 
 **Hidden text**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching "New" announces nothing.
 
 Do:
 ```swift
@@ -92,7 +92,7 @@ new.accessibilityElementsHidden = true
 
 **Hidden with everything inside it**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star or "New" announces nothing.
 
 Do:
 ```swift
@@ -102,7 +102,7 @@ badge.accessibilityElementsHidden = true
 
 **Set to not hidden**
 
-Not tested yet.
+VoiceOver announces "Star, image", then "Featured item". Touching the star announces "Star, image".
 
 Do:
 ```swift
@@ -111,7 +111,20 @@ star.accessibilityElementsHidden = false
 
 **Not set**
 
-Not tested yet. The star as above, with nothing else set.
+VoiceOver announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announces "Star, image".
+
+If an image is truly decorative, do not make it an accessibility element with an `accessibilityLabel` without hiding it. It is then read, as heard above.
+
+Don't:
+```swift
+let star = UIImageView(image: UIImage(systemName: "star.fill"))
+star.isAccessibilityElement = true
+star.accessibilityLabel = "Star"
+```
+
+**Don't hide a control**
+
+Do not hide a control, as VoiceOver cannot reach it at all, so all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and touching the "Save" button announced nothing.
 
 Don't:
 ```swift
@@ -480,7 +493,7 @@ Still to test: every example, in all eight phone apps.
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
-| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
+| iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
