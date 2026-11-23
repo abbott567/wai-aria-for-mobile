@@ -8,6 +8,7 @@ let entries: [Entry] = [
     Entry(2, "aria-labelledby") { Entry02() },
     Entry(4, "aria-hidden") { Entry04() },
     Entry(6, "aria-checked") { Entry06() },
+    Entry(7, "aria-expanded") { Entry07() },
 ]
 
 struct Entry01: View {   // aria-label
@@ -91,5 +92,23 @@ struct Entry06: View {   // aria-checked
         // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no state is given.
         Variant("Don't: leave the state off")
         Button { remember.toggle() } label: { Label("Remember me", systemImage: box(remember)) }
+    }
+}
+
+struct Entry07: View {   // aria-expanded
+    @State private var delivery = false
+    @State private var returns = false
+    var body: some View {
+        // SwiftUI has no setting for an expanded state. DisclosureGroup is its own control for showing and hiding content.
+        Variant("Collapsed or expanded")
+        DisclosureGroup("Delivery options", isExpanded: $delivery) {
+            Text("Standard delivery takes 3 to 5 working days.")
+        }
+        Variant("Not set")
+        Button("Contact us") { }
+        // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
+        Variant("Don't: leave the state off")
+        Button { returns.toggle() } label: { Label("Returns policy", systemImage: returns ? "chevron.down" : "chevron.right") }
+        if returns { Text("You can return an item within 30 days.") }
     }
 }

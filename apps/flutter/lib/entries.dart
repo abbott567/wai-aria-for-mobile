@@ -132,9 +132,42 @@ class _AriaCheckedState extends State<AriaChecked> {
   }
 }
 
+// Set the expanded state
+class AriaExpanded extends StatefulWidget {
+  const AriaExpanded({super.key});
+  @override
+  State<AriaExpanded> createState() => _AriaExpandedState();
+}
+
+class _AriaExpandedState extends State<AriaExpanded> {
+  bool delivery = false;
+  bool returns = false;
+  // The arrow points right when collapsed and down when expanded. The pill keeps it from the screen reader.
+  String arrow(bool open) => open ? '▾' : '▸';
+  @override
+  Widget build(BuildContext context) {
+    return Stack12([
+      const Variant('Collapsed or expanded'),
+      Semantics(
+        button: true,
+        expanded: delivery,
+        child: Pill('Delivery options', symbol: arrow(delivery), onTap: () => setState(() => delivery = !delivery)),
+      ),
+      if (delivery) const Text('Standard delivery takes 3 to 5 working days.', style: textStyle),
+      const Variant('Not set'),
+      const Btn('Contact us'),
+      // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
+      const Variant("Don't: leave the state off"),
+      Semantics(button: true, child: Pill('Returns policy', symbol: arrow(returns), onTap: () => setState(() => returns = !returns))),
+      if (returns) const Text('You can return an item within 30 days.', style: textStyle),
+    ]);
+  }
+}
+
 final List<Entry> entries = [
   Entry(1, 'aria-label', () => const AriaLabel()),
   Entry(2, 'aria-labelledby', () => const AriaLabelledby()),
   Entry(4, 'aria-hidden', () => const AriaHidden()),
   Entry(6, 'aria-checked', () => const AriaChecked()),
+  Entry(7, 'aria-expanded', () => const AriaExpanded()),
 ];

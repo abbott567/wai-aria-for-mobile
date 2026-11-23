@@ -9,6 +9,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
@@ -113,5 +114,38 @@ val entries = listOf(
                ctx.variant("Indeterminate"), selectAll,
                ctx.variant("Not set"), ctx.button("Read the terms"),
                ctx.variant("Don't: leave the state off"), rememberMe)
+    },
+    // Set the expanded state
+    Entry(7, "aria-expanded") { ctx ->
+        // The arrow points down when collapsed and up when expanded. A drawable on a button is not read.
+        fun arrow(b: Button, open: Boolean) =
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (open) android.R.drawable.arrow_up_float else android.R.drawable.arrow_down_float, 0)
+        fun toggle(panel: View) { panel.visibility = if (panel.visibility == View.VISIBLE) View.GONE else View.VISIBLE }
+        // Android 16 (API 36) gives a node an expanded state. When it changes, the button sends an event to say so.
+        val delivery = ctx.text("Standard delivery takes 3 to 5 working days.").apply { visibility = View.GONE }
+        val deliveryButton = ctx.button("Delivery options") { b ->
+            toggle(delivery); arrow(b, delivery.visibility == View.VISIBLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                b.sendAccessibilityEventUnchecked(AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED).apply {
+                    contentChangeTypes = AccessibilityEvent.CONTENT_CHANGE_TYPE_EXPANDED
+                })
+            }
+        }
+        deliveryButton.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                    info.setExpandedState(if (delivery.visibility == View.VISIBLE) AccessibilityNodeInfo.EXPANDED_STATE_FULL else AccessibilityNodeInfo.EXPANDED_STATE_COLLAPSED)
+                }
+            }
+        }
+        arrow(deliveryButton, false)
+        // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
+        val returns = ctx.text("You can return an item within 30 days.").apply { visibility = View.GONE }
+        val returnsButton = ctx.button("Returns policy") { b -> toggle(returns); arrow(b, returns.visibility == View.VISIBLE) }
+        arrow(returnsButton, false)
+        listOf(ctx.variant("Collapsed or expanded"), deliveryButton, delivery,
+               ctx.variant("Not set"), ctx.button("Contact us"),
+               ctx.variant("Don't: leave the state off"), returnsButton, returns)
     },
 )

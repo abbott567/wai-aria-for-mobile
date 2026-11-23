@@ -160,9 +160,40 @@ function AriaChecked() {
   );
 }
 
+// Set the expanded state
+function AriaExpanded() {
+  const [delivery, setDelivery] = useState(false);
+  const [returns, setReturns] = useState(false);
+  return (
+    <>
+      <Variant name="Collapsed or expanded" />
+      <Pressable role="button" aria-expanded={delivery} {...tap(() => setDelivery(!delivery))} style={[styles.button, styles.row]}>
+        <Arrow open={delivery} />
+        <Text style={styles.buttonText}>Delivery options</Text>
+      </Pressable>
+      {delivery && <Text style={styles.text}>Standard delivery takes 3 to 5 working days.</Text>}
+      <Variant name="Not set" />
+      <Btn label="Contact us" />
+      {/* A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given. */}
+      <Variant name="Don't: leave the state off" />
+      <Pressable role="button" {...tap(() => setReturns(!returns))} style={[styles.button, styles.row]}>
+        <Arrow open={returns} />
+        <Text style={styles.buttonText}>Returns policy</Text>
+      </Pressable>
+      {returns && <Text style={styles.text}>You can return an item within 30 days.</Text>}
+    </>
+  );
+}
+
+/** An arrow drawn with two borders, pointing right when collapsed and down when expanded. It has no text, so it is not read. */
+function Arrow({open}: {open: boolean}) {
+  return <View style={[styles.arrow, {transform: [{rotate: open ? '45deg' : '-45deg'}]}]} />;
+}
+
 export const entries: Entry[] = [
   {number: 1, name: 'aria-label', screen: AriaLabel},
   {number: 2, name: 'aria-labelledby', screen: AriaLabelledby},
   {number: 4, name: 'aria-hidden', screen: AriaHidden},
   {number: 6, name: 'aria-checked', screen: AriaChecked},
+  {number: 7, name: 'aria-expanded', screen: AriaExpanded},
 ];

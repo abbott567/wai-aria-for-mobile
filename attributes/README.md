@@ -3,7 +3,8 @@
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
 - **Done (4):** finished to the four points of "done" in [CONTRIBUTING.md](../CONTRIBUTING.md#what-done-means-for-one-attribute).
-- **Not started (44):** nothing has been written.
+- **In progress (1):** its values and examples are agreed and in the apps, and it is being tested.
+- **Not started (43):** nothing has been written.
 
 ## Ratings by framework
 
@@ -37,7 +38,7 @@ What each rating means is in the [README](../README.md#the-four-ratings).
 | `aria-disabled` | Not started |  |
 | `aria-dropeffect` | Not started | Deprecated in the specification |
 | `aria-errormessage` | Not started |  |
-| `aria-expanded` | Not started |  |
+| `aria-expanded` | In progress | [aria-expanded/](aria-expanded/README.md) |
 | `aria-flowto` | Not started |  |
 | `aria-grabbed` | Not started | Deprecated in the specification |
 | `aria-haspopup` | Not started |  |

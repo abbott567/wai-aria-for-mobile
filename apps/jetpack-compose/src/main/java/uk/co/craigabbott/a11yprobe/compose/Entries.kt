@@ -9,6 +9,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.progressSemantics
@@ -40,6 +42,7 @@ val entries = listOf(
     Entry(2, "aria-labelledby") { Entry02() },
     Entry(4, "aria-hidden") { Entry04() },
     Entry(6, "aria-checked") { Entry06() },
+    Entry(7, "aria-expanded") { Entry07() },
 )
 
 @Composable fun Entry01() {   // aria-label
@@ -125,4 +128,25 @@ val entries = listOf(
     Row(Modifier.clickable { rememberMe = !rememberMe }, verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked = rememberMe, onCheckedChange = null); Text("Remember me")
     }
+}
+
+@Composable fun Entry07() {   // aria-expanded
+    var delivery by remember { mutableStateOf(false) }
+    var returns by remember { mutableStateOf(false) }
+    // The arrow points right when collapsed and down when expanded. It has no description, so it is not read.
+    @Composable fun Arrow(open: Boolean) =
+        Icon(if (open) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+    // Compose has no expanded state as such. A collapsed button offers the expand action, and an expanded one the
+    // collapse action.
+    Variant("Collapsed or expanded")
+    Button(onClick = { delivery = !delivery }, modifier = Modifier.semantics {
+        if (delivery) collapse { delivery = false; true } else expand { delivery = true; true }
+    }) { Arrow(delivery); Text("Delivery options") }
+    if (delivery) Text("Standard delivery takes 3 to 5 working days.")
+    Variant("Not set")
+    Button(onClick = {}) { Text("Contact us") }
+    // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
+    Variant("Don't: leave the state off")
+    Button(onClick = { returns = !returns }) { Arrow(returns); Text("Returns policy") }
+    if (returns) Text("You can return an item within 30 days.")
 }

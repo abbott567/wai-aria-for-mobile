@@ -21,6 +21,8 @@
   ul.entries { list-style: none; margin: 0 0 16px; padding: 0; }
   ul.entries a { display: block; padding: 8px 0; border-top: 1px solid #8884; }
   [hidden] { display: none !important; }
+  .arrow { display: inline-block; width: .45em; height: .45em; margin: 0 .5em .1em 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  .open .arrow { transform: rotate(45deg); }
 </style>
 </head>
 <body>
@@ -70,6 +72,18 @@
 <p class="what">Don't: leave the state off</p>
 <div class="row"><div tabindex="0" data-toggle data-visual-only><span aria-hidden="true">&#9745;</span> Remember me</div></div></section>
 
+<section data-entry="7" data-name="aria-expanded" aria-labelledby="s7"><h2 id="s7">aria-expanded</h2>
+<!-- aria-controls is left off on purpose, so that only aria-expanded is heard. -->
+<p class="what">Collapsed or expanded</p>
+<div class="row"><button aria-expanded="false" data-shows="delivery"><span class="arrow"></span>Delivery options</button></div>
+<p id="delivery" hidden>Standard delivery takes 3 to 5 working days.</p>
+<p class="what">Not set</p>
+<div class="row"><button>Contact us</button></div>
+<!-- A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given. -->
+<p class="what">Don't: leave the state off</p>
+<div class="row"><button data-shows="returns"><span class="arrow"></span>Returns policy</button></div>
+<p id="returns" hidden>You can return an item within 30 days.</p></section>
+
 <footer role="contentinfo"><p>End of reference page.</p></footer>
 
 <script>
@@ -81,6 +95,14 @@
   document.querySelectorAll('[data-toggle]').forEach(function(el){
     el.addEventListener('click', function(){ flip(el); });
     el.addEventListener('keydown', function(ev){ if(ev.key===' '||ev.key==='Enter'){ ev.preventDefault(); flip(el); } });
+  });
+  // Disclosure buttons: a press shows or hides the text named in data-shows, and turns the arrow. One with
+  // aria-expanded has its state set as well; one without gives no state.
+  document.querySelectorAll('[data-shows]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var panel=document.getElementById(b.dataset.shows); panel.hidden=!panel.hidden; b.classList.toggle('open', !panel.hidden);
+      if(b.hasAttribute('aria-expanded')){ b.setAttribute('aria-expanded', String(!panel.hidden)); }
+    });
   });
   document.body.insertAdjacentHTML('afterbegin','<header role="banner"><nav aria-label="Reference"><a href="#home">All attributes</a> · <a href="#all">Everything on one page</a></nav></header>');
   var h1=document.querySelector('h1'); var main=document.createElement('main'); h1.parentNode.insertBefore(main,h1); while(main.nextSibling && main.nextSibling.tagName!=='FOOTER'){ main.appendChild(main.nextSibling); }

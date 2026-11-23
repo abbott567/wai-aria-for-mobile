@@ -47,5 +47,6 @@ export const styles = StyleSheet.create({
   text: {fontSize: 17, color: '#111'},
   inputShort: {minWidth: 120},
   star: {width: 24, height: 24},
+  arrow: {width: 9, height: 9, borderRightWidth: 2, borderBottomWidth: 2, borderColor: '#0a58ca'},
   input: {borderWidth: 1, borderColor: '#888', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 8, fontSize: 17, minWidth: 220, color: '#111'},
 });

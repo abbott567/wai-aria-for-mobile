@@ -48,4 +48,24 @@ let entries: [Entry] = [
         return [variant("Checked or unchecked"), agree, variant("Indeterminate"), all,
                 variant("Not set"), button("Read the terms"), variant("Don't: leave the state off"), rememberMe]
     },
+    // Set the expanded status
+    Entry(7, "aria-expanded") { _ in
+        // The arrow points right when collapsed and down when expanded.
+        func arrow(_ b: UIButton, _ open: Bool) { b.setImage(UIImage(systemName: open ? "chevron.down" : "chevron.right"), for: .normal) }
+        // The expanded status is new in iOS 18. The app also runs on iOS 17, which has nothing for it.
+        let delivery = text("Standard delivery takes 3 to 5 working days."); delivery.isHidden = true
+        let deliveryButton = button("Delivery options") { b in
+            delivery.isHidden.toggle(); arrow(b, !delivery.isHidden)
+            if #available(iOS 18, *) { b.accessibilityExpandedStatus = delivery.isHidden ? .collapsed : .expanded }
+        }
+        arrow(deliveryButton, false)
+        if #available(iOS 18, *) { deliveryButton.accessibilityExpandedStatus = .collapsed }
+        // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
+        let returns = text("You can return an item within 30 days."); returns.isHidden = true
+        let returnsButton = button("Returns policy") { b in returns.isHidden.toggle(); arrow(b, !returns.isHidden) }
+        arrow(returnsButton, false)
+        return [variant("Collapsed or expanded"), deliveryButton, delivery,
+                variant("Not set"), button("Contact us"),
+                variant("Don't: leave the state off"), returnsButton, returns]
+    },
 ]
