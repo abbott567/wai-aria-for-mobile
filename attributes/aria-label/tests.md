@@ -29,7 +29,7 @@ The Jetpack Compose app has a third example, under a caption that starts "Don't"
 
 ## Logging the results
 
-Log one file for each platform in [aria-label/results/](results/). To see a full example of a test file, see the [README](../../README.md#how-a-result-is-written-down).
+Log one file for each place tested, in the `results` folder of its framework, such as [flutter/results/](flutter/results/). The Mac's file goes in [web/results/](web/results/). To see a full example of a test file, see the [README](../../README.md#how-a-result-is-written-down).
 
 Log:
 

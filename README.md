@@ -6,38 +6,48 @@ That is the whole purpose of this guide. Anything that does not serve it does no
 
 ## Where it stands
 
-The guide was reset on 21 November 2026. It had grown to 44 pages of uneven reliability, and the ones tested properly by hand all turned up faults. It now covers four attributes, which are being finished before anything else is started:
+The guide was reset on 21 November 2026. It had grown to 44 pages of uneven reliability, and the ones tested properly by hand all turned up faults. It now covers four attributes, all finished:
 
 1. [`aria-label`](attributes/aria-label/README.md), finished on 22 November 2026
-2. [`aria-labelledby`](attributes/aria-labelledby/README.md)
-3. [`aria-hidden`](attributes/aria-hidden/README.md)
-4. [`aria-checked`](attributes/aria-checked/README.md)
+2. [`aria-labelledby`](attributes/aria-labelledby/README.md), finished on 23 November 2026
+3. [`aria-hidden`](attributes/aria-hidden/README.md), finished on 23 November 2026
+4. [`aria-checked`](attributes/aria-checked/README.md), finished on 23 November 2026
 
-[attributes/README.md](attributes/README.md) lists all 48 ARIA attributes and where each stands. What is left to do is in [TODO.md](TODO.md).
+[attributes/README.md](attributes/README.md) has a table of every finished attribute against every framework, and lists all 48 ARIA attributes and where each stands. What is left to do is in [TODO.md](TODO.md).
 
 Roles are out of scope for now.
 
 ## How to use it
 
-1. Open the attribute's page.
-2. **Why** and **Overview** say what the attribute is for on the web, and how close each framework gets, with a rating for each.
+1. To see everything for one framework, use the table in [attributes/README.md](attributes/README.md) and read down that framework's column.
+2. For one attribute, open its page. **Why** and **Overview** say what the attribute is for on the web, and how close each framework gets, with a rating for each.
 3. Under **Values**, check which value you are dealing with.
 4. **Test examples** lists what every test app shows for the attribute, so that each value is covered.
-5. Under **Developer guidance**, find the framework the team is on. The first word is its rating, which sets the expectation. Below it, each test example has what the screen reader announces and a "Do" block of code. A "Don't" block is a mistake that was heard to go wrong.
-6. Under **Test results**, each file shows exactly what the screen reader said, test by test.
-
-All four pages follow this layout. [`aria-label`](attributes/aria-label/README.md) is finished, and is the model. For the other three the test examples have not been agreed yet, and each page says so under **Test examples**.
+5. Under **Developer guidance**, open the page for the framework the team is on. Its first word is the rating, which sets the expectation. Below it, each test example has what the screen reader announces and a "Do" block of code. A "Don't" block is a mistake that was heard to go wrong. At the end, its test results show exactly what the screen reader said, test by test.
 
 ## What goes on an attribute's page
+
+Each attribute has a page of its own, and a page for each of the six frameworks.
+
+The attribute's page:
 
 | Section | What it holds |
 | --- | --- |
 | Why | What the attribute is for |
-| Overview | What it does on the web, a line on mobile, and the rating for each framework |
+| Overview | What it does on the web, a line on mobile, and the rating for each framework, linking to its page |
 | Values | Every value it can take, from the WAI-ARIA specification |
 | Test examples | The examples every test app shows, with the same names as the captions in the apps |
-| Developer guidance | For each framework: the rating, then for each test example what is announced and the code. Each "Do" is the code in the test app. Each "Don't" says when it was heard to fail |
+| Developer guidance | A link to each framework's page, with its rating |
 | Test results | A link to the results file for each of the nine places tested |
+
+Each framework's page:
+
+| Section | What it holds |
+| --- | --- |
+| The top | What the attribute does on the web, then the rating and the API to use |
+| One section for each test example | What is announced, and the code. Each "Do" is the code in the test app. Each "Don't" says when it was heard to fail |
+| Docs | Links to the framework's own documentation |
+| Test results | A link to the results file for each phone the framework was tested on |
 
 Three rules for the guidance:
 
@@ -75,7 +85,7 @@ There is one test app for each, in [apps/](apps/), and a web page with the same 
 
 ## How a result is written down
 
-Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file under `results/`. This one is made up, to show the layout:
+Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file in the `results` folder of its framework, such as `flutter/results/flutter-android.md`, and the Mac's is `web/results/web.md`. This one is made up, to show the layout:
 
 ```md
 ---
@@ -123,11 +133,17 @@ README.md               this page
 TODO.md                 what is left, per attribute
 other-observations.md   things noticed that are not about the attribute under test
 attributes/
-  README.md             every ARIA attribute and where it stands
+  README.md             a table of attributes against frameworks, and every ARIA attribute and where it stands
   <attribute>/
-    README.md           values, and for each framework: what to build, what is heard, the rating
-    tests.md            the Mobile and Web tests
-    results/            one file for each place tested
+    README.md           why, values, test examples, and the rating for each framework
+    tests.md            the Mobile and Web tests, the same for every framework
+    web/results/        the Mac's results, the web baseline
+    uikit/              README.md for UIKit, and results/uikit.md
+    swiftui/            README.md for SwiftUI, and results/swiftui.md
+    android-views/      README.md for Android Views, and results/android-views.md
+    jetpack-compose/    README.md for Jetpack Compose, and results/jetpack-compose.md
+    react-native/       README.md for React Native, and results for iOS and Android
+    flutter/            README.md for Flutter, and results for iOS and Android
 apps/                   the six test apps and the web page
 archive/                everything from before the reset
 ```

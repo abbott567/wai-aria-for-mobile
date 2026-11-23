@@ -6,6 +6,21 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 - **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. Each comes back one at a time, starting with its values.
 - **Not started (18):** nothing has been written.
 
+## Ratings by framework
+
+The attributes that are done, with the rating for each framework. Each rating links to that framework's page for the attribute, so the guide for one framework can be read straight down its column.
+
+| Attribute | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`aria-checked`](aria-checked/README.md) | [Similar](aria-checked/uikit/README.md) | [Similar](aria-checked/swiftui/README.md) | [Exact](aria-checked/android-views/README.md) | [Exact](aria-checked/jetpack-compose/README.md) | [Similar](aria-checked/react-native/README.md) | [Similar](aria-checked/flutter/README.md) |
+| [`aria-hidden`](aria-hidden/README.md) | [Exact](aria-hidden/uikit/README.md) | [Exact](aria-hidden/swiftui/README.md) | [Exact](aria-hidden/android-views/README.md) | [Exact](aria-hidden/jetpack-compose/README.md) | [Exact](aria-hidden/react-native/README.md) | [Exact](aria-hidden/flutter/README.md) |
+| [`aria-label`](aria-label/README.md) | [Exact](aria-label/uikit/README.md) | [Exact](aria-label/swiftui/README.md) | [Exact](aria-label/android-views/README.md) | [Exact](aria-label/jetpack-compose/README.md) | [Exact](aria-label/react-native/README.md) | [Exact](aria-label/flutter/README.md) |
+| [`aria-labelledby`](aria-labelledby/README.md) | [Workaround](aria-labelledby/uikit/README.md) | [Workaround](aria-labelledby/swiftui/README.md) | [Exact](aria-labelledby/android-views/README.md) | [Workaround](aria-labelledby/jetpack-compose/README.md) | [Workaround](aria-labelledby/react-native/README.md) | [Workaround](aria-labelledby/flutter/README.md) |
+
+What each rating means is in the [README](../README.md#the-four-ratings).
+
+## Every attribute
+
 | Attribute | Status | Where |
 | --- | --- | --- |
 | `aria-activedescendant` | Not started |  |

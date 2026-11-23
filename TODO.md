@@ -13,7 +13,7 @@ The order is the order below. Work on one at a time.
 
 ## aria-label: done
 
-[Page](attributes/aria-label/README.md) · [Tests](attributes/aria-label/tests.md) · [Results](attributes/aria-label/results/)
+[Page](attributes/aria-label/README.md) · [Tests](attributes/aria-label/tests.md) · [Results](attributes/aria-label/README.md#test-results)
 
 Finished on 22 November. Its page is the model for the others.
 
@@ -24,7 +24,7 @@ Finished on 22 November. Its page is the model for the others.
 
 ## aria-labelledby: done
 
-[Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
+[Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/README.md#test-results)
 
 Finished on 23 November.
 
@@ -53,7 +53,7 @@ Found in testing, and already on the page:
 
 ## aria-hidden: done
 
-[Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/results/)
+[Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/README.md#test-results)
 
 Finished on 23 November.
 
@@ -80,7 +80,7 @@ Found in testing:
 
 ## aria-checked: done
 
-[Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/results/)
+[Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/README.md#test-results)
 
 Finished on 23 November.
 
@@ -111,7 +111,7 @@ All four attributes are done. What to work on next is your decision, together wi
 ## Decisions only you can make
 
 - [x] **Go through the other observations.** Done on 23 November. Two were written up in the guide, three dropped, and one kept for when roles come back. Each entry in [other-observations.md](other-observations.md) says what was decided.
-- [x] **The Flutter accent needs a home.** Done on 23 November: it is a warning under Flutter on the [aria-label page](attributes/aria-label/README.md#flutter), linking to an article on why TalkBack switches accents.
+- [x] **The Flutter accent needs a home.** Done on 23 November: it is a warning under Flutter on the [aria-label page](attributes/aria-label/flutter/README.md), linking to an article on why TalkBack switches accents.
 - [ ] **The iPhone has room for three of its four test apps.** Apple allows three apps from a free developer account, so React Native and Flutter take turns. A paid account would remove the limit.
 
 ## How to tell Claude what you heard
