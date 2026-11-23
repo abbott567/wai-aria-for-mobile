@@ -292,6 +292,10 @@ Do:
 <Text nativeID="amount-unit">in pounds</Text>
 ```
 
+**Reading order on the iPhone**
+
+On the iPhone, VoiceOver reached each field before its label, even though the label comes first on screen and in the code. This was heard on 21 and 23 November 2026, with both examples: the "Amount" field came before both "Amount" and "in pounds". The names were read correctly; only the order was back to front. A way to fix it has not been tested.
+
 Docs:
 - [React Native: nativeID](https://reactnative.dev/docs/view#nativeid)
 - [React Native: aria-labelledby](https://reactnative.dev/docs/accessibility#aria-labelledby-android)

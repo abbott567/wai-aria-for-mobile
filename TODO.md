@@ -110,8 +110,8 @@ All four attributes are done. What to work on next is your decision, together wi
 
 ## Decisions only you can make
 
-- [ ] **Go through the other observations** when these four are done. Things you noticed that were not about the attribute being tested are logged in [other-observations.md](other-observations.md). Decide for each whether it goes in the guide, needs looking into, or can be dropped.
-- [ ] **The Flutter accent needs a home.** A Flutter app that does not say what language it is in is read in an American accent on a British phone. It was written up on the Flutter cheat sheet, which no longer exists.
+- [x] **Go through the other observations.** Done on 23 November. Two were written up in the guide, three dropped, and one kept for when roles come back. Each entry in [other-observations.md](other-observations.md) says what was decided.
+- [x] **The Flutter accent needs a home.** Done on 23 November: it is a warning under Flutter on the [aria-label page](attributes/aria-label/README.md#flutter), linking to an article on why TalkBack switches accents.
 - [ ] **The iPhone has room for three of its four test apps.** Apple allows three apps from a free developer account, so React Native and Flutter take turns. A paid account would remove the limit.
 
 ## How to tell Claude what you heard
