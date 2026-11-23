@@ -6,11 +6,11 @@ method: Swiping to focus and using double tap to activate
 
 ## 1. Swipe right through everything that makes up each element
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Ticked, Agree to terms, tickbox, double tap to toggle
 
-### Half ticked
+### Indeterminate
 
 - Partially ticked, Select all, tickbox, double tap to toggle
 
@@ -24,11 +24,11 @@ method: Swiping to focus and using double tap to activate
 
 ## 2. Double tap each example and wait three seconds
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Not ticked
 
-### Half ticked
+### Indeterminate
 
 - Select all, ticked
 
@@ -44,11 +44,11 @@ method: Swiping to focus and using double tap to activate
 
 ## 3. Swipe away and come back to each example
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Not ticked, Agree to terms, tickbox, double tap to toggle
 
-### Half ticked
+### Indeterminate
 
 - Ticked, Select all, tickbox, double tap to toggle
 
@@ -62,11 +62,11 @@ method: Swiping to focus and using double tap to activate
 
 ## 4. Double tap each example again and wait three seconds
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Ticked
 
-### Half ticked
+### Indeterminate
 
 - Not ticked
 

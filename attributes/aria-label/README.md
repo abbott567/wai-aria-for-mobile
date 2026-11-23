@@ -32,9 +32,9 @@ The specification adds two things.
 
 A string has no list of values to cover. What matters is the two things a label can do, so every test app has the following two examples:
 
-1. **An icon with no text**: An icon-only button which should announce its name as "Search".
+1. **An icon with no text** (`aria-label="Search"`): An icon-only button which should announce its name as "Search".
 
-2. **Visible text replaced**: A button that shows the letter "X", but should announce its name as "Close".
+2. **Visible text replaced** (`aria-label="Close"`): A button that shows the letter "X", but should announce its name as "Close".
 
 ## Developer guidance
 

@@ -95,13 +95,13 @@ val entries = listOf(
                ctx.row(ctx.button("Save").important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")))
     },
     Entry(6, "aria-checked") { ctx ->
-        // Android's own checkbox has no half-ticked state. Material's has, but needs Material's theme, which this
-        // app does not use, so that one checkbox is given it. Half ticked to start with: a press ticks it, and
-        // after that it ticks and unticks.
+        // Android's own checkbox has no indeterminate state. Material's has, but needs Material's theme, which this
+        // app does not use, so that one checkbox is given it. Indeterminate to start with: a press checks it, and
+        // after that it checks and unchecks.
         val selectAll = MaterialCheckBox(ContextThemeWrapper(ctx, com.google.android.material.R.style.Theme_Material3_Light)).apply {
             text = "Select all"; checkedState = MaterialCheckBox.STATE_INDETERMINATE
         }
-        // A mistake, shown on purpose so that it can be heard: the tick is drawn, but the row is only clickable, so
+        // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but the row is only clickable, so
         // no state is given.
         var remember = true
         val tick = ImageView(ctx).apply { setImageResource(android.R.drawable.checkbox_on_background) }
@@ -109,8 +109,8 @@ val entries = listOf(
             isClickable = true
             setOnClickListener { remember = !remember; tick.setImageResource(if (remember) android.R.drawable.checkbox_on_background else android.R.drawable.checkbox_off_background) }
         }
-        listOf(ctx.variant("Ticked or not ticked"), CheckBox(ctx).apply { text = "Agree to terms"; isChecked = true },
-               ctx.variant("Half ticked"), selectAll,
+        listOf(ctx.variant("Checked or unchecked"), CheckBox(ctx).apply { text = "Agree to terms"; isChecked = true },
+               ctx.variant("Indeterminate"), selectAll,
                ctx.variant("Not set"), ctx.button("Read the terms"),
                ctx.variant("Don't: leave the state off"), rememberMe)
     },

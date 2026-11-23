@@ -82,7 +82,7 @@ Found in testing:
 
 [Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/results/)
 
-- [x] **Values.** The values are `true`, `false`, `mixed` and not set. Agreed on 23 November: every app shows "Ticked or not ticked" ("Agree to terms", which starts ticked), "Half ticked" ("Select all", which starts half ticked and ticks when pressed), "Not set" ("Read the terms", a plain button) and "Don't: leave the state off" ("Remember me", a tick drawn with no state given). UIKit's version for iOS 16 and earlier, and Views' hand-built checkbox, were taken out the same day, so each app shows one way.
+- [x] **Values.** The values are `true`, `false`, `mixed` and not set. Agreed on 23 November: every app shows "Checked or unchecked" ("Agree to terms", which starts checked), "Indeterminate" ("Select all", which starts indeterminate and is checked when pressed), "Not set" ("Read the terms", a plain button) and "Don't: leave the state off" ("Remember me", a checkmark drawn with no state given). The captions were renamed the same day, from "Ticked or not ticked" and "Half ticked". UIKit's version for iOS 16 and earlier, and Views' hand-built checkbox, were taken out the same day, so each app shows one way.
 - [x] **Every app shows every value.** All six apps and the web page have all four examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
 - [x] **Tested by hand in all nine places.** Four tests, each going through every example in the order they are on the screen. All nine places were tested on 23 November:
   - [x] iPhone, SwiftUI: done on 23 November
@@ -94,13 +94,13 @@ Found in testing:
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
-- [ ] **Page and ratings.** Agreed on 23 November: Similar for UIKit, SwiftUI, React Native and Flutter, and Exact for Android Views and Jetpack Compose, the same as on 21 November. The React Native rating now also says a half-ticked checkbox still says "mixed" once it is ticked. Every example on the page quotes what was heard. Left: you agree the page as a whole.
+- [ ] **Page and ratings.** Agreed on 23 November: Similar for UIKit, SwiftUI, React Native and Flutter, and Exact for Android Views and Jetpack Compose, the same as on 21 November. The React Native rating now also says an indeterminate checkbox still says "mixed" once it is checked. Every example on the page quotes what was heard. Left: you agree the page as a whole.
 
 Found in testing, and already on the page:
 
-- **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The untested suggestion to put the half-ticked state in the label came off the page on 22 November, under the rule that the page gives only what was tested.
-- **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked. Heard again on 23 November, for every example.
-- **React Native, half ticked:** on the Pixel, "Select all" still says "mixed" after it has been ticked: "Ticked, Select all, mixed, double tap to toggle". Heard on 23 November. React Native adds "mixed" to the name of a half-ticked checkbox on Android, and the word stays. The page says so.
+- **Flutter:** on the iPhone an indeterminate checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The untested suggestion to put the indeterminate state in the label came off the page on 22 November, under the rule that the page gives only what was tested.
+- **React Native:** on the Pixel nothing is said at the moment a checkbox is checked or unchecked. Heard again on 23 November, for every example.
+- **React Native, indeterminate:** on the Pixel, "Select all" still says "mixed" after it has been checked: "Ticked, Select all, mixed, double tap to toggle". Heard on 23 November. React Native adds "mixed" to the name of an indeterminate checkbox on Android, and the word stays. The page says so.
 
 ## The other pages
 

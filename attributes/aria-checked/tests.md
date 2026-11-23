@@ -20,16 +20,16 @@ Do each test and write down what is said. Use the Mobile set in the eight phone 
 
 Every app has the same four examples:
 
-1. Ticked or not ticked: "Agree to terms", a checkbox that starts ticked. Each press unticks or ticks it.
-2. Half ticked: "Select all", a checkbox that starts half ticked. A press ticks it, and after that it ticks and unticks like the first.
-3. Not set: "Read the terms", a plain button that cannot be ticked.
-4. Don't: leave the state off: "Remember me", a checkbox with a tick drawn on it, but no state given to the screen reader. It is a mistake shown on purpose, so that what goes wrong can be heard.
+1. Checked or unchecked: "Agree to terms", a checkbox that starts checked. Each press unchecks or checks it.
+2. Indeterminate: "Select all", a checkbox that starts indeterminate. A press checks it, and after that it checks and unchecks like the first.
+3. Not set: "Read the terms", a plain button that cannot be checked.
+4. Don't: leave the state off: "Remember me", a checkbox with a checkmark drawn on it, but no state given to the screen reader. It is a mistake shown on purpose, so that what goes wrong can be heard.
 
 Every test covers every example, in the order they are on the screen, with each example under its caption.
 
-"Read the terms" does nothing when pressed, so in tests 2 and 4 it should say nothing about being ticked.
+"Read the terms" does nothing when pressed, so in tests 2 and 4 it should say nothing about being checked.
 
-In test 1, listen for whether each checkbox says whether it is ticked, and whether "Read the terms" says nothing about being ticked.
+In test 1, listen for whether each checkbox says whether it is checked, and whether "Read the terms" says nothing about being checked.
 
 In tests 2 and 4, listen for whether the new state is announced when it changes.
 

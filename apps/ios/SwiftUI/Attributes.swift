@@ -74,21 +74,21 @@ struct Entry04: View {   // aria-hidden
 
 struct Entry06: View {   // aria-checked
     @State private var agreed = true
-    @State private var selectAll: Bool? = nil   // nil is half ticked
+    @State private var selectAll: Bool? = nil   // nil is indeterminate
     @State private var remember = true
     private func box(_ on: Bool?) -> String { on == nil ? "minus.square" : (on! ? "checkmark.square" : "square") }
     private func value(_ on: Bool?) -> String { on == nil ? "mixed" : (on! ? "checked" : "unchecked") }
     var body: some View {
-        Variant("Ticked or not ticked")
+        Variant("Checked or unchecked")
         Button { agreed.toggle() } label: { Label("Agree to terms", systemImage: box(agreed)) }
             .accessibilityAddTraits(.isToggle).accessibilityValue(value(agreed))
-        // Half ticked to start with. A press ticks it, and after that it ticks and unticks.
-        Variant("Half ticked")
+        // Indeterminate to start with. A press checks it, and after that it checks and unchecks.
+        Variant("Indeterminate")
         Button { selectAll = !(selectAll ?? false) } label: { Label("Select all", systemImage: box(selectAll)) }
             .accessibilityAddTraits(.isToggle).accessibilityValue(value(selectAll))
         Variant("Not set")
         Button("Read the terms") { }
-        // A mistake, shown on purpose so that it can be heard: the tick is drawn, but no state is given.
+        // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no state is given.
         Variant("Don't: leave the state off")
         Button { remember.toggle() } label: { Label("Remember me", systemImage: box(remember)) }
     }

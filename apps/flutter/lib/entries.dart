@@ -103,20 +103,20 @@ class AriaChecked extends StatefulWidget {
 
 class _AriaCheckedState extends State<AriaChecked> {
   bool agreed = true;
-  bool? selectAll; // null is half ticked
+  bool? selectAll; // null is indeterminate
   bool remember = true;
   String box(bool? on) => on == null ? '▭' : (on ? '☑' : '☐');
   @override
   Widget build(BuildContext context) {
     return Stack12([
-      const Variant('Ticked or not ticked'),
+      const Variant('Checked or unchecked'),
       Semantics(
         checked: agreed,
         enabled: true,
         child: Pill('Agree to terms', symbol: box(agreed), onTap: () => setState(() => agreed = !agreed)),
       ),
-      // Half ticked to start with. A press ticks it, and after that it ticks and unticks.
-      const Variant('Half ticked'),
+      // Indeterminate to start with. A press checks it, and after that it checks and unchecks.
+      const Variant('Indeterminate'),
       Semantics(
         checked: selectAll ?? false,
         mixed: selectAll == null,
@@ -125,7 +125,7 @@ class _AriaCheckedState extends State<AriaChecked> {
       ),
       const Variant('Not set'),
       const Btn('Read the terms'),
-      // A mistake, shown on purpose so that it can be heard: the tick is drawn, but no state is given.
+      // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no state is given.
       const Variant("Don't: leave the state off"),
       Pill('Remember me', symbol: box(remember), onTap: () => setState(() => remember = !remember)),
     ]);

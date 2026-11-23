@@ -33,13 +33,13 @@ The specification adds one thing.
 
 Every test app has an example for the values `true`, `false`, `mixed` and not set.
 
-1. **Ticked or not ticked** (`aria-checked="true"` and `aria-checked="false"`): "Agree to terms", a checkbox that starts ticked. Each press unticks or ticks it. Its state should be announced when it is reached, and again each time it changes.
+1. **Checked or unchecked** (`aria-checked="true"` and `aria-checked="false"`): "Agree to terms", a checkbox that starts checked. Each press unchecks or checks it. Its state should be announced when it is reached, and again each time it changes.
 
-2. **Half ticked** (`aria-checked="mixed"`): "Select all", a checkbox that starts half ticked. A press ticks it, and after that it ticks and unticks like the first. Half ticked should be announced, and so should the change out of it.
+2. **Indeterminate** (`aria-checked="mixed"`): "Select all", a checkbox that starts in an indeterminate state, and should be announced as such, for example "mixed" or "partially ticked". Activating it should check it, and after that it just toggles between checked and unchecked states.
 
-3. **Not set** (the default): "Read the terms", a plain button that cannot be ticked. It should be announced as a button, with nothing about being ticked.
+3. **Not set** (the default): "Read the terms", a plain button that cannot be checked. It should be announced as a button, with nothing about being checked. Leaving the state unset is right only for an element like this, with no visible checked or unchecked state.
 
-Every app also shows a mistake, under the caption "Don't: leave the state off": "Remember me", a checkbox with a tick drawn on it but no state given to the screen reader, so that what goes wrong can be heard.
+Every app also shows a mistake, under the caption "Don't: leave the state off". This is a checkbox with a rendered checkbox but no state is conveyed to the screen reader.
 
 ## Developer guidance
 
@@ -53,7 +53,7 @@ Each option below is guidance on how to implement similar behaviours to `aria-ch
 
 Add the `.toggleButton` trait and set `accessibilityValue` to "checked", "unchecked" or "mixed", changing it whenever the state changes.
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked", and after another, "Checked".
 
@@ -66,7 +66,7 @@ agree.accessibilityTraits = [.toggleButton]
 agree.accessibilityValue = "checked"   // "unchecked" once it is unticked
 ```
 
-**Half ticked**
+**Indeterminate**
 
 VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Checked", and after another, "Unchecked".
 
@@ -81,7 +81,9 @@ selectAll.accessibilityValue = "mixed"   // "checked" or "unchecked" once it is 
 
 **Not set**
 
-VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms".
+VoiceOver announces "Read the terms, button", with nothing about being checked. A double tap announces "Read the terms".
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```swift
@@ -91,7 +93,7 @@ read.setTitle("Read the terms", for: .normal)
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is ticked.
+Do not render a checkbox without giving it a state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is checked or unchecked.
 
 Don't:
 ```swift
@@ -110,7 +112,7 @@ Docs:
 
 Add `.accessibilityAddTraits(.isToggle)` and set `.accessibilityValue()` to "checked", "unchecked" or "mixed".
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked", and after another, "Checked".
 
@@ -123,9 +125,9 @@ Button { agreed.toggle() } label: {
 .accessibilityValue(agreed ? "checked" : "unchecked")
 ```
 
-**Half ticked**
+**Indeterminate**
 
-`selectAll` starts as `nil`, which stands for half ticked. VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Checked", and after another, "Unchecked".
+`selectAll` starts as `nil`, which marks it as indeterminate. VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Checked", and after another, "Unchecked".
 
 Do:
 ```swift
@@ -138,7 +140,9 @@ Button { selectAll = !(selectAll ?? false) } label: {
 
 **Not set**
 
-VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms".
+VoiceOver announces "Read the terms, button", with nothing about being checked. A double tap announces "Read the terms".
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```swift
@@ -147,7 +151,7 @@ Button("Read the terms") { }
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is ticked.
+Do not render a checkmark without also providing its state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is checked.
 
 Don't:
 ```swift
@@ -167,9 +171,9 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-checked` on the web.
 
-Use the `CheckBox` element. Android's own checkbox has no half-ticked state, so for "Select all" use Material's `MaterialCheckBox`, which has.
+Use the `CheckBox` element. Android's own checkbox has no indeterminate state, so for "Select all" use Material's `MaterialCheckBox` instead.
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
 
@@ -181,7 +185,7 @@ CheckBox(context).apply {
 }
 ```
 
-**Half ticked**
+**Indeterminate**
 
 TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
 
@@ -197,7 +201,9 @@ MaterialCheckBox(context).apply {
 
 **Not set**
 
-TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being checked.
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```kotlin
@@ -208,7 +214,7 @@ Button(context).apply {
 
 **Don't: leave the state off**
 
-Do not draw a tick on a clickable row without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed.
+Do not render a checkmark on a clickable row without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the checkmark changed.
 
 Don't:
 ```kotlin
@@ -230,9 +236,9 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-checked` on the web.
 
-Use `Modifier.toggleable` with `Role.Checkbox`, and set a `stateDescription` for every state. For a half-ticked checkbox use `Modifier.triStateToggleable`.
+Use `Modifier.toggleable` with `Role.Checkbox`, and set a `stateDescription` for every state. For an indeterminate checkbox use `Modifier.triStateToggleable`.
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
 
@@ -248,9 +254,7 @@ Row(
 }
 ```
 
-In an earlier test app, the same checkbox without the state description said nothing when it was unticked and only beeped when it changed. That has not been tested in the current app.
-
-**Half ticked**
+**Indeterminate**
 
 `selectAll` starts as `ToggleableState.Indeterminate`. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
 
@@ -278,7 +282,9 @@ Row(
 
 **Not set**
 
-TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being checked.
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```kotlin
@@ -289,7 +295,7 @@ Button(onClick = { }) {
 
 **Don't: leave the state off**
 
-Do not make a checkbox only clickable. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed.
+Do not make a checkbox only clickable. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the checkmark changed.
 
 Don't:
 ```kotlin
@@ -306,11 +312,11 @@ Docs:
 
 ### React Native
 
-**Similar**: It can be done, and both screen readers announce a checkbox. But on Android nothing is announced at the moment it changes, and a half-ticked checkbox still says "mixed" once it is ticked.
+**Similar**: It can be done, and both screen readers announce a checkbox. But on Android nothing is announced at the moment it changes, and an indeterminate checkbox still says "mixed" once it is checked.
 
 Give the control `role="checkbox"` and set `aria-checked` to `true`, `false` or `"mixed"`.
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 VoiceOver announces "Agree to terms, checkbox, checked". After a double tap it announces "Agree to terms, checkbox, unchecked", and after another, "Agree to terms, checkbox, checked".
 
@@ -323,11 +329,11 @@ Do:
 </Pressable>
 ```
 
-**Half ticked**
+**Indeterminate**
 
 `selectAll` starts as `"mixed"`. VoiceOver announces "Select all, checkbox, mixed". After a double tap it announces "Select all, checkbox, checked", and after another, "Select all, checkbox, unchecked".
 
-TalkBack announces "Select all, mixed, tickbox, double tap to activate". After a double tap it announces nothing. Coming back to it once it is ticked, TalkBack announces "Ticked, Select all, mixed, double tap to toggle": it still says "mixed" when it is no longer half ticked. React Native on Android adds the word "mixed" to the name of a half-ticked checkbox, and the word stays after the state changes. With `"mixed"`, give the control an `aria-label` as well.
+TalkBack announces "Select all, mixed, tickbox, double tap to activate". After a double tap it announces nothing. Coming back to it once it is checked, TalkBack announces "Ticked, Select all, mixed, double tap to toggle": it still says "mixed" when it is no longer indeterminate. React Native on Android adds the word "mixed" to the name of an indeterminate checkbox, and the word stays after the state changes. With `"mixed"`, give the control an `aria-label` as well.
 
 Do:
 ```tsx
@@ -344,7 +350,9 @@ In an earlier test app, a mixed checkbox with no `aria-label` was announced by T
 
 **Not set**
 
-VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms". TalkBack announces "Read the terms, button, double tap to activate".
+VoiceOver announces "Read the terms, button", with nothing about being checked. A double tap announces "Read the terms". TalkBack announces "Read the terms, button, double tap to activate".
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```tsx
@@ -355,7 +363,7 @@ Do:
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me", and TalkBack "Remember me, double tap to activate", even when the tick changed.
+Do not render a checkmark without giving its state. When tested in November 2026, VoiceOver announced only "Remember me", and TalkBack "Remember me, double tap to activate", even when the checkmark changed.
 
 Don't:
 ```tsx
@@ -372,11 +380,11 @@ Docs:
 
 ### Flutter
 
-**Similar**: It can be done, but on iOS VoiceOver announces a switch button that is on or off, never a checkbox. The half-ticked state is lost there: it is announced as "off", so a half-ticked checkbox tells the user it is not ticked at all.
+**Similar**: It can be done, but on iOS VoiceOver announces a switch button that is on or off, never a checkbox. The indeterminate state is lost there: it is announced as "off", so an indeterminate checkbox tells the user it is not checked at all.
 
-Wrap the control in `Semantics` with `checked:` and `enabled: true`, and `mixed: true` for a half-ticked checkbox.
+Wrap the control in `Semantics` with `checked:` and `enabled: true`, and `mixed: true` for an indeterminate checkbox.
 
-**Ticked or not ticked**
+**Checked or unchecked**
 
 TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
 
@@ -391,11 +399,11 @@ Semantics(
 )
 ```
 
-**Half ticked**
+**Indeterminate**
 
-`selectAll` starts as `null`, which stands for half ticked. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
+`selectAll` starts as `null`, which stands for indeterminate. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
 
-VoiceOver announces "Select all, switch button off, double tap to toggle setting". It says "off" where it should say the checkbox is half ticked. After a double tap it announces "On", and after another, "Off".
+VoiceOver announces "Select all, switch button off, double tap to toggle setting". It says "off" where it should say the checkbox is indeterminate. After a double tap it announces "On", and after another, "Off".
 
 Do:
 ```dart
@@ -409,7 +417,9 @@ Semantics(
 
 **Not set**
 
-TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked. VoiceOver announces "Read the terms, button", and "Read the terms" after a double tap.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being checked. VoiceOver announces "Read the terms, button", and "Read the terms" after a double tap.
+
+Leave the state unset only when the element has no visible checked or unchecked state, as with a plain button. If it shows a checkmark, it needs a state. See "Don't: leave the state off".
 
 Do:
 ```dart
@@ -421,13 +431,13 @@ Semantics(
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and VoiceOver "Remember me", and neither said anything when the tick changed.
+Do not render a checkmark without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and VoiceOver "Remember me", and neither said anything when the checkmark changed.
 
 Don't:
 ```dart
 GestureDetector(
   onTap: () => setState(() => remember = !remember),
-  child: rememberMe,   // the visible checkbox, with its tick drawn
+  child: rememberMe,   // the visible checkbox, with its tick rendered
 )
 ```
 

@@ -104,13 +104,13 @@ val entries = listOf(
     var agreed by remember { mutableStateOf(true) }
     var selectAll by remember { mutableStateOf(ToggleableState.Indeterminate) }
     var rememberMe by remember { mutableStateOf(true) }
-    Variant("Ticked or not ticked")
+    Variant("Checked or unchecked")
     Row(Modifier.toggleable(value = agreed, role = Role.Checkbox, onValueChange = { agreed = it })
         .semantics { stateDescription = if (agreed) "ticked" else "not ticked" }, verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked = agreed, onCheckedChange = null); Text("Agree to terms")
     }
-    // Half ticked to start with. A press ticks it, and after that it ticks and unticks.
-    Variant("Half ticked")
+    // Indeterminate to start with. A press checks it, and after that it checks and unchecks.
+    Variant("Indeterminate")
     Row(Modifier.triStateToggleable(state = selectAll, role = Role.Checkbox,
             onClick = { selectAll = if (selectAll == ToggleableState.On) ToggleableState.Off else ToggleableState.On })
         .semantics { stateDescription = when (selectAll) { ToggleableState.On -> "ticked"; ToggleableState.Off -> "not ticked"; else -> "partially ticked" } },
@@ -119,7 +119,7 @@ val entries = listOf(
     }
     Variant("Not set")
     Button(onClick = {}) { Text("Read the terms") }
-    // A mistake, shown on purpose so that it can be heard: the tick is drawn, but the row is only clickable, so
+    // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but the row is only clickable, so
     // no state is given.
     Variant("Don't: leave the state off")
     Row(Modifier.clickable { rememberMe = !rememberMe }, verticalAlignment = Alignment.CenterVertically) {

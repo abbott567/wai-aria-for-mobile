@@ -32,9 +32,9 @@ The specification adds two things.
 
 The value is a list of one or more ids, so every test app has the following two examples:
 
-1. **Named by one text element**: A text field with the visible text "Postcode" beside it, which should announce its name as "Postcode".
+1. **Named by one text element** (`aria-labelledby="postcode-label"`): A text field with the visible text "Postcode" beside it, which should announce its name as "Postcode".
 
-2. **Named by two text elements**: A text field with the visible text "Amount" before it and "in pounds" after it, which should announce its name as "Amount in pounds".
+2. **Named by two text elements** (`aria-labelledby="amount-label amount-unit"`): A text field with the visible text "Amount" before it and "in pounds" after it, which should announce its name as "Amount in pounds".
 
 The SwiftUI app also shows two mistakes, and the Android Views app one, each under a caption that starts "Don't", so that what goes wrong can be heard.
 

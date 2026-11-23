@@ -6,11 +6,11 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ## 1. Move right through everything that makes up each element
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Agree to terms, ticked, tickbox
 
-### Half ticked
+### Indeterminate
 
 - Select all, mixed, tickbox
 
@@ -26,11 +26,11 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ## 2. Press the space bar on each example and wait three seconds
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Unticked, Agree to terms, tickbox
 
-### Half ticked
+### Indeterminate
 
 - Ticked, Select all, tickbox
 
@@ -46,11 +46,11 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ## 3. Move away and come back to each example
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Agree to terms, unticked, tickbox
 
-### Half ticked
+### Indeterminate
 
 - Select all, ticked, tickbox
 
@@ -64,11 +64,11 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 
 ## 4. Press the space bar on each example again and wait three seconds
 
-### Ticked or not ticked
+### Checked or unchecked
 
 - Ticked, Agree to terms, tickbox
 
-### Half ticked
+### Indeterminate
 
 - Unticked, Select all, tickbox
 
