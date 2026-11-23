@@ -8,7 +8,7 @@ Decorative or redundant elements can create noise for screen reader users. For e
 
 **On the web:** Removes an element, and all of its children from the accessibility tree, so nothing is announced.
 
-**On mobile:** Behaviour can be replicated exactly on every framework.
+**On mobile:** Behaviour can be replicated exactly on every framework. However, Jetpack Compose needs a different implementation depending on whether you want to just hide one element or to also include it's children.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
@@ -36,15 +36,15 @@ The specification adds three things.
 
 ## Test examples
 
-The values are `true`, `false` and not set, so every test app has the following examples, agreed on 23 November 2026. Each one sits beside the text "Featured item". Every star apart from the one in example 6 has the name "Star", so it would be read if nothing hid it.
+Every test app has an example for the values `true`, `false` and not set. Each one sits beside the text "Featured item". Every star apart from the one in example 6 has the name "Star", so it would be read if nothing hid it.
 
-1. **Hidden image** (`true`): A star, which is hidden. Only "Featured item" should be announced.
+1. **Hidden image** (`aria-hidden="true"`): A star, which is hidden. Only "Featured item" should be announced.
 
-2. **Hidden text** (`true`): The word "New", which is hidden. Only "Featured item" should be announced.
+2. **Hidden text** (`aria-hidden="true"`): The word "New", which is hidden. Only "Featured item" should be announced.
 
-3. **Hidden with everything inside it** (`true`, on a group): A star and the word "New", hidden together. Only "Featured item" should be announced.
+3. **Hidden with everything inside it** (`aria-hidden="true"`, on a group): A star and the word "New", hidden together. Only "Featured item" should be announced.
 
-4. **Set to not hidden** (`false`): A star, set to not hidden. It should be announced the same as in example 5.
+4. **Set to not hidden** (`aria-hidden="false"`): A star, set to not hidden. It should be announced the same as in example 5.
 
 5. **Not set** (the default): A star, with nothing set.
 
@@ -56,15 +56,13 @@ Every app also shows a mistake, under the caption "Don't: hide a control": a "Sa
 
 Each option below is guidance on how to implement similar behaviours to `aria-hidden` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
-The ratings are from 21 November 2026, when the apps showed a hidden star only, and are to be confirmed.
-
 ### iOS
 
 #### UIKit
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Set `accessibilityElementsHidden` on the view. It hides the view and everything inside it. An image view is not read at all unless it is made an accessibility element, so every star here is one, with a name.
+Set `accessibilityElementsHidden` on the element. It hides the element and everything inside it. An image (`UIImageView`) is not read at all unless it is made an accessibility element, so every star here is one, with a name.
 
 **Hidden image**
 
@@ -126,7 +124,7 @@ star.accessibilityLabel = "Star"
 
 **Not set, with no name**
 
-A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing. An image view in UIKit is silent until it is made an accessibility element, so a decorative image needs nothing doing to it.
+A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing. An image in UIKit is silent until it is made an accessibility element, so a decorative image needs nothing doing to it.
 
 Do:
 ```swift
@@ -202,7 +200,7 @@ Image(systemName: "star.fill")
 
 **Not set**
 
-VoiceOver announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announced nothing, as it appears it can only be targeted by swiping.
+VoiceOver announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announces nothing: it can be reached by swiping, but not by touch. Setting `.accessibilityHidden(false)`, as in "Set to not hidden", made the star reachable by touch as well.
 
 Do:
 ```swift
@@ -239,7 +237,7 @@ Docs: [SwiftUI: accessibilityHidden](https://developer.apple.com/documentation/s
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Set `importantForAccessibility` on the view. `IMPORTANT_FOR_ACCESSIBILITY_NO` hides the view itself. `IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS` also hides everything inside it.
+Set `importantForAccessibility` on the element. `IMPORTANT_FOR_ACCESSIBILITY_NO` hides the element itself. `IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS` also hides everything inside it.
 
 **Hidden image**
 
@@ -327,9 +325,9 @@ Docs: [Android Views: View.setImportantForAccessibility](https://developer.andro
 
 #### Jetpack Compose
 
-**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
+**Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web. It takes two modifiers: `hideFromAccessibility()` hides one element, and an empty `clearAndSetSemantics { }` hides a group and everything inside it.
 
-Add `Modifier.semantics { hideFromAccessibility() }` to the composable. This replaced the older `invisibleToUser()`. There is no setting for "not hidden", leaving the modifier off is the only way to expose it.
+Add `Modifier.semantics { hideFromAccessibility() }` to the element. This replaced the older `invisibleToUser()`. There is no setting for "not hidden", leaving the modifier off is the only way to expose it.
 
 **Hidden image**
 
@@ -355,7 +353,7 @@ Text("New", Modifier.semantics { hideFromAccessibility() })
 
 **Hidden with everything inside it**
 
-`hideFromAccessibility()` hides only the composable it is on, so for a group, use an empty `clearAndSetSemantics { }`. It wipes everything inside the group.
+`hideFromAccessibility()` hides only the element it is on, so for a group, use an empty `clearAndSetSemantics { }`. It wipes everything inside the group.
 
 TalkBack announces "Featured item". Touching the star or "New" announces nothing.
 
@@ -403,7 +401,7 @@ Button(
 
 **Don't: hide a group with hideFromAccessibility**
 
-Do not rely on `hideFromAccessibility()` to hide what is inside a composable. It hides that composable only. When tested in November 2026, TalkBack announced "Star, image", then "New", then "Featured item", and touching the star or "New" announced them too.
+Do not rely on `hideFromAccessibility()` to hide what is inside an element. It hides that element only. When tested in November 2026, TalkBack announced "Star, image", then "New", then "Featured item", and touching the star or "New" announced them too.
 
 Don't:
 ```kotlin
@@ -499,7 +497,7 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-hidden` on the web.
 
-Wrap the widget in `ExcludeSemantics`. It hides the widget and everything inside it. `excluding: false` sets it to not hidden.
+Wrap the element in `ExcludeSemantics`. It hides the element and everything inside it. `excluding: false` sets it to not hidden.
 
 **Hidden image**
 

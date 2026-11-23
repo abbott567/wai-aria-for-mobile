@@ -51,9 +51,11 @@ Found in testing, and already on the page:
 - **Jetpack Compose, two text elements:** "in pounds" is the field's `suffix`, which Material shows only while the field is being edited (seen on the phone), and only then is it part of the name. Heard on 23 November: "Edit box, Amount" before editing, "Editing, edit box, Amount in pounds" during. Decided the same day: Compose is rated "Workaround", not "None", because the name is carried in the field's own label.
 - **SwiftUI, two text elements:** putting "in pounds" beside the field inside `LabeledContent` leaves the field with no name. Heard on 22 November. It is now a "Don't", in the app and on the page. Agreed on 22 November: the app's "Named by two text elements" now writes the name into the field, as UIKit does. Heard working on 22 November. Decided the same day: SwiftUI is rated "Workaround", not "Exact", because it does not behave exactly like `aria-labelledby`.
 
-## aria-hidden
+## aria-hidden: done
 
 [Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/results/)
+
+Finished on 23 November.
 
 - [x] **Values.** The values are `true`, `false` and not set. Agreed on 23 November: every app shows five examples beside the text "Featured item", "Hidden image", "Hidden text", "Hidden with everything inside it", "Set to not hidden" and "Not set", and a sixth, "Don't: hide a control", a hidden "Save" button. Every star has the name "Star", so it would be read if nothing hid it. Added the same day: "Not set, with no name", a star with no name and nothing set, like an image with no `alt` on the web, to show whether a decorative image needs hiding at all.
 - [x] **Every app shows every value.** All six apps and the web page have all seven examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
@@ -67,14 +69,14 @@ Found in testing, and already on the page:
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
-- [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". Every framework is still rated Exact, from the hidden star tested on 21 November. To confirm once the new examples have been heard.
+- [x] **Page and ratings.** Agreed on 23 November: Exact for all six frameworks, with the Jetpack Compose rating saying it takes two modifiers, one for a single element and one for a group. Every example on the page quotes what was heard.
 
 Found in testing:
 
 - **Web:** the hidden "Save" button is skipped when moving through with VoiceOver, but Tab still reaches it, and VoiceOver then says "Save, button". Heard on 23 November. This is the mistake ARIA in HTML warns about. `aria-hidden="false"` sounded the same as not set, so Safari did not show the inconsistency the specification warns of. An image with no `alt` was read by its file name, "Star png, image", so on the web a decorative image does need hiding.
-- **SwiftUI:** a star icon with no name was read as "Favourite, image", a name SwiftUI gives the icon itself. So in SwiftUI, too, a decorative image needs hiding. Heard on 23 November. Touching the star said nothing, as with the "Not set" star, while the "Set to not hidden" star answered to touch.
+- **SwiftUI:** a star icon with no name was read as "Favourite, image", a name SwiftUI gives the icon itself. So in SwiftUI, too, a decorative image needs hiding. Heard on 23 November. Also: a star with nothing set can be reached by swiping but not by touch, checked twice. Set to not hidden, it could be reached by touch as well. The page says so.
 - **UIKit:** a star with no name was silent, by swiping and by touch, as Apple's documentation says. So in UIKit a decorative image needs nothing doing to it. Heard on 23 November.
-- **Jetpack Compose:** `hideFromAccessibility()` hides only the composable it is on, not what is inside it. The hidden group was read in full, "Star, image" then "New", and the hidden "Save" button could still be found by touch, which said "Save". Heard on 23 November. It is now a "Don't", in the app and on the page. Agreed the same day: the app's "Hidden with everything inside it" now uses an empty `clearAndSetSemantics { }`, which wipes everything inside the group. Heard working on 23 November: only "Featured item", and touching the star or "New" said nothing.
+- **Jetpack Compose:** `hideFromAccessibility()` hides only the element it is on, not what is inside it. The hidden group was read in full, "Star, image" then "New", and the hidden "Save" button could still be found by touch, which said "Save". Heard on 23 November. It is now a "Don't", in the app and on the page. Agreed the same day: the app's "Hidden with everything inside it" now uses an empty `clearAndSetSemantics { }`, which wipes everything inside the group. Heard working on 23 November: only "Featured item", and touching the star or "New" said nothing.
 
 ## aria-checked
 
@@ -92,7 +94,7 @@ Found in testing, and already on the page:
 
 ## The other pages
 
-On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby is now done, and aria-hidden has its examples in every app. aria-checked's page still says under "Test examples" that its examples have not been agreed.
+On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby and aria-hidden are now done. aria-checked's page still says under "Test examples" that its examples have not been agreed.
 
 For each one still to finish, in order, what is left is the same:
 

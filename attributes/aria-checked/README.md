@@ -123,7 +123,7 @@ Docs:
 
 **Exact**: There is a dedicated API, and the same behaviour can be achieved as with `aria-checked` on the web.
 
-Use the `CheckBox` widget. A custom view can be made to announce the same way, but needs three things set by hand. The half-ticked state has not been tested in Android Views.
+Use the `CheckBox` element. A custom element can be made to announce the same way, but needs three things set by hand. The half-ticked state has not been tested in Android Views.
 
 **Use the CheckBox widget**
 
@@ -139,9 +139,9 @@ CheckBox(context).apply {
 
 **Custom view**
 
-Give the view's node the `CheckBox` class name, make it checkable and checked, and set a state description whenever the state changes.
+Give the element's node the `CheckBox` class name, make it checkable and checked, and set a state description whenever the state changes.
 
-TalkBack announces exactly what it announces for the widget: "Ticked, Agree to terms, tick box, double tap to toggle", and "Not ticked" after a double tap.
+TalkBack announces exactly what it announces for the `CheckBox` element: "Ticked, Agree to terms, tick box, double tap to toggle", and "Not ticked" after a double tap.
 
 Do:
 ```kotlin
@@ -158,7 +158,7 @@ ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat()
 ViewCompat.setStateDescription(view, if (checked) "ticked" else "not ticked")
 ```
 
-In an earlier test app, a custom view without the state description said nothing when it was unticked and nothing when it changed. That has not been tested in the current app.
+In an earlier test app, a custom element without the state description said nothing when it was unticked and nothing when it changed. That has not been tested in the current app.
 
 Docs:
 - [Android Views: CheckBox](https://developer.android.com/reference/android/widget/CheckBox)

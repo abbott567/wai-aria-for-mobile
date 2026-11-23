@@ -67,6 +67,8 @@ method: Swiping to focus and using double tap to activate
 
 > Note: cannot be focused by tapping, only by swiping
 
+> Note: checked again the same day, with the same result
+
 ### Not set, with no name
 
 *No announcement*

@@ -2,8 +2,8 @@
 
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
-- **Done (2):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
-- **In progress (2):** being finished now, to the same four points.
+- **Done (3):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
+- **In progress (1):** being finished now, to the same four points.
 - **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. Each comes back one at a time, starting with its values.
 - **Not started (18):** nothing has been written.
 
@@ -28,7 +28,7 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 | `aria-flowto` | Archived draft | part of the [old aria-controls page](../archive/before-reset/dist/attributes/aria-controls.md) |
 | `aria-grabbed` | Not started | Deprecated in the specification |
 | `aria-haspopup` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-haspopup.md) |
-| `aria-hidden` | In progress | [aria-hidden/](aria-hidden/README.md) |
+| `aria-hidden` | Done | [aria-hidden/](aria-hidden/README.md) |
 | `aria-invalid` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-invalid.md) |
 | `aria-keyshortcuts` | Not started |  |
 | `aria-label` | Done | [aria-label/](aria-label/README.md) |
@@ -62,7 +62,7 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 
 1. `aria-label`, done on 22 November 2026
 2. `aria-labelledby`, done on 23 November 2026
-3. `aria-hidden`
+3. `aria-hidden`, done on 23 November 2026
 4. `aria-checked`
 
 Nothing else is started until all four are done.
