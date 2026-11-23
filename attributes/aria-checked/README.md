@@ -312,7 +312,7 @@ Give the control `role="checkbox"` and set `aria-checked` to `true`, `false` or 
 
 **Ticked or not ticked**
 
-Not tested yet.
+VoiceOver announces "Agree to terms, checkbox, checked". After a double tap it announces "Agree to terms, checkbox, unchecked", and after another, "Agree to terms, checkbox, checked". TalkBack has not been tested yet.
 
 Do:
 ```tsx
@@ -323,7 +323,7 @@ Do:
 
 **Half ticked**
 
-Not tested yet. `selectAll` starts as `"mixed"`. With `"mixed"`, give the control an `aria-label` as well.
+`selectAll` starts as `"mixed"`. VoiceOver announces "Select all, checkbox, mixed". After a double tap it announces "Select all, checkbox, checked", and after another, "Select all, checkbox, unchecked". TalkBack has not been tested yet. With `"mixed"`, give the control an `aria-label` as well.
 
 Do:
 ```tsx
@@ -340,7 +340,7 @@ In an earlier test app, a mixed checkbox with no `aria-label` was announced by T
 
 **Not set**
 
-Not tested yet.
+VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms". TalkBack has not been tested yet.
 
 Do:
 ```tsx
@@ -351,7 +351,7 @@ Do:
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me", even when the tick changed. TalkBack has not been tested yet.
 
 Don't:
 ```tsx
@@ -435,14 +435,14 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in six of the phone apps.
+Still to test: every example, in five of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
-| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |

@@ -87,7 +87,7 @@ Found in testing:
 - [ ] **Tested by hand in all nine places.** Four tests, each going through every example in the order they are on the screen:
   - [x] iPhone, SwiftUI: done on 23 November
   - [x] iPhone, UIKit: done on 23 November
-  - [ ] iPhone, React Native
+  - [x] iPhone, React Native: done on 23 November
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
   - [ ] Pixel, Jetpack Compose
   - [ ] Pixel, Android Views

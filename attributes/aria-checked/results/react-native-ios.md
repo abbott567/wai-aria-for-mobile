@@ -1,6 +1,6 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: not tested yet
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -8,70 +8,72 @@ method: Swiping to focus and using double tap to activate
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, checkbox, checked
 
 ### Half ticked
 
-*Not tested*
+- Select all, checkbox, mixed
 
 ### Not set
 
-*Not tested*
+- Read the terms, button
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
 
 ## 2. Double tap each example and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, checkbox, unchecked
 
 ### Half ticked
 
-*Not tested*
+- Select all, checkbox, checked
 
 ### Not set
 
-*Not tested*
+- Read the terms
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
+
+> Note: Remember me never announced the checkbox, despite it visually changing between ticked and not ticked
 
 ## 3. Swipe away and come back to each example
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, checkbox, unchecked
 
 ### Half ticked
 
-*Not tested*
+- Select all, checkbox, checked
 
 ### Not set
 
-*Not tested*
+- Read the terms, button
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
 
 ## 4. Double tap each example again and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, checkbox, checked
 
 ### Half ticked
 
-*Not tested*
+- Select all, checkbox, unchecked
 
 ### Not set
 
-*Not tested*
+- Read the terms
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
