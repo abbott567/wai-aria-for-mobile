@@ -12,7 +12,7 @@ A field or control often has visible text nearby which could act as its name. As
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
-| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [None](#jetpack-compose) | [Workaround](#react-native) | [None](#flutter) |
+| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [Workaround](#jetpack-compose) | [Workaround](#react-native) | [None](#flutter) |
 
 ## Values
 
@@ -192,7 +192,7 @@ Docs: [Android Views: View.setLabelFor](https://developer.android.com/reference/
 
 #### Jetpack Compose
 
-**None**: There is no API to link one element to another. Put the label in the field itself instead.
+**Workaround**: There is no API to link one element to another. Put the label in the field itself instead.
 
 Pass the visible label text as the field's own `label`. The label then becomes part of the field, not a separate element.
 
