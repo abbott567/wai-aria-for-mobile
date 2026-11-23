@@ -28,6 +28,10 @@ method: Swiping to focus and using double tap to activate
 - Star, image
 - Featured item
 
+### Not set, with no name
+
+- Featured item
+
 ### Don't: hide a control
 
 - Featured item
@@ -53,6 +57,10 @@ method: Swiping to focus and using double tap to activate
 ### Not set
 
 - Star, image
+
+### Not set, with no name
+
+*No announcement*
 
 ### Don't: hide a control
 

@@ -84,6 +84,9 @@ class AriaHidden extends StatelessWidget {
       row([const ExcludeSemantics(excluding: false, child: star), featured]),
       const Variant('Not set'),
       row([star, featured]),
+      // An image with no name and nothing set, like an image with no alt text on the web.
+      const Variant('Not set, with no name'),
+      row([const Icon(Icons.star, size: 24), featured]),
       // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
       const Variant("Don't: hide a control"),
       row([ExcludeSemantics(child: ElevatedButton(onPressed: () {}, child: const Text('Save'))), featured]),

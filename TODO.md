@@ -55,13 +55,13 @@ Found in testing, and already on the page:
 
 [Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/results/)
 
-- [x] **Values.** The values are `true`, `false` and not set. Agreed on 23 November: every app shows five examples beside the text "Featured item", "Hidden image", "Hidden text", "Hidden with everything inside it", "Set to not hidden" and "Not set", and a sixth, "Don't: hide a control", a hidden "Save" button. Every star has the name "Star", so it would be read if nothing hid it.
-- [x] **Every app shows every value.** All six apps and the web page have all six examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
+- [x] **Values.** The values are `true`, `false` and not set. Agreed on 23 November: every app shows five examples beside the text "Featured item", "Hidden image", "Hidden text", "Hidden with everything inside it", "Set to not hidden" and "Not set", and a sixth, "Don't: hide a control", a hidden "Save" button. Every star has the name "Star", so it would be read if nothing hid it. Added the same day: "Not set, with no name", a star with no name and nothing set, like an image with no `alt` on the web, to show whether a decorative image needs hiding at all.
+- [x] **Every app shows every value.** All six apps and the web page have all seven examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
 - [ ] **Tested by hand in all nine places.** Two tests, each going through all six examples in the order they are on the screen:
   - [x] iPhone, SwiftUI: done on 23 November
   - [x] iPhone, UIKit: done on 23 November
   - [ ] iPhone, React Native: not on the phone at the moment, so ask Claude to swap it in
-  - [ ] iPhone, Flutter
+  - [x] iPhone, Flutter: done on 23 November
   - [ ] Pixel, Jetpack Compose
   - [ ] Pixel, Android Views
   - [ ] Pixel, React Native
@@ -71,7 +71,9 @@ Found in testing, and already on the page:
 
 Found in testing:
 
-- **Web:** the hidden "Save" button is skipped when moving through with VoiceOver, but Tab still reaches it, and VoiceOver then says "Save, button". Heard on 23 November. This is the mistake ARIA in HTML warns about. `aria-hidden="false"` sounded the same as not set, so Safari did not show the inconsistency the specification warns of.
+- **Web:** the hidden "Save" button is skipped when moving through with VoiceOver, but Tab still reaches it, and VoiceOver then says "Save, button". Heard on 23 November. This is the mistake ARIA in HTML warns about. `aria-hidden="false"` sounded the same as not set, so Safari did not show the inconsistency the specification warns of. An image with no `alt` was read by its file name, "Star png, image", so on the web a decorative image does need hiding.
+- **SwiftUI:** a star icon with no name was read as "Favourite, image", a name SwiftUI gives the icon itself. So in SwiftUI, too, a decorative image needs hiding. Heard on 23 November. Touching the star said nothing, as with the "Not set" star, while the "Set to not hidden" star answered to touch.
+- **UIKit:** a star with no name was silent, by swiping and by touch, as Apple's documentation says. So in UIKit a decorative image needs nothing doing to it. Heard on 23 November.
 
 ## aria-checked
 

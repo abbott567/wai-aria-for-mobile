@@ -36,7 +36,7 @@ The specification adds three things.
 
 ## Test examples
 
-The values are `true`, `false` and not set, so every test app has the following examples, agreed on 23 November 2026. Each one sits beside the text "Featured item". Every star has the name "Star", so it would be read if nothing hid it.
+The values are `true`, `false` and not set, so every test app has the following examples, agreed on 23 November 2026. Each one sits beside the text "Featured item". Every star apart from the one in example 6 has the name "Star", so it would be read if nothing hid it.
 
 1. **Hidden image** (`true`): A star, which is hidden. Only "Featured item" should be announced.
 
@@ -47,6 +47,8 @@ The values are `true`, `false` and not set, so every test app has the following 
 4. **Set to not hidden** (`false`): A star, set to not hidden. It should be announced the same as in example 5.
 
 5. **Not set** (the default): A star, with nothing set.
+
+6. **Not set, with no name** (the default): A star with no name and nothing set, like an image with no `alt` on the web. Whether it is read shows whether a decorative image needs hiding at all.
 
 Every app also shows a mistake, under the caption "Don't: hide a control": a "Save" button that is hidden, so that what goes wrong can be heard.
 
@@ -122,7 +124,15 @@ star.isAccessibilityElement = true
 star.accessibilityLabel = "Star"
 ```
 
-**Don't hide a control**
+**Not set, with no name**
+
+A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing. An image view in UIKit is silent until it is made an accessibility element, so a decorative image needs nothing doing to it.
+
+```swift
+let star = UIImageView(image: UIImage(systemName: "star.fill"))
+```
+
+**Don't: hide a control**
 
 Do not hide a control, as VoiceOver cannot reach it at all, so all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and touching the "Save" button announced nothing.
 
@@ -199,6 +209,16 @@ Image(systemName: "star.fill")
     .accessibilityLabel("Star")
 ```
 
+**Not set, with no name**
+
+A star with no name and nothing set. VoiceOver announces "Favourite, image", then "Featured item". SwiftUI reads an icon with no name, using a name of its own for the icon, so a decorative image needs hiding, as on the web. Touching the star announced nothing.
+
+```swift
+Image(systemName: "star.fill")
+```
+
+**Don't: hide a control**
+
 Do not hide a control, as VoiceOver cannot reach it at all, and all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and the "Save" button could not be reached by swiping or by touch.
 
 Don't:
@@ -268,6 +288,20 @@ star.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
 
 Not tested yet. The star with its `contentDescription`, and nothing else set.
 
+**Not set, with no name**
+
+Not tested yet. A star with no name and nothing set.
+
+```kotlin
+ImageView(context).apply {
+    setImageResource(android.R.drawable.star_big_on)
+}
+```
+
+**Don't: hide a control**
+
+Not tested yet.
+
 Don't:
 ```kotlin
 Button(context).apply {
@@ -326,6 +360,20 @@ Do:
 ```kotlin
 Icon(Icons.Filled.Star, contentDescription = "Star")
 ```
+
+**Not set, with no name**
+
+Not tested yet. A star with no name and nothing set.
+
+Compose asks for a description on every icon. `null` gives it none.
+
+```kotlin
+Icon(Icons.Filled.Star, contentDescription = null)
+```
+
+**Don't: hide a control**
+
+Not tested yet.
 
 Don't:
 ```kotlin
@@ -393,6 +441,18 @@ Do:
 <Image source={star} alt="Star" />
 ```
 
+**Not set, with no name**
+
+Not tested yet. A star with no name and nothing set.
+
+```tsx
+<Image source={star} />
+```
+
+**Don't: hide a control**
+
+Not tested yet.
+
 Don't:
 ```tsx
 <Pressable role="button" aria-hidden onPress={save}>
@@ -412,7 +472,7 @@ Wrap the widget in `ExcludeSemantics`. It hides the widget and everything inside
 
 **Hidden image**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star announces nothing. TalkBack has not been tested yet.
 
 Do:
 ```dart
@@ -423,7 +483,7 @@ const ExcludeSemantics(
 
 **Hidden text**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching "New" announces nothing. TalkBack has not been tested yet.
 
 Do:
 ```dart
@@ -434,7 +494,7 @@ const ExcludeSemantics(
 
 **Hidden with everything inside it**
 
-Not tested yet.
+VoiceOver announces "Featured item". Touching the star or "New" announces nothing. TalkBack has not been tested yet.
 
 Do:
 ```dart
@@ -450,7 +510,7 @@ const ExcludeSemantics(
 
 **Set to not hidden**
 
-Not tested yet.
+VoiceOver announces "Star", then "Featured item". Touching the star announces "Star". The star is read by its name only, without "image". TalkBack has not been tested yet.
 
 Do:
 ```dart
@@ -462,12 +522,24 @@ const ExcludeSemantics(
 
 **Not set**
 
-Not tested yet.
+VoiceOver announces "Star", then "Featured item", the same as when set to not hidden. Touching the star announces "Star". TalkBack has not been tested yet.
 
 Do:
 ```dart
 const Icon(Icons.star, semanticLabel: 'Star')
 ```
+
+**Not set, with no name**
+
+A star with no name and nothing set. VoiceOver announces only "Featured item", and touching the star announces nothing, so on the iPhone a decorative icon needs nothing doing to it. TalkBack has not been tested yet.
+
+```dart
+const Icon(Icons.star)
+```
+
+**Don't: hide a control**
+
+Do not hide a control, as VoiceOver cannot reach it at all, so all of its functionality is lost for VoiceOver users. When tested in November 2026, VoiceOver announced only "Featured item", and touching the "Save" button announced nothing. TalkBack has not been tested yet.
 
 Don't:
 ```dart
@@ -487,7 +559,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in all eight phone apps.
+Still to test: every example in five of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -495,7 +567,7 @@ Still to test: every example, in all eight phone apps.
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
-| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | Not tested yet |

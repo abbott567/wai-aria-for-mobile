@@ -26,6 +26,10 @@ method: Swiping to focus and using double tap to activate
 
 *Not tested*
 
+### Not set, with no name
+
+*Not tested*
+
 ### Don't: hide a control
 
 *Not tested*
@@ -49,6 +53,10 @@ method: Swiping to focus and using double tap to activate
 *Not tested*
 
 ### Not set
+
+*Not tested*
+
+### Not set, with no name
 
 *Not tested*
 

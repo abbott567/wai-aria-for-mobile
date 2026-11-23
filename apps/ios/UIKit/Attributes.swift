@@ -25,6 +25,8 @@ let entries: [Entry] = [
                 variant("Hidden with everything inside it"), row(hidden(row(star(), text("New"), spacing: 4), true), text("Featured item")),
                 variant("Set to not hidden"), row(hidden(star(), false), text("Featured item"), spacing: 6),
                 variant("Not set"), row(star(), text("Featured item"), spacing: 6),
+                // An image with no name and nothing set, like an image with no alt text on the web.
+                variant("Not set, with no name"), row(symbol("star.fill"), text("Featured item"), spacing: 6),
                 // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
                 variant("Don't: hide a control"), row(hidden(button("Save"), true), text("Featured item"))]
     },

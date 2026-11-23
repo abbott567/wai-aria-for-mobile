@@ -100,6 +100,12 @@ function AriaHidden() {
         <Image source={star} alt="Star" style={styles.star} />
         {featured}
       </Row>
+      {/* An image with no name and nothing set, like an image with no alt text on the web. */}
+      <Variant name="Not set, with no name" />
+      <Row>
+        <Image source={star} style={styles.star} />
+        {featured}
+      </Row>
       {/* A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements. */}
       <Variant name="Don't: hide a control" />
       <Row>

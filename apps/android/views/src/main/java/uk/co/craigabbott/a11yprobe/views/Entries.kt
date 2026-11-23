@@ -86,6 +86,9 @@ val entries = listOf(
                ctx.row(star().important(View.IMPORTANT_FOR_ACCESSIBILITY_YES), ctx.text(" Featured item")),
                ctx.variant("Not set"),
                ctx.row(star(), ctx.text(" Featured item")),
+               // An image with no name and nothing set, like an image with no alt text on the web.
+               ctx.variant("Not set, with no name"),
+               ctx.row(ImageView(ctx).apply { setImageResource(android.R.drawable.star_big_on) }, ctx.text(" Featured item")),
                // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
                ctx.variant("Don't: hide a control"),
                ctx.row(ctx.button("Save").important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")))

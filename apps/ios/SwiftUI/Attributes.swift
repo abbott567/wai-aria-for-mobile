@@ -63,6 +63,9 @@ struct Entry04: View {   // aria-hidden
         HStack { star().accessibilityHidden(false); Text("Featured item") }
         Variant("Not set")
         HStack { star(); Text("Featured item") }
+        // An image with no name and nothing set, like an image with no alt text on the web.
+        Variant("Not set, with no name")
+        HStack { Image(systemName: "star.fill"); Text("Featured item") }
         // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
         Variant("Don't: hide a control")
         HStack { Button("Save") { }.accessibilityHidden(true); Text("Featured item") }

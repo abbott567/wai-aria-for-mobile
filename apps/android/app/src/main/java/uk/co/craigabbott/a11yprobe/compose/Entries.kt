@@ -83,6 +83,10 @@ val entries = listOf(
     Row(row, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" Featured item") }
     Variant("Not set")
     Row(row, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" Featured item") }
+    // An image with no name and nothing set, like an image with no alt text on the web. Compose asks for a
+    // description on every icon; null is how to give it none.
+    Variant("Not set, with no name")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Filled.Star, contentDescription = null); Text(" Featured item") }
     // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
     Variant("Don't: hide a control")
     Row(row, verticalAlignment = Alignment.CenterVertically) { Button(onClick = {}, modifier = hidden) { Text("Save") }; Text(" Featured item") }

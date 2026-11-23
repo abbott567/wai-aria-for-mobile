@@ -28,6 +28,13 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 - Star, image
 - Featured item
 
+### Not set, with no name
+
+- Star png, image
+- Featured item
+
+> Note: VoiceOver read the image's file name, star.png
+
 ### Don't: hide a control
 
 - Featured item
@@ -63,6 +70,12 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 *No announcement*
 
 > Note: cannot be focused using Tab
+
+### Not set, with no name
+
+*No announcement*
+
+> Note: cannot be focused using the Tab key
 
 ### Don't: hide a control
 
