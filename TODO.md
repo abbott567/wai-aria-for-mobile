@@ -94,7 +94,7 @@ Found in testing:
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
-- [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". The ratings are still those from 21 November. To confirm once the new examples have been heard.
+- [ ] **Page and ratings.** Agreed on 23 November: Similar for UIKit, SwiftUI, React Native and Flutter, and Exact for Android Views and Jetpack Compose, the same as on 21 November. The React Native rating now also says a half-ticked checkbox still says "mixed" once it is ticked. Every example on the page quotes what was heard. Left: you agree the page as a whole.
 
 Found in testing, and already on the page:
 

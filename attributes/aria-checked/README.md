@@ -2,7 +2,7 @@
 
 ## Why
 
-A checkbox is no use to someone who cannot see whether it is ticked. Its state has to be announced when they reach it, and again when it changes.
+A checkbox should programmatically convey when its state is checked, unchecked or indeterminate. If it does not, it is completely unusable for non-sighted people. Its state has to be announced when they target it, and again when changing it.
 
 ## Overview
 
@@ -31,11 +31,11 @@ The specification adds one thing.
 
 ## Test examples
 
-The values are `true`, `false`, `mixed` and not set, so every test app has the following examples, agreed on 23 November 2026.
+Every test app has an example for the values `true`, `false`, `mixed` and not set.
 
-1. **Ticked or not ticked** (`true` and `false`): "Agree to terms", a checkbox that starts ticked. Each press unticks or ticks it. Its state should be announced when it is reached, and again each time it changes.
+1. **Ticked or not ticked** (`aria-checked="true"` and `aria-checked="false"`): "Agree to terms", a checkbox that starts ticked. Each press unticks or ticks it. Its state should be announced when it is reached, and again each time it changes.
 
-2. **Half ticked** (`mixed`): "Select all", a checkbox that starts half ticked. A press ticks it, and after that it ticks and unticks like the first. Half ticked should be announced, and so should the change out of it.
+2. **Half ticked** (`aria-checked="mixed"`): "Select all", a checkbox that starts half ticked. A press ticks it, and after that it ticks and unticks like the first. Half ticked should be announced, and so should the change out of it.
 
 3. **Not set** (the default): "Read the terms", a plain button that cannot be ticked. It should be announced as a button, with nothing about being ticked.
 
@@ -44,8 +44,6 @@ Every app also shows a mistake, under the caption "Don't: leave the state off": 
 ## Developer guidance
 
 Each option below is guidance on how to implement similar behaviours to `aria-checked` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
-
-The ratings are from 21 November 2026, when the apps showed "Agree to terms" and, in most of them, a "Select all" that did not change, and are to be confirmed.
 
 ### iOS
 
@@ -308,7 +306,7 @@ Docs:
 
 ### React Native
 
-**Similar**: It can be done, and both screen readers announce a checkbox. But on Android nothing is announced at the moment it changes.
+**Similar**: It can be done, and both screen readers announce a checkbox. But on Android nothing is announced at the moment it changes, and a half-ticked checkbox still says "mixed" once it is ticked.
 
 Give the control `role="checkbox"` and set `aria-checked` to `true`, `false` or `"mixed"`.
 
