@@ -1,6 +1,6 @@
 # To do
 
-Four attributes, finished properly, before anything else is started. For each one the four points of "done" from the [README](README.md#what-done-means-for-one-attribute) are listed, with what is ticked and what is not.
+Four attributes, finished properly, before anything else is started. All four were finished on 23 November. For each one the four points of "done" from the [README](README.md#what-done-means-for-one-attribute) are listed, with what is ticked and what is not.
 
 The order is the order below. Work on one at a time.
 
@@ -78,9 +78,11 @@ Found in testing:
 - **UIKit:** a star with no name was silent, by swiping and by touch, as Apple's documentation says. So in UIKit a decorative image needs nothing doing to it. Heard on 23 November.
 - **Jetpack Compose:** `hideFromAccessibility()` hides only the element it is on, not what is inside it. The hidden group was read in full, "Star, image" then "New", and the hidden "Save" button could still be found by touch, which said "Save". Heard on 23 November. It is now a "Don't", in the app and on the page. Agreed the same day: the app's "Hidden with everything inside it" now uses an empty `clearAndSetSemantics { }`, which wipes everything inside the group. Heard working on 23 November: only "Featured item", and touching the star or "New" said nothing.
 
-## aria-checked
+## aria-checked: done
 
 [Page](attributes/aria-checked/README.md) · [Tests](attributes/aria-checked/tests.md) · [Results](attributes/aria-checked/results/)
+
+Finished on 23 November.
 
 - [x] **Values.** The values are `true`, `false`, `mixed` and not set. Agreed on 23 November: every app shows "Checked or unchecked" ("Agree to terms", which starts checked), "Indeterminate" ("Select all", which starts indeterminate and is checked when pressed), "Not set" ("Read the terms", a plain button) and "Don't: leave the state off" ("Remember me", a checkmark drawn with no state given). The captions were renamed the same day, from "Ticked or not ticked" and "Half ticked". UIKit's version for iOS 16 and earlier, and Views' hand-built checkbox, were taken out the same day, so each app shows one way.
 - [x] **Every app shows every value.** All six apps and the web page have all four examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
@@ -94,7 +96,7 @@ Found in testing:
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
-- [ ] **Page and ratings.** Agreed on 23 November: Similar for UIKit, SwiftUI, React Native and Flutter, and Exact for Android Views and Jetpack Compose, the same as on 21 November. The React Native rating now also says an indeterminate checkbox still says "mixed" once it is checked. Every example on the page quotes what was heard. Left: you agree the page as a whole.
+- [x] **Page and ratings.** Agreed on 23 November: Similar for UIKit, SwiftUI, React Native and Flutter, and Exact for Android Views and Jetpack Compose, the same as on 21 November. The React Native rating now also says an indeterminate checkbox still says "mixed" once it is checked. Every example on the page quotes what was heard.
 
 Found in testing, and already on the page:
 
@@ -102,16 +104,9 @@ Found in testing, and already on the page:
 - **React Native:** on the Pixel nothing is said at the moment a checkbox is checked or unchecked. Heard again on 23 November, for every example.
 - **React Native, indeterminate:** on the Pixel, "Select all" still says "mixed" after it has been checked: "Ticked, Select all, mixed, double tap to toggle". Heard on 23 November. React Native adds "mixed" to the name of an indeterminate checkbox on Android, and the word stays. The page says so.
 
-## The other pages
+## What comes next
 
-On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby and aria-hidden are now done, and aria-checked has its examples in every app.
-
-For each one still to finish, in order, what is left is the same:
-
-1. Agree the test examples, so that every value is covered.
-2. Change the apps to show them, with the same content in the same order.
-3. Test what changed.
-4. Finish the page and agree the ratings.
+All four attributes are done. What to work on next is your decision, together with the decisions below. When the next attribute is chosen, it follows the same four steps as these: agree its examples from its values, change the apps, test by hand in all nine places, then finish the page and agree the ratings. The [register](attributes/README.md) shows which attributes have an earlier draft in the archive to start from.
 
 ## Decisions only you can make
 

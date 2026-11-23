@@ -39,7 +39,7 @@ Every test app has an example for the values `true`, `false`, `mixed` and not se
 
 3. **Not set** (the default): "Read the terms", a plain button that cannot be checked. It should be announced as a button, with nothing about being checked. Leaving the state unset is right only for an element like this, with no visible checked or unchecked state.
 
-Every app also shows a mistake, under the caption "Don't: leave the state off". This is a checkbox with a rendered checkbox but no state is conveyed to the screen reader.
+Every app also shows a mistake, under the caption "Don't: leave the state off". This is "Remember me", a checkbox with a rendered checkmark, but no state is conveyed to the screen reader.
 
 ## Developer guidance
 
@@ -63,7 +63,7 @@ let agree = UIButton(type: .system)
 agree.setTitle("Agree to terms", for: .normal)
 agree.setImage(UIImage(systemName: "checkmark.square"), for: .normal)
 agree.accessibilityTraits = [.toggleButton]
-agree.accessibilityValue = "checked"   // "unchecked" once it is unticked
+agree.accessibilityValue = "checked"   // "unchecked" once it is unchecked
 ```
 
 **Indeterminate**
@@ -224,7 +224,7 @@ val tick = ImageView(context).apply {
 LinearLayout(context).apply {
     addView(tick)
     addView(TextView(context).apply { text = "Remember me" })
-    setOnClickListener { /* swap the tick's image */ }
+    setOnClickListener { /* swap the checkmark's image */ }
 }
 ```
 
@@ -346,7 +346,7 @@ Do:
 </Pressable>
 ```
 
-In an earlier test app, a mixed checkbox with no `aria-label` was announced by TalkBack as "mixed, tick box", with no name. That has not been tested in the current app.
+In an earlier test app, an indeterminate checkbox with no `aria-label` was announced by TalkBack as "mixed, tick box", with no name. That has not been tested in the current app.
 
 **Not set**
 
@@ -437,7 +437,7 @@ Don't:
 ```dart
 GestureDetector(
   onTap: () => setState(() => remember = !remember),
-  child: rememberMe,   // the visible checkbox, with its tick rendered
+  child: rememberMe,   // the visible checkbox, with its checkmark rendered
 )
 ```
 

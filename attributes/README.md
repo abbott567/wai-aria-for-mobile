@@ -2,8 +2,7 @@
 
 Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) defines, and where each stands in this guide. The list was read from the specification on 21 November 2026: 48 attributes.
 
-- **Done (3):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
-- **In progress (1):** being finished now, to the same four points.
+- **Done (4):** finished to the four points of "done" in the [README](../README.md#what-done-means-for-one-attribute).
 - **Archived draft (26):** there is an earlier page for it in the archive, written before the guide was reset on 21 November 2026. Treat it as an unverified draft. Each comes back one at a time, starting with its values.
 - **Not started (18):** nothing has been written.
 
@@ -13,7 +12,7 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 | `aria-atomic` | Archived draft | part of the [old aria-live page](../archive/before-reset/dist/attributes/aria-live.md) |
 | `aria-autocomplete` | Not started |  |
 | `aria-busy` | Archived draft | [old page](../archive/before-reset/dist/attributes/aria-busy.md) |
-| `aria-checked` | In progress | [aria-checked/](aria-checked/README.md) |
+| `aria-checked` | Done | [aria-checked/](aria-checked/README.md) |
 | `aria-colcount` | Not started |  |
 | `aria-colindex` | Not started |  |
 | `aria-colspan` | Not started |  |
@@ -63,9 +62,9 @@ Every attribute the [WAI-ARIA 1.2 specification](https://www.w3.org/TR/wai-aria-
 1. `aria-label`, done on 22 November 2026
 2. `aria-labelledby`, done on 23 November 2026
 3. `aria-hidden`, done on 23 November 2026
-4. `aria-checked`
+4. `aria-checked`, done on 23 November 2026
 
-Nothing else is started until all four are done.
+All four were done on 23 November 2026. Which attribute comes next is still to be decided.
 
 ## Roles
 
