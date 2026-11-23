@@ -91,15 +91,16 @@ Found in testing:
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
   - [ ] Pixel, Jetpack Compose
   - [ ] Pixel, Android Views
-  - [ ] Pixel, React Native
-  - [ ] Pixel, Flutter
+  - [x] Pixel, React Native: done on 23 November
+  - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
 - [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". The ratings are still those from 21 November. To confirm once the new examples have been heard.
 
 Found in testing, and already on the page:
 
 - **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The untested suggestion to put the half-ticked state in the label came off the page on 22 November, under the rule that the page gives only what was tested.
-- **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked.
+- **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked. Heard again on 23 November, for every example.
+- **React Native, half ticked:** on the Pixel, "Select all" still says "mixed" after it has been ticked: "Ticked, Select all, mixed, double tap to toggle". Heard on 23 November. React Native adds "mixed" to the name of a half-ticked checkbox on Android, and the word stays. The page says so.
 
 ## The other pages
 

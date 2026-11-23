@@ -312,7 +312,9 @@ Give the control `role="checkbox"` and set `aria-checked` to `true`, `false` or 
 
 **Ticked or not ticked**
 
-VoiceOver announces "Agree to terms, checkbox, checked". After a double tap it announces "Agree to terms, checkbox, unchecked", and after another, "Agree to terms, checkbox, checked". TalkBack has not been tested yet.
+VoiceOver announces "Agree to terms, checkbox, checked". After a double tap it announces "Agree to terms, checkbox, unchecked", and after another, "Agree to terms, checkbox, checked".
+
+TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces nothing. The new state is heard only when focus comes back to it: "Not ticked, Agree to terms, tickbox, double tap to toggle".
 
 Do:
 ```tsx
@@ -323,7 +325,9 @@ Do:
 
 **Half ticked**
 
-`selectAll` starts as `"mixed"`. VoiceOver announces "Select all, checkbox, mixed". After a double tap it announces "Select all, checkbox, checked", and after another, "Select all, checkbox, unchecked". TalkBack has not been tested yet. With `"mixed"`, give the control an `aria-label` as well.
+`selectAll` starts as `"mixed"`. VoiceOver announces "Select all, checkbox, mixed". After a double tap it announces "Select all, checkbox, checked", and after another, "Select all, checkbox, unchecked".
+
+TalkBack announces "Select all, mixed, tickbox, double tap to activate". After a double tap it announces nothing. Coming back to it once it is ticked, TalkBack announces "Ticked, Select all, mixed, double tap to toggle": it still says "mixed" when it is no longer half ticked. React Native on Android adds the word "mixed" to the name of a half-ticked checkbox, and the word stays after the state changes. With `"mixed"`, give the control an `aria-label` as well.
 
 Do:
 ```tsx
@@ -340,7 +344,7 @@ In an earlier test app, a mixed checkbox with no `aria-label` was announced by T
 
 **Not set**
 
-VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms". TalkBack has not been tested yet.
+VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms". TalkBack announces "Read the terms, button, double tap to activate".
 
 Do:
 ```tsx
@@ -351,7 +355,7 @@ Do:
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me", even when the tick changed. TalkBack has not been tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me", and TalkBack "Remember me, double tap to activate", even when the tick changed.
 
 Don't:
 ```tsx
@@ -374,7 +378,7 @@ Wrap the control in `Semantics` with `checked:` and `enabled: true`, and `mixed:
 
 **Ticked or not ticked**
 
-Not tested yet.
+TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked". VoiceOver has not been tested yet.
 
 Do:
 ```dart
@@ -387,7 +391,7 @@ Semantics(
 
 **Half ticked**
 
-Not tested yet. `selectAll` starts as `null`, which stands for half ticked.
+`selectAll` starts as `null`, which stands for half ticked. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked". VoiceOver has not been tested yet.
 
 Do:
 ```dart
@@ -401,7 +405,7 @@ Semantics(
 
 **Not set**
 
-Not tested yet.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked. VoiceOver has not been tested yet.
 
 Do:
 ```dart
@@ -413,7 +417,7 @@ Semantics(
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed. VoiceOver has not been tested yet.
 
 Don't:
 ```dart
@@ -435,7 +439,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in five of the phone apps.
+Still to test: every example, in three of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -446,8 +450,8 @@ Still to test: every example, in five of the phone apps.
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
-| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | Not tested yet |
-| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | Not tested yet |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 
 The results from 21 November 2026, for the examples the apps showed then, are in the repository's history.
 

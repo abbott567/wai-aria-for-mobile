@@ -1,6 +1,6 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: not tested yet
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -8,70 +8,72 @@ method: Swiping to focus and using double tap to activate
 
 ### Ticked or not ticked
 
-*Not tested*
+- Ticked, Agree to terms, tickbox, double tap to toggle
 
 ### Half ticked
 
-*Not tested*
+- Select all, mixed, tickbox, double tap to activate
 
 ### Not set
 
-*Not tested*
+- Read the terms, button, double tap to activate
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me, double tap to activate
 
 ## 2. Double tap each example and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+*No announcement*
+
+> Note: none of the examples announced its state changing while focus stayed on it, though each tick visibly changed between ticked and not ticked
 
 ### Half ticked
 
-*Not tested*
+*No announcement*
 
 ### Not set
 
-*Not tested*
+*No announcement*
 
 ### Don't: leave the state off
 
-*Not tested*
+*No announcement*
 
 ## 3. Swipe away and come back to each example
 
 ### Ticked or not ticked
 
-*Not tested*
+- Not ticked, Agree to terms, tickbox, double tap to toggle
 
 ### Half ticked
 
-*Not tested*
+- Ticked, Select all, mixed, double tap to toggle
 
 ### Not set
 
-*Not tested*
+- Read the terms, button, double tap to activate
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me, double tap to activate
 
 ## 4. Double tap each example again and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+*No announcement*
 
 ### Half ticked
 
-*Not tested*
+*No announcement*
 
 ### Not set
 
-*Not tested*
+*No announcement*
 
 ### Don't: leave the state off
 
-*Not tested*
+*No announcement*
