@@ -131,7 +131,7 @@ Three rules for results:
 ```
 README.md               this page
 TODO.md                 what is left, per attribute
-other-observations.md   things noticed that are not about the attribute under test
+other-observations.md   things noticed that are not about the attribute under test (kept locally, not in the repo)
 attributes/
   README.md             a table of attributes against frameworks, and every ARIA attribute and where it stands
   <attribute>/
@@ -145,7 +145,7 @@ attributes/
     react-native/       README.md for React Native, and results for iOS and Android
     flutter/            README.md for Flutter, and results for iOS and Android
 apps/                   the six test apps and the web page
-archive/                everything from before the reset
+archive/                everything from before the reset (kept locally, not in the repo)
 ```
 
 Everything is plain Markdown, written and edited directly. There is no build step.
@@ -154,5 +154,5 @@ Everything is plain Markdown, written and edited directly. There is no build ste
 
 - **One attribute at a time, values first.** Nothing is built or tested for an attribute until its values are written down.
 - **Tests are done by hand.** There are no machine recordings.
-- **Something noticed that is not about the attribute** goes in [other-observations.md](other-observations.md), and the app is left alone.
-- **The archive is a reference, not part of the guide.** [archive/README.md](archive/README.md) says what is in it. An archived page comes back one at a time, through the four points of "done".
+- **Something noticed that is not about the attribute** goes in `other-observations.md`, a working log kept locally and not in the repo, and the app is left alone.
+- **The archive is a reference, not part of the guide.** `archive/README.md` says what is in it. The archive is kept locally, and is not in the repo. An archived page comes back one at a time, through the four points of "done".
