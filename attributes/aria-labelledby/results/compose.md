@@ -1,6 +1,6 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: 2026-11-21
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -12,19 +12,19 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Edit box, Amount, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ## 2. Double tap each field and wait for the keyboard
 
 ### Named by one text element
 
-- Showing English UK qwerty
+- Showing English UK, qwerty
 
 > Note: the announcement was about the keyboard, not the field
 
 ### Named by two text elements
 
-*Not tested*
+- Showing English UK, qwerty
 
 ## 3. Swipe away and come back to each field
 
@@ -34,14 +34,14 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Editing, edit box, Amount in pounds, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ## 4. Double tap each label that can be focused on its own, and wait three seconds
 
 ### Named by one text element
 
-*No announcement*
+*Not applicable*
 
 ### Named by two text elements
 
-*Not tested*
+*Not applicable*

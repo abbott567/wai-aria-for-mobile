@@ -33,7 +33,7 @@ Finished on 22 November. Its page is the model for the others.
   - [x] iPhone, UIKit: done on 23 November
   - [x] iPhone, React Native: done on 23 November
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
-  - [ ] Pixel, Jetpack Compose
+  - [x] Pixel, Jetpack Compose: done on 23 November
   - [ ] Pixel, Android Views
   - [x] Pixel, React Native: done on 23 November
   - [ ] Pixel, Flutter

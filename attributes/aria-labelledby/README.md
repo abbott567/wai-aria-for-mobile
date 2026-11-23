@@ -192,9 +192,9 @@ Docs: [Android Views: View.setLabelFor](https://developer.android.com/reference/
 
 #### Jetpack Compose
 
-**None**: Nothing links one composable to another. Put the label in the field itself.
+**None**: There is no API to link one element to another. Put the label in the field itself instead.
 
-Pass the visible label text as the field's own `label`. The label is then part of the field, not a separate element.
+Pass the visible label text as the field's own `label`. The label then becomes part of the field, not a separate element.
 
 **Named by one text element**
 
@@ -211,7 +211,9 @@ TextField(
 
 **Named by two text elements**
 
-Not tested yet. The second text is the field's own `suffix`.
+The suffix is supplied using the `suffix` arg. However, a Material text field with a label shows its suffix only once it is being edited or it has text in it, which could be a usability issue as the suffix is only announced as part of the name whilst it is visible. It is not announced by TalkBack when the field is empty and not being edited.
+
+Before the field is edited, TalkBack announces "Edit box, Amount, double tap to edit text", followed by its usual hints. While it is being edited, TalkBack announces "Editing, edit box, amount in pounds".
 
 Do:
 ```kotlin
@@ -322,7 +324,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example in Flutter on both phones, in Jetpack Compose and Android Views, and on the web.
+Still to test: the "Named by two text elements" example in Flutter on both phones, in Android Views, and on the web.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -331,7 +333,7 @@ Still to test: the "Named by two text elements" example in Flutter on both phone
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
-| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
