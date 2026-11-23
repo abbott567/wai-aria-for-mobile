@@ -64,7 +64,7 @@ Found in testing, and already on the page:
   - [x] iPhone, Flutter: done on 23 November
   - [x] Pixel, Jetpack Compose: done on 23 November, with the rebuilt "Hidden with everything inside it"
   - [ ] Pixel, Android Views
-  - [ ] Pixel, React Native
+  - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
 - [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". Every framework is still rated Exact, from the hidden star tested on 21 November. To confirm once the new examples have been heard.

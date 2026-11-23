@@ -416,7 +416,7 @@ Add `aria-hidden` to the element, with `true` or `false`. React Native has no ic
 
 **Hidden image**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching the star announces nothing. VoiceOver has not been tested yet.
 
 Do:
 ```tsx
@@ -425,7 +425,7 @@ Do:
 
 **Hidden text**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching "New" announces nothing. VoiceOver has not been tested yet.
 
 Do:
 ```tsx
@@ -434,7 +434,7 @@ Do:
 
 **Hidden with everything inside it**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching the star or "New" announces nothing. VoiceOver has not been tested yet.
 
 Do:
 ```tsx
@@ -446,7 +446,7 @@ Do:
 
 **Set to not hidden**
 
-Not tested yet.
+TalkBack announces "Star, image", then "Featured item". Touching the star announces "Star, image". VoiceOver has not been tested yet.
 
 Do:
 ```tsx
@@ -455,7 +455,7 @@ Do:
 
 **Not set**
 
-Not tested yet.
+TalkBack announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announces "Star, image". VoiceOver has not been tested yet.
 
 Do:
 ```tsx
@@ -464,7 +464,7 @@ Do:
 
 **Not set, with no name**
 
-Not tested yet. A star with no name and nothing set.
+A star with no name and nothing set. TalkBack announces only "Featured item", and touching the star announces nothing. VoiceOver has not been tested yet.
 
 ```tsx
 <Image source={star} />
@@ -472,7 +472,7 @@ Not tested yet. A star with no name and nothing set.
 
 **Don't: hide a control**
 
-Not tested yet.
+Do not hide a control, as TalkBack cannot reach it at all, so all of its functionality is lost for TalkBack users. When tested in November 2026, TalkBack announced only "Featured item", and touching the "Save" button announced nothing. VoiceOver has not been tested yet.
 
 Don't:
 ```tsx
@@ -581,7 +581,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example in three of the phone apps.
+Still to test: every example in Android Views, and in React Native on the iPhone.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -592,7 +592,7 @@ Still to test: every example in three of the phone apps.
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
-| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | Not tested yet |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 
 The results from 21 November 2026, for the hidden star the apps showed then, are in the repository's history.
