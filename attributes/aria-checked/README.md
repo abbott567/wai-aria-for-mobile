@@ -45,7 +45,7 @@ Every app also shows a mistake, under the caption "Don't: leave the state off": 
 
 Each option below is guidance on how to implement similar behaviours to `aria-checked` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
-None of the examples below has been tested yet. The ratings are from 21 November 2026, when the apps showed "Agree to terms" and, in most of them, a "Select all" that did not change, and are to be confirmed.
+The ratings are from 21 November 2026, when the apps showed "Agree to terms" and, in most of them, a "Select all" that did not change, and are to be confirmed.
 
 ### iOS
 
@@ -173,7 +173,7 @@ Use the `CheckBox` element. Android's own checkbox has no half-ticked state, so 
 
 **Ticked or not ticked**
 
-Not tested yet.
+TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
 
 Do:
 ```kotlin
@@ -185,7 +185,9 @@ CheckBox(context).apply {
 
 **Half ticked**
 
-Not tested yet. `MaterialCheckBox` needs a Material theme. The test app does not use one, so this checkbox is given one of its own, with `ContextThemeWrapper(context, R.style.Theme_Material3_Light)`.
+TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
+
+`MaterialCheckBox` needs a Material theme. The test app does not use one, so this checkbox is given one of its own, with `ContextThemeWrapper(context, R.style.Theme_Material3_Light)`.
 
 Do:
 ```kotlin
@@ -197,7 +199,7 @@ MaterialCheckBox(context).apply {
 
 **Not set**
 
-Not tested yet.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked.
 
 Do:
 ```kotlin
@@ -208,7 +210,7 @@ Button(context).apply {
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not draw a tick on a clickable row without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed.
 
 Don't:
 ```kotlin
@@ -234,7 +236,7 @@ Use `Modifier.toggleable` with `Role.Checkbox`, and set a `stateDescription` for
 
 **Ticked or not ticked**
 
-Not tested yet.
+TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
 
 Do:
 ```kotlin
@@ -252,7 +254,7 @@ In an earlier test app, the same checkbox without the state description said not
 
 **Half ticked**
 
-Not tested yet. `selectAll` starts as `ToggleableState.Indeterminate`.
+`selectAll` starts as `ToggleableState.Indeterminate`. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
 
 Do:
 ```kotlin
@@ -278,7 +280,7 @@ Row(
 
 **Not set**
 
-Not tested yet.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked.
 
 Do:
 ```kotlin
@@ -289,7 +291,7 @@ Button(onClick = { }) {
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not make a checkbox only clickable. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed.
 
 Don't:
 ```kotlin
@@ -378,7 +380,9 @@ Wrap the control in `Semantics` with `checked:` and `enabled: true`, and `mixed:
 
 **Ticked or not ticked**
 
-TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked". VoiceOver has not been tested yet.
+TalkBack announces "Ticked, Agree to terms, tickbox, double tap to toggle". After a double tap it announces "Not ticked", and after another, "Ticked".
+
+VoiceOver announces "Agree to terms, switch button on, double tap to toggle setting". After a double tap it announces "Off", and after another, "On".
 
 Do:
 ```dart
@@ -391,7 +395,9 @@ Semantics(
 
 **Half ticked**
 
-`selectAll` starts as `null`, which stands for half ticked. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked". VoiceOver has not been tested yet.
+`selectAll` starts as `null`, which stands for half ticked. TalkBack announces "Partially ticked, Select all, tickbox, double tap to toggle". After a double tap it announces "Select all, ticked", and after another, "Not ticked".
+
+VoiceOver announces "Select all, switch button off, double tap to toggle setting". It says "off" where it should say the checkbox is half ticked. After a double tap it announces "On", and after another, "Off".
 
 Do:
 ```dart
@@ -405,7 +411,7 @@ Semantics(
 
 **Not set**
 
-TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked. VoiceOver has not been tested yet.
+TalkBack announces "Read the terms, button, double tap to activate", with nothing about being ticked. VoiceOver announces "Read the terms, button", and "Read the terms" after a double tap.
 
 Do:
 ```dart
@@ -417,7 +423,7 @@ Semantics(
 
 **Don't: leave the state off**
 
-Do not draw a tick without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and nothing when the tick changed. VoiceOver has not been tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, TalkBack announced only "Remember me, double tap to activate", and VoiceOver "Remember me", and neither said anything when the tick changed.
 
 Don't:
 ```dart
@@ -439,17 +445,15 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in three of the phone apps.
-
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
-| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |
-| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | Not tested yet |
-| Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
+| Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 23 Nov 2026 |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 
