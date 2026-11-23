@@ -144,14 +144,20 @@ class _AriaExpandedState extends State<AriaExpanded> {
   bool returns = false;
   // The arrow points right when collapsed and down when expanded. The pill keeps it from the screen reader.
   String arrow(bool open) => open ? '▾' : '▸';
+  void toggleDelivery() => setState(() => delivery = !delivery);
   @override
   Widget build(BuildContext context) {
     return Stack12([
+      // Flutter's expanded state reached TalkBack but not VoiceOver (Flutter 3.50, heard by hand on 23 November 2026).
+      // So the state is written into the label on both phones instead. The label takes the place of the button's own
+      // text and tap.
       const Variant('Collapsed or expanded'),
       Semantics(
         button: true,
-        expanded: delivery,
-        child: Pill('Delivery options', symbol: arrow(delivery), onTap: () => setState(() => delivery = !delivery)),
+        label: 'Delivery options, ${delivery ? 'expanded' : 'collapsed'}',
+        excludeSemantics: true,
+        onTap: toggleDelivery,
+        child: Pill('Delivery options', symbol: arrow(delivery), onTap: toggleDelivery),
       ),
       if (delivery) const Text('Standard delivery takes 3 to 5 working days.', style: textStyle),
       const Variant('Not set'),

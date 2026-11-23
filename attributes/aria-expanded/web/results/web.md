@@ -37,7 +37,7 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 ### Collapsed or expanded
 
 - Delivery options, expanded, button
-- Standard delivery takes 3 to 5 working days.
+- Standard delivery takes 3 to 5 working days
 
 ### Not set
 
@@ -46,7 +46,7 @@ method: Moving focus with VoiceOver and pressing the space bar to activate
 ### Don't: leave the state off
 
 - Returns policy, button
-- You can return an item within 30 days.
+- You can return an item within 30 days
 
 ## 4. Press the space bar on each example again and wait three seconds
 

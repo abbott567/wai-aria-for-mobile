@@ -50,5 +50,10 @@ The tests cover screen readers only. Voice control has not been tested.
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [web/results/web.md](web/results/web.md) | 23 Nov 2026 |
+| iOS, SwiftUI, VoiceOver | [swiftui/results/swiftui.md](swiftui/results/swiftui.md) | 23 Nov 2026 |
+| iOS, UIKit, VoiceOver | [uikit/results/uikit.md](uikit/results/uikit.md) | 23 Nov 2026 |
+| iOS, React Native, VoiceOver | [react-native/results/react-native-ios.md](react-native/results/react-native-ios.md) | 23 Nov 2026 |
+| iOS, Flutter, VoiceOver | [flutter/results/flutter-ios.md](flutter/results/flutter-ios.md) | 23 Nov 2026 |
+| Android, Flutter, TalkBack | [flutter/results/flutter-android.md](flutter/results/flutter-android.md) | 23 Nov 2026 |
 
 Back to [all attributes](../README.md).

@@ -166,8 +166,14 @@ function AriaExpanded() {
   const [returns, setReturns] = useState(false);
   return (
     <>
+      {/* aria-expanded gave VoiceOver "expanded" but nothing at all when collapsed (React Native 0.88, heard by hand on
+          23 November 2026). So the state is written into the label on both phones instead. */}
       <Variant name="Collapsed or expanded" />
-      <Pressable role="button" aria-expanded={delivery} {...tap(() => setDelivery(!delivery))} style={[styles.button, styles.row]}>
+      <Pressable
+        role="button"
+        aria-label={`Delivery options, ${delivery ? 'expanded' : 'collapsed'}`}
+        {...tap(() => setDelivery(!delivery))}
+        style={[styles.button, styles.row]}>
         <Arrow open={delivery} />
         <Text style={styles.buttonText}>Delivery options</Text>
       </Pressable>
