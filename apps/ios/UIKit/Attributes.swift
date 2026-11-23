@@ -16,9 +16,17 @@ let entries: [Entry] = [
          variant("Named by two text elements"), row(text("Amount"), field(label: "Amount in pounds", width: 120), text("in pounds"))]
     },
     Entry(4, "aria-hidden") { _ in
-        let star = symbol("star.fill"); star.isAccessibilityElement = false
-        let badge = row(symbol("star.fill"), text("New"), spacing: 4); badge.accessibilityElementsHidden = true
-        return [variant("Hide one view"), row(star, text("Featured item"), spacing: 6), variant("Hide a subtree"), row(badge, text("Featured item"))]
+        // Every star is an element with a name, so it would be read if nothing hid it. An image view is not an
+        // element until it is told to be one.
+        func star() -> UIImageView { let s = symbol("star.fill"); s.isAccessibilityElement = true; s.accessibilityLabel = "Star"; return s }
+        func hidden<V: UIView>(_ v: V, _ value: Bool) -> V { v.accessibilityElementsHidden = value; return v }
+        return [variant("Hidden image"), row(hidden(star(), true), text("Featured item"), spacing: 6),
+                variant("Hidden text"), row(hidden(text("New"), true), text("Featured item"), spacing: 6),
+                variant("Hidden with everything inside it"), row(hidden(row(star(), text("New"), spacing: 4), true), text("Featured item")),
+                variant("Set to not hidden"), row(hidden(star(), false), text("Featured item"), spacing: 6),
+                variant("Not set"), row(star(), text("Featured item"), spacing: 6),
+                // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
+                variant("Don't: hide a control"), row(hidden(button("Save"), true), text("Featured item"))]
     },
     Entry(6, "aria-checked") { _ in
         func check(_ traits: UIAccessibilityTraits) -> UIButton {

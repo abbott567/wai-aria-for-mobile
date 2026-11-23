@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.progressSemantics
@@ -64,8 +65,27 @@ val entries = listOf(
 }
 
 @Composable fun Entry04() {   // aria-hidden
-    Row { Text("★", Modifier.semantics { hideFromAccessibility() }); Text(" Featured item") }
-
+    // Every star has a description, so it would be read if nothing hid it.
+    @Composable fun Star(modifier: Modifier = Modifier) = Icon(Icons.Filled.Star, contentDescription = "Star", modifier = modifier)
+    val hidden = Modifier.semantics { hideFromAccessibility() }
+    val row = Modifier.padding(vertical = 4.dp)
+    Variant("Hidden image")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Star(hidden); Text(" Featured item") }
+    Variant("Hidden text")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Text("New", hidden); Text(" Featured item") }
+    Variant("Hidden with everything inside it")
+    Row(row, verticalAlignment = Alignment.CenterVertically) {
+        Row(hidden, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" New") }
+        Text(" Featured item")
+    }
+    // Compose has no setting for "not hidden": leaving hideFromAccessibility off is the only way to say it.
+    Variant("Set to not hidden")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" Featured item") }
+    Variant("Not set")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Star(); Text(" Featured item") }
+    // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
+    Variant("Don't: hide a control")
+    Row(row, verticalAlignment = Alignment.CenterVertically) { Button(onClick = {}, modifier = hidden) { Text("Save") }; Text(" Featured item") }
 }
 
 @Composable fun Entry06() {   // aria-checked

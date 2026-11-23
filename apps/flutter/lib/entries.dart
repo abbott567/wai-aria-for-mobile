@@ -69,8 +69,24 @@ class AriaHidden extends StatelessWidget {
   const AriaHidden({super.key});
   @override
   Widget build(BuildContext context) {
-    return const Stack12([
-      Row(mainAxisSize: MainAxisSize.min, children: [ExcludeSemantics(child: Text('★', style: textStyle)), Text(' Featured item', style: textStyle)]),
+    // Every star has a label, so it would be read if nothing hid it.
+    const star = Icon(Icons.star, semanticLabel: 'Star', size: 24);
+    const featured = Text(' Featured item', style: textStyle);
+    Widget row(List<Widget> children) => Row(mainAxisSize: MainAxisSize.min, children: children);
+    return Stack12([
+      const Variant('Hidden image'),
+      row([const ExcludeSemantics(child: star), featured]),
+      const Variant('Hidden text'),
+      row([const ExcludeSemantics(child: Text('New', style: textStyle)), featured]),
+      const Variant('Hidden with everything inside it'),
+      row([ExcludeSemantics(child: row([star, const Text(' New', style: textStyle)])), featured]),
+      const Variant('Set to not hidden'),
+      row([const ExcludeSemantics(excluding: false, child: star), featured]),
+      const Variant('Not set'),
+      row([star, featured]),
+      // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
+      const Variant("Don't: hide a control"),
+      row([ExcludeSemantics(child: ElevatedButton(onPressed: () {}, child: const Text('Save'))), featured]),
     ]);
   }
 }

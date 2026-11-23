@@ -73,7 +73,22 @@ val entries = listOf(
     },
     // Mark it not important
     Entry(4, "aria-hidden") { ctx ->
-        listOf(ctx.row(ctx.text("★").apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, ctx.text(" Featured item")))
+        // Every star has a description, so it would be read if nothing hid it.
+        fun star() = ImageView(ctx).apply { setImageResource(android.R.drawable.star_big_on); contentDescription = "Star" }
+        fun <V : View> V.important(value: Int) = apply { importantForAccessibility = value }
+        listOf(ctx.variant("Hidden image"),
+               ctx.row(star().important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")),
+               ctx.variant("Hidden text"),
+               ctx.row(ctx.text("New").important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")),
+               ctx.variant("Hidden with everything inside it"),
+               ctx.row(ctx.row(star(), ctx.text(" New")).important(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS), ctx.text(" Featured item")),
+               ctx.variant("Set to not hidden"),
+               ctx.row(star().important(View.IMPORTANT_FOR_ACCESSIBILITY_YES), ctx.text(" Featured item")),
+               ctx.variant("Not set"),
+               ctx.row(star(), ctx.text(" Featured item")),
+               // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
+               ctx.variant("Don't: hide a control"),
+               ctx.row(ctx.button("Save").important(View.IMPORTANT_FOR_ACCESSIBILITY_NO), ctx.text(" Featured item")))
     },
     Entry(6, "aria-checked") { ctx ->
         val custom = TextView(ctx).apply {

@@ -22,9 +22,11 @@ Finished on 22 November. Its page is the model for the others.
 - [x] **Tested by hand in all nine places.** All three tests, on 22 November, including the Compose "Don't" example.
 - [x] **Page and ratings.** Agreed on 22 November: Exact for all six frameworks.
 
-## aria-labelledby
+## aria-labelledby: done
 
 [Page](attributes/aria-labelledby/README.md) · [Tests](attributes/aria-labelledby/tests.md) · [Results](attributes/aria-labelledby/results/)
+
+Finished on 23 November.
 
 - [x] **Values.** The value is a list of one or more ids. Agreed on 22 November: every app shows two examples, "Named by one text element" (the "Postcode" field) and "Named by two text elements" (an "Amount" field with "in pounds" after it).
 - [x] **Every app shows every value.** All six apps and the web page have both examples, in that order, since 22 November. The SwiftUI app also shows two ways that do not work, and the Android Views app one, each under a caption that starts "Don't".
@@ -38,7 +40,7 @@ Finished on 22 November. Its page is the model for the others.
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
-- [ ] **Page and ratings.** Every rating is agreed: Android Views is Exact, and the other five are Workaround. Every example on the page now quotes what was heard. Left: you agree the page as a whole.
+- [x] **Page and ratings.** Agreed on 23 November: Android Views is Exact, and the other five are Workaround. Every example on the page quotes what was heard.
 
 Found in testing, and already on the page:
 
@@ -53,10 +55,23 @@ Found in testing, and already on the page:
 
 [Page](attributes/aria-hidden/README.md) · [Tests](attributes/aria-hidden/tests.md) · [Results](attributes/aria-hidden/results/)
 
-- [ ] **Values.** The specification's three values are on the page. The test examples are still to agree. Every app shows `true` only.
-- [ ] **Every app shows every value.** To check against that list.
-- [x] **Tested by hand in all nine places,** with the examples as they are now, on 21 November.
-- [ ] **Page and ratings.** Every framework is rated Exact, and the star was hidden everywhere. To confirm once the examples are settled.
+- [x] **Values.** The values are `true`, `false` and not set. Agreed on 23 November: every app shows five examples beside the text "Featured item", "Hidden image", "Hidden text", "Hidden with everything inside it", "Set to not hidden" and "Not set", and a sixth, "Don't: hide a control", a hidden "Save" button. Every star has the name "Star", so it would be read if nothing hid it.
+- [x] **Every app shows every value.** All six apps and the web page have all six examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
+- [ ] **Tested by hand in all nine places.** Two tests, each going through all six examples in the order they are on the screen:
+  - [ ] iPhone, SwiftUI
+  - [ ] iPhone, UIKit
+  - [ ] iPhone, React Native: not on the phone at the moment, so ask Claude to swap it in
+  - [ ] iPhone, Flutter
+  - [ ] Pixel, Jetpack Compose
+  - [ ] Pixel, Android Views
+  - [ ] Pixel, React Native
+  - [ ] Pixel, Flutter
+  - [x] Mac, Safari: done on 23 November
+- [ ] **Page and ratings.** The page has the code for every example, marked "Not tested yet". Every framework is still rated Exact, from the hidden star tested on 21 November. To confirm once the new examples have been heard.
+
+Found in testing:
+
+- **Web:** the hidden "Save" button is skipped when moving through with VoiceOver, but Tab still reaches it, and VoiceOver then says "Save, button". Heard on 23 November. This is the mistake ARIA in HTML warns about. `aria-hidden="false"` sounded the same as not set, so Safari did not show the inconsistency the specification warns of.
 
 ## aria-checked
 
@@ -72,11 +87,11 @@ Found in testing, and already on the page:
 - **Flutter:** on the iPhone a half-ticked checkbox is read as "off". Decided on 21 November: the rating is Similar, with that warning. The untested suggestion to put the half-ticked state in the label came off the page on 22 November, under the rule that the page gives only what was tested.
 - **React Native:** on the Pixel nothing is said at the moment a checkbox is ticked or unticked.
 
-## The other three pages
+## The other pages
 
-On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label, using what the apps show today. Nothing in the apps changed, and no result was lost. Each page says under "Test examples" that its examples have not been agreed.
+On 22 November the pages, tests and results for aria-labelledby, aria-hidden and aria-checked were moved into the same layout as aria-label. aria-labelledby is now done, and aria-hidden has its examples in every app. aria-checked's page still says under "Test examples" that its examples have not been agreed.
 
-For each of the three, in order, what is left is the same:
+For each one still to finish, in order, what is left is the same:
 
 1. Agree the test examples, so that every value is covered.
 2. Change the apps to show them, with the same content in the same order.

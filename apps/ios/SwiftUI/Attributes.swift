@@ -50,8 +50,22 @@ struct Entry02: View {   // aria-labelledby
 }
 
 struct Entry04: View {   // aria-hidden
+    // Every star has a name, so it would be read if nothing hid it.
+    private func star() -> some View { Image(systemName: "star.fill").accessibilityLabel("Star") }
     var body: some View {
-        HStack { Image(systemName: "star.fill").accessibilityHidden(true); Text("Featured item") }
+        Variant("Hidden image")
+        HStack { star().accessibilityHidden(true); Text("Featured item") }
+        Variant("Hidden text")
+        HStack { Text("New").accessibilityHidden(true); Text("Featured item") }
+        Variant("Hidden with everything inside it")
+        HStack { HStack(spacing: 4) { star(); Text("New") }.accessibilityHidden(true); Text("Featured item") }
+        Variant("Set to not hidden")
+        HStack { star().accessibilityHidden(false); Text("Featured item") }
+        Variant("Not set")
+        HStack { star(); Text("Featured item") }
+        // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
+        Variant("Don't: hide a control")
+        HStack { Button("Save") { }.accessibilityHidden(true); Text("Featured item") }
     }
 }
 

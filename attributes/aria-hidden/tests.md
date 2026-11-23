@@ -5,20 +5,33 @@ Do each test and write down what is said. Use the Mobile set in the eight phone 
 ## Mobile
 
 1. Swipe right through everything that makes up each element
-2. Put a finger on the star
+2. Put a finger on each star, each "New" and the "Save" button
 
 ## Web
 
 1. Move right through everything that makes up each element
-2. Try to move focus onto the star with the keyboard
+2. Press Tab to try to move focus onto each star, each "New" and the "Save" button
 
 ## Notes
 
-Every app has a decorative star beside the text "Featured item". Only "Featured item" should be announced.
+Every app has the same six examples, each with the text "Featured item":
 
-In test 2, log "nothing" if the star is silent, which is the right result.
+1. Hidden image: A star, which is hidden.
+2. Hidden text: The word "New", which is hidden.
+3. Hidden with everything inside it: A star and the word "New", hidden together.
+4. Set to not hidden: A star, set to not hidden.
+5. Not set: A star, with nothing set.
+6. Don't: hide a control: A "Save" button, which is hidden. It is a mistake shown on purpose, so that what goes wrong can be heard.
 
-The UIKit app has two stars, each under its own caption. Do test 2 on both, and touch the word "New" beside the second star as well, since it is hidden with it.
+Every star has the name "Star", so it would be read if nothing hid it.
+
+Every test covers every example, in the order they are on the screen, with each example under its caption.
+
+In examples 1 to 3, only "Featured item" should be announced, and putting a finger on what is hidden should say nothing.
+
+In examples 4 and 5, listen for whether the star sounds the same in both. The specification says "not hidden" means the same as not set.
+
+In example 6, listen for whether the "Save" button can be reached at all, by swiping, by touch or by Tab.
 
 ## Logging the results
 

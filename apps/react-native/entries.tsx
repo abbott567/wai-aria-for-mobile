@@ -2,8 +2,10 @@
 // The comment on each is the option's name on the attribute's page.
 
 import React, {useState} from 'react';
-import {Pressable, Text, TextInput, View} from 'react-native';
-import {Row, styles, tap, Variant} from './parts';
+import {Image, Pressable, Text, TextInput, View} from 'react-native';
+import {Btn, Row, styles, tap, Variant} from './parts';
+
+const star = require('./star.png');
 
 export type Entry = {number: number; name: string; screen: React.ComponentType};
 
@@ -63,13 +65,48 @@ function AriaLabelledby() {
 
 // Hide it
 function AriaHidden() {
+  // Every star has alt text, so it would be read if nothing hid it. React Native has no icons of its own, so the
+  // star is a small image that ships with the app.
+  const featured = <Text style={styles.text}>Featured item</Text>;
   return (
-    <Row>
-      <Text aria-hidden style={styles.text}>
-        ★
-      </Text>
-      <Text style={styles.text}>Featured item</Text>
-    </Row>
+    <>
+      <Variant name="Hidden image" />
+      <Row>
+        <Image source={star} alt="Star" aria-hidden style={styles.star} />
+        {featured}
+      </Row>
+      <Variant name="Hidden text" />
+      <Row>
+        <Text aria-hidden style={styles.text}>
+          New
+        </Text>
+        {featured}
+      </Row>
+      <Variant name="Hidden with everything inside it" />
+      <Row>
+        <View aria-hidden style={styles.row}>
+          <Image source={star} alt="Star" style={styles.star} />
+          <Text style={styles.text}>New</Text>
+        </View>
+        {featured}
+      </Row>
+      <Variant name="Set to not hidden" />
+      <Row>
+        <Image source={star} alt="Star" aria-hidden={false} style={styles.star} />
+        {featured}
+      </Row>
+      <Variant name="Not set" />
+      <Row>
+        <Image source={star} alt="Star" style={styles.star} />
+        {featured}
+      </Row>
+      {/* A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements. */}
+      <Variant name="Don't: hide a control" />
+      <Row>
+        <Btn label="Save" aria-hidden />
+        {featured}
+      </Row>
+    </>
   );
 }
 

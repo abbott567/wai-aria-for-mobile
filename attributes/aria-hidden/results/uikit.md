@@ -1,29 +1,57 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: 2026-11-21
+date: not tested yet
 method: Swiping to focus and using double tap to activate
 ---
 
 ## 1. Swipe right through everything that makes up each element
 
-### Hide one view
+### Hidden image
 
-- Featured item
+*Not tested*
 
-### Hide a subtree
+### Hidden text
 
-- Featured item
+*Not tested*
 
-## 2. Put a finger on the star
+### Hidden with everything inside it
 
-### Hide one view
+*Not tested*
 
-*No announcement*
+### Set to not hidden
 
-### Hide a subtree
+*Not tested*
 
-*No announcement*
+### Not set
 
-> Note: a finger on "New", which is hidden with the second star, also found nothing
+*Not tested*
 
-> Note: touching the hidden elements made the same sound as on Flutter, which is also the sound played when tapping empty space in the view
+### Don't: hide a control
+
+*Not tested*
+
+## 2. Put a finger on each star, each "New" and the "Save" button
+
+### Hidden image
+
+*Not tested*
+
+### Hidden text
+
+*Not tested*
+
+### Hidden with everything inside it
+
+*Not tested*
+
+### Set to not hidden
+
+*Not tested*
+
+### Not set
+
+*Not tested*
+
+### Don't: hide a control
+
+*Not tested*
