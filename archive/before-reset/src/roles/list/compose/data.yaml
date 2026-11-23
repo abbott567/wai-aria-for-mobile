@@ -1,7 +1,0 @@
-rating: Exact
-api: '`LazyColumn` sets `collectionInfo`; `semantics { collectionInfo; collectionItemInfo }` on custom'
-mechanism: state
-recommend: Use `LazyColumn`, which sets collection info itself; add `collectionItemInfo` on custom items.
-options:
-- name: Use LazyColumn
-  text: Use `LazyColumn`, which sets collection info itself; on a custom container set `collectionInfo` and `collectionItemInfo`. There is no ordered list.

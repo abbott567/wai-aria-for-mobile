@@ -1,7 +1,0 @@
-rating: Similar
-api: '`BasicTextField` / `TextField` set `editableText` semantics; no search variant'
-mechanism: state
-recommend: Use `TextField`; say search in the label.
-options:
-- name: Use TextField
-  text: Use `TextField`; TalkBack reads "edit box". Say "search" in the label for a search field; nothing marks it otherwise.

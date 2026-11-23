@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`AccessibilityNotification.Announcement("...").post()` (iOS 17+), with `accessibilitySpeechAnnouncementPriority` `.high` for alert and `.low` for status'
-mechanism: workaround
-recommend: Post `AccessibilityNotification.Announcement`, `.high` priority for an alert and `.low` for a status.
-options:
-- name: Post an announcement with a priority
-  text: Post `AccessibilityNotification.Announcement(message).post()`, with `accessibilitySpeechAnnouncementPriority = .high` on the `AttributedString` for an alert and `.low` for a status.

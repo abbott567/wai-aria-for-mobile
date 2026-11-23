@@ -1,7 +1,0 @@
-rating: None
-api: none
-mechanism: none
-recommend: Nothing; add the position to the label.
-options:
-- name: Put the position in the label
-  text: Add it to the label where it matters.

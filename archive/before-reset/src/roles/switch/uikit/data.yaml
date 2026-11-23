@@ -1,7 +1,0 @@
-rating: Similar
-api: '`UISwitch` announces "switch button" through a private trait, whose raw value RN hard-codes; custom views have only `.toggleButton` (iOS 17+)'
-mechanism: state
-recommend: Use `UISwitch`. A custom view can only be a toggle button.
-options:
-- name: Use UISwitch
-  text: Use `UISwitch`. VoiceOver reads "Notifications, switch button, on". A custom view cannot get the switch wording; it can only be a toggle button.

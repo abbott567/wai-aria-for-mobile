@@ -1,7 +1,0 @@
-rating: Similar
-api: '`role="dialog"` / `"alertdialog"`, no iOS trait; `accessibilityRole` has only `"alert"`, which says nothing on iOS; `Modal` component, `accessibilityViewIsModal` on iOS'
-mechanism: state / value
-recommend: Use `Modal`, with `role="dialog"` accepted but silent on iOS; give it a heading.
-options:
-- name: Use Modal with a heading
-  text: Use `Modal` and give it a heading; `role="dialog"` is accepted but silent on iOS.

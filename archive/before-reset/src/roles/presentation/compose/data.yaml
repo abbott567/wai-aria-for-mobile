@@ -1,7 +1,0 @@
-rating: Exact
-api: '`clearAndSetSemantics {}` on a container to drop its own semantics'
-mechanism: state
-recommend: Use `clearAndSetSemantics {}` on a container to drop its own semantics while keeping the children.
-options:
-- name: Clear the container's semantics
-  text: Add `Modifier.clearAndSetSemantics {}` to drop a container's own semantics while keeping its children.

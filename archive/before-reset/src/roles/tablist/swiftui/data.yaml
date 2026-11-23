@@ -1,7 +1,0 @@
-rating: Similar
-api: '`TabView`; `.isTabBar` trait on a `.contain` container (iOS 17+), which gives "Tab, 1 of 2" on the children'
-mechanism: state
-recommend: Use `TabView`, or `.isTabBar` on a `.contain` container whose children carry `.isSelected`.
-options:
-- name: Tab bar trait on a contained group
-  text: 'Use `TabView`, or put the tab buttons in `.accessibilityElement(children: .contain)` with `.accessibilityAddTraits(.isTabBar)` and `.isSelected` on the current tab. VoiceOver reads "Order, selected, Summary, tab, 1 of 2".'

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`aria-disabled` / `accessibilityState={{ disabled }}`'
-mechanism: state
-recommend: Use `aria-disabled` or `accessibilityState={{ disabled }}`.
-options:
-- name: Set the disabled state
-  text: 'Add `aria-disabled` (or `accessibilityState={{ disabled: true }}`).'

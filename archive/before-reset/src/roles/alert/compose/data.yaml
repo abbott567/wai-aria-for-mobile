@@ -1,7 +1,0 @@
-rating: Exact
-api: '`semantics { liveRegion = LiveRegionMode.Assertive }` / `.Polite`'
-mechanism: state
-recommend: Use `semantics { liveRegion = LiveRegionMode.Assertive }` or `.Polite`, with `contentDescription` set to the same text.
-options:
-- name: Live region on the message text
-  text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Assertive }` (or `.Polite`) with `contentDescription` set to the same text.

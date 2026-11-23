@@ -1,7 +1,0 @@
-rating: Exact
-api: '`semantics { heading() }`'
-mechanism: state
-recommend: Use `semantics { heading() }`.
-options:
-- name: Mark it a heading
-  text: Add `Modifier.semantics { heading() }`.

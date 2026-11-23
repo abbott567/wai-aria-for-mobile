@@ -1,7 +1,0 @@
-rating: Exact
-api: '`className = ListView::class.java.name` / `RecyclerView`; `setCollectionInfo()` on the container, `setCollectionItemInfo()` on rows'
-mechanism: state
-recommend: Use `RecyclerView` or `ListView`, or collection info on a custom container with item info on rows.
-options:
-- name: Use RecyclerView or collection info
-  text: Use `RecyclerView` or `ListView`, which report the list, or on a custom container set `setCollectionInfo()` with `setCollectionItemInfo()` on each row. TalkBack reads "Apples, 1 of 3, in list, 3 items".

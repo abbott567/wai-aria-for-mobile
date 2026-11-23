@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`Semantics(liveRegion: true)`; Android live region, polite only; iOS `.updatesFrequently` plus an announcement when the label changes; `SemanticsService.sendAnnouncement()` for one-off messages (`announce()` is deprecated since 3.35, and Google deprecates announcement events on Android)'
-mechanism: state / workaround
-recommend: 'Set `liveRegion: true` on the `Semantics`; Android gets a polite region, iOS gets an announcement on label change. Use `SemanticsService.sendAnnouncement` for one-off messages.'
-options:
-- name: Mark it a live region
-  text: 'Pass `liveRegion: true` to the `Semantics`; Android gets a polite region and iOS an announcement when the label changes. For a one-off message use `SemanticsService.sendAnnouncement`.'

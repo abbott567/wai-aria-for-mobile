@@ -1,7 +1,0 @@
-rating: Similar
-api: '`role="radio"` / `accessibilityRole="radio"` + `accessibilityState={{ checked }}`; `role="radiogroup"` / `accessibilityRole="radiogroup"`; on iOS "radio button" and the state are spoken as value text, and the group says nothing'
-mechanism: state / value
-recommend: 'Use `role="radio"` with `accessibilityState={{ checked }}` and `role="radiogroup"` on the container; iOS speaks "radio button" and the state, and nothing for the group.'
-options:
-- name: Radio and radiogroup roles
-  text: 'Set `role="radio"` with `accessibilityState={{ checked }}` on each option and `role="radiogroup"` on the container. iOS reads "radio button" and "checked" or "unchecked" for each option, and nothing for the group.'

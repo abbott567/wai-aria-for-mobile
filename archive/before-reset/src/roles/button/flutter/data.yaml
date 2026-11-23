@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Semantics(button: true)`; iOS `.button`, Android `Button` class'
-mechanism: state
-recommend: 'Set `button: true` on `Semantics`.'
-options:
-- name: Set button
-  text: 'Pass `button: true` to `Semantics`.'

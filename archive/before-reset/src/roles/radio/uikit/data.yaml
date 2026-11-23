@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `.button` + `.selected` trait, group via `accessibilityContainerType` or a label prefix
-mechanism: workaround
-recommend: Use buttons with the `.selected` trait on the chosen one, inside a container with `accessibilityContainerType = .semanticGroup` and a label for the group name.
-options:
-- name: Buttons with selection in a named group
-  text: Make each option a button, add the `.selected` trait to the chosen one, and put them in a container with `accessibilityContainerType = .semanticGroup` and an `accessibilityLabel` of the group name. VoiceOver reads the group name once on entry, then "selected, Standard, button". There is no radio role.

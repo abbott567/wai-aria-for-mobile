@@ -1,4 +1,0 @@
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel, rebuilt probe'
-  text: '"Email (UIKit), craig@, invalid, enter an email address in the correct format, Text field" with the error in `accessibilityValue`'

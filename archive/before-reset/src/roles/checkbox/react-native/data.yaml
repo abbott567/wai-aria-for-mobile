@@ -1,8 +1,0 @@
-rating: Similar
-to_hear_android: 'Double tap "Send me updates" and write down what is spoken at that moment. The machine heard nothing at the press, and "not ticked" on coming back.'
-api: '`role="checkbox"` / `accessibilityRole="checkbox"` + `accessibilityState={{ checked }}`; no iOS trait, RN speaks "checkbox" as value text'
-mechanism: state / value
-recommend: Use `role="checkbox"` with `accessibilityState={{ checked }}`; iOS speaks "checkbox" as value text.
-options:
-- name: Checkbox role with a checked state
-  text: Set `role="checkbox"` and `accessibilityState={{ checked }}`. iOS reads "checkbox" and the state as value text.

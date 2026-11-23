@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log via the walker'
-  text: '"Error: Enter an email address in the correct format, craig@, edit box, Email" for `TextField(isError = true)` with `semantics { error() }`; the error is spoken first'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"craig@, edit box, Email" before validation; activating Validate announced nothing; on focus afterwards "Error: Enter an email address in the correct format, craig@, edit box"'

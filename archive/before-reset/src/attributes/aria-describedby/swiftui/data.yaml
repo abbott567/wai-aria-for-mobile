@@ -1,9 +1,0 @@
-rating: Similar
-api: '`.accessibilityHint()` or `.accessibilityCustomContent(_:_:importance:)`'
-mechanism: value
-recommend: 'Use `.accessibilityHint()` for action help, or `.accessibilityCustomContent(_:_:importance: .high)` for text that must be spoken inline.'
-options:
-- name: Hint for action help
-  text: Add `.accessibilityHint("Opens in a new window")`. VoiceOver reads it after the role and a pause; users can switch hints off.
-- name: Custom content for text that must be heard
-  text: 'Add `.accessibilityCustomContent("Note", "Opens in a new window", importance: .high)`. VoiceOver reads the label and text inline before the role and the user cannot switch it off. The label you give it ("Note") is spoken too, so choose it carefully.'

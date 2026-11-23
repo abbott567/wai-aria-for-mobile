@@ -1,5 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-# A button that opens a menu.
-Options menu pop-up button

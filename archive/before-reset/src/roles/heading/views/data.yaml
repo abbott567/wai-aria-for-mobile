@@ -1,7 +1,0 @@
-rating: Exact
-api: '`setAccessibilityHeading(true)`'
-mechanism: state
-recommend: Call `ViewCompat.setAccessibilityHeading(view, true)`.
-options:
-- name: Mark it a heading
-  text: Call `ViewCompat.setAccessibilityHeading(view, true)`.

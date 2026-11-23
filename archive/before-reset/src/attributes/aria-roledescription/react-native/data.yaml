@@ -1,7 +1,0 @@
-rating: None
-api: none; `role` and `accessibilityRole` are both closed sets
-mechanism: none
-recommend: Put the word in the label; both role props are closed sets.
-options:
-- name: Put the word in the label
-  text: Both role props are closed sets; add it to the label.

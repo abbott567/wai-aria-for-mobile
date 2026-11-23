@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`SemanticsRole.menu` / `.menuItem` (+ checkbox and radio variants); Android `Spinner` and `MenuItem` classes; iOS nothing'
-mechanism: state / none
-recommend: Use `SemanticsRole.menu` and `menuItem`; Android gets a spinner and menu item classes, iOS nothing.
-options:
-- name: Menu roles
-  text: Use `SemanticsRole.menu` and `menuItem`; Android gets menu classes, iOS nothing.

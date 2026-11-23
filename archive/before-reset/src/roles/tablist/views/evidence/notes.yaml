@@ -1,8 +1,0 @@
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"selected, Summary (Views), button" and "Items (Views), button" for buttons inside a container with the `TabWidget` class name; no tab role'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe, with a Material `TabLayout`'
-  text: '"selected, Summary (Views), 1 of 2, in list, 2 items" and "Items (Views), tab, 2 of 2"; activating Items was followed on return by "selected, Items (Views), 2 of 2"'

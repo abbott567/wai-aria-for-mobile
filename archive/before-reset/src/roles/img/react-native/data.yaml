@@ -1,7 +1,0 @@
-rating: Exact
-api: '`role="img"` / `accessibilityRole="image"`'
-mechanism: state
-recommend: Use `role="img"` or `accessibilityRole="image"` with a label; omit both on decoration.
-options:
-- name: Image role with a label
-  text: Set `role="img"` (or `accessibilityRole="image"`) with an `accessibilityLabel`; omit both on decoration.

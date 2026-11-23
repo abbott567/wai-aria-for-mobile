@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-18
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Notifications
-[focused] Notifications, Switch button, on, Double-tap to toggle setting.
-[activated] Notifications, Switch button, on, Double-tap to toggle setting.
-[moved away and back] Notifications, Switch button, off, Double-tap to toggle setting.

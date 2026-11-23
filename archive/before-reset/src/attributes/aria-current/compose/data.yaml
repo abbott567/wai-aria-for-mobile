@@ -1,7 +1,0 @@
-rating: Similar
-api: '`semantics { selected }`'
-mechanism: state
-recommend: Use `semantics { selected = true }` with a role; TalkBack then also says "not selected" on the others.
-options:
-- name: Mark it selected
-  text: Add `Modifier.semantics { selected = true }` with a role on the current item. TalkBack reads "Selected, Home" and "Not selected" on the others.

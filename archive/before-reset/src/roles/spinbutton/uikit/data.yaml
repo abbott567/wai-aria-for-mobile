@@ -1,7 +1,0 @@
-rating: Similar
-api: '`.adjustable` trait; `UIStepper`'
-mechanism: state + action
-recommend: Use `UIStepper`, or the `.adjustable` trait on a custom view so the value can be swiped.
-options:
-- name: One adjustable element
-  text: Make the control one element with the `.adjustable` trait, an `accessibilityValue` of the number, and `accessibilityIncrement()` / `accessibilityDecrement()`, so VoiceOver reads "Quantity, 2, adjustable" and the value can be swiped. `UIStepper` works but VoiceOver reads it as two buttons, "Quantity, decrement, button" and "Quantity, increment, button".

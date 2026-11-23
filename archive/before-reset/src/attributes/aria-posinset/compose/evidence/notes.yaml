@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log via the walker'
-  text: '"Apples, 1 of 3, in list, 3 items", "Pears, 2 of 3", "Plums, 3 of 3" for `collectionInfo` + `collectionItemInfo`'

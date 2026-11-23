@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`PopupMenu` widget; no class for custom menus'
-mechanism: workaround
-recommend: Use `PopupMenu`; a custom menu has no class name, so say "menu" in the trigger's description.
-options:
-- name: Use PopupMenu
-  text: Use `PopupMenu`. A custom menu has no class name, so say "menu" in the trigger's content description.

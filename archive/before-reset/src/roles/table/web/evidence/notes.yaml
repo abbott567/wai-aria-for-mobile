@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Prices table 2 columns, 3 rows", "Item column 1 of 2", "row 2 of 3 Item Apples column 1 of 2", "Price £1.20 column 2 of 2"; the header is read with each cell'

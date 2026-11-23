@@ -1,7 +1,0 @@
-rating: Exact
-api: '`role="button"` / `accessibilityRole="button"`'
-mechanism: state
-recommend: Use `role="button"` or `accessibilityRole="button"`.
-options:
-- name: Button role
-  text: Set `role="button"` (or `accessibilityRole="button"`) on a `Pressable`.

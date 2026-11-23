@@ -1,9 +1,0 @@
-rating: None
-api: '`aria-labelledby` / `accessibilityLabelledBy`, Android only'
-mechanism: ref / none
-reviewed_ios: 2026-11-21
-reviewed_android: 2026-11-21
-recommend: Use `aria-labelledby` with a `nativeID` for Android, and give the field an `accessibilityLabel` as well so iOS is covered.
-options:
-- name: Label by id on Android, label text on iOS
-  text: Give the label a `nativeID` and set `aria-labelledby` to it on the field; that works on Android only. Also set `accessibilityLabel` on the field to the same text so iOS is named too. With both set, TalkBack says the name twice, "Postcode, edit box for Postcode", and VoiceOver says it once, "Postcode, text field".

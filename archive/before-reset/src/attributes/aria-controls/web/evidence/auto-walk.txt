@@ -1,5 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-# A button that controls a panel elsewhere on the page.
-Toggle filters button

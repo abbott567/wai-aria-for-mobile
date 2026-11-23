@@ -1,7 +1,0 @@
-rating: Exact
-api: '`role="none"` / `accessibilityRole="none"`; `accessible={false}`'
-mechanism: state
-recommend: Use `role="none"` or `accessible={false}`.
-options:
-- name: None role
-  text: Set `role="none"` (or `accessible={false}`).

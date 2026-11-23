@@ -1,7 +1,0 @@
-rating: Similar
-api: none as a trait; `.toggleButton` + value (iOS 17+), or `.button` + value `"checked"`
-mechanism: state / value
-recommend: Use the `.toggleButton` trait (iOS 17) with a value of "checked" or "unchecked". VoiceOver will call it a switch button.
-options:
-- name: Toggle button trait with a value
-  text: On iOS 17 and later add the `.toggleButton` trait and set `accessibilityValue` to "checked" or "unchecked". VoiceOver reads "Send me updates, switch button, checked"; it never says checkbox.

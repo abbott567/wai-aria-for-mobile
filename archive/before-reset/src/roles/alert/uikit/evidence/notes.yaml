@@ -1,4 +1,0 @@
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'by ear with the Caption Panel, rebuilt probe'
-  text: 'nothing spoken after a double tap on Break connection (UIKit); the Caption Panel showed "Connection lost" but it was not voiced, for a plain `.announcement` posted synchronously inside the button''s action. The probe now shows the text and posts the announcement one second after the tap; to be heard again'

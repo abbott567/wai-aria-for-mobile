@@ -1,8 +1,0 @@
-rating: Exact
-api: '`importantForAccessibility = no` / `noHideDescendants`'
-mechanism: state
-reviewed: 2026-11-21
-recommend: Set `importantForAccessibility` to `no`, or `noHideDescendants` for a subtree.
-options:
-- name: Mark it not important
-  text: Set `importantForAccessibility` to `no` on the view (`noHideDescendants` for a whole subtree). TalkBack skips it.

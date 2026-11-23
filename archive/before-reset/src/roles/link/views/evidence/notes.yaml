@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log via the walker'
-  text: '"Read the delivery policy (Views)." with the hint "Double-tap to open link" for a `URLSpan`'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"Delivery policy (Views), link" for a button with `setRoleDescription("Link")`'

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`aria-selected` / `accessibilityState={{ selected }}`'
-mechanism: state
-recommend: Use `aria-selected` or `accessibilityState={{ selected }}`.
-options:
-- name: Set the selected state
-  text: Add `aria-selected` (or `accessibilityState={{ selected }}`) to the selected item.

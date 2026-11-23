@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Modifier.progressSemantics(value)`; `progressSemantics()` with no value for indeterminate'
-mechanism: state
-recommend: Use `LinearProgressIndicator`; `progressSemantics()` with no value for indeterminate.
-options:
-- name: Use LinearProgressIndicator
-  text: Use `LinearProgressIndicator(progress = ...)`; TalkBack reads "70 per cent, Upload, progress bar". Without a value it reads "in progress".

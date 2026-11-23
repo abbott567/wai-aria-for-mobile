@@ -1,6 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-# A custom checkbox that is checked, and one that is mixed.
-Agree to terms ticked tickbox
-Select all mixed tickbox

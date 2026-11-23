@@ -1,7 +1,0 @@
-rating: Similar
-api: '`className = EditText::class.java.name`; `isEditable`; no search variant'
-mechanism: state
-recommend: Use `EditText`; there is no search variant, so say search in the hint.
-options:
-- name: Use EditText
-  text: Use `EditText`; TalkBack reads "edit box". There is no search variant, so say "search" in the hint text.

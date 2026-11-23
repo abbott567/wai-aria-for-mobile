@@ -1,8 +1,0 @@
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel, rebuilt probe'
-  text: '"Bold (UIKit), Switch button, On, Double-tap to toggle setting." for the `.toggleButton` trait with a value'
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'by ear with the Caption Panel, rebuilt probe'
-  text: 'after a double tap "Off", then "On", the value alone'

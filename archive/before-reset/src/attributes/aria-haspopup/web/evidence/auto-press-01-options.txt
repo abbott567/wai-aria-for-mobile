@@ -1,7 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
-# target: Options
-[focused] Options menu pop-up button
-[activated] Rename menu item
-[moved away and back] end of 16. aria-haspopup region

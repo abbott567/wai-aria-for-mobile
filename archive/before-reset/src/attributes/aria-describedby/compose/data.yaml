@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; Appt's sample puts the hint in `semantics { contentDescription }`, which is read as part of the name, not after a pause
-mechanism: workaround
-recommend: Put the description in the `TextField` label or a visible `Text` with `mergeDescendants` so it reads as one element. Appending it to `contentDescription` on a button duplicates the button's own text.
-options:
-- name: Write the description into the control's name
-  text: 'Compose has no described-by relationship, and merging a visible description with a `Button` does not work, because a button keeps its own node: TalkBack read "Opens in a new window" and "Open report, button" as two elements. For a control, use `Modifier.clearAndSetSemantics { contentDescription = "Open report, opens in a new window"; role = Role.Button }` so the name and description read once. For a text field, put the description in the `label` or supporting text.'

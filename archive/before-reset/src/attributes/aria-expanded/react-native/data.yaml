@@ -1,7 +1,0 @@
-rating: Similar
-api: '`aria-expanded` / `accessibilityState={{ expanded }}`; on iOS RN appends "expanded" to the value string while it is open, and nothing while it is closed'
-mechanism: state / value
-recommend: 'Use `aria-expanded` or `accessibilityState={{ expanded }}`. On iOS React Native appends "expanded" to the value string while it is open; "collapsed" is never spoken.'
-options:
-- name: Set the expanded state
-  text: 'Add `aria-expanded={isOpen}` (or `accessibilityState={{ expanded: isOpen }}`). On Android it becomes the expand and collapse actions, and TalkBack reads "collapsed" or "expanded". On iOS React Native 0.88 appends "expanded" to the value string while it is open and says nothing while it is closed, so VoiceOver never says "collapsed".'

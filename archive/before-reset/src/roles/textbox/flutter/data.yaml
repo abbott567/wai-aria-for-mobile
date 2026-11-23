@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Semantics(textField: true)`, which `TextField` sets; Android `EditText`, iOS a text-input proxy object; `inputType: SemanticsInputType.search` reaches only the web, the iOS bridge never sets the search field trait'
-mechanism: state
-recommend: Use `TextField`; the search input type is web only, so put search in the label.
-options:
-- name: Use TextField
-  text: Use `TextField`; say "search" in the label for a search field, since the search input type reaches only the web.

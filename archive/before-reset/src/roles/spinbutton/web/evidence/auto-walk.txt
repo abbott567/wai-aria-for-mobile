@@ -1,5 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-Quantity
-2 Insertion at beginning of text. Quantity incrementable number field

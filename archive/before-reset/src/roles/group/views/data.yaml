@@ -1,9 +1,0 @@
-rating: Similar
-api: '`setScreenReaderFocusable(true)` + `contentDescription` on the `ViewGroup` merges; a `ViewGroup` with a `contentDescription` announces nothing as focus enters its children (device test 25 Sep 2026); `setPaneTitle()` for a region is spoken once when the pane appears, not on entry'
-mechanism: state
-recommend: Give the `ViewGroup` a content description and accept that TalkBack does not announce it; make it screen-reader focusable only to merge.
-options:
-- name: Name the group, and accept it is not announced
-  text: Give the `ViewGroup` a `contentDescription`; TalkBack reads the children as usual and never speaks the group name. To merge the children into one element, also set `screenReaderFocusable = true`.
-- name: Region
-  text: For a major region, `ViewCompat.setAccessibilityPaneTitle(view, "Basket summary")` is announced once when the pane appears, not on focus.

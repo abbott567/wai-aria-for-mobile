@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Order tab group", "Summary selected tab, 1 of 2", "Items tab, 2 of 2", "Summary tab panel", "Two items, £2.70", "end of Summary tab panel"'
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'activation over AppleScript'
-  text: '"Items tab, 2 of 2"; after activation "Items selected tab, 2 of 2" at once'

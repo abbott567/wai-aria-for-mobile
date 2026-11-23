@@ -1,8 +1,0 @@
-rating: Workaround
-api: none; concatenate into `accessibilityLabel`
-mechanism: workaround
-reviewed: 2026-11-21
-recommend: Write the label text into the field's `accessibilityLabel` yourself. There is no reference to another element.
-options:
-- name: Write the label into the field
-  text: There is no reference between elements in UIKit, so set the field's `accessibilityLabel` to the text of the visible label, for example "Postcode". VoiceOver then reads "Postcode, text field". Keep the two in sync if the label text can change.

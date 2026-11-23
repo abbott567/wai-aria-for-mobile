@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Options menu pop-up button"'
-- date: 2026-10-13
-  device: 'Safari on macOS with VoiceOver'
-  method: 'activation over AppleScript, rebuilt page'
-  text: '"Options menu pop-up button"; after activation "Rename menu item", focus moved into the menu'

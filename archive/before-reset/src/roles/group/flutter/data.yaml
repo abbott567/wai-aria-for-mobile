@@ -1,7 +1,0 @@
-rating: Similar
-api: '`MergeSemantics` merges children; `Semantics(container: true, label:)` adds a node boundary and a label without merging, but nothing announces it as a group; `SemanticsRole.region` reaches only the web'
-mechanism: state
-recommend: 'Use `MergeSemantics` to merge; a `container: true` boundary with a label announces nothing on its own.'
-options:
-- name: Merge or group
-  text: 'Use `MergeSemantics` to merge the children into one element; a `container: true` boundary with a label announces nothing on its own.'

@@ -1,8 +1,0 @@
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel, rebuilt probe'
-  text: '"Options (UIKit), Button" for a `UIButton` with a `UIMenu` and `showsMenuAsPrimaryAction`, no pop-up wording; "Options (UIKit, hint), Button, Opens a menu" with the hint'
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'by ear with the Caption Panel, rebuilt probe'
-  text: 'after a double tap on Options (UIKit) the `UIMenu` opened and its items read "Rename, button", "Delete, button", "Dismiss context menu, button"; nothing called it a menu. Options (UIKit, hint) had no action at the time and only re-read its label; the probe now opens an action sheet from it'

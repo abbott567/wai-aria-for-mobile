@@ -1,7 +1,0 @@
-- date: 2026-10-01
-  device: 'Safari on macOS with VoiceOver'
-  text: '"ticked, tickbox, agree to terms, ticked, tickbox"; "white rectangle, select all, mixed, tickbox" where the rectangle was an unhidden glyph in the probe; neither responded to Space or Enter because the probe lacked a key handler, fixed afterwards, after which Space gave "unticked"'
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'activation over AppleScript'
-  text: '"Agree to terms ticked tickbox"; after activation "unticked Agree to terms tickbox" at once; on return "Agree to terms unticked tickbox"'

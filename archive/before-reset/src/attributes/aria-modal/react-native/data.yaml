@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`accessibilityViewIsModal`, iOS only'
-mechanism: state / none
-recommend: Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.
-options:
-- name: Use Modal
-  text: Use the `Modal` component. `accessibilityViewIsModal` reaches iOS only.

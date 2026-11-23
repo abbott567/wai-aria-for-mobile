@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel via the in-app driver'
-  text: '"Delivery policy, Button, Link" for a `Link` view, both traits spoken; "Read the, delivery policy, Link, ." for a markdown link in `Text`, the link being its own element'

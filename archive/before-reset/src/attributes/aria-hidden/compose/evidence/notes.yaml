@@ -1,3 +1,0 @@
-- date: 2026-09-25
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  text: '"Featured item"; the star with `hideFromAccessibility()` was skipped'

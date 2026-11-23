@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `UIPickerView` or a presented list of `.button` rows; say "pop-up button" in a hint
-mechanism: workaround
-recommend: Use a button that presents a picker, with `UIMenu` for the system pop-up announcement; otherwise say "opens a list" in the hint.
-options:
-- name: Button with the value in its label, and a hint
-  text: 'Make the trigger a button whose label carries the field name and the current value, for example "Country: United Kingdom", and set `accessibilityHint` to "Opens a list". A `UIMenu` on the button gives the behaviour but is not announced: VoiceOver read it as "Country: United Kingdom, button". Make each option a button with the `.selected` trait on the chosen one.'

@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`.accessibilitySortPriority()`'
-mechanism: workaround
-recommend: Use `.accessibilitySortPriority()` to put the panel right after its button, or move focus with `AccessibilityFocusState`.
-options:
-- name: Order the elements, and move focus if needed
-  text: Use `.accessibilitySortPriority()` to put the panel straight after its button, or move focus to it with `@AccessibilityFocusState` when it opens.

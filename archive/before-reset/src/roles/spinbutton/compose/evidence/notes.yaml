@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log via the walker'
-  text: '"2, slider" for a row with `Role.ValuePicker`, then its parts "Quantity", "Dash, button", "2", "+, button"; the value picker role is spoken as slider'

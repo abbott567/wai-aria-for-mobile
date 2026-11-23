@@ -1,7 +1,0 @@
-- date: 2026-09-25
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  text: '"Agree to terms, 1, button", then "Agree to terms, 0" on activation, for a UIKit re-creation of the tree Flutter''s bridge builds'
-- date: 2026-11-19
-  device: 'iPhone 16e, iOS 27.0.1, VoiceOver'
-  method: 'machine recording from the Caption Panel, in the Flutter app itself'
-  text: '"Agree to terms, Switch button, on", and "Agree to terms, Switch button, off" after the press; the mixed "Select all" read "Select all, Switch button, off". Nothing read "1" or "0"'

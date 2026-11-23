@@ -1,7 +1,0 @@
-rating: Exact
-api: '`setError()` (API 21) + `setContentInvalid(true)` (API 19) on the node; `TextInputLayout.error`'
-mechanism: state
-recommend: Use `setError()` on the field and `setContentInvalid(true)` on the node; `TextInputLayout.error` does both.
-options:
-- name: Set the error on the field
-  text: Call `setError(message)` on the `EditText`, or set `error` on a `TextInputLayout`, and set `isContentInvalid = true` on the node through a delegate. TalkBack reads the error with the field.

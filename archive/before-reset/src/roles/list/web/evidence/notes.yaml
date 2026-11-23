@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"list 3 items", "Apples 1 of 3" ... "end of list"; the ordered list as "list 2 items", "1. Boil water 1 of 2", "2. Add tea 2 of 2"'

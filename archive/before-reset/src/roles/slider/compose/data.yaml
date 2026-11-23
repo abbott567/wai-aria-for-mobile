@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Slider`; `Modifier.progressSemantics(value, range)` + `semantics { setProgress {} }`'
-mechanism: state + action
-recommend: Use `Slider`.
-options:
-- name: Use Slider
-  text: Use `Slider`.

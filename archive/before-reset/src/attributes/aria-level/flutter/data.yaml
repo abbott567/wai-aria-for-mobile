@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()` (API 28+); the level itself reaches only the web'
-mechanism: state
-recommend: 'Set `headingLevel:`; it becomes a plain heading on mobile, and the level is not spoken.'
-options:
-- name: Give it a heading level
-  text: 'Pass `headingLevel:` to `Semantics`. Both phones announce a plain heading; the level itself reaches only the web. `header: true` alone is not announced as a heading on either phone (Flutter 3.50).'

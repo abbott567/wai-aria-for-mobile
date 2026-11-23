@@ -1,7 +1,0 @@
-rating: None
-api: none; add to the label
-mechanism: workaround
-recommend: Add "required" to the label.
-options:
-- name: Put required in the label
-  text: Add "required" to the field's `accessibilityLabel`, for example "Name, required".

@@ -1,7 +1,0 @@
-- date: 2026-09-25
-  device: 'Android 15 emulator, TalkBack 15.0'
-  text: '"Dynamic pane" once, when a pane with `setAccessibilityPaneTitle` became visible; nothing when focus moved into it; nothing for a pane present at launch'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: 'activating Open dialog (Views), an `AlertDialog` with only a title and a button, was followed by "Done, button"; one with a message was followed by the message'

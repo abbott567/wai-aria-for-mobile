@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log via the walker'
-  text: '"Edit, button" for the trigger; clicking it was followed by "Cut", the first `DropdownMenuItem`, spoken with no menu or item role'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"Edit, drop-down menu" for a trigger with `Role.DropdownList`; activating it was followed by "Cut"'

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`.accessibilityAddTraits(.isSelected)`'
-mechanism: state
-recommend: Add `.accessibilityAddTraits(.isSelected)` bound to the state.
-options:
-- name: Add the selected trait
-  text: Add `.accessibilityAddTraits(.isSelected)` to the selected item, bound to the state. VoiceOver reads "selected, Inbox, button".

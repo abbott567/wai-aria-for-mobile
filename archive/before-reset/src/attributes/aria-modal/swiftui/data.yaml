@@ -1,9 +1,0 @@
-rating: Exact
-api: '`.accessibilityAddTraits(.isModal)`; presented sheets and alerts are modal already'
-mechanism: state
-recommend: Prefer `.sheet`, `.alert` or `.confirmationDialog`, which are modal already. For a custom overlay add the `.isModal` trait.
-options:
-- name: Use a system presentation
-  text: Present the dialog with `.sheet`, `.alert` or `.confirmationDialog`, which are modal already, and give it a heading so VoiceOver announces something on open.
-- name: Custom overlay
-  text: For a custom overlay, add `.accessibilityAddTraits(.isModal)` to its root so VoiceOver ignores sibling content.

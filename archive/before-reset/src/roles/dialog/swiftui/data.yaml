@@ -1,7 +1,0 @@
-rating: Similar
-api: '`.alert()` / `.confirmationDialog()` / `.sheet()`; `.isModal` trait on a custom view'
-mechanism: state
-recommend: Use `.alert`, `.confirmationDialog` or `.sheet`, and give a custom sheet a heading so VoiceOver has something to announce.
-options:
-- name: Use a system presentation with a heading
-  text: Use `.alert`, `.confirmationDialog` or `.sheet`, and give a sheet a heading with the `.isHeader` trait so VoiceOver announces "Edit name, heading" on open. Nothing says dialog.

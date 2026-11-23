@@ -1,7 +1,0 @@
-rating: Exact
-api: '`.accessibilityHeading(.h1)` or `.accessibilityAddTraits(.isHeader)`'
-mechanism: state
-recommend: Add `.accessibilityAddTraits(.isHeader)`.
-options:
-- name: Add the header trait
-  text: Add `.accessibilityAddTraits(.isHeader)`.

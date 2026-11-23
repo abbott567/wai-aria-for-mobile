@@ -1,7 +1,0 @@
-rating: Similar
-api: '`ProgressView`, spoken as label and value with no role word'
-mechanism: state
-recommend: Use `ProgressView`, and name it so the label carries the meaning.
-options:
-- name: Use ProgressView with a label that says progress
-  text: Use `ProgressView("Upload", value:)`. VoiceOver reads "Upload, 70 per cent" and, for an indeterminate one, just the label, with no role word, so let the label carry the meaning.

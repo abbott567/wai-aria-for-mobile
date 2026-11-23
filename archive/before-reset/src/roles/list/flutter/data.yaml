@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`SemanticsRole.list` / `.listItem`; Android `ListView` class, and scrollables get collection info from the bridge anyway; iOS nothing'
-mechanism: state / none
-recommend: Use `SemanticsRole.list` and `listItem`; Android gets a list view, iOS nothing.
-options:
-- name: List roles
-  text: Use `SemanticsRole.list` and `listItem`; Android gets a list, iOS nothing.

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`ExcludeSemantics`; `BlockSemantics` for overlays'
-mechanism: state
-recommend: Use `ExcludeSemantics`, or `BlockSemantics` for an overlay.
-options:
-- name: Exclude it
-  text: Wrap it in `ExcludeSemantics`, or use `BlockSemantics` for an overlay.

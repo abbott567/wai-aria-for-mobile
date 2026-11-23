@@ -1,3 +1,0 @@
-- date: 2026-10-01
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  text: '"Selected, inbox views, button, out of list, double tap to activate" for a `Button` with `isSelected = true`; "out of list" marked leaving the Compose group above it; static in the probe'

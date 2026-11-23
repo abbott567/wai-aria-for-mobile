@@ -1,3 +1,0 @@
-- date: 2026-09-25
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  text: '"Show details, collapsed, button" with `accessibilityValue`; after activation "Show details, expanded"; then "Delivery takes 3 to 5 days"'

@@ -1,8 +1,0 @@
-rating: Exact
-to_hear: 'Double tap "Notifications", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
-api: '`Toggle`'
-mechanism: state
-recommend: Use `Toggle`.
-options:
-- name: Use Toggle
-  text: Use `Toggle`; VoiceOver reads "switch button, on".

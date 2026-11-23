@@ -1,9 +1,0 @@
-rating: Exact
-api: '`.notEnabled` trait; `isEnabled = false` on controls'
-mechanism: state
-recommend: Set `isEnabled = false` on controls, or add the `.notEnabled` trait to a custom element.
-options:
-- name: Disable the control
-  text: Set `isEnabled = false` on the control and also add the `.notEnabled` trait to its `accessibilityTraits`. On iOS 26 a disabled `UIButton` hosted in SwiftUI was read as "Submit, button" with no "dimmed", while an element carrying the trait was read "Submit, dimmed, button".
-- name: Custom element
-  text: For a custom element that is not a control, add the `.notEnabled` trait.

@@ -1,7 +1,0 @@
-rating: None
-api: '`role="banner"`, `"navigation"`, `"main"`, `"contentinfo"` all accepted, no iOS trait; `accessibilityRole="toolbar"` says nothing on iOS either'
-mechanism: state / none
-recommend: The landmark roles are accepted and do nothing on iOS; use headings.
-options:
-- name: Use headings instead
-  text: The landmark roles are accepted and do nothing on iOS; use `role="heading"` on each region's title.

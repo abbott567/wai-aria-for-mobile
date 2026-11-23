@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Button`; `.accessibilityAddTraits(.isButton)` on anything else'
-mechanism: state
-recommend: Use `Button`, or `.accessibilityAddTraits(.isButton)` on a custom tappable view.
-options:
-- name: Use Button or the button trait
-  text: Use `Button`, or add `.accessibilityAddTraits(.isButton)` to a custom tappable view.

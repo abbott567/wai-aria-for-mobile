@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityRole="togglebutton"` + `accessibilityState={{ checked }}`'
-mechanism: state
-recommend: Use `accessibilityRole="togglebutton"` with `accessibilityState={{ checked }}`.
-options:
-- name: Toggle button role with a checked state
-  text: 'Set `accessibilityRole="togglebutton"` and `accessibilityState={{ checked: isOn }}`.'

@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityValue = "Expanded"` / `"Collapsed"`'
-mechanism: value
-recommend: Set `accessibilityValue` to "Expanded" or "Collapsed" and update it when the state changes; VoiceOver announces the new value.
-options:
-- name: Expose the state as the value
-  text: Set the control's `accessibilityValue` to "Collapsed" or "Expanded" and update it whenever the state changes. VoiceOver reads "Show details, collapsed, button" on focus and announces the new value when it changes, which matches the web.

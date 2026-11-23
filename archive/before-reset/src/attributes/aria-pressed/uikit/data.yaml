@@ -1,7 +1,0 @@
-rating: Similar
-api: '`.toggleButton` trait + value `"On"` / `"Off"` (iOS 17+); before that, `.selected`'
-mechanism: state
-recommend: Use the `.toggleButton` trait (iOS 17) with a value of "On" or "Off". Before iOS 17, the `.selected` trait.
-options:
-- name: Toggle button trait with On and Off
-  text: On iOS 17 and later, add the `.toggleButton` trait and set `accessibilityValue` to "On" or "Off". VoiceOver reads "Bold, switch button, on". Before iOS 17, use the `.selected` trait for the pressed state.

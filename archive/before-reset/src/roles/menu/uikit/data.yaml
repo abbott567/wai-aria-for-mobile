@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`UIMenu` announces "pop-up button" then a list; custom `.button` rows in a `accessibilityContainerType` group'
-mechanism: workaround
-recommend: Use `UIMenu` on a button; VoiceOver says pop-up button and reads the items as buttons.
-options:
-- name: Use UIMenu
-  text: Attach a `UIMenu` to the button for the behaviour. VoiceOver read the button as "Edit, button" with no pop-up wording, unlike a SwiftUI `Menu`, so add `accessibilityHint` "Opens a menu"; once open, the items are read as buttons.

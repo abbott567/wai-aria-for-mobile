@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `SemanticsRole.loadingSpinner` exists but neither mobile bridge reads it
-mechanism: workaround
-recommend: Visible text; the loading-spinner role reaches only the web.
-options:
-- name: Say it in the text
-  text: Show "Loading" as visible text and announce the result with `SemanticsService.sendAnnouncement`. The loading-spinner role reaches only the web.

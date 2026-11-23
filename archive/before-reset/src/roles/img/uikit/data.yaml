@@ -1,7 +1,0 @@
-rating: Exact
-api: '`.image` trait; `UIImageView` sets it'
-mechanism: state
-recommend: Use `UIImageView` with a label; set `isAccessibilityElement = false` on decoration.
-options:
-- name: Image with a label
-  text: Use `UIImageView` with an `accessibilityLabel`; VoiceOver reads the description and "image". For decoration set `isAccessibilityElement = false`.

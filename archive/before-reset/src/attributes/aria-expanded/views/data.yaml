@@ -1,9 +1,0 @@
-rating: Similar
-api: '`ACTION_EXPAND` / `ACTION_COLLAPSE` handled in `performAccessibilityAction`, which TalkBack 17 speaks as a state on focus but not on change; add `setStateDescription` (API 30, a compat extra before) to have the change announced, accepting a doubled state on focus'
-mechanism: action + value
-recommend: Add `ACTION_EXPAND` or `ACTION_COLLAPSE` to the node and handle it in `performAccessibilityAction`. If the change itself must be announced, add `setStateDescription` as well and accept the doubled state on focus.
-options:
-- name: Add the expand and collapse actions
-  text: Add `ACTION_EXPAND` when collapsed and `ACTION_COLLAPSE` when expanded to the node's info (`AccessibilityActionCompat.ACTION_EXPAND`), and handle both in `performAccessibilityAction`. TalkBack reads the state on focus, "collapsed, Show details, button", and offers the action.
-- name: Also announce the change
-  text: If the user must hear the change at the moment it happens, also call `ViewCompat.setStateDescription(view, "Expanded" or "Collapsed")` on each change. TalkBack then announces "Expanded" at once, but reads the state twice on focus, "collapsed, collapsed". Choose which matters more.

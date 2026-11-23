@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`controlsNodes` exists but neither mobile bridge reads it; `sortKey: OrdinalSortKey()` for reading order'
-mechanism: workaround
-recommend: Use `sortKey` with an `OrdinalSortKey`; `controlsNodes` reaches only the web.
-options:
-- name: Order the elements
-  text: 'Use `sortKey: OrdinalSortKey(n)` so the panel follows its button; `controlsNodes` reaches only the web.'

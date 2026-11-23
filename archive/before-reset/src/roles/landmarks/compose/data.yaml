@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `paneTitle`
-mechanism: workaround
-recommend: '`paneTitle` on a major region; otherwise headings.'
-options:
-- name: Use headings, and a pane title for a major region
-  text: Give each major region a `heading()`; `paneTitle` is announced once when the region appears.

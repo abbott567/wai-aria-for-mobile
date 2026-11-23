@@ -1,7 +1,0 @@
-rating: Similar
-api: '`UIProgressView` announces "progress indicator"; `.updatesFrequently` trait + value for custom'
-mechanism: state / value
-recommend: Use `UIProgressView`, and put "progress" in the label, since no role is spoken.
-options:
-- name: Use UIProgressView with a label that says progress
-  text: Use `UIProgressView` and give it a label such as "Upload progress". VoiceOver reads the label and value, "Upload, 70 per cent", but no role word.

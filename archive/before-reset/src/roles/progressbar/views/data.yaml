@@ -1,9 +1,0 @@
-rating: Exact
-api: '`className = ProgressBar::class.java.name` + `setRangeInfo()`'
-mechanism: state
-recommend: Use `ProgressBar`, or the `ProgressBar` class name with range info.
-options:
-- name: Use ProgressBar
-  text: Use `ProgressBar`; TalkBack reads "70 per cent, Upload, progress bar".
-- name: Custom node
-  text: Set the node's class name to `android.widget.ProgressBar` with `rangeInfo`.

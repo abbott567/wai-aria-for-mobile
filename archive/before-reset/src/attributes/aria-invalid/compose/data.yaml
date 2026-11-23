@@ -1,7 +1,0 @@
-rating: Exact
-api: '`semantics { error("...") }` + `TextField(isError = true)`'
-mechanism: state
-recommend: Use `TextField(isError = true)` with `semantics { error("...") }`. Check the import, since Kotlin's own `error()` throws.
-options:
-- name: Mark the field as an error
-  text: 'Pass `isError = true` to the `TextField` and add `Modifier.semantics { error(message) }`. TalkBack reads "Error: enter an email address in the correct format, craig@, edit box". Import `androidx.compose.ui.semantics.error`, not Kotlin''s `error()`, which throws. The error is read when the field is focused; it is not announced at the moment it appears, so if that matters also show the message in a polite live region or announce it.'

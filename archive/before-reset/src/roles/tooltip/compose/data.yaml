@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`TooltipBox` / `PlainTooltip`; no semantics role'
-mechanism: workaround
-recommend: Put the text in the trigger's content description; `TooltipBox` itself is silent.
-options:
-- name: Put the text in the content description
-  text: Add the tooltip text to the trigger's `contentDescription`; `TooltipBox` has no semantics of its own.

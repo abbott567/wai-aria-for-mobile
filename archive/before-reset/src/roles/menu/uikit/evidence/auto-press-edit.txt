@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-18
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Edit
-[focused] Edit, Button, Opens a menu
-[activated] Edit, Button, Opens a menu
-[moved away and back] Edit, Button, Opens a menu

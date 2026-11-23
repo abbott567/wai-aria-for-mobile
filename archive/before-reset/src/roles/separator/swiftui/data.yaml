@@ -1,7 +1,0 @@
-rating: None
-api: '`Divider` is hidden from VoiceOver'
-mechanism: none
-recommend: Nothing; `Divider` is already hidden.
-options:
-- name: Nothing to ask for
-  text: '`Divider` is already hidden from VoiceOver.'

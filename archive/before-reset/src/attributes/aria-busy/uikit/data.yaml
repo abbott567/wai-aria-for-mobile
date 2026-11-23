@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `.updatesFrequently` trait or an announcement
-mechanism: workaround
-recommend: Say it in the text and announce when loading ends. The `.updatesFrequently` trait only makes VoiceOver re-read a focused element.
-options:
-- name: Say it in the text, announce when done
-  text: 'Show "Loading" as visible text in the region and post `UIAccessibility.post(notification: .announcement, argument: "Results loaded")` when the content arrives. The `.updatesFrequently` trait adds nothing audible on its own.'

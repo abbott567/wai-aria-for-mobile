@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Notifications on switch"'
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'activation over AppleScript'
-  text: '"Notifications on switch"; after activation "off Notifications switch" at once'

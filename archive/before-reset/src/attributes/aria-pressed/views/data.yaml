@@ -1,7 +1,0 @@
-rating: Similar
-api: '`isChecked` on a checkable node, or `stateDescription`'
-mechanism: state / value
-recommend: Use `ToggleButton`, or `isChecked` on a checkable node; TalkBack calls it a switch.
-options:
-- name: Use ToggleButton
-  text: Use a `ToggleButton` widget, or set `isCheckable` and `isChecked` on a custom node. TalkBack reads "Bold on, switch".

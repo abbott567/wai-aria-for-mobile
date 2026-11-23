@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel via the in-app driver'
-  text: 'activating Delete item was followed by "Delete this item?, Heading", focus landing on the sheet''s heading'
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel, rebuilt probe'
-  text: 'activating Delete item was followed by "Delete this item?, Heading"'

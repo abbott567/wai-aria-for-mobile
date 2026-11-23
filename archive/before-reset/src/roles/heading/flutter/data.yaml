@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Semantics(headingLevel:)`; iOS `.header` trait, Android `setHeading()`. `header: true` alone gives neither (Flutter 3.50)'
-mechanism: state
-recommend: 'Set `headingLevel:`. `header: true` alone is not announced as a heading on either phone.'
-options:
-- name: Set a heading level
-  text: 'Pass `headingLevel:` to `Semantics`, for example `headingLevel: 2`; both phones then announce a heading. `header: true` alone does not: in Flutter 3.50 neither phone says "heading" for it. That includes the title of a Material `AppBar`, which sets only `header: true`.'

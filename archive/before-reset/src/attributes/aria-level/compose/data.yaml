@@ -1,7 +1,0 @@
-rating: Similar
-api: '`semantics { heading() }`, no level'
-mechanism: state
-recommend: Use `semantics { heading() }` on the text, not `clearAndSetSemantics`, which drops the text.
-options:
-- name: Mark it a heading
-  text: Add `Modifier.semantics { heading() }` to the `Text`. Use `semantics`, not `clearAndSetSemantics`, which would drop the text.

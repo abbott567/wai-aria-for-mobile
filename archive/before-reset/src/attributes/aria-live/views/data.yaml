@@ -1,7 +1,0 @@
-rating: Exact
-api: '`setAccessibilityLiveRegion(POLITE / ASSERTIVE)`'
-mechanism: state
-recommend: Set `setAccessibilityLiveRegion(POLITE)` or `ASSERTIVE` on the view whose text changes.
-options:
-- name: Make the view a live region
-  text: Call `ViewCompat.setAccessibilityLiveRegion(view, ACCESSIBILITY_LIVE_REGION_POLITE)` (or `ASSERTIVE`) on the view whose text changes. TalkBack announces each change without moving focus.

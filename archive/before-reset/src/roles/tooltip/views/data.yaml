@@ -1,7 +1,0 @@
-rating: Similar
-api: '`tooltipText` (API 26); TalkBack 17 speaks it after the role on focus and offers a long-press hint'
-mechanism: value
-recommend: Set `tooltipText`; TalkBack reads it after the role.
-options:
-- name: Set tooltipText
-  text: Set `tooltipText` (`View.setTooltipText`) on the view. TalkBack reads it after the role, "Info, button, Prices include VAT", and offers a long-press hint.

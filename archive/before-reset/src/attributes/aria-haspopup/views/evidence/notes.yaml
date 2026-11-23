@@ -1,7 +1,0 @@
-- date: 2026-09-25
-  device: 'Android 15 emulator, TalkBack 15.0'
-  text: '"Filters, button" then "Double-tap to activate" for a button with `setCanOpenPopup(true)`, identical to a plain button'
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"Options (Views), drop-down menu" with the hint "Double-tap to change" for a button with the `Spinner` class name; activating it opened a `PopupMenu` and TalkBack read "Rename, 1 of 2, in list, 2 items"'

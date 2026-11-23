@@ -1,9 +1,0 @@
-rating: Similar
-api: '`aria-checked` / `accessibilityState={{ checked }}`'
-mechanism: state
-reviewed_ios: 2026-11-21
-reviewed_android: 2026-11-21
-recommend: 'Use `aria-checked` or `accessibilityState={{ checked }}`; "mixed" is accepted. On iOS the state is spoken as value text after the role. With "mixed", give the control an `aria-label` too.'
-options:
-- name: Set the checked state
-  text: 'Add `aria-checked={value}` (or `accessibilityState={{ checked }}`), with `"mixed"` accepted. Android gets a checkable node; iOS reads "checked", "unchecked" or "mixed" as value text after the role. With `"mixed"`, also give the control an `aria-label`: on Android React Native 0.88 builds the description from that label and the word "mixed", so without one TalkBack reads "mixed, tick box" and no name. On Android TalkBack says nothing at the moment the box is ticked or unticked; the new state is read only when focus comes back to it. If the change must be heard at once, announce it.'

@@ -1,7 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-11
-# method: VoiceOver's last phrase, read over AppleScript; activated with VoiceOver's own action
-# target: Send me updates
-[focused] Send me updates ticked tickbox
-[activated] unticked Send me updates tickbox
-[moved away and back] Send me updates unticked tickbox

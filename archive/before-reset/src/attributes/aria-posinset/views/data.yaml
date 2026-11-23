@@ -1,7 +1,0 @@
-rating: Exact
-api: '`setCollectionInfo()` + `setCollectionItemInfo()`'
-mechanism: state
-recommend: Set `setCollectionInfo()` on the container and `setCollectionItemInfo()` on each item.
-options:
-- name: Set collection info
-  text: Call `setCollectionInfo(CollectionInfoCompat.obtain(rows, 1, false))` on the container's node and `setCollectionItemInfo(...)` with the row index on each item. TalkBack reads "Apples, 1 of 3, in list, 3 items".

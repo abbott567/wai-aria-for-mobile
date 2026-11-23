@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Modifier.selectable(role = Role.Tab)`; `Tab` composable sets it; `selectableGroup()` on the row'
-mechanism: state
-recommend: Use `TabRow` with `Tab`, or `selectable(role = Role.Tab)` in a `selectableGroup()`.
-options:
-- name: Use TabRow
-  text: Use `TabRow` with `Tab`; TalkBack reads "selected, Summary, tab, 1 of 2" and announces "selected" on change. For custom tabs use `selectable(role = Role.Tab)` in a `selectableGroup()`.

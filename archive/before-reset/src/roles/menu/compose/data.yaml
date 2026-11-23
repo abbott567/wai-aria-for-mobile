@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Role.DropdownList` on an `ExposedDropdownMenuBox` anchor; `DropdownMenuItem` is `Role.Button`, its checkbox and radio variants `Role.Checkbox` / `Role.RadioButton`; `DropdownMenu` itself sets no role'
-mechanism: state
-recommend: Use `DropdownMenu` with `DropdownMenuItem`; put `Role.DropdownList` on a custom trigger.
-options:
-- name: Use DropdownMenu
-  text: Use `DropdownMenu` with `DropdownMenuItem`; TalkBack lands on the first item when opened. Add `Role.DropdownList` to a custom trigger.

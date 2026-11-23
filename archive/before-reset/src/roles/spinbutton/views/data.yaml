@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `NumberPicker` widget, or `setRangeInfo()` + role description
-mechanism: workaround
-recommend: Use `NumberPicker`, or range info plus a role description on a custom node.
-options:
-- name: Use NumberPicker
-  text: Use `NumberPicker`, accepting that TalkBack reads it as three elements, a decrement button, an edit box with the value and an increment button. For a single adjustable element, set `rangeInfo` on a custom node with `ACTION_SET_PROGRESS` handled, which TalkBack reads as a slider.

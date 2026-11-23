@@ -1,7 +1,0 @@
-rating: Exact
-api: '`role="switch"` / `accessibilityRole="switch"` + `accessibilityState={{ checked }}`; on iOS RN applies the private switch trait'
-mechanism: state
-recommend: Use `role="switch"` with `accessibilityState={{ checked }}`; iOS gets the private switch trait.
-options:
-- name: Switch role with a checked state
-  text: Set `role="switch"` and `accessibilityState={{ checked }}`. iOS gets the switch trait.

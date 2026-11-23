@@ -1,9 +1,0 @@
-rating: Similar
-api: '`Role.DropdownList` on the trigger, as `ExposedDropdownMenuBox` does; `Modifier.selectable()` items in a `LazyColumn`'
-mechanism: state
-recommend: Use `ExposedDropdownMenuBox`, or `Role.DropdownList` on the trigger.
-options:
-- name: Use ExposedDropdownMenuBox
-  text: Use `ExposedDropdownMenuBox` with a read-only `TextField` as the anchor; TalkBack reads "United Kingdom, edit box, Country, drop-down menu".
-- name: Custom trigger
-  text: Add `Modifier.semantics { role = Role.DropdownList }` to the trigger and make each option `selectable`.

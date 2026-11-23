@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`BlockSemantics` / `ModalBarrier` hide what is behind, as `showDialog` does; `scopesRoute` + `namesRoute` name the route'
-mechanism: workaround
-recommend: Use `showDialog`, which sets `scopesRoute` and `namesRoute` and blocks what is behind. `BlockSemantics` does the same for a custom overlay.
-options:
-- name: Use showDialog
-  text: Present it with `showDialog`, which marks the route and blocks what is behind. For a custom overlay wrap the page in `BlockSemantics`.

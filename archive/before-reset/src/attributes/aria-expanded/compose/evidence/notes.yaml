@@ -1,7 +1,0 @@
-- date: 2026-10-01
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  text: '"Collapsed, collapsed, show details, button, double tap to activate, actions available, swipe up or swipe down and double tap to activate" with both the expand action and `stateDescription = "Collapsed"`; after activation "Expanded, expanded, show details, button..."; then "Delivery takes 3 to 5 days". The state was spoken once by TalkBack from the action and once from the description'
-- date: 2026-10-01
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'second pass'
-  text: 'actions only, "Collapsed, show details, actions only, button, double tap to activate, actions available, use tap with three fingers to view"; on activation only a muted beep, no announcement, until focus left and returned, then "Expanded, show details, actions only, button...". Actions plus stateDescription, "Collapsed, collapsed, show details, actions plus state description, button..."; on activation "Expanded" at once; on return "Expanded, expanded, ..."'

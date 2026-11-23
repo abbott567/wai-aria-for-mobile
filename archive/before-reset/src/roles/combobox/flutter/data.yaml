@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`SemanticsRole.comboBox`; Android `Spinner` class; iOS nothing'
-mechanism: state / none
-recommend: Use `SemanticsRole.comboBox`; Android gets a spinner, iOS nothing, so give the iOS side a hint.
-options:
-- name: Combo box role, with a hint for iOS
-  text: 'Use `SemanticsRole.comboBox`; Android reads a spinner, iOS nothing, so add `hint: "Opens a list"`.'

@@ -1,7 +1,0 @@
-rating: None
-api: none
-mechanism: none
-recommend: Nothing. Put the position in the label if it matters, or use a `UITableView`, which still does not announce position.
-options:
-- name: Put the position in the label
-  text: VoiceOver does not announce position in custom lists. If it matters, add it to the label, for example "Apples, 1 of 3".

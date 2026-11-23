@@ -1,8 +1,0 @@
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'from the Caption Panel, rebuilt probe'
-  text: '"Info (UIKit), Button, Prices include VAT"'
-- date: 2026-10-13
-  device: 'iPhone 16e, iOS 26.0, VoiceOver'
-  method: 'by ear with the Caption Panel, rebuilt probe'
-  text: 'after a double tap on Info (UIKit) the button label was re-read and nothing else; the hint plays on focus only. The probe now also reveals the text on tap'

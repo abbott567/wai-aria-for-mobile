@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityRole="tabbar"` maps to the iOS tab bar trait; `role="tablist"` / `accessibilityRole="tablist"` and `role="tab"` / `accessibilityRole="tab"` say nothing on iOS, where `accessibilityState={{ selected }}` is read as "selected"; `role="tabpanel"` is accepted and does nothing'
-mechanism: state / value
-recommend: Use `accessibilityRole="tabbar"` on the container for the iOS trait and `role="tab"` with `accessibilityState={{ selected }}` on items.
-options:
-- name: Tab bar on the container, tab on the items
-  text: Set `accessibilityRole="tabbar"` on the container for the iOS trait and `role="tab"` with `accessibilityState={{ selected }}` on each tab.

@@ -1,7 +1,0 @@
-rating: None
-api: none known
-mechanism: workaround
-recommend: Add it to the label or hint text.
-options:
-- name: Put required in the label or hint
-  text: Add it to the field's label or hint text.

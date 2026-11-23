@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`SemanticsRole.tabBar` / `.tab` / `.tabPanel` exist; neither mobile bridge reads them; `selected` marks the active tab'
-mechanism: workaround
-recommend: Use `selected:` on the active tab; the tab roles reach only the web.
-options:
-- name: Selected on the active tab
-  text: 'Pass `selected: true` to the active tab; the tab roles reach only the web.'

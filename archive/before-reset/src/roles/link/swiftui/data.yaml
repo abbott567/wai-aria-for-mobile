@@ -1,9 +1,0 @@
-rating: Exact
-api: '`Link`; `.accessibilityAddTraits(.isLink)`; the `link` attribute on an `AttributedString` for inline links'
-mechanism: state
-recommend: Use `Link`, or add `.isLink` to a custom element. Expect VoiceOver to say "Button, Link" for `Link`.
-options:
-- name: Use Link
-  text: Use `Link`; VoiceOver reads it as "button, link". For a link inside text, a markdown link in `Text` becomes its own element read as "link".
-- name: Custom element
-  text: Add `.accessibilityAddTraits(.isLink)` to a custom tappable element.

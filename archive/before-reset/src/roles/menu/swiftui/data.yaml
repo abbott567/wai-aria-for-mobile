@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`Menu`; no trait for custom'
-mechanism: state / none
-recommend: Use `Menu`.
-options:
-- name: Use Menu
-  text: Use `Menu`; VoiceOver reads "Edit, button, pop-up button" and lands on "Cut, button" when opened.

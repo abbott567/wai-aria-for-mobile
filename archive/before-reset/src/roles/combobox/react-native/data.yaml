@@ -1,7 +1,0 @@
-rating: Similar
-api: '`role="combobox"` / `accessibilityRole="combobox"`, read as "combo box" on Android and not at all on iOS; `accessibilityRole="dropdownlist"` exists too; `role="option"` is accepted, `"listbox"` is not'
-mechanism: state / none
-recommend: 'Use `role="combobox"` or `accessibilityRole="combobox"`. Android reads "combo box"; on iOS the role says nothing, so VoiceOver reads only the label.'
-options:
-- name: Combobox role
-  text: 'Set `role="combobox"` on the trigger and make the options selectable items. TalkBack reads "combo box". On iOS React Native 0.88 gives the role no trait and no words, so VoiceOver reads only the label, without even "button".'

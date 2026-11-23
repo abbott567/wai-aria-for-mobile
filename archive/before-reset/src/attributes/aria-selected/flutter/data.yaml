@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Semantics(selected:)`; iOS `.selected` trait, Android `setSelected()`'
-mechanism: state
-recommend: Set `selected:` on `Semantics`.
-options:
-- name: Set selected
-  text: 'Pass `selected: true` to the item''s `Semantics`.'

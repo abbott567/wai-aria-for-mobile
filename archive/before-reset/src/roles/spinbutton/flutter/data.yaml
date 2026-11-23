@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`SemanticsRole.spinButton` exists but does nothing on mobile; use the slider machinery'
-mechanism: workaround
-recommend: Use the slider machinery; the spin button role reaches only the web.
-options:
-- name: Use the slider machinery
-  text: Pass `value:` with `onIncrease` and `onDecrease`; the spin button role reaches only the web.

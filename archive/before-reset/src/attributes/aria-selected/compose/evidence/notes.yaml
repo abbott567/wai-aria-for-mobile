@@ -1,3 +1,0 @@
-- date: 2026-10-01
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  text: '"Selected, inbox, tab 1 of 2" and "Sent, tab 2 of 2, double tap to activate" for `selectable(role = Tab)` inside `selectableGroup()`; static in the probe'

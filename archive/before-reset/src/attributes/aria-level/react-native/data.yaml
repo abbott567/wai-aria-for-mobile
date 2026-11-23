@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityRole="header"`, no level'
-mechanism: state
-recommend: Use `role="heading"` or `accessibilityRole="header"`.
-options:
-- name: Heading role
-  text: Set `role="heading"` or `accessibilityRole="header"`.

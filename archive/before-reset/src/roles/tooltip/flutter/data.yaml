@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Semantics(tooltip:)`, which the `Tooltip` widget sets; appended to the iOS label, `setTooltipText()` on Android (API 28+)'
-mechanism: value
-recommend: Set `tooltip:`; it is appended to the iOS label and becomes Android's tooltip text.
-options:
-- name: Set tooltip
-  text: Pass `tooltip:` to `Semantics`; it is appended to the iOS label and becomes Android's tooltip text.

@@ -1,7 +1,0 @@
-rating: Similar
-api: '`.isSelected` trait or value'
-mechanism: state / value
-recommend: Add `.isSelected` to the current item.
-options:
-- name: Mark it selected
-  text: Add `.accessibilityAddTraits(.isSelected)` to the current item, and the kind of current to the label if it matters.

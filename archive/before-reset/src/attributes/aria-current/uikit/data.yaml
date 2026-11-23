@@ -1,7 +1,0 @@
-rating: Similar
-api: '`.selected` trait for the current tab or page; otherwise value text'
-mechanism: state / value
-recommend: Use the `.selected` trait on the current item; for anything that is not a selection, say it in the value.
-options:
-- name: Mark it selected
-  text: Add the `.selected` trait to the current item. VoiceOver reads "selected, Home, link". The kind of current (page, step, date) is not expressible; if it matters, add it to the label, for example "Home, current page".

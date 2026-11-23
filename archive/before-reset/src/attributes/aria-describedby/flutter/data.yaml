@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Semantics(hint:)`; iOS `accessibilityHint`, Android joins value, label and hint with commas into the content description, in that order; `tooltip:` is appended to the iOS label and becomes `setTooltipText()` on Android'
-mechanism: value
-recommend: Pass `hint:` to `Semantics`; iOS reads it as a hint, Android joins it after the label. Use `tooltip:` for text that should be part of the label on both.
-options:
-- name: Set the hint
-  text: 'Pass `hint: "Opens in a new window"` to `Semantics`. iOS reads it as a hint after the role; Android joins it after the label. If it must be part of the name on both, use `tooltip:` instead, which is appended to the label.'

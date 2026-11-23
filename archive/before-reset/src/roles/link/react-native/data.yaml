@@ -1,7 +1,0 @@
-rating: Exact
-api: '`role="link"` / `accessibilityRole="link"`'
-mechanism: state
-recommend: Use `role="link"` or `accessibilityRole="link"`.
-options:
-- name: Link role
-  text: Set `role="link"` (or `accessibilityRole="link"`).

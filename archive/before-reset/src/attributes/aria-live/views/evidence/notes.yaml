@@ -1,4 +1,0 @@
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: 'activating Add item (Views) was followed at once by "1 items in basket (Views)" from a polite live region on a `TextView`'

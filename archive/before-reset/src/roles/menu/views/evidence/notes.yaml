@@ -1,4 +1,0 @@
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: '"Edit (Views), button"; activating it opened a `PopupMenu` and TalkBack read "Cut, 1 of 3, in list, 3 items"'

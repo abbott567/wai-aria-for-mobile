@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Slider`; `.accessibilityAdjustableAction {}` on anything else'
-mechanism: state + action
-recommend: Use `Slider`.
-options:
-- name: Use Slider
-  text: Use `Slider`; VoiceOver reads the value and "adjustable".

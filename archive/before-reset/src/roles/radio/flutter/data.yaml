@@ -1,8 +1,0 @@
-rating: Similar
-to_hear_ios: 'Double tap "Express", wait three seconds and write down what is spoken. The machine heard nothing about the choice at the press, and "selected, Express, Button" on coming back.'
-api: '`Semantics(checked:, inMutuallyExclusiveGroup: true)`; Android `RadioButton` class, `SemanticsRole.radioGroup` becomes `RadioGroup`; iOS a plain button with no state from `checked:`, so `selected:` as well there; no group'
-mechanism: state
-recommend: 'Set `checked:` and `inMutuallyExclusiveGroup: true` on each item and `SemanticsRole.radioGroup` on the container; Android gets real radio buttons. On iOS also set `selected:`, or the chosen one is not announced.'
-options:
-- name: Checked in a mutually exclusive group, and selected on iOS
-  text: 'Pass `checked:` and `inMutuallyExclusiveGroup: true` to each option and `SemanticsRole.radioGroup` to the container. Android gets radio buttons. On iOS each is a plain button and `checked:` says nothing about it, so on iOS also pass `selected:` for the chosen one; VoiceOver then reads "selected".'

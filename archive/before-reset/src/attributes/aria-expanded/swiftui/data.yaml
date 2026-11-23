@@ -1,8 +1,0 @@
-rating: Similar
-to_hear: 'Double tap "Show details", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
-api: '`.accessibilityValue("Expanded")`'
-mechanism: value
-recommend: Use `.accessibilityValue("Expanded")` / `"Collapsed"` bound to the state.
-options:
-- name: Expose the state as the value
-  text: 'Add `.accessibilityValue(isExpanded ? "Expanded" : "Collapsed")` to the button, bound to the state. VoiceOver reads "Show details, collapsed, button" and announces "expanded" when it changes.'

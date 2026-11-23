@@ -1,7 +1,0 @@
-rating: Exact
-api: '`accessibilityViewIsModal = true`'
-mechanism: state
-recommend: Set `accessibilityViewIsModal = true` on the overlay and post `.screenChanged` with the first element.
-options:
-- name: Mark the overlay modal and move focus
-  text: 'On a custom overlay set `accessibilityViewIsModal = true` so VoiceOver ignores everything behind it, and post `UIAccessibility.post(notification: .screenChanged, argument: firstElement)` so focus lands inside. System alerts and sheets do this already.'

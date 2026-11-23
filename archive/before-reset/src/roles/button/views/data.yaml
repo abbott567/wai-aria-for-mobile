@@ -1,7 +1,0 @@
-rating: Exact
-api: '`className = Button::class.java.name` on the node; `Button` widget sets it'
-mechanism: state
-recommend: Use `Button`, or set the node's class name to `Button`.
-options:
-- name: Use Button or the Button class name
-  text: Use a `Button` widget, or set the node's class name to `android.widget.Button` on a custom clickable view. TalkBack reads "Save, button".

@@ -1,4 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Welcome slide" on entering the region, then "Welcome to the tour", "end of Welcome slide"'

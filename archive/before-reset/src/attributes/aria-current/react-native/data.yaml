@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityState={{ selected }}`'
-mechanism: state
-recommend: Use `accessibilityState={{ selected }}`.
-options:
-- name: Mark it selected
-  text: 'Add `accessibilityState={{ selected: true }}` to the current item.'

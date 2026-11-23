@@ -1,6 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-# A button with a description read after its name.
-Open report Opens in a new window button
-Opens in a new window

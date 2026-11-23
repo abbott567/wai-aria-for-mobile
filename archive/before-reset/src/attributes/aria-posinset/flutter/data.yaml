@@ -1,7 +1,0 @@
-rating: Workaround
-api: none explicit; the Android bridge sets collection info on scrollables itself
-mechanism: workaround
-recommend: Nothing explicit; the Android bridge sets collection info on scrollables, iOS gets nothing.
-options:
-- name: Put the position in the label
-  text: Add it to the label where it matters; the Android bridge sets collection info on scrollables itself, iOS gets nothing.

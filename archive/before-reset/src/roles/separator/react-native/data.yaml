@@ -1,7 +1,0 @@
-rating: None
-api: '`role="separator"` accepted, no `accessibilityRole` value'
-mechanism: none
-recommend: Nothing; `role="separator"` is accepted and silent.
-options:
-- name: Nothing to ask for
-  text: '`role="separator"` is accepted and silent.'

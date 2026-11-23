@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Image(contentDescription = ...)` or `semantics { role = Role.Image }`'
-mechanism: state
-recommend: Use `Image(contentDescription = ...)`; pass null for decoration.
-options:
-- name: Image with a content description
-  text: Pass `contentDescription` to `Image`; pass null for decoration.

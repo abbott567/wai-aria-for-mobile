@@ -1,7 +1,0 @@
-rating: Exact
-api: '`isEnabled = false`'
-mechanism: state
-recommend: Set `isEnabled = false`.
-options:
-- name: Disable the view
-  text: Set `isEnabled = false`. TalkBack reads "Submit, button, disabled" and keeps it focusable.

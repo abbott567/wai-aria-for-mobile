@@ -1,3 +1,0 @@
-- date: 2026-09-25
-  device: 'Android 15 emulator, TalkBack 15.0'
-  text: '"Standard, button" and "Express, button" inside a `ViewGroup` with `contentDescription` "Delivery options"; the group was never mentioned'

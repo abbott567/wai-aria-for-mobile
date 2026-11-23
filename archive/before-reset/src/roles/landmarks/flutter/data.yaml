@@ -1,7 +1,0 @@
-rating: None
-api: '`SemanticsRole.main` / `.navigation` / `.complementary` / `.contentInfo` exist; neither mobile bridge reads them'
-mechanism: none
-recommend: The landmark roles reach only the web; use headings.
-options:
-- name: Use headings instead
-  text: 'The landmark roles reach only the web; give each region''s title a `headingLevel:`.'

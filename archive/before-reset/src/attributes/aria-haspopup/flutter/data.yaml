@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `SemanticsRole.comboBox` and `.menu` become a `Spinner` on Android, nothing on iOS
-mechanism: workaround
-recommend: Use `SemanticsRole.comboBox` or `menu`, which Android speaks as a drop-down menu; on iOS put the outcome in the hint.
-options:
-- name: Combo box or menu role for Android, hint for iOS
-  text: 'Use `SemanticsRole.comboBox` or `menu`, which Android reads as a drop-down menu, and pass `hint: "Opens a menu"` for iOS.'

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`Modifier.toggleable(role = Role.Switch)`'
-mechanism: state
-recommend: Use `Switch`, or `toggleable(role = Role.Switch)` on a custom row.
-options:
-- name: Use Switch or the switch role
-  text: Use `Switch`, or `Modifier.toggleable(value = on, role = Role.Switch, onValueChange = ...)` on a custom row. TalkBack reads the switch and announces "Off" at once when toggled.

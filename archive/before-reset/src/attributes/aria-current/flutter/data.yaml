@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Semantics(selected:)`'
-mechanism: state
-recommend: Set `selected:`.
-options:
-- name: Mark it selected
-  text: 'Pass `selected: true` to the current item''s `Semantics`.'

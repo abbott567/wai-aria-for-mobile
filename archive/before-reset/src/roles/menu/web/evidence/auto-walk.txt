@@ -1,8 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-menu bar Edit
-Cut menu item (1 of 3)
-Copy menu item (2 of 3)
-Paste menu item (3 of 3)
-end of menu bar

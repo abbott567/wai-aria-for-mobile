@@ -1,7 +1,0 @@
-rating: Similar
-api: '`Role.ValuePicker`, which expects scroll events; `progressSemantics` + `setProgress`'
-mechanism: state + action
-recommend: Use `progressSemantics` with `setProgress`; the value picker role is spoken as slider.
-options:
-- name: Progress semantics with setProgress
-  text: Add `Modifier.progressSemantics(value, range, steps)` and `semantics { setProgress { ...; true } }`; TalkBack reads it as a slider. The value picker role is also spoken as slider.

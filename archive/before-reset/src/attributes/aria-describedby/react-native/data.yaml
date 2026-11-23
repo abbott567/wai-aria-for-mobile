@@ -1,7 +1,0 @@
-rating: Similar
-api: '`accessibilityHint`'
-mechanism: value
-recommend: Use `accessibilityHint`. It maps to the iOS hint; on Android it is appended to the description.
-options:
-- name: Set the hint
-  text: Add `accessibilityHint="Opens in a new window"`. On iOS it is read after the role as a hint; on Android it is appended to the description.

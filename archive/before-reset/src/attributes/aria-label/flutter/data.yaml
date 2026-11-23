@@ -1,9 +1,0 @@
-rating: Exact
-api: '`Semantics(label:)`; iOS `accessibilityLabel`, Android `contentDescription`'
-mechanism: state
-reviewed_ios: 2026-11-20
-reviewed_android: 2026-11-20
-recommend: Pass `label:` to `Semantics`; it becomes the iOS label and the Android content description.
-options:
-- name: Set the label
-  text: 'Wrap the widget in `Semantics(label: "Search")`. It becomes the iOS label and the Android content description.'

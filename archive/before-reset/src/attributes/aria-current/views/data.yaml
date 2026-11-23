@@ -1,7 +1,0 @@
-rating: Similar
-api: '`isSelected`'
-mechanism: state
-recommend: Set `isSelected`.
-options:
-- name: Mark it selected
-  text: Set `isSelected = true` on the current item. TalkBack reads "selected"; add the kind of current to the content description if it matters.

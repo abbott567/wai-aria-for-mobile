@@ -1,8 +1,0 @@
-rating: Similar
-to_hear: 'Double tap "Bold", wait three seconds and write down what is spoken. Then swipe away and back and write down how it reads now. The only result so far is by ear from 25 Sep 2026.'
-api: '`.isToggle` trait + value (iOS 17+)'
-mechanism: state
-recommend: Add `.isToggle` and bind the value to "On" or "Off".
-options:
-- name: Toggle trait with On and Off
-  text: 'Add `.accessibilityAddTraits(.isToggle)` and `.accessibilityValue(isOn ? "On" : "Off")`. VoiceOver reads "Bold, switch button, on".'

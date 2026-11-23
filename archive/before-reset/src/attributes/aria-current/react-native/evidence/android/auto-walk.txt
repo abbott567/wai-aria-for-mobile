@@ -1,9 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-18
-# method: TalkBack's own log; focus moved by the instrumentation walker
-selected. Home. Link
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
-Orders. Link
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.
-Account. Link
-(hint) Double-tap to open link. Actions available; use Tap with three fingers to view.

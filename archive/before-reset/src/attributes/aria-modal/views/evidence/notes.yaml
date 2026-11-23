@@ -1,4 +1,0 @@
-- date: 2026-10-13
-  device: 'Pixel 9a, Android 17, TalkBack 17.0.1'
-  method: 'from TalkBack''s log, rebuilt probe'
-  text: 'activating Delete item (Views) was followed by "This cannot be undone.", the `AlertDialog` message, with focus inside the dialog'

@@ -1,7 +1,0 @@
-rating: Exact
-api: '`semantics { liveRegion = LiveRegionMode.Polite }`'
-mechanism: state
-recommend: Add `semantics { liveRegion = LiveRegionMode.Polite }` and set `contentDescription` to the same text, otherwise a text change alone does not announce.
-options:
-- name: Make the composable a live region
-  text: Add `Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = text }` to the `Text`, with the content description set to the same string, because a text change on its own does not trigger the announcement. Use `LiveRegionMode.Assertive` to interrupt.

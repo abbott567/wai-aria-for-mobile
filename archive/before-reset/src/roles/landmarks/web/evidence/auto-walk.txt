@@ -1,4 +1,0 @@
-# device: Safari on macOS, VoiceOver
-# date: 2026-10-13
-# method: VoiceOver's last phrase, read over AppleScript as the cursor moved
-# Landmarks. This page has a header, nav, main and footer around it; use the rotor or landmark navigation.

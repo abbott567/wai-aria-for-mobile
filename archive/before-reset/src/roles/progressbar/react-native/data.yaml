@@ -1,7 +1,0 @@
-rating: Similar
-api: '`role="progressbar"` / `accessibilityRole="progressbar"` + `accessibilityValue`; on iOS this is the updates-frequently trait and the value as a percentage, with no words for the role'
-mechanism: state / value
-recommend: 'Use `accessibilityRole="progressbar"` with `accessibilityValue`. Android reads "progress bar"; iOS reads the value as a percentage and no role.'
-options:
-- name: Progressbar role with a value
-  text: 'Set `accessibilityRole="progressbar"` and `accessibilityValue`. TalkBack reads the value and "progress bar". On iOS it gets the updates-frequently trait and VoiceOver reads the label and the value as a percentage, such as "Upload, 70%", with no "progress bar".'

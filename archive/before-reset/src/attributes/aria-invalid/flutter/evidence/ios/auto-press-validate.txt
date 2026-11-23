@@ -1,7 +1,0 @@
-# device: iPhone 16e, iOS 27.0.1, VoiceOver
-# date: 2026-11-19
-# method: VoiceOver's Caption Panel, read by OCR; activated by the in-app driver, not by a double tap
-# target: Validate
-[focused] Validate, Button
-[activated] Enter an email address in the correct format
-[moved away and back] Validate, Button

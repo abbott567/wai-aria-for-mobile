@@ -1,7 +1,0 @@
-rating: Exact
-api: '`.button` trait; `UIButton` sets it'
-mechanism: state
-recommend: Use `UIButton`, or the `.button` trait on a custom view.
-options:
-- name: Use UIButton or the button trait
-  text: Use a `UIButton`, or add the `.button` trait to a custom tappable view. VoiceOver reads "Save, button".

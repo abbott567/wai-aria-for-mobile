@@ -1,7 +1,0 @@
-# device: Pixel 9a, Android 17, TalkBack 17.1.0
-# date: 2026-11-18
-# method: TalkBack's own log; focus moved by the instrumentation walker
-selected. Summary. Tab. 1 of 2. In list. 2 items
-Items. Tab. 2 of 2
-(hint) Double-tap to select
-Two items, £2.70. Out of list

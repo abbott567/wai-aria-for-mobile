@@ -1,7 +1,0 @@
-rating: Workaround
-api: '`accessibilityTraversalAfter` / `Before`'
-mechanism: workaround
-recommend: Use `accessibilityTraversalAfter` to place the panel after its button.
-options:
-- name: Order the elements
-  text: Set `accessibilityTraversalAfter` on the panel to the button's id so TalkBack reads it next.

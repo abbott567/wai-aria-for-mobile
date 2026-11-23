@@ -1,7 +1,0 @@
-rating: Similar
-api: '`className = Spinner::class.java.name` for the trigger, which TalkBack 15 announces as "Drop down list" with a "Double-tap to change" hint (device test 25 Sep 2026); `ListView` + `isSelected` items for the list'
-mechanism: state
-recommend: Use `Spinner`, or set a custom trigger's class name to `Spinner`.
-options:
-- name: Use Spinner or the Spinner class name
-  text: Use a `Spinner`, or set a custom trigger's node class name to `android.widget.Spinner`. TalkBack reads "drop-down menu" and offers "double-tap to change". Give each option a selected state.

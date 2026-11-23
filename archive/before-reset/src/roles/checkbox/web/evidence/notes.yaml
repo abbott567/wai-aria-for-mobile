@@ -1,8 +1,0 @@
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'from VoiceOver''s last phrase over AppleScript'
-  text: '"Send me updates ticked tickbox"'
-- date: 2026-10-11
-  device: 'Safari on macOS with VoiceOver'
-  method: 'activation over AppleScript'
-  text: '"Send me updates ticked tickbox"; after activation "unticked Send me updates tickbox" at once'

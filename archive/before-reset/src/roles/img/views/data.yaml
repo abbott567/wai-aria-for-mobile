@@ -1,7 +1,0 @@
-rating: Exact
-api: '`className = ImageView::class.java.name`'
-mechanism: state
-recommend: Use `ImageView` with a content description; `importantForAccessibility = no` on decoration.
-options:
-- name: Image with a content description
-  text: Use `ImageView` with a `contentDescription`; set `importantForAccessibility = no` on decoration.

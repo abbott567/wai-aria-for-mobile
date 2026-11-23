@@ -1,7 +1,0 @@
-rating: Workaround
-api: none; `.updatesFrequently` trait or an announcement
-mechanism: workaround
-recommend: 'As UIKit: visible text, then an announcement when the content arrives.'
-options:
-- name: Say it in the text, announce when done
-  text: Show "Loading" as visible text and post `AccessibilityNotification.Announcement("Results loaded").post()` when the content arrives.

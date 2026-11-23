@@ -1,7 +1,0 @@
-rating: None
-api: '`Semantics(expanded:)` + `onExpand` / `onCollapse`; Android gets the expand / collapse actions, and `setExpandedState()` on API 36+; the iOS bridge ignores it'
-mechanism: action / none
-recommend: Set `expanded:` with `onExpand` and `onCollapse`. Only Android hears it, and only as actions below API 36; on iOS nothing is conveyed, so put the state in the label.
-options:
-- name: Set expanded, and put it in the label for iOS
-  text: Pass `expanded:` with `onExpand` and `onCollapse` to `Semantics`. Only Android hears it, as actions; the iOS bridge ignores it entirely, so also put "collapsed" or "expanded" in the `value:` so VoiceOver has something to read.

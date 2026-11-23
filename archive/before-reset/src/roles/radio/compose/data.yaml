@@ -1,8 +1,0 @@
-rating: Exact
-to_hear: 'Double tap "Express". Write down whether "selected" is spoken, and whether the other option is then heard as "not selected".'
-api: '`Modifier.selectable(role = Role.RadioButton)`; `Modifier.selectableGroup()` on the parent'
-mechanism: state
-recommend: Use `selectable(role = Role.RadioButton)` on each item inside `selectableGroup()`.
-options:
-- name: Selectable with the radio role in a group
-  text: Use `Modifier.selectable(selected = ..., role = Role.RadioButton, onClick = ...)` on each option inside a container with `Modifier.selectableGroup()`. TalkBack reads "selected, Standard, radio button, 1 of 2".
