@@ -12,7 +12,7 @@ A field or control often has visible text nearby which could act as its name. As
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
-| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [Workaround](#jetpack-compose) | [Workaround](#react-native) | [None](#flutter) |
+| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [Workaround](#jetpack-compose) | [Workaround](#react-native) | [Workaround](#flutter) |
 
 ## Values
 
@@ -275,7 +275,7 @@ Docs:
 
 ### Flutter
 
-**None**: Nothing links one widget to another. Put the label in the field itself.
+**Workaround**: There is no API to link one element to another. Put the label in the field itself instead.
 
 Wrap the field in `Semantics(label: ...)` with the visible label's text.
 
@@ -298,7 +298,7 @@ Row(
 
 **Named by two text elements**
 
-Not tested yet.
+TalkBack announces "Amount", then "Edit box, Amount in pounds, double tap to edit text" for the field, followed by its usual hints, then "In pounds". VoiceOver announces "Amount", then "Amount in pounds, text field, double tap to edit", then "In pounds".
 
 Do:
 ```dart
@@ -324,7 +324,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example in Flutter on both phones, in Android Views, and on the web.
+Still to test: the "Named by two text elements" example in Android Views and on the web.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -332,11 +332,11 @@ Still to test: the "Named by two text elements" example in Flutter on both phone
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 22 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
-| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
+| iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
-| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
+| Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label).
 

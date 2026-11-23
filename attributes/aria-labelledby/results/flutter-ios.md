@@ -1,6 +1,6 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: 2026-11-21
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -13,7 +13,9 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount
+- Amount in pounds, text field, double tap to edit
+- In pounds
 
 ## 2. Double tap each field and wait for the keyboard
 
@@ -23,7 +25,9 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Insertion point at end
+
+> Note: the first double tap into this field announced more than "Insertion point at end", but it was missed and could not be heard again. It is taken to be the same as in the other iPhone apps
 
 ## 3. Swipe away and come back to each field
 
@@ -33,7 +37,7 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount in pounds, text field, is editing, insertion point at start
 
 ## 4. Double tap each label that can be focused on its own, and wait three seconds
 
@@ -43,4 +47,5 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount
+- In pounds
