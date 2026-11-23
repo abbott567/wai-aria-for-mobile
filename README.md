@@ -4,7 +4,7 @@
 
 ## What it covers
 
-Four attributes, each tested by hand on an iPhone, a Pixel and a Mac:
+Five attributes, each tested by hand on an iPhone, a Pixel and a Mac:
 
 | Attribute | Finished |
 | --- | --- |
@@ -12,6 +12,7 @@ Four attributes, each tested by hand on an iPhone, a Pixel and a Mac:
 | [`aria-labelledby`](attributes/aria-labelledby/README.md) | 23 November 2026 |
 | [`aria-hidden`](attributes/aria-hidden/README.md) | 23 November 2026 |
 | [`aria-checked`](attributes/aria-checked/README.md) | 23 November 2026 |
+| [`aria-expanded`](attributes/aria-expanded/README.md) | 23 November 2026 |
 
 Six frameworks: **UIKit** and **SwiftUI** on iOS, **Android Views** and **Jetpack Compose** on Android, and **React Native** and **Flutter** on both.
 

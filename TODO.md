@@ -1,16 +1,15 @@
 # To do
 
-The MVP covers four attributes, on all six frameworks and the web: [`aria-label`](attributes/aria-label/README.md), [`aria-labelledby`](attributes/aria-labelledby/README.md), [`aria-hidden`](attributes/aria-hidden/README.md) and [`aria-checked`](attributes/aria-checked/README.md).
+The MVP covers four attributes, on all six frameworks and the web: [`aria-label`](attributes/aria-label/README.md), [`aria-labelledby`](attributes/aria-labelledby/README.md), [`aria-hidden`](attributes/aria-hidden/README.md) and [`aria-checked`](attributes/aria-checked/README.md). Since then, [`aria-expanded`](attributes/aria-expanded/README.md) is done too.
 
 Everything below is not covered yet, on any framework. Each one is done for all six frameworks and the web together, through the four points of ["done"](CONTRIBUTING.md#what-done-means-for-one-attribute). Deprecated attributes and roles are left out.
 
 What counts as common comes from the [HTTP Archive Web Almanac 2025](https://almanac.httparchive.org/en/2025/accessibility): its top 10 ARIA attributes and top 10 ARIA roles, by how many pages use them. The figure after each is the share of pages in its mobile crawl.
 
-## Now: common attributes (7)
+## Now: common attributes (6)
 
-The rest of the top 10 attributes. The other three, `aria-label`, `aria-hidden` and `aria-labelledby`, are done.
+The rest of the top 10 attributes. The other four, `aria-label`, `aria-hidden`, `aria-labelledby` and `aria-expanded`, are done.
 
-- [ ] `aria-expanded` (38%)
 - [ ] `aria-controls` (33%)
 - [ ] `aria-live` (32%)
 - [ ] `aria-current` (29%)

@@ -21,7 +21,9 @@ Do each test and write down what is said. Use the Mobile set in the eight phone 
 Every app has the same three examples:
 
 1. Collapsed or expanded: "Delivery options", a button that starts collapsed. Each press shows or hides "Standard delivery takes 3 to 5 working days." just below it.
+
 2. Not set: "Contact us", a plain button that shows or hides nothing.
+
 3. Don't: leave the state off: "Returns policy", a button with an arrow that turns as it shows or hides "You can return an item within 30 days.", but no state given to the screen reader. It is a mistake shown on purpose, so that what goes wrong can be heard.
 
 Every test covers every example, in the order they are on the screen, with each example under its caption.
