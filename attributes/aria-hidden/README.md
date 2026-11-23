@@ -56,7 +56,7 @@ Every app also shows a mistake, under the caption "Don't: hide a control": a "Sa
 
 Each option below is guidance on how to implement similar behaviours to `aria-hidden` on each mobile framework. Every "Do" example is the code in the test app for that framework. What a screen reader announces is quoted from the [test results](#test-results).
 
-An example that has not been tested yet says so. The ratings are from 21 November 2026, when the apps showed a hidden star only.
+The ratings are from 21 November 2026, when the apps showed a hidden star only, and are to be confirmed.
 
 ### iOS
 
@@ -243,7 +243,7 @@ Set `importantForAccessibility` on the view. `IMPORTANT_FOR_ACCESSIBILITY_NO` hi
 
 **Hidden image**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching the star announces nothing.
 
 Do:
 ```kotlin
@@ -256,7 +256,7 @@ ImageView(context).apply {
 
 **Hidden text**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching "New" announces nothing.
 
 Do:
 ```kotlin
@@ -268,7 +268,7 @@ TextView(context).apply {
 
 **Hidden with everything inside it**
 
-Not tested yet.
+TalkBack announces "Featured item". Touching the star or "New" announces nothing.
 
 Do:
 ```kotlin
@@ -281,7 +281,7 @@ LinearLayout(context).apply {
 
 **Set to not hidden**
 
-Not tested yet.
+TalkBack announces "Star, image", then "Featured item". Touching the star announces "Star, image".
 
 Do:
 ```kotlin
@@ -290,12 +290,21 @@ star.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
 
 **Not set**
 
-Not tested yet. The star with its `contentDescription`, and nothing else set.
+TalkBack announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announces "Star, image".
+
+Do:
+```kotlin
+ImageView(context).apply {
+    setImageResource(android.R.drawable.star_big_on)
+    contentDescription = "Star"
+}
+```
 
 **Not set, with no name**
 
-Not tested yet. A star with no name and nothing set.
+A star with no name and nothing set. TalkBack announces only "Featured item", and touching the star announces nothing, so a decorative image with no `contentDescription` needs nothing doing to it.
 
+Do:
 ```kotlin
 ImageView(context).apply {
     setImageResource(android.R.drawable.star_big_on)
@@ -304,7 +313,7 @@ ImageView(context).apply {
 
 **Don't: hide a control**
 
-Not tested yet.
+Do not hide a control, as TalkBack cannot reach it at all, so all of its functionality is lost for TalkBack users. When tested in November 2026, TalkBack announced only "Featured item", and touching the "Save" button announced nothing.
 
 Don't:
 ```kotlin
@@ -416,7 +425,7 @@ Add `aria-hidden` to the element, with `true` or `false`. React Native has no ic
 
 **Hidden image**
 
-TalkBack announces "Featured item". Touching the star announces nothing. VoiceOver has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching the star announces nothing on either phone.
 
 Do:
 ```tsx
@@ -425,7 +434,7 @@ Do:
 
 **Hidden text**
 
-TalkBack announces "Featured item". Touching "New" announces nothing. VoiceOver has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching "New" announces nothing on either phone.
 
 Do:
 ```tsx
@@ -434,7 +443,7 @@ Do:
 
 **Hidden with everything inside it**
 
-TalkBack announces "Featured item". Touching the star or "New" announces nothing. VoiceOver has not been tested yet.
+VoiceOver and TalkBack both announce "Featured item". Touching the star or "New" announces nothing on either phone.
 
 Do:
 ```tsx
@@ -446,7 +455,7 @@ Do:
 
 **Set to not hidden**
 
-TalkBack announces "Star, image", then "Featured item". Touching the star announces "Star, image". VoiceOver has not been tested yet.
+TalkBack announces "Star, image", then "Featured item". VoiceOver announces "Star", without "image", then "Featured item". Touching the star announces the same as swiping to it, on both phones.
 
 Do:
 ```tsx
@@ -455,7 +464,7 @@ Do:
 
 **Not set**
 
-TalkBack announces "Star, image", then "Featured item", the same as when set to not hidden. Touching the star announces "Star, image". VoiceOver has not been tested yet.
+TalkBack announces "Star, image", then "Featured item", and VoiceOver "Star", then "Featured item": on both phones, the same as when set to not hidden. Touching the star announces the same as swiping to it.
 
 Do:
 ```tsx
@@ -464,15 +473,16 @@ Do:
 
 **Not set, with no name**
 
-A star with no name and nothing set. TalkBack announces only "Featured item", and touching the star announces nothing. VoiceOver has not been tested yet.
+A star with no name and nothing set. VoiceOver and TalkBack both announce only "Featured item", and touching the star announces nothing, so a decorative image with no `alt` needs nothing doing to it on either phone.
 
+Do:
 ```tsx
 <Image source={star} />
 ```
 
 **Don't: hide a control**
 
-Do not hide a control, as TalkBack cannot reach it at all, so all of its functionality is lost for TalkBack users. When tested in November 2026, TalkBack announced only "Featured item", and touching the "Save" button announced nothing. VoiceOver has not been tested yet.
+Do not hide a control, as neither screen reader can reach it at all, so all of its functionality is lost for screen reader users. When tested in November 2026, VoiceOver and TalkBack both announced only "Featured item", and touching the "Save" button announced nothing.
 
 Don't:
 ```tsx
@@ -581,17 +591,15 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example in Android Views, and in React Native on the iPhone.
-
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
 | iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | 23 Nov 2026 |
-| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
+| iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | 23 Nov 2026 |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 23 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 23 Nov 2026 |
-| Android, Android Views, TalkBack | [results/views.md](results/views.md) | Not tested yet |
+| Android, Android Views, TalkBack | [results/views.md](results/views.md) | 23 Nov 2026 |
 | Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 23 Nov 2026 |
 

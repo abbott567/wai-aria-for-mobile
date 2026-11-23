@@ -45,3 +45,12 @@ Each one says where it was heard, what was heard, the likely cause where there i
 - **Likely cause:** the app does not list the languages it is written in, so Flutter treats it as American English and tells the phone so. That much was read from Flutter's own code. That TalkBack then changes voice was heard, not traced.
 - **Recorded in:** [the test by hand](attributes/aria-label/results/flutter-android.md).
 - **Where it stands:** decided on 20 November. The app is left as Flutter makes it. The trap had been written up at the top of the Flutter cheat sheet, which is now in the [archive](archive/before-reset/dist/cheat-sheets/flutter.md); it needs a new home in the guide.
+
+## An image with a name is not called an image in Flutter, or in React Native on the iPhone
+
+- **Where:** the aria-hidden screen, 23 November 2026. ARIA Flutter on the iPhone and the Pixel, and ARIA React Native on the iPhone. iPhone 16e, iOS 27.0.1, VoiceOver; Pixel 9a, Android 17, TalkBack 17.1.0.
+- **What was heard:** a star with the name "Star" was read as "Star", with nothing after it. The same star was read as "Star, image" on the web, in SwiftUI, UIKit, Jetpack Compose and Android Views, and in React Native on the Pixel.
+- **Likely cause, not confirmed:** Flutter's `Icon` and React Native's `Image` with `alt` give the screen reader a name but not the role of an image, apart from React Native on Android.
+- **Why it matters:** someone using a screen reader is not told it is an image. That is about the image's role, not about hiding, so it is not on the aria-hidden page.
+- **Recorded in:** the tests by hand for [Flutter on the iPhone](attributes/aria-hidden/results/flutter-ios.md), [Flutter on the Pixel](attributes/aria-hidden/results/flutter-android.md) and [React Native on the iPhone](attributes/aria-hidden/results/react-native-ios.md).
+- **Where it stands:** logged only.

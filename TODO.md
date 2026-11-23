@@ -57,13 +57,13 @@ Found in testing, and already on the page:
 
 - [x] **Values.** The values are `true`, `false` and not set. Agreed on 23 November: every app shows five examples beside the text "Featured item", "Hidden image", "Hidden text", "Hidden with everything inside it", "Set to not hidden" and "Not set", and a sixth, "Don't: hide a control", a hidden "Save" button. Every star has the name "Star", so it would be read if nothing hid it. Added the same day: "Not set, with no name", a star with no name and nothing set, like an image with no `alt` on the web, to show whether a decorative image needs hiding at all.
 - [x] **Every app shows every value.** All six apps and the web page have all seven examples, in that order, since 23 November. Each was seen on screen on the Pixel; the iPhone apps were started and stayed running.
-- [ ] **Tested by hand in all nine places.** Two tests, each going through all six examples in the order they are on the screen:
+- [x] **Tested by hand in all nine places.** Two tests, each going through every example in the order they are on the screen. All nine places were tested on 23 November:
   - [x] iPhone, SwiftUI: done on 23 November
   - [x] iPhone, UIKit: done on 23 November
-  - [ ] iPhone, React Native: not on the phone at the moment, so ask Claude to swap it in
+  - [x] iPhone, React Native: done on 23 November
   - [x] iPhone, Flutter: done on 23 November
   - [x] Pixel, Jetpack Compose: done on 23 November, with the rebuilt "Hidden with everything inside it"
-  - [ ] Pixel, Android Views
+  - [x] Pixel, Android Views: done on 23 November
   - [x] Pixel, React Native: done on 23 November
   - [x] Pixel, Flutter: done on 23 November
   - [x] Mac, Safari: done on 23 November
