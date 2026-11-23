@@ -1,6 +1,6 @@
 ---
 device: Pixel 9a, Android 17, TalkBack 17.1.0
-date: 2026-11-21
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -13,7 +13,9 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount
+- Amount in pounds, edit box for Amount, double tap to edit text, double tap and hold to long press, actions available, use tap with three fingers to view
+- In pounds
 
 ## 2. Double tap each field and wait for the keyboard
 
@@ -25,17 +27,17 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+- Amount in pounds
 
 ## 3. Swipe away and come back to each field
 
 ### Named by one text element
 
-- Editing, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
+- Editing, Postcode, edit box for Postcode, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ### Named by two text elements
 
-*Not tested*
+- Editing, Amount in pounds, edit box for Amount, double tap and hold to long press, actions available, use tap with three fingers to view
 
 ## 4. Double tap each label that can be focused on its own, and wait three seconds
 
@@ -45,4 +47,6 @@ method: Swiping to focus and using double tap to activate
 
 ### Named by two text elements
 
-*Not tested*
+*No announcement*
+
+> Note: double tapping "Amount" and double tapping "in pounds" both gave no announcement

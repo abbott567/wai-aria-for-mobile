@@ -8,11 +8,11 @@ A field or control often has visible text nearby which could act as its name. As
 
 **On the web:** Names an element from the text of one or more other elements, such as a visible label beside a field.
 
-**On mobile:** Only Android Views has a real link between a label and a field. In SwiftUI, `LabeledContent` names a field from one label, but not from two. Everywhere else the name has to be written into the field itself.
+**On mobile:** Android Views has a real link between a label and a field, and React Native has one on Android for a single label. In SwiftUI, `LabeledContent` names a field from one label, but not from two. Everywhere else the name has to be written into the field itself.
 
 | UIKit | SwiftUI | Android Views | Jetpack Compose | React Native | Flutter |
 | --- | --- | --- | --- | --- | --- |
-| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [None](#jetpack-compose) | [None](#react-native) | [None](#flutter) |
+| [Workaround](#uikit) | [Workaround](#swiftui) | [Exact](#android-views) | [None](#jetpack-compose) | [Workaround](#react-native) | [None](#flutter) |
 
 ## Values
 
@@ -227,7 +227,7 @@ Docs: [Jetpack Compose: TextField](https://developer.android.com/reference/kotli
 
 ### React Native
 
-**None**: `aria-labelledby` exists, but it works on Android only. On iOS nothing links a label to a field. For this reason, the rating is marked as "none", as support is not available on both platforms.
+**Workaround**: On Android, `aria-labelledby` links a field to one label. On iOS nothing links them, so the name has to be written into the field with `accessibilityLabel`. A name made from more than one text has to be written in on both phones, because Android only links the first one.
 
 Give the label a `nativeID` and set `aria-labelledby` to it on the field, which names the field on Android. Also set `accessibilityLabel` on the field to the same text, which names it on iOS.
 
@@ -250,7 +250,9 @@ Do:
 
 `aria-labelledby` takes one id, so the list of two goes in `accessibilityLabelledBy`. React Native's own source says that on Android only the first id in the list is used.
 
-VoiceOver announces "Amount in pounds, text field, double tap to edit" for the field. TalkBack has not been tested yet.
+VoiceOver announces "Amount in pounds, text field, double tap to edit" for the field. TalkBack announces "Amount in pounds, edit box for Amount, double tap to edit text", followed by its usual hints.
+
+On Android, the announcement "Edit box for Amount" shows that Android will only link the field to the first ID. "In pounds" is only announced because it is also written into `accessibilityLabel`.
 
 Do:
 ```tsx
@@ -320,7 +322,7 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: the "Named by two text elements" example in Flutter on the iPhone, in all four Android apps and on the web.
+Still to test: the "Named by two text elements" example in Flutter on both phones, in Jetpack Compose and Android Views, and on the web.
 
 | Platform | Results | Date |
 | --- | --- | --- |
@@ -331,7 +333,7 @@ Still to test: the "Named by two text elements" example in Flutter on the iPhone
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | 21 Nov 2026 |
 | Android, Jetpack Compose, TalkBack | [results/compose.md](results/compose.md) | 21 Nov 2026 |
 | Android, Android Views, TalkBack | [results/views.md](results/views.md) | 21 Nov 2026 |
-| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 21 Nov 2026 |
+| Android, React Native, TalkBack | [results/react-native-android.md](results/react-native-android.md) | 23 Nov 2026 |
 | Android, Flutter, TalkBack | [results/flutter-android.md](results/flutter-android.md) | 21 Nov 2026 |
 
 Source: [Appt accessibility-label](https://github.com/appt-org/accessibility-code-examples/tree/main/accessibility-label).

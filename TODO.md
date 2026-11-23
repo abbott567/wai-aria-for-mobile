@@ -35,7 +35,7 @@ Finished on 22 November. Its page is the model for the others.
   - [ ] iPhone, Flutter: not on the phone at the moment, so ask Claude to swap it in
   - [ ] Pixel, Jetpack Compose
   - [ ] Pixel, Android Views
-  - [ ] Pixel, React Native
+  - [x] Pixel, React Native: done on 23 November
   - [ ] Pixel, Flutter
   - [ ] Mac, Safari
 - [ ] **Page and ratings.** The page has the code for both examples. Each "Not tested yet" on it is waiting for the tests above. Ratings to confirm once "Amount" has been heard.
@@ -44,6 +44,7 @@ Found in testing, and already on the page:
 
 - **SwiftUI:** pairing a label with a field does not name the field. Decided on 21 November: the pairing stays as a warning.
 - **React Native:** on the Pixel the field says its name twice, because the advice sets it two ways. The page says so.
+- **React Native, two text elements:** on the Pixel only the first text is linked: "Amount in pounds, edit box for Amount". Heard on 23 November. Decided the same day: React Native is rated "Workaround", not "None", because the name is carried on both phones by writing it in, as in UIKit. Flutter and Compose are rated "None" for much the same thing: look at them again once their "Amount" results are in.
 - **SwiftUI, two text elements:** putting "in pounds" beside the field inside `LabeledContent` leaves the field with no name. Heard on 22 November. It is now a "Don't", in the app and on the page. Agreed on 22 November: the app's "Named by two text elements" now writes the name into the field, as UIKit does. Heard working on 22 November. Decided the same day: SwiftUI is rated "Workaround", not "Exact", because it does not behave exactly like `aria-labelledby`.
 
 ## aria-hidden
