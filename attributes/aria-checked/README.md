@@ -114,7 +114,7 @@ Add `.accessibilityAddTraits(.isToggle)` and set `.accessibilityValue()` to "che
 
 **Ticked or not ticked**
 
-Not tested yet.
+VoiceOver announces "Agree to terms, switch button checked, double tap to toggle setting". After a double tap it announces "Unchecked", and after another, "Checked".
 
 Do:
 ```swift
@@ -127,7 +127,7 @@ Button { agreed.toggle() } label: {
 
 **Half ticked**
 
-Not tested yet. `selectAll` starts as `nil`, which stands for half ticked.
+`selectAll` starts as `nil`, which stands for half ticked. VoiceOver announces "Select all, switch button mixed, double tap to toggle setting". After a double tap it announces "Checked", and after another, "Unchecked".
 
 Do:
 ```swift
@@ -140,7 +140,7 @@ Button { selectAll = !(selectAll ?? false) } label: {
 
 **Not set**
 
-Not tested yet.
+VoiceOver announces "Read the terms, button", with nothing about being ticked. A double tap announces "Read the terms".
 
 Do:
 ```swift
@@ -149,7 +149,7 @@ Button("Read the terms") { }
 
 **Don't: leave the state off**
 
-Not tested yet.
+Do not draw a tick without giving its state. When tested in November 2026, VoiceOver announced only "Remember me, button", and a double tap announced "Remember me". The user is never told whether it is ticked.
 
 Don't:
 ```swift
@@ -435,12 +435,12 @@ Every result below is a real test, by a real person, using a real screen reader.
 
 The tests cover screen readers only. Voice control has not been tested.
 
-Still to test: every example, in all eight phone apps.
+Still to test: every example, in seven of the phone apps.
 
 | Platform | Results | Date |
 | --- | --- | --- |
 | Web, macOS, Safari, VoiceOver | [results/web.md](results/web.md) | 23 Nov 2026 |
-| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | Not tested yet |
+| iOS, SwiftUI, VoiceOver | [results/swiftui.md](results/swiftui.md) | 23 Nov 2026 |
 | iOS, UIKit, VoiceOver | [results/uikit.md](results/uikit.md) | Not tested yet |
 | iOS, React Native, VoiceOver | [results/react-native-ios.md](results/react-native-ios.md) | Not tested yet |
 | iOS, Flutter, VoiceOver | [results/flutter-ios.md](results/flutter-ios.md) | Not tested yet |

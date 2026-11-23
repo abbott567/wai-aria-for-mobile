@@ -1,6 +1,6 @@
 ---
 device: iPhone 16e, iOS 27.0.1, VoiceOver
-date: not tested yet
+date: 2026-11-23
 method: Swiping to focus and using double tap to activate
 ---
 
@@ -8,70 +8,70 @@ method: Swiping to focus and using double tap to activate
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, switch button checked, double tap to toggle setting
 
 ### Half ticked
 
-*Not tested*
+- Select all, switch button mixed, double tap to toggle setting
 
 ### Not set
 
-*Not tested*
+- Read the terms, button
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me, button
 
 ## 2. Double tap each example and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+- Unchecked
 
 ### Half ticked
 
-*Not tested*
+- Checked
 
 ### Not set
 
-*Not tested*
+- Read the terms
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
 
 ## 3. Swipe away and come back to each example
 
 ### Ticked or not ticked
 
-*Not tested*
+- Agree to terms, switch button unchecked, double tap to toggle setting
 
 ### Half ticked
 
-*Not tested*
+- Select all, switch button checked, double tap to toggle setting
 
 ### Not set
 
-*Not tested*
+- Read the terms, button
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me, button
 
 ## 4. Double tap each example again and wait three seconds
 
 ### Ticked or not ticked
 
-*Not tested*
+- Checked
 
 ### Half ticked
 
-*Not tested*
+- Unchecked
 
 ### Not set
 
-*Not tested*
+- Read the terms
 
 ### Don't: leave the state off
 
-*Not tested*
+- Remember me
