@@ -1,6 +1,8 @@
 // The attributes the guide covers so far. One widget for each, with its own state, in Flutter.
 // The comment on each is the option's name on the attribute's page.
 
+import 'dart:io' show Platform;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'parts.dart';
@@ -148,15 +150,17 @@ class _AriaExpandedState extends State<AriaExpanded> {
   @override
   Widget build(BuildContext context) {
     return Stack12([
-      // Flutter's expanded state reached TalkBack but not VoiceOver (Flutter 3.50, heard by hand on 23 November 2026).
-      // So the state is written into the label on both phones instead. The label takes the place of the button's own
-      // text and tap.
+      // TalkBack is given the expanded state, but VoiceOver is not (Flutter 3.50, heard by hand on 23 November 2026).
+      // So on iOS the state is written into the label, which takes the place of the button's own text and tap. It is
+      // not written into the label on Android too: there, TalkBack said nothing when the label changed, where the
+      // expanded state is announced (heard by hand on 23 November 2026).
       const Variant('Collapsed or expanded'),
       Semantics(
         button: true,
-        label: 'Delivery options, ${delivery ? 'expanded' : 'collapsed'}',
-        excludeSemantics: true,
-        onTap: toggleDelivery,
+        expanded: delivery,
+        label: Platform.isIOS ? 'Delivery options, ${delivery ? 'expanded' : 'collapsed'}' : null,
+        excludeSemantics: Platform.isIOS,
+        onTap: Platform.isIOS ? toggleDelivery : null,
         child: Pill('Delivery options', symbol: arrow(delivery), onTap: toggleDelivery),
       ),
       if (delivery) const Text('Standard delivery takes 3 to 5 working days.', style: textStyle),

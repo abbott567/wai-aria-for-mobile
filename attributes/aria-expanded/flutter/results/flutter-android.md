@@ -12,7 +12,7 @@ method: Swiping to focus and using double tap to activate
 
 ### Not set
 
-- Contact us, button
+- Contact us, button, double tap to activate
 
 ### Don't: leave the state off
 
@@ -41,12 +41,12 @@ method: Swiping to focus and using double tap to activate
 
 ### Not set
 
-- Contact us, button
+- Contact us, button, double tap to activate
 
 ### Don't: leave the state off
 
 - You can return an item within 30 days
-- Returns policy, button
+- Returns policy, button, double tap to activate
 
 ## 4. Double tap each example again and wait three seconds
 

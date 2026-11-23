@@ -2,7 +2,7 @@
 // The comment on each is the option's name on the attribute's page.
 
 import React, {useState} from 'react';
-import {Image, Pressable, Text, TextInput, View} from 'react-native';
+import {Image, Platform, Pressable, Text, TextInput, View} from 'react-native';
 import {Btn, Row, styles, tap, Variant} from './parts';
 
 const star = require('./star.png');
@@ -166,12 +166,14 @@ function AriaExpanded() {
   const [returns, setReturns] = useState(false);
   return (
     <>
-      {/* aria-expanded gave VoiceOver "expanded" but nothing at all when collapsed (React Native 0.88, heard by hand on
-          23 November 2026). So the state is written into the label on both phones instead. */}
+      {/* On iOS, aria-expanded gave VoiceOver "expanded" but nothing at all when collapsed (React Native 0.88, heard by
+          hand on 23 November 2026). So on iOS the state is written into the label instead. Both together would say
+          "expanded" twice there. Android is given aria-expanded. */}
       <Variant name="Collapsed or expanded" />
       <Pressable
         role="button"
-        aria-label={`Delivery options, ${delivery ? 'expanded' : 'collapsed'}`}
+        aria-expanded={Platform.OS === 'android' ? delivery : undefined}
+        aria-label={Platform.OS === 'ios' ? `Delivery options, ${delivery ? 'expanded' : 'collapsed'}` : undefined}
         {...tap(() => setDelivery(!delivery))}
         style={[styles.button, styles.row]}>
         <Arrow open={delivery} />

@@ -8,7 +8,7 @@ method: Swiping to focus and using double tap to activate
 
 ### Collapsed or expanded
 
-- Delivery options, button
+- Delivery options, collapsed, button
 
 ### Not set
 
@@ -52,7 +52,7 @@ method: Swiping to focus and using double tap to activate
 
 ### Collapsed or expanded
 
-- Delivery options
+- Delivery options, collapsed
 
 ### Not set
 
