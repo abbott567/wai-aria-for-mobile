@@ -11,6 +11,7 @@ The guide has one purpose, given at the top of the README. Anything that does no
 - **A rating is the tester's verdict.** It changes only when the tester says so.
 - **Something noticed that is not about the attribute** goes in `other-observations.md`, a working log kept locally and not in the repo, and the app is left alone.
 - **The words are plain Markdown, in `src/`,** written and edited directly. `dist/` is what is read, and it is generated: it is never edited by hand. After any change to `src/` or to an app, run `python3 src/build.py` and commit `dist/` with the change.
+- **A commit with a stale `dist/` is refused.** `.githooks/pre-commit` runs the build's check on what is staged, so it catches a `dist/` that was not rebuilt, and one that was rebuilt but not added. It is switched on in a clone with `git config hooks.repoPreCommit true`, where the global hooks folder hands over to a repo's own hook, or with `git config core.hooksPath .githooks` where there is no global folder. `git commit --no-verify` skips it.
 
 ## What "done" means for one attribute
 

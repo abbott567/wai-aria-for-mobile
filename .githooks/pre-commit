@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuses a commit in which dist/ is not what src/build.py writes from the rest of that commit.
+#
+# It checks what is staged, not what is in the working folder: the staged files are copied to a temporary folder and
+# "python3 src/build.py --check" is run there. So it also catches a dist/ that was rebuilt but not added, and it is
+# not misled by changes that are in the folder but not in the commit.
+#
+# To pass it:               python3 src/build.py && git add dist    then commit again
+# To skip it once, on purpose:  git commit --no-verify
+
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index --all --prefix="$tmp/" || exit 1
+[ -f "$tmp/src/build.py" ] || exit 0        # nothing to check in a commit from before the build existed
+if python3 "$tmp/src/build.py" --check > "$tmp/.build-check" 2>&1; then
+    exit 0
+fi
+cat "$tmp/.build-check" >&2
+echo >&2
+echo "Commit refused: dist/ is not what src/build.py writes from what is staged." >&2
+echo "Run  python3 src/build.py  then  git add dist  and commit again." >&2
+exit 1
