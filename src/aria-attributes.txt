@@ -1,0 +1,51 @@
+# Every attribute the WAI-ARIA 1.2 specification defines, one to a line, as read from
+# https://www.w3.org/TR/wai-aria-1.2/#state_prop_def on 21 November 2026.
+# Anything after " | " is a note, printed beside the attribute in the list of all attributes.
+aria-activedescendant
+aria-atomic
+aria-autocomplete
+aria-busy
+aria-checked
+aria-colcount
+aria-colindex
+aria-colspan
+aria-controls
+aria-current
+aria-describedby
+aria-details
+aria-disabled
+aria-dropeffect | Deprecated in the specification
+aria-errormessage
+aria-expanded
+aria-flowto
+aria-grabbed | Deprecated in the specification
+aria-haspopup
+aria-hidden
+aria-invalid
+aria-keyshortcuts
+aria-label
+aria-labelledby
+aria-level
+aria-live
+aria-modal
+aria-multiline
+aria-multiselectable
+aria-orientation
+aria-owns
+aria-placeholder
+aria-posinset
+aria-pressed
+aria-readonly
+aria-relevant
+aria-required
+aria-roledescription
+aria-rowcount
+aria-rowindex
+aria-rowspan
+aria-selected
+aria-setsize
+aria-sort
+aria-valuemax
+aria-valuemin
+aria-valuenow
+aria-valuetext

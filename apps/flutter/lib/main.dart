@@ -1,5 +1,5 @@
 // The Flutter test app: a home list of the attributes the guide covers, and one screen for each.
-// An entry's number only sets its place in the list. It is never shown.
+// The attributes are listed in entries.dart, and each has a file of its own in attributes/.
 //
 // The app is left as Flutter makes it. In particular it does not say what language it is in.
 //

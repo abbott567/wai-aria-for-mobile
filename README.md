@@ -8,23 +8,23 @@ Five attributes, each tested by hand on an iPhone, a Pixel and a Mac:
 
 | Attribute | Finished |
 | --- | --- |
-| [`aria-label`](attributes/aria-label/README.md) | 22 November 2026 |
-| [`aria-labelledby`](attributes/aria-labelledby/README.md) | 23 November 2026 |
-| [`aria-hidden`](attributes/aria-hidden/README.md) | 23 November 2026 |
-| [`aria-checked`](attributes/aria-checked/README.md) | 23 November 2026 |
-| [`aria-expanded`](attributes/aria-expanded/README.md) | 23 November 2026 |
+| [`aria-label`](dist/attributes/aria-label/README.md) | 22 November 2026 |
+| [`aria-labelledby`](dist/attributes/aria-labelledby/README.md) | 23 November 2026 |
+| [`aria-hidden`](dist/attributes/aria-hidden/README.md) | 23 November 2026 |
+| [`aria-checked`](dist/attributes/aria-checked/README.md) | 23 November 2026 |
+| [`aria-expanded`](dist/attributes/aria-expanded/README.md) | 23 November 2026 |
 
 Six frameworks: **UIKit** and **SwiftUI** on iOS, **Android Views** and **Jetpack Compose** on Android, and **React Native** and **Flutter** on both.
 
-Roles are not covered yet. [attributes/README.md](attributes/README.md) shows where all 48 ARIA attributes stand, and [TODO.md](TODO.md) what is left to do.
+Roles are not covered yet. [The list of all attributes](dist/attributes/README.md) shows where all 48 ARIA attributes stand, and [TODO.md](TODO.md) what is left to do.
 
 ## How to use it
 
 1. **Open the attribute's page.** It says what the attribute does on the web, lists every value it can take, and rates each framework.
-2. **Open your framework's page.** It starts with the rating. Then, for each example, it gives what the screen reader says and the code to use ("Do"). A "Don't" is a mistake that was heard to go wrong. The test results at the end show exactly what the screen reader said, test by test.
-3. **To see one framework across every attribute,** read down its column in [attributes/README.md](attributes/README.md).
+2. **Open your framework's page.** It gives the rating and the API to use. Then, for each example, it gives what the screen reader says and the code to use ("Do"), with a link to that code in the test app. A "Don't" is a mistake that was heard to go wrong. The test results at the end show exactly what the screen reader said, test by test.
+3. **To see one framework across every attribute,** read down its column in [the list of all attributes](dist/attributes/README.md).
 
-Every "Do" is code from a test app, and every announcement is quoted from a test result.
+Every "Do" is copied from a test app when the guide is built, and every announcement is quoted from a test result.
 
 ## The four ratings
 
@@ -45,13 +45,17 @@ React Native and Flutter have one rating each, set by the phone that does worse.
 README.md          this page
 CONTRIBUTING.md    how the guide is made: the rules, what "done" means, and how results are written
 TODO.md            what is left to do
-attributes/
-  README.md        every rating at a glance, and where each ARIA attribute stands
-  <attribute>/
-    README.md      the attribute's page
-    tests.md       the tests, the same for every framework
-    <framework>/   the framework's page, and its test results
-    web/           the results from the Mac, the web baseline
+dist/              the guide, as it is read. It is generated, so it is never edited by hand
+  attributes/
+    README.md      every rating at a glance, and where each ARIA attribute stands
+    <attribute>/
+      README.md    the attribute's page
+      tests.md     the tests, the same for every framework
+      <framework>/ the framework's page, and its test results
+      web/         the results from the Mac, the web baseline
+src/               what the guide is made from
+  build.py         writes dist/ from the words in src/ and the code in apps/
+  attributes/      the words of each page, and each test result as it was written down
 apps/              a test app for each framework, and the web page with the same examples
 ```
 

@@ -1,25 +1,12 @@
-// The small pieces every screen uses.
+// The small pieces every screen uses for its captions, layout and styling. Nothing here is an example: what a screen
+// tests is written out in full in its own file, in attributes/.
 
 import React from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 
-/** The props that make something pressable. */
-export function tap(onPress: () => void) {
-  return {onPress};
-}
-
-/** A plain button: a Pressable with the button role. */
-export function Btn({label, onPress, ...rest}: {label: string; onPress?: () => void} & React.ComponentProps<typeof Pressable>) {
-  return (
-    <Pressable role="button" {...tap(onPress ?? (() => {}))} style={styles.button} {...rest}>
-      <Text style={styles.buttonText}>{label}</Text>
-    </Pressable>
-  );
-}
-
-/** The caption above an example, where a screen has more than one. The text is the option's name on the attribute's page. */
-export function Variant({name}: {name: string}) {
-  return <Text style={styles.variant}>{name}</Text>;
+/** The caption above an example. The text is the example's name on the attribute's page. */
+export function Caption({name}: {name: string}) {
+  return <Text style={styles.caption}>{name}</Text>;
 }
 
 export function Row({children}: {children: React.ReactNode}) {
@@ -39,7 +26,7 @@ export const styles = StyleSheet.create({
   grow: {flex: 1},
   button: {alignSelf: 'flex-start', backgroundColor: '#e7efff', borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10, minHeight: 44, justifyContent: 'center'},
   buttonText: {fontSize: 17, color: '#0a58ca'},
-  variant: {fontSize: 13, color: '#666'},
+  caption: {fontSize: 13, color: '#666'},
   icon: {width: 24, height: 24},
   lens: {width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: '#0a58ca'},
   handle: {position: 'absolute', left: 13, top: 17, width: 10, height: 2, backgroundColor: '#0a58ca', transform: [{rotate: '45deg'}]},

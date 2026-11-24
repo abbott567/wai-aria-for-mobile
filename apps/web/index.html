@@ -9,15 +9,9 @@
   body { margin: 0; padding: 16px; max-width: 40rem; margin-inline: auto; line-height: 1.5; }
   section { border-top: 1px solid #8884; padding: 12px 0 16px; }
   h2 { font-size: 1.05rem; margin: 0 0 8px; }
-  h2 small { font-weight: normal; color: #777; }
   p.what { margin: 0 0 8px; font-size: 0.9rem; color: #666; }
-  button, input, select { font: inherit; padding: 6px 10px; }
+  button, input { font: inherit; padding: 6px 10px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .tab[aria-selected="true"], [aria-pressed="true"], [aria-current] { outline: 2px solid #36c; }
-  .hidden { display: none; }
-  .visually-hidden { position: absolute; left: -9999px; }
-  dialog { border: 1px solid #888; border-radius: 8px; }
-  .error { color: #b00020; font-size: 0.9rem; }
   ul.entries { list-style: none; margin: 0 0 16px; padding: 0; }
   ul.entries a { display: block; padding: 8px 0; border-top: 1px solid #8884; }
   [hidden] { display: none !important; }
@@ -27,71 +21,113 @@
 </head>
 <body>
 <h1>ARIA Web</h1>
+<!-- Each example sits between its markers, which carry its caption. -->
 <p id="intro">The web examples for the ARIA to native guide. Choose an attribute to see it on its own. Listen to it with a screen reader, then compare with the screen of the same name in the test apps.</p>
 
-<section data-entry="1" data-name="aria-label" aria-labelledby="s1"><h2 id="s1">aria-label</h2>
+<section data-name="aria-label" aria-labelledby="heading-aria-label"><h2 id="heading-aria-label">aria-label</h2>
 <p class="what">An icon with no text</p>
+<!-- example: An icon with no text -->
 <button aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<!-- end example -->
 <p class="what">Visible text replaced</p>
-<button aria-label="Close">X</button></section>
+<!-- example: Visible text replaced -->
+<button aria-label="Close">X</button>
+<!-- end example -->
+</section>
 
-<section data-entry="2" data-name="aria-labelledby" aria-labelledby="s2"><h2 id="s2">aria-labelledby</h2>
+<section data-name="aria-labelledby" aria-labelledby="heading-aria-labelledby"><h2 id="heading-aria-labelledby">aria-labelledby</h2>
 <p class="what">Named by one text element</p>
+<!-- example: Named by one text element -->
 <div class="row"><span id="postcode-label">Postcode</span><input type="text" aria-labelledby="postcode-label"></div>
+<!-- end example -->
 <p class="what">Named by two text elements</p>
-<div class="row"><span id="amount-label">Amount</span><input type="text" size="8" aria-labelledby="amount-label amount-unit"><span id="amount-unit">in pounds</span></div></section>
+<!-- example: Named by two text elements -->
+<div class="row"><span id="amount-label">Amount</span><input type="text" size="8" aria-labelledby="amount-label amount-unit"><span id="amount-unit">in pounds</span></div>
+<!-- end example -->
+</section>
 
-<section data-entry="4" data-name="aria-hidden" aria-labelledby="s4"><h2 id="s4">aria-hidden</h2>
+<section data-name="aria-hidden" aria-labelledby="heading-aria-hidden"><h2 id="heading-aria-hidden">aria-hidden</h2>
 <!-- Every star has a name, so it would be read if nothing hid it. -->
 <p class="what">Hidden image</p>
+<!-- example: Hidden image -->
 <div class="row"><svg role="img" aria-label="Star" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
+<!-- end example -->
 <p class="what">Hidden text</p>
+<!-- example: Hidden text -->
 <div class="row"><span aria-hidden="true">New</span><span>Featured item</span></div>
+<!-- end example -->
 <p class="what">Hidden with everything inside it</p>
+<!-- example: Hidden with everything inside it -->
 <div class="row"><span aria-hidden="true"><svg role="img" aria-label="Star" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg> New</span><span>Featured item</span></div>
+<!-- end example -->
 <p class="what">Set to not hidden</p>
+<!-- example: Set to not hidden -->
 <div class="row"><svg role="img" aria-label="Star" aria-hidden="false" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
+<!-- end example -->
 <p class="what">Not set</p>
+<!-- example: Not set -->
 <div class="row"><svg role="img" aria-label="Star" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
+<!-- end example -->
 <!-- An image with no name and nothing set: an img with no alt attribute. -->
 <p class="what">Not set, with no name</p>
+<!-- example: Not set, with no name -->
 <div class="row"><img src="star.png" width="20" height="20"><span>Featured item</span></div>
+<!-- end example -->
 <!-- A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements. -->
 <p class="what">Don't: hide a control</p>
-<div class="row"><button aria-hidden="true">Save</button><span>Featured item</span></div></section>
+<!-- example: Don't: hide a control -->
+<div class="row"><button aria-hidden="true">Save</button><span>Featured item</span></div>
+<!-- end example -->
+</section>
 
-<section data-entry="6" data-name="aria-checked" aria-labelledby="s6"><h2 id="s6">aria-checked</h2>
+<section data-name="aria-checked" aria-labelledby="heading-aria-checked"><h2 id="heading-aria-checked">aria-checked</h2>
 <p class="what">Checked or unchecked</p>
+<!-- example: Checked or unchecked -->
 <div class="row"><div role="checkbox" aria-checked="true" tabindex="0" data-toggle><span aria-hidden="true">&#9745;</span> Agree to terms</div></div>
+<!-- end example -->
 <!-- Indeterminate to start with. A press checks it, and after that it checks and unchecks. -->
 <p class="what">Indeterminate</p>
+<!-- example: Indeterminate -->
 <div class="row"><div role="checkbox" aria-checked="mixed" tabindex="0" data-toggle><span aria-hidden="true">&#9645;</span> Select all</div></div>
+<!-- end example -->
 <p class="what">Not set</p>
+<!-- example: Not set -->
 <div class="row"><button>Read the terms</button></div>
+<!-- end example -->
 <!-- A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no role or state is given. -->
 <p class="what">Don't: leave the state off</p>
-<div class="row"><div tabindex="0" data-toggle data-visual-only><span aria-hidden="true">&#9745;</span> Remember me</div></div></section>
+<!-- example: Don't: leave the state off -->
+<div class="row"><div tabindex="0" data-toggle data-visual-only><span aria-hidden="true">&#9745;</span> Remember me</div></div>
+<!-- end example -->
+</section>
 
-<section data-entry="7" data-name="aria-expanded" aria-labelledby="s7"><h2 id="s7">aria-expanded</h2>
+<section data-name="aria-expanded" aria-labelledby="heading-aria-expanded"><h2 id="heading-aria-expanded">aria-expanded</h2>
 <!-- aria-controls is left off on purpose, so that only aria-expanded is heard. -->
 <p class="what">Collapsed or expanded</p>
+<!-- example: Collapsed or expanded -->
 <div class="row"><button aria-expanded="false" data-shows="delivery"><span class="arrow"></span>Delivery options</button></div>
 <p id="delivery" hidden>Standard delivery takes 3 to 5 working days.</p>
+<!-- end example -->
 <p class="what">Not set</p>
+<!-- example: Not set -->
 <div class="row"><button>Contact us</button></div>
+<!-- end example -->
 <!-- A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given. -->
 <p class="what">Don't: leave the state off</p>
+<!-- example: Don't: leave the state off -->
 <div class="row"><button data-shows="returns"><span class="arrow"></span>Returns policy</button></div>
-<p id="returns" hidden>You can return an item within 30 days.</p></section>
+<p id="returns" hidden>You can return an item within 30 days.</p>
+<!-- end example -->
+</section>
 
-<footer role="contentinfo"><p>End of reference page.</p></footer>
+<footer role="contentinfo"><p>End of page.</p></footer>
 
 <script>
   // Custom toggles: click, Space and Enter flip the state. A mixed checkbox becomes checked. One marked
   // data-visual-only changes its drawn tick and nothing else, so no state is given.
   function flip(el){ var g=el.querySelector('[aria-hidden]');
     if(el.hasAttribute('data-visual-only')){ g.textContent = g.textContent==='\u2611' ? '\u2610' : '\u2611'; return; }
-    var a=el.dataset.toggle||'aria-checked', v=el.getAttribute(a); var on=v!=='true'; el.setAttribute(a, on?'true':'false'); if(g && el.getAttribute('role')==='checkbox') g.textContent = on ? '\u2611' : '\u2610'; }
+    var on=el.getAttribute('aria-checked')!=='true'; el.setAttribute('aria-checked', on?'true':'false'); if(g && el.getAttribute('role')==='checkbox') g.textContent = on ? '\u2611' : '\u2610'; }
   document.querySelectorAll('[data-toggle]').forEach(function(el){
     el.addEventListener('click', function(){ flip(el); });
     el.addEventListener('keydown', function(ev){ if(ev.key===' '||ev.key==='Enter'){ ev.preventDefault(); flip(el); } });
@@ -104,13 +140,13 @@
       if(b.hasAttribute('aria-expanded')){ b.setAttribute('aria-expanded', String(!panel.hidden)); }
     });
   });
-  document.body.insertAdjacentHTML('afterbegin','<header role="banner"><nav aria-label="Reference"><a href="#home">All attributes</a> · <a href="#all">Everything on one page</a></nav></header>');
+  document.body.insertAdjacentHTML('afterbegin','<header role="banner"><nav aria-label="Pages"><a href="#home">All attributes</a> · <a href="#all">Everything on one page</a></nav></header>');
   var h1=document.querySelector('h1'); var main=document.createElement('main'); h1.parentNode.insertBefore(main,h1); while(main.nextSibling && main.nextSibling.tagName!=='FOOTER'){ main.appendChild(main.nextSibling); }
 
   // One attribute at a time. index.html shows the list, index.html#aria-label shows that attribute alone,
   // and index.html#all shows them all on one page. Each section's data-name is the attribute's name, the same
-  // as its folder under attributes/ in the repo. Its data-entry number only sets the order.
-  var sections=[].slice.call(document.querySelectorAll('section[data-entry]'));
+  // as its folder in the guide. The sections are listed in the order they are in this file.
+  var sections=[].slice.call(document.querySelectorAll('section[data-name]'));
   var list=document.createElement('ul'); list.className='entries'; document.getElementById('intro').insertAdjacentElement('afterend', list);
   sections.forEach(function(sec){
     var heading=sec.querySelector('h2'); heading.tabIndex=-1;

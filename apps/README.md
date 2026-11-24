@@ -2,7 +2,7 @@
 
 Six apps, one for each framework, and a web page with the same examples in plain HTML and ARIA. Each has a home list of the attributes the guide covers and one screen for each attribute.
 
-Each app's folder has the same name as its framework's folder in each attribute under [attributes/](../attributes/). Each folder holds the whole app, with its own project to build it.
+Each app's folder has the same name as its framework's folder in each attribute of [the guide](../dist/attributes/README.md). Each folder holds the whole app, with its own project to build it.
 
 | App | Framework | Runs on | Folder |
 | --- | --- | --- | --- |
@@ -18,21 +18,54 @@ Three rules for what goes in them:
 
 - **Nothing in one framework's app is built with another.** What a screen reader says in the UIKit app is what UIKit does.
 - **Every app shows every value of an attribute,** with the same content in the same order, each example under a caption. Where the attribute's page has a "Don't" for one framework, that app can show the mistake as an extra example, under a caption that starts "Don't", so that what goes wrong can be heard.
+- **The code of an example is what the guide prints.** It is written with the framework's own API and nothing of the app's, so that it reads the same in a developer's own project.
 - **The apps are left as a developer would get them out of the box.** If a default sounds wrong, that is a finding for the guide, not something to fix quietly. The Flutter app, for one, does not say what language it is in.
 
 ## Where the screens are
 
-| App | The screens | The list and the frame around a screen |
-| --- | --- | --- |
-| SwiftUI | `swiftui/Attributes.swift` | `swiftui/App.swift` |
-| UIKit | `uikit/Attributes.swift` | `uikit/App.swift` |
-| Compose | `jetpack-compose/src/main/java/.../compose/Entries.kt` | `MainActivity.kt` beside it |
-| Views | `android-views/src/main/java/.../views/Entries.kt` | `MainActivity.kt` beside it |
-| React Native | `react-native/entries.tsx` | `react-native/App.tsx` |
-| Flutter | `flutter/lib/entries.dart` | `flutter/lib/main.dart` |
-| Web | `web/index.html` | the same file |
+Each attribute has a file of its own in each app, named after it. Three more files hold everything else.
 
-A screen's name is the attribute's name, the same as its folder under [attributes/](../attributes/).
+| App | One file for each attribute, in | The list of attributes | The home list and the frame round a screen | Captions, layout and styling |
+| --- | --- | --- | --- | --- |
+| SwiftUI | `swiftui/Attributes/` | `Entries.swift` | `App.swift` | `Parts.swift` |
+| UIKit | `uikit/Attributes/` | `Entries.swift` | `App.swift` | `Parts.swift` |
+| Compose | `jetpack-compose/src/main/java/.../compose/attributes/` | `Entries.kt` | `MainActivity.kt` | `Parts.kt` |
+| Views | `android-views/src/main/java/.../views/attributes/` | `Entries.kt` | `MainActivity.kt` | `Parts.kt` |
+| React Native | `react-native/attributes/` | `entries.tsx` | `App.tsx` | `parts.tsx` |
+| Flutter | `flutter/lib/attributes/` | `entries.dart` | `main.dart` | `parts.dart` |
+| Web | one section for each, in `web/index.html` | the same file | the same file | the same file |
+
+A screen's name is the attribute's name, the same as its folder in the guide. The home list is in the order of the list of attributes.
+
+To add an attribute, add its file to each app's folder of attributes, a line for it in each list, and a section for it in the web page.
+
+## How an example is marked
+
+Each example on a screen sits between two comments. The first carries the example's caption, word for word:
+
+```kotlin
+add(context.caption("Visible text replaced"))
+run {
+    // example: Visible text replaced
+    val close = Button(context).apply {
+        text = "X"
+        contentDescription = "Close"
+    }
+    // end example
+    add(close)
+}
+```
+
+`python3 src/build.py` copies what is between them into the framework's page for that attribute, under the section with the same name, and links to the lines. So the code on a page is the code that was tested.
+
+- **Between the markers:** the element being tested, with the framework's own API. None of the app's helpers: the build refuses one it finds there.
+- **Outside the markers:** the caption, the layout and the styling. `Parts` is for these.
+- **An example can have more than one marked part,** each under the same caption, such as its state at the top of the file and its control lower down. They are printed in order, with a blank line between.
+- **A line that ends `// hide` is left off the page.** It is for a styling line that cannot be moved outside the markers, such as one in the middle of a tap handler. Use it on a whole statement, never on one argument of a call. The build lists every hidden line each time it runs.
+- **In JSX, the markers are `{/* example: ... */}`,** each on a line of its own. In the web page they are `<!-- example: ... -->`.
+- **Three names from the apps are allowed between the markers,** because the code would be much longer without them: Flutter's `Pill` and `textStyle`, and React Native's `styles`. A page that prints one says what it is.
+
+Changing what is between the markers changes what the page tells a developer to build, so the example has to be tested again.
 
 ## Building
 
@@ -78,6 +111,8 @@ Things to know:
 
 - **The iPhone apps stop opening after seven days.** They are signed with a personal team, whose profile lasts a week. The phone then says the app is no longer available. Rebuild and reinstall.
 - **`-allowProvisioningUpdates` is required.** Without it the build fails with "No profiles for ...".
+- **The iPhone must be unlocked to build with its identifier.** If it is locked, the build waits and then fails with "Developer Disk Image is not mounted". To check that an app compiles without the phone, use `-destination 'generic/platform=iOS'`.
+- **`INFOPLIST_FILE` is set to nothing in both `project.yml` files, on purpose.** Without that line, `xcodegen` finds the `Info.plist` of the last build inside `build/` and takes it for the app's own, and the next build fails with "Cycle inside A11yProbe...".
 - **`pod install` fails without the `LANG` setting.**
 - **If the Pixel shows as unauthorized,** unlock it and accept the "Allow USB debugging" prompt.
 - **If the React Native or Flutter project is ever moved or its folder renamed, clear what it generated before building.** Their builds keep generated files that give the full path to the project. For React Native on the iPhone, delete `ios/build/generated` and run `pod install` again: otherwise the build succeeds with none of the app's add-on libraries registered, and the app closes the moment it is opened. For React Native on the Pixel, delete `android/build`, `android/app/build`, `android/.gradle` and `android/app/.cxx`. For Flutter, run `flutter clean`.

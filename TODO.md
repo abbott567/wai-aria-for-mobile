@@ -1,6 +1,6 @@
 # To do
 
-The MVP covers four attributes, on all six frameworks and the web: [`aria-label`](attributes/aria-label/README.md), [`aria-labelledby`](attributes/aria-labelledby/README.md), [`aria-hidden`](attributes/aria-hidden/README.md) and [`aria-checked`](attributes/aria-checked/README.md). Since then, [`aria-expanded`](attributes/aria-expanded/README.md) is done too.
+Five attributes are done, on all six frameworks and the web: [`aria-label`](dist/attributes/aria-label/README.md), [`aria-labelledby`](dist/attributes/aria-labelledby/README.md), [`aria-hidden`](dist/attributes/aria-hidden/README.md), [`aria-checked`](dist/attributes/aria-checked/README.md) and [`aria-expanded`](dist/attributes/aria-expanded/README.md).
 
 Everything below is not covered yet, on any framework. Each one is done for all six frameworks and the web together, through the four points of ["done"](CONTRIBUTING.md#what-done-means-for-one-attribute). Deprecated attributes and roles are left out.
 
@@ -170,3 +170,11 @@ Grouped as the [specification](https://www.w3.org/TR/wai-aria-1.2/#roles_categor
 #### Windows (1)
 
 - [ ] `alertdialog`
+
+## In the apps and pages
+
+Not about any one attribute. Found when the repo was audited on 24 November 2026.
+
+- [ ] Take the spaces used as gaps out of the text in the Views, Compose and Flutter apps (`"Amount "`, `" in pounds"`, `" New"`, `" Featured item"`), and set the elements apart with spacing. A space is part of the text a screen reader is given, so every screen changed has to be tested again.
+- [ ] Point the Jetpack Compose "Docs" links at the API they name. Most go to the package's summary page.
+- [ ] Give the Views app's arrow the same direction as the other apps': right when collapsed, down when expanded. It points down, then up.

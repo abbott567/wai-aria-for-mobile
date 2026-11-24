@@ -1,5 +1,5 @@
 name: a11yprobe_flutter
-description: "A new Flutter project."
+description: "ARIA Flutter: the Flutter test app for the ARIA to native mobile guide."
 publish_to: 'none'
 version: 0.1.0+1
 

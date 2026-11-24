@@ -14,7 +14,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -22,10 +21,10 @@ import androidx.compose.ui.unit.dp
 
 // The Compose test app: a home list of the attributes the guide covers, and one screen for each.
 // Nothing on a screen is an Android View; Views has an app of its own.
-// An entry's number only sets its place in the list. It is never shown.
+// The attributes are listed in Entries.kt, and each has a file of its own in attributes/.
 
-/** One attribute: its place in the order, its name, and the screen that shows it. */
-class Entry(val number: Int, val name: String, val screen: @Composable () -> Unit)
+/** One attribute: its name, and the screen that shows it. */
+class Entry(val name: String, val screen: @Composable () -> Unit)
 
 /**
  * Shows the home list, or one attribute's screen when started with the "entry" extra set to its name.
@@ -71,7 +70,3 @@ fun EntryScreen(entry: Entry, back: () -> Unit) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { entry.screen() }
     }
 }
-
-/** The caption above an example, where a screen has more than one. The text is the option's name on the attribute's page. */
-@Composable
-fun Variant(name: String) = Text(name, style = MaterialTheme.typography.bodySmall, color = Color.Gray)

@@ -55,7 +55,10 @@ def main():
                 if not (HERE / apk).exists():
                     sys.exit(f"{apk} has not been built")
                 code, out = run(ADB, "install", "-r", str(HERE / apk))
-                print(f"{name}: {out.strip().splitlines()[-1]}")
+                last = (out.strip().splitlines() or ["adb said nothing"])[-1]
+                if code != 0:
+                    sys.exit(f"{name}: {last}")
+                print(f"{name}: {last}")
         return
     if which not in IOS:
         sys.exit(__doc__)

@@ -18,6 +18,9 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.activity:activity-compose:1.9.3")
+    // No source file uses these two, but they set which versions of the androidx libraries the app is built with:
+    // without them androidx.core drops from 1.15.0 to 1.13.1. Compose's accessibility support is built on that
+    // library, so taking them out means testing every screen again.
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.google.android.material:material:1.12.0")
 }

@@ -3,7 +3,7 @@ import UIKit
 // The UIKit test app: a home list of the attributes the guide covers, and one screen for each.
 // The whole app is UIKit: a table view for the list, a view controller with a stack view for each screen, and no
 // SwiftUI anywhere.
-// An entry's number only sets its place in the list. It is never shown.
+// The attributes are listed in Entries.swift, and each has a file of its own in Attributes/.
 //
 // To open one screen directly, launch with the arguments  -entry aria-label
 
@@ -37,12 +37,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-/// One attribute: its place in the order, its name, and the views that show it.
+/// One attribute: its name, and the views that show it.
 struct Entry {
-    let id: Int          // the order only; people see the name
     let name: String
-    let build: (EntryViewController) -> [UIView]
-    init(_ id: Int, _ name: String, _ build: @escaping (EntryViewController) -> [UIView]) { self.id = id; self.name = name; self.build = build }
+    let build: () -> [UIView]
+    init(_ name: String, _ build: @escaping () -> [UIView]) { self.name = name; self.build = build }
 }
 
 final class HomeViewController: UITableViewController {
@@ -73,7 +72,7 @@ final class HomeViewController: UITableViewController {
     }
 }
 
-/// One entry's screen: its name as the title, then its components down the page.
+/// One attribute's screen: its name as the title, then its captions and examples down the page.
 final class EntryViewController: UIViewController {
     let entry: Entry
     init(_ entry: Entry) { self.entry = entry; super.init(nibName: nil, bundle: nil) }
@@ -86,7 +85,7 @@ final class EntryViewController: UIViewController {
         view.backgroundColor = .systemBackground
         let scroll = UIScrollView()
         scroll.alwaysBounceVertical = true
-        let stack = UIStackView(arrangedSubviews: entry.build(self))
+        let stack = UIStackView(arrangedSubviews: entry.build())
         stack.axis = .vertical; stack.alignment = .leading; stack.spacing = 14
         scroll.translatesAutoresizingMaskIntoConstraints = false
         stack.translatesAutoresizingMaskIntoConstraints = false

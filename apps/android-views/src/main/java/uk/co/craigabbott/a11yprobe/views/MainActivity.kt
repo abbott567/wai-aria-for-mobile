@@ -13,10 +13,10 @@ import android.widget.ScrollView
 
 // The Views test app: a home list of the attributes the guide covers, and one screen for each.
 // The whole app is Views: a plain Activity, the platform's action bar and widgets, and no Compose anywhere.
-// An entry's number only sets its place in the list. It is never shown.
+// The attributes are listed in Entries.kt, and each has a file of its own in attributes/.
 
-/** One attribute: its place in the order, its name, and the views that show it. */
-class Entry(val number: Int, val name: String, val build: (Activity) -> List<View>)
+/** One attribute: its name, and the views that show it. */
+class Entry(val name: String, val build: (Activity) -> List<View>)
 
 /**
  * Shows the home list, or one attribute's screen when started with the "entry" extra set to its name.

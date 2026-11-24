@@ -10,7 +10,7 @@ The guide has one purpose, given at the top of the README. Anything that does no
 - **Tests are done by hand.** There are no machine recordings.
 - **A rating is the tester's verdict.** It changes only when the tester says so.
 - **Something noticed that is not about the attribute** goes in `other-observations.md`, a working log kept locally and not in the repo, and the app is left alone.
-- **Everything is plain Markdown,** written and edited directly. There is no build step.
+- **The words are plain Markdown, in `src/`,** written and edited directly. `dist/` is what is read, and it is generated: it is never edited by hand. After any change to `src/` or to an app, run `python3 src/build.py` and commit `dist/` with the change.
 
 ## What "done" means for one attribute
 
@@ -24,7 +24,7 @@ The guide has one purpose, given at the top of the README. Anything that does no
 1. **Values.** Claude writes down every value the attribute can take, from the specification, then lists the examples each app needs so that every value is shown. You agree the list.
 2. **Apps.** Claude changes the apps where they fall short of the list, and installs them.
 3. **Tests.** You run the tests in `tests.md` in each place that changed and say what you heard. Claude writes it into `results/`.
-4. **Page.** Claude brings the page into line with what you heard, and proposes a rating for each framework. You decide.
+4. **Page.** Claude brings the page into line with what you heard, proposes a rating for each framework, and runs the build. You decide.
 
 ## How to tell Claude what you heard
 
@@ -55,7 +55,34 @@ You do not need to give a verdict. Claude compares your words with the page, say
 
 ## The test apps
 
-There is one test app for each framework, in [apps/](apps/), and a web page with the same examples in plain HTML and ARIA. Nothing in one framework's app is built with another, so what the screen reader says there is that framework's own behaviour. The apps are left as a developer would get them out of the box. [apps/README.md](apps/README.md) says how to build and install them.
+There is one test app for each framework, in [apps/](apps/), and a web page with the same examples in plain HTML and ARIA. Nothing in one framework's app is built with another, so what the screen reader says there is that framework's own behaviour. The apps are left as a developer would get them out of the box. [apps/README.md](apps/README.md) says how to build and install them, and how an example is marked in an app's code so that the build can copy it onto a page.
+
+## Where a page is written
+
+Each page in `dist/attributes/` is made from one file in `src/attributes/`, at the same place in the folders:
+
+| Page in `dist/attributes/` | Written in `src/attributes/` |
+| --- | --- |
+| `<attribute>/README.md` | `<attribute>/attribute.md` |
+| `<attribute>/tests.md` | `<attribute>/tests.md` |
+| `<attribute>/<framework>/README.md` | `<attribute>/<framework>/guidance.md` |
+| `<attribute>/<framework>/results/` | the same folder, copied as it is |
+| `README.md`, the list of all attributes | `index.md`, and the list of names in `src/aria-attributes.txt` |
+
+A source file holds only what is said once. `python3 src/build.py` fills in the rest:
+
+| What | Written once, in | Printed on |
+| --- | --- | --- |
+| What the attribute does on the web | `web:` at the top of `attribute.md` | The attribute's page and all six framework pages |
+| A rating | `rating:` at the top of a `guidance.md` | That page, the attribute's page and the list of all attributes |
+| The date of a test | `date:` at the top of a results file | Every table of results |
+| "Do" and "Don't" code | The framework's test app | The framework's page, with a link to the lines in the app |
+| When the attribute was finished, and its place in the order of work | `finished:` and `order:` at the top of `attribute.md` | The list of all attributes |
+| Titles, the tables of ratings and results, and the sentences that are the same on every page | `src/build.py` | Every page |
+
+In a `guidance.md`, a line that is only `{{ do }}` or `{{ dont }}` is where the code goes. It takes the example that the section is named after. `{{ do "Not set" }}` takes another example's code.
+
+The build stops, and writes nothing, if something does not agree: an app missing an example or showing them out of order, a page with no section for an example its app shows, a results file whose tests are not those in `tests.md`, a rating that is not one of the four, a count of examples that does not match its list, or a link that leads nowhere. `python3 src/build.py --check` does the same checks and says whether `dist/` is up to date, without writing anything.
 
 ## What goes on the pages
 
@@ -70,26 +97,26 @@ The attribute's page:
 | Values | Every value it can take, from the WAI-ARIA specification |
 | Test examples | The examples every test app shows, with the same names as the captions in the apps |
 | Developer guidance | A link to each framework's page, with its rating |
-| Test results | A link to the results file for each of the nine places tested |
+| Test results | A link to the results file for each of the nine places tested. Then, where there are any, a line on earlier results that are now only in the repository's history, and a "Source" line naming the Appt code example for the same thing |
 
 Each framework's page:
 
 | Section | What it holds |
 | --- | --- |
 | The top | What the attribute does on the web, then the rating and the API to use |
-| One section for each test example | What is announced, and the code. Each "Do" is the code in the test app. Each "Don't" says when it was heard to fail |
+| One section for each test example | What is announced, and the code. Each "Do" is the code in the test app. Each "Don't" says when it was heard to fail. The section has the same name as the example's caption in the app |
 | Docs | Links to the framework's own documentation |
 | Test results | A link to the results file for each phone the framework was tested on |
 
 Three rules for the guidance:
 
-- **A "Do" is code that was tested.** It is taken from the test app, cut down to the lines that matter.
+- **A "Do" is code that was tested.** The build copies it from the test app, so the page cannot say something the app does not do. Only the lines that matter are between the example's markers.
 - **What is announced is quoted from a results file,** separately for VoiceOver and TalkBack where they differ. Where an example has not been tested, the page says "Not tested yet".
-- **A "Don't" was heard to go wrong.** It gives the date it was heard. If it has not been heard in the current apps, it says so.
+- **A "Don't" was heard to go wrong.** It gives the date it was heard. If it has not been heard in the current apps, it says so, and its code is written in the page.
 
 ## How a result is written down
 
-Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file in the `results` folder of its framework, such as `flutter/results/flutter-android.md`. The Mac's is `web/results/web.md`.
+Each attribute has a `tests.md` with two numbered sets of tests, Mobile and Web, the same test under the same number in both. Each place tested has one file in the `results` folder of its framework in `src/attributes/<attribute>/`, such as `flutter/results/flutter-android.md`. The Mac's is `web/results/web.md`. The build copies them into `dist/` unchanged.
 
 This one is made up, to show the layout:
 

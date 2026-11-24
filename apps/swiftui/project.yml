@@ -19,6 +19,9 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: Q48Y7VRZ99
         GENERATE_INFOPLIST_FILE: YES
+        # Left empty on purpose. With no value here, xcodegen looks for a file called Info.plist anywhere under this
+        # folder, finds the one inside the last build in build/, and the next build fails with a cycle.
+        INFOPLIST_FILE: ""
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"

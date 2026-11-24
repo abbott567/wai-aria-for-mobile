@@ -1,5 +1,5 @@
 // The React Native test app: a home list of the attributes the guide covers, and one screen for each.
-// An entry's number only sets its place in the list. It is never shown.
+// The attributes are listed in entries.tsx, and each has a file of its own in attributes/.
 //
 // To open one screen directly on iOS, launch with the arguments  -entry aria-label
 
