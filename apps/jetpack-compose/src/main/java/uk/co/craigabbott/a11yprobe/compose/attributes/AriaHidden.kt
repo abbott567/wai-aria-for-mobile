@@ -33,6 +33,7 @@ fun AriaHidden() {
             modifier = Modifier.semantics { hideFromAccessibility() }
         )
         // end example
+
         Text(" Featured item")
     }
 
@@ -41,6 +42,7 @@ fun AriaHidden() {
         // example: Hidden text
         Text("New", Modifier.semantics { hideFromAccessibility() })
         // end example
+
         Text(" Featured item")
     }
 
@@ -53,6 +55,7 @@ fun AriaHidden() {
             Text(" New")
         }
         // end example
+
         Text(" Featured item")
     }
 
@@ -62,6 +65,7 @@ fun AriaHidden() {
         // example: Set to not hidden
         Icon(Icons.Filled.Star, contentDescription = "Star")
         // end example
+
         Text(" Featured item")
     }
 
@@ -70,6 +74,7 @@ fun AriaHidden() {
         // example: Not set
         Icon(Icons.Filled.Star, contentDescription = "Star")
         // end example
+
         Text(" Featured item")
     }
 
@@ -80,6 +85,7 @@ fun AriaHidden() {
         // example: Not set, with no name
         Icon(Icons.Filled.Star, contentDescription = null)
         // end example
+
         Text(" Featured item")
     }
 
@@ -94,6 +100,7 @@ fun AriaHidden() {
             Text("Save")
         }
         // end example
+
         Text(" Featured item")
     }
 
@@ -107,6 +114,7 @@ fun AriaHidden() {
             Text(" New")
         }
         // end example
+
         Text(" Featured item")
     }
 }

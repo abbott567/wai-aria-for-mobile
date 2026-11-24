@@ -23,7 +23,7 @@ LabeledContent("Postcode") {
 }
 ```
 
-In the test app: [AriaLabelledby.swift, lines 16 to 19](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L16-L19)
+In the test app: [AriaLabelledby.swift, lines 18 to 21](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L18-L21)
 
 ## Named by two text elements
 
@@ -45,7 +45,7 @@ HStack {
 }
 ```
 
-In the test app: [AriaLabelledby.swift, lines 24 to 30](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L24-L30)
+In the test app: [AriaLabelledby.swift, lines 27 to 33](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L27-L33)
 
 ## Don't: pair the label with the field
 
@@ -63,7 +63,7 @@ HStack {
 }
 ```
 
-In the test app: [AriaLabelledby.swift, line 10](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L10) and [lines 37 to 43](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L37-L43)
+In the test app: [AriaLabelledby.swift, line 11](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L11) and [lines 41 to 47](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L41-L47)
 
 ## Don't: put the second text inside LabeledContent
 
@@ -81,7 +81,7 @@ LabeledContent {
 }
 ```
 
-In the test app: [AriaLabelledby.swift, lines 50 to 58](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L50-L58)
+In the test app: [AriaLabelledby.swift, lines 55 to 63](../../../../apps/swiftui/Attributes/AriaLabelledby.swift#L55-L63)
 
 ## Docs
 

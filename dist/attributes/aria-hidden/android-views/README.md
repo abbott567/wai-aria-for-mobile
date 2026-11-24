@@ -37,7 +37,7 @@ val new = TextView(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 35 to 38](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L35-L38)
+In the test app: [AriaHidden.kt, lines 36 to 39](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L36-L39)
 
 ## Hidden with everything inside it
 
@@ -58,7 +58,7 @@ val badge = LinearLayout(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 46 to 56](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L46-L56)
+In the test app: [AriaHidden.kt, lines 48 to 58](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L48-L58)
 
 ## Set to not hidden
 
@@ -73,7 +73,7 @@ val star = ImageView(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 65 to 69](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L65-L69)
+In the test app: [AriaHidden.kt, lines 68 to 72](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L68-L72)
 
 ## Not set
 
@@ -87,7 +87,7 @@ val star = ImageView(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 77 to 80](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L77-L80)
+In the test app: [AriaHidden.kt, lines 81 to 84](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L81-L84)
 
 ## Not set, with no name
 
@@ -100,7 +100,7 @@ val star = ImageView(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 89 to 91](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L89-L91)
+In the test app: [AriaHidden.kt, lines 94 to 96](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L94-L96)
 
 ## Don't: hide a control
 
@@ -114,7 +114,7 @@ val save = Button(context).apply {
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 100 to 103](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L100-L103)
+In the test app: [AriaHidden.kt, lines 106 to 109](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaHidden.kt#L106-L109)
 
 ## Docs
 

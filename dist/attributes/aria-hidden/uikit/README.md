@@ -35,7 +35,7 @@ new.text = "New"
 new.accessibilityElementsHidden = true
 ```
 
-In the test app: [AriaHidden.swift, lines 23 to 25](../../../../apps/uikit/Attributes/AriaHidden.swift#L23-L25)
+In the test app: [AriaHidden.swift, lines 24 to 26](../../../../apps/uikit/Attributes/AriaHidden.swift#L24-L26)
 
 ## Hidden with everything inside it
 
@@ -54,7 +54,7 @@ let badge = UIStackView(arrangedSubviews: [star, new])
 badge.accessibilityElementsHidden = true
 ```
 
-In the test app: [AriaHidden.swift, lines 33 to 41](../../../../apps/uikit/Attributes/AriaHidden.swift#L33-L41)
+In the test app: [AriaHidden.swift, lines 35 to 43](../../../../apps/uikit/Attributes/AriaHidden.swift#L35-L43)
 
 ## Set to not hidden
 
@@ -68,7 +68,7 @@ star.accessibilityLabel = "Star"
 star.accessibilityElementsHidden = false
 ```
 
-In the test app: [AriaHidden.swift, lines 50 to 53](../../../../apps/uikit/Attributes/AriaHidden.swift#L50-L53)
+In the test app: [AriaHidden.swift, lines 53 to 56](../../../../apps/uikit/Attributes/AriaHidden.swift#L53-L56)
 
 ## Not set
 
@@ -81,7 +81,7 @@ star.isAccessibilityElement = true
 star.accessibilityLabel = "Star"
 ```
 
-In the test app: [AriaHidden.swift, lines 61 to 63](../../../../apps/uikit/Attributes/AriaHidden.swift#L61-L63)
+In the test app: [AriaHidden.swift, lines 65 to 67](../../../../apps/uikit/Attributes/AriaHidden.swift#L65-L67)
 
 If an image is truly decorative, do not make it an accessibility element with an `accessibilityLabel` without hiding it. It is then read, as heard above.
 
@@ -94,7 +94,7 @@ Do:
 let star = UIImageView(image: UIImage(systemName: "star.fill"))
 ```
 
-In the test app: [AriaHidden.swift, line 72](../../../../apps/uikit/Attributes/AriaHidden.swift#L72)
+In the test app: [AriaHidden.swift, line 77](../../../../apps/uikit/Attributes/AriaHidden.swift#L77)
 
 ## Don't: hide a control
 
@@ -107,7 +107,7 @@ save.setTitle("Save", for: .normal)
 save.accessibilityElementsHidden = true
 ```
 
-In the test app: [AriaHidden.swift, lines 81 to 83](../../../../apps/uikit/Attributes/AriaHidden.swift#L81-L83)
+In the test app: [AriaHidden.swift, lines 87 to 89](../../../../apps/uikit/Attributes/AriaHidden.swift#L87-L89)
 
 ## Docs
 

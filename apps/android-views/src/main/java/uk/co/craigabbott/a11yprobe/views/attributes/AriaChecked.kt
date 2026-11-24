@@ -23,6 +23,7 @@ fun ariaChecked(context: Activity): List<View> = buildList {
             isChecked = true
         }
         // end example
+
         add(agree)
     }
 
@@ -39,6 +40,7 @@ fun ariaChecked(context: Activity): List<View> = buildList {
             checkedState = MaterialCheckBox.STATE_INDETERMINATE
         }
         // end example
+
         add(selectAll)
     }
 
@@ -49,6 +51,7 @@ fun ariaChecked(context: Activity): List<View> = buildList {
             text = "Read the terms"
         }
         // end example
+
         add(read)
     }
 
@@ -70,6 +73,7 @@ fun ariaChecked(context: Activity): List<View> = buildList {
             }
         }
         // end example
+
         label.styled(); rememberMe.gravity = Gravity.CENTER_VERTICAL; rememberMe.isClickable = true
         add(rememberMe)
     }

@@ -23,13 +23,14 @@ fun ariaLabelledby(context: Activity): List<View> = buildList {
             labelFor = field.id
         }
         // end example
+
         field.minWidth = context.dp(200)
         add(context.row(label.styled(), field))
     }
 
+    // Android 16 (API 36) lets a field have more than one label: each text is added to the field's list of labels.
     add(context.caption("Named by two text elements"))
     run {
-        // Android 16 (API 36) lets a field have more than one label: each text is added to the field's list of labels.
         // example: Named by two text elements
         val before = TextView(context).apply { text = "Amount " }
         val after = TextView(context).apply { text = " in pounds" }
@@ -46,6 +47,7 @@ fun ariaLabelledby(context: Activity): List<View> = buildList {
             }
         }
         // end example
+
         amount.id = View.generateViewId(); amount.minWidth = context.dp(120)
         add(context.row(before.styled(), amount, after.styled()))
     }
@@ -66,6 +68,7 @@ fun ariaLabelledby(context: Activity): List<View> = buildList {
             labelFor = amount.id
         }
         // end example
+
         amount.minWidth = context.dp(120)
         add(context.row(before.styled(), amount, after.styled()))
     }

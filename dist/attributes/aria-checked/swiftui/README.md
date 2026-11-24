@@ -25,7 +25,7 @@ Button { agreed.toggle() } label: {
 .accessibilityValue(agreed ? "checked" : "unchecked")
 ```
 
-In the test app: [AriaChecked.swift, line 7](../../../../apps/swiftui/Attributes/AriaChecked.swift#L7) and [lines 19 to 23](../../../../apps/swiftui/Attributes/AriaChecked.swift#L19-L23)
+In the test app: [AriaChecked.swift, line 7](../../../../apps/swiftui/Attributes/AriaChecked.swift#L7) and [lines 22 to 26](../../../../apps/swiftui/Attributes/AriaChecked.swift#L22-L26)
 
 ## Indeterminate
 
@@ -42,7 +42,7 @@ Button { selectAll = !(selectAll ?? false) } label: {
 .accessibilityValue(selectAll == nil ? "mixed" : (selectAll! ? "checked" : "unchecked"))
 ```
 
-In the test app: [AriaChecked.swift, line 10](../../../../apps/swiftui/Attributes/AriaChecked.swift#L10) and [lines 29 to 33](../../../../apps/swiftui/Attributes/AriaChecked.swift#L29-L33)
+In the test app: [AriaChecked.swift, line 11](../../../../apps/swiftui/Attributes/AriaChecked.swift#L11) and [lines 33 to 37](../../../../apps/swiftui/Attributes/AriaChecked.swift#L33-L37)
 
 ## Not set
 
@@ -55,7 +55,7 @@ Do:
 Button("Read the terms") { }
 ```
 
-In the test app: [AriaChecked.swift, line 38](../../../../apps/swiftui/Attributes/AriaChecked.swift#L38)
+In the test app: [AriaChecked.swift, line 43](../../../../apps/swiftui/Attributes/AriaChecked.swift#L43)
 
 ## Don't: leave the state off
 
@@ -70,7 +70,7 @@ Button { remember.toggle() } label: {
 }
 ```
 
-In the test app: [AriaChecked.swift, line 13](../../../../apps/swiftui/Attributes/AriaChecked.swift#L13) and [lines 44 to 46](../../../../apps/swiftui/Attributes/AriaChecked.swift#L44-L46)
+In the test app: [AriaChecked.swift, line 15](../../../../apps/swiftui/Attributes/AriaChecked.swift#L15) and [lines 50 to 52](../../../../apps/swiftui/Attributes/AriaChecked.swift#L50-L52)
 
 ## Docs
 

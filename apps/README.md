@@ -52,6 +52,7 @@ run {
         contentDescription = "Close"
     }
     // end example
+
     add(close)
 }
 ```
@@ -62,6 +63,7 @@ run {
 - **Outside the markers:** the caption, the layout and the styling. `Parts` is for these.
 - **An example can have more than one marked part,** each under the same caption, such as its state at the top of the file and its control lower down. They are printed in order, with a blank line between.
 - **A line that ends `// hide` is left off the page.** It is for a styling line that cannot be moved outside the markers, such as one in the middle of a tap handler. Use it on a whole statement, never on one argument of a call. The build lists every hidden line each time it runs.
+- **Leave a blank line before and after each example,** so that it stands apart from the code round it. The exception is an example that opens or closes a block, which sits against its bracket, as above.
 - **In JSX, the markers are `{/* example: ... */}`,** each on a line of its own. In the web page they are `<!-- example: ... -->`.
 - **Three names from the apps are allowed between the markers,** because the code would be much longer without them: Flutter's `Pill` and `textStyle`, and React Native's `styles`. A page that prints one says what it is.
 

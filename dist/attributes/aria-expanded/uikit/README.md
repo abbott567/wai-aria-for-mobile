@@ -45,7 +45,7 @@ let contact = UIButton(type: .system)
 contact.setTitle("Contact us", for: .normal)
 ```
 
-In the test app: [AriaExpanded.swift, lines 36 to 37](../../../../apps/uikit/Attributes/AriaExpanded.swift#L36-L37)
+In the test app: [AriaExpanded.swift, lines 37 to 38](../../../../apps/uikit/Attributes/AriaExpanded.swift#L37-L38)
 
 ## Don't: leave the state off
 
@@ -64,7 +64,7 @@ returns.addAction(UIAction { _ in
 }, for: .touchUpInside)
 ```
 
-In the test app: [AriaExpanded.swift, lines 46 to 55](../../../../apps/uikit/Attributes/AriaExpanded.swift#L46-L55)
+In the test app: [AriaExpanded.swift, lines 48 to 57](../../../../apps/uikit/Attributes/AriaExpanded.swift#L48-L57)
 
 ## Docs
 

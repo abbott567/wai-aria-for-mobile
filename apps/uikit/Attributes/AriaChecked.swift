@@ -20,6 +20,7 @@ func ariaChecked() -> [UIView] {
             agree.setImage(UIImage(systemName: agreed ? "checkmark.square" : "square"), for: .normal)
         }, for: .touchUpInside)
         // end example
+
         views.append(styled(agree))
     }
 
@@ -40,6 +41,7 @@ func ariaChecked() -> [UIView] {
             selectAll.setImage(UIImage(systemName: checked == true ? "checkmark.square" : "square"), for: .normal)
         }, for: .touchUpInside)
         // end example
+
         views.append(styled(selectAll))
     }
 
@@ -49,6 +51,7 @@ func ariaChecked() -> [UIView] {
         let read = UIButton(type: .system)
         read.setTitle("Read the terms", for: .normal)
         // end example
+
         views.append(styled(read))
     }
 
@@ -66,6 +69,7 @@ func ariaChecked() -> [UIView] {
             rememberMe.setImage(UIImage(systemName: remember ? "checkmark.square" : "square"), for: .normal)
         }, for: .touchUpInside)
         // end example
+
         views.append(styled(rememberMe))
     }
 

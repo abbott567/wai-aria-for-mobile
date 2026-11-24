@@ -54,7 +54,7 @@ Every test app has an example for the values `true`, `false` and not set. Each o
 
 Every app also shows a mistake, under the caption "Don't: hide a control": a "Save" button that is hidden, so that what goes wrong can be heard. The Jetpack Compose app shows one more, under "Don't: hide a group with hideFromAccessibility".
 
-On the web page, these examples are at [index.html, lines 53 to 79](../../../apps/web/index.html#L53-L79).
+On the web page, these examples are at [index.html, lines 60 to 98](../../../apps/web/index.html#L60-L98).
 
 ## Developer guidance
 

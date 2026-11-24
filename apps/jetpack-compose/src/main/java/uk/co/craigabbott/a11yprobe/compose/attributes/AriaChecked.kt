@@ -25,6 +25,7 @@ import uk.co.craigabbott.a11yprobe.compose.Caption
 @Composable
 fun AriaChecked() {
     Caption("Checked or unchecked")
+
     // example: Checked or unchecked
     var agreed by remember { mutableStateOf(true) }
 
@@ -41,6 +42,7 @@ fun AriaChecked() {
 
     // Indeterminate to start with. A press checks it, and after that it checks and unchecks.
     Caption("Indeterminate")
+
     // example: Indeterminate
     var selectAll by remember { mutableStateOf(ToggleableState.Indeterminate) }
 
@@ -66,6 +68,7 @@ fun AriaChecked() {
     // end example
 
     Caption("Not set")
+
     // example: Not set
     Button(onClick = { }) {
         Text("Read the terms")
@@ -75,6 +78,7 @@ fun AriaChecked() {
     // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but the row is only clickable, so
     // no state is given.
     Caption("Don't: leave the state off")
+
     // example: Don't: leave the state off
     var rememberMe by remember { mutableStateOf(true) }
 

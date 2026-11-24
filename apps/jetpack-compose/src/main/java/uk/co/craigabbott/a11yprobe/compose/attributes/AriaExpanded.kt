@@ -26,6 +26,7 @@ fun AriaExpanded() {
     // Compose has no expanded state as such. A collapsed button offers the expand action, and an expanded one the
     // collapse action.
     Caption("Collapsed or expanded")
+
     // example: Collapsed or expanded
     var delivery by remember { mutableStateOf(false) }
 
@@ -42,6 +43,7 @@ fun AriaExpanded() {
     // end example
 
     Caption("Not set")
+
     // example: Not set
     Button(onClick = { }) {
         Text("Contact us")
@@ -50,6 +52,7 @@ fun AriaExpanded() {
 
     // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
     Caption("Don't: leave the state off")
+
     // example: Don't: leave the state off
     var returns by remember { mutableStateOf(false) }
 

@@ -52,7 +52,7 @@ selectAll.addAction(UIAction { _ in
 }, for: .touchUpInside)
 ```
 
-In the test app: [AriaChecked.swift, lines 30 to 41](../../../../apps/uikit/Attributes/AriaChecked.swift#L30-L41)
+In the test app: [AriaChecked.swift, lines 31 to 42](../../../../apps/uikit/Attributes/AriaChecked.swift#L31-L42)
 
 ## Not set
 
@@ -66,7 +66,7 @@ let read = UIButton(type: .system)
 read.setTitle("Read the terms", for: .normal)
 ```
 
-In the test app: [AriaChecked.swift, lines 49 to 50](../../../../apps/uikit/Attributes/AriaChecked.swift#L49-L50)
+In the test app: [AriaChecked.swift, lines 51 to 52](../../../../apps/uikit/Attributes/AriaChecked.swift#L51-L52)
 
 ## Don't: leave the state off
 
@@ -85,7 +85,7 @@ rememberMe.addAction(UIAction { _ in
 }, for: .touchUpInside)
 ```
 
-In the test app: [AriaChecked.swift, lines 59 to 67](../../../../apps/uikit/Attributes/AriaChecked.swift#L59-L67)
+In the test app: [AriaChecked.swift, lines 62 to 70](../../../../apps/uikit/Attributes/AriaChecked.swift#L62-L70)
 
 ## Docs
 

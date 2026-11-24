@@ -36,7 +36,7 @@ val close = Button(context).apply {
 }
 ```
 
-In the test app: [AriaLabel.kt, lines 25 to 28](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabel.kt#L25-L28)
+In the test app: [AriaLabel.kt, lines 26 to 29](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabel.kt#L26-L29)
 
 ## Docs
 

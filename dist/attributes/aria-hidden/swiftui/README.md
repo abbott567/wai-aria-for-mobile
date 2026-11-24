@@ -33,7 +33,7 @@ Text("New")
     .accessibilityHidden(true)
 ```
 
-In the test app: [AriaHidden.swift, lines 20 to 21](../../../../apps/swiftui/Attributes/AriaHidden.swift#L20-L21)
+In the test app: [AriaHidden.swift, lines 21 to 22](../../../../apps/swiftui/Attributes/AriaHidden.swift#L21-L22)
 
 ## Hidden with everything inside it
 
@@ -49,7 +49,7 @@ HStack(spacing: 4) {
 .accessibilityHidden(true)
 ```
 
-In the test app: [AriaHidden.swift, lines 29 to 34](../../../../apps/swiftui/Attributes/AriaHidden.swift#L29-L34)
+In the test app: [AriaHidden.swift, lines 31 to 36](../../../../apps/swiftui/Attributes/AriaHidden.swift#L31-L36)
 
 ## Set to not hidden
 
@@ -62,7 +62,7 @@ Image(systemName: "star.fill")
     .accessibilityHidden(false)
 ```
 
-In the test app: [AriaHidden.swift, lines 42 to 44](../../../../apps/swiftui/Attributes/AriaHidden.swift#L42-L44)
+In the test app: [AriaHidden.swift, lines 45 to 47](../../../../apps/swiftui/Attributes/AriaHidden.swift#L45-L47)
 
 ## Not set
 
@@ -74,7 +74,7 @@ Image(systemName: "star.fill")
     .accessibilityLabel("Star")
 ```
 
-In the test app: [AriaHidden.swift, lines 52 to 53](../../../../apps/swiftui/Attributes/AriaHidden.swift#L52-L53)
+In the test app: [AriaHidden.swift, lines 56 to 57](../../../../apps/swiftui/Attributes/AriaHidden.swift#L56-L57)
 
 ## Not set, with no name
 
@@ -87,7 +87,7 @@ Don't:
 Image(systemName: "star.fill")
 ```
 
-In the test app: [AriaHidden.swift, line 62](../../../../apps/swiftui/Attributes/AriaHidden.swift#L62)
+In the test app: [AriaHidden.swift, line 67](../../../../apps/swiftui/Attributes/AriaHidden.swift#L67)
 
 ## Don't: hide a control
 
@@ -99,7 +99,7 @@ Button("Save") { }
     .accessibilityHidden(true)
 ```
 
-In the test app: [AriaHidden.swift, lines 71 to 72](../../../../apps/swiftui/Attributes/AriaHidden.swift#L71-L72)
+In the test app: [AriaHidden.swift, lines 77 to 78](../../../../apps/swiftui/Attributes/AriaHidden.swift#L77-L78)
 
 ## Docs
 

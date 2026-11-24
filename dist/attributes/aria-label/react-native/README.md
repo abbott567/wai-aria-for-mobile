@@ -27,7 +27,7 @@ Do:
 </Pressable>
 ```
 
-In the test app: [AriaLabel.tsx, lines 12 to 18](../../../../apps/react-native/attributes/AriaLabel.tsx#L12-L18)
+In the test app: [AriaLabel.tsx, lines 13 to 19](../../../../apps/react-native/attributes/AriaLabel.tsx#L13-L19)
 
 ## Visible text replaced
 
@@ -40,7 +40,7 @@ Do:
 </Pressable>
 ```
 
-In the test app: [AriaLabel.tsx, lines 22 to 24](../../../../apps/react-native/attributes/AriaLabel.tsx#L22-L24)
+In the test app: [AriaLabel.tsx, lines 25 to 27](../../../../apps/react-native/attributes/AriaLabel.tsx#L25-L27)
 
 ## Docs
 

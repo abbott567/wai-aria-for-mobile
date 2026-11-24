@@ -19,6 +19,7 @@ class _AriaExpandedState extends State<AriaExpanded> {
   bool delivery = false;
   void toggleDelivery() => setState(() => delivery = !delivery);
   // end example
+
   // example: Don't: leave the state off
   bool returns = false;
   // end example
@@ -31,6 +32,7 @@ class _AriaExpandedState extends State<AriaExpanded> {
       // not written into the label on Android too: there, TalkBack said nothing when the label changed, where the
       // expanded state is announced (heard by hand on 23 November 2026).
       const Caption('Collapsed or expanded'),
+
       // example: Collapsed or expanded
       Semantics(
         button: true,
@@ -42,15 +44,19 @@ class _AriaExpandedState extends State<AriaExpanded> {
       ),
       if (delivery) const Text('Standard delivery takes 3 to 5 working days.', style: textStyle),
       // end example
+
       const Caption('Not set'),
+
       // example: Not set
       Semantics(
         button: true,
         child: Pill('Contact us', onTap: () {}),
       ),
       // end example
+
       // A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given.
       const Caption("Don't: leave the state off"),
+
       // example: Don't: leave the state off
       Semantics(
         button: true,

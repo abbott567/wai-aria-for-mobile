@@ -34,7 +34,7 @@ close.setTitle("X", for: .normal)
 close.accessibilityLabel = "Close"
 ```
 
-In the test app: [AriaLabel.swift, lines 20 to 22](../../../../apps/uikit/Attributes/AriaLabel.swift#L20-L22)
+In the test app: [AriaLabel.swift, lines 21 to 23](../../../../apps/uikit/Attributes/AriaLabel.swift#L21-L23)
 
 ## Docs
 

@@ -10,6 +10,7 @@ class AriaLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack12([
       const Caption('An icon with no text'),
+
       // example: An icon with no text
       Semantics(
         label: 'Search',
@@ -22,7 +23,9 @@ class AriaLabel extends StatelessWidget {
         ),
       ),
       // end example
+
       const Caption('Visible text replaced'),
+
       // example: Visible text replaced
       Semantics(
         label: 'Close',

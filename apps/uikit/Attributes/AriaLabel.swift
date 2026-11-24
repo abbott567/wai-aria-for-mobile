@@ -11,6 +11,7 @@ func ariaLabel() -> [UIView] {
         search.setImage(UIImage(systemName: "magnifyingglass"), for: .normal)
         search.accessibilityLabel = "Search"
         // end example
+
         views.append(search)
     }
 
@@ -21,6 +22,7 @@ func ariaLabel() -> [UIView] {
         close.setTitle("X", for: .normal)
         close.accessibilityLabel = "Close"
         // end example
+
         views.append(styled(close))
     }
 

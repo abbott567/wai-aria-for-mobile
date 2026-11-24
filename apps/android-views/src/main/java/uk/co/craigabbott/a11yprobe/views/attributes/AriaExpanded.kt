@@ -47,6 +47,7 @@ fun ariaExpanded(context: Activity): List<View> = buildList {
             }
         }
         // end example
+
         arrow(delivery, false)
         add(delivery); add(details.styled())
     }
@@ -56,6 +57,7 @@ fun ariaExpanded(context: Activity): List<View> = buildList {
         // example: Not set
         val contact = Button(context).apply { text = "Contact us" }
         // end example
+
         add(contact)
     }
 
@@ -71,6 +73,7 @@ fun ariaExpanded(context: Activity): List<View> = buildList {
             arrow(returns, policy.visibility == View.VISIBLE) // hide
         }
         // end example
+
         arrow(returns, false)
         add(returns); add(policy.styled())
     }

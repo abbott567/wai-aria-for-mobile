@@ -20,7 +20,7 @@ Button { } label: { Image(systemName: "magnifyingglass") }
     .accessibilityLabel("Search")
 ```
 
-In the test app: [AriaLabel.swift, lines 8 to 9](../../../../apps/swiftui/Attributes/AriaLabel.swift#L8-L9)
+In the test app: [AriaLabel.swift, lines 9 to 10](../../../../apps/swiftui/Attributes/AriaLabel.swift#L9-L10)
 
 ## Visible text replaced
 
@@ -32,7 +32,7 @@ Button("X") { }
     .accessibilityLabel("Close")
 ```
 
-In the test app: [AriaLabel.swift, lines 14 to 15](../../../../apps/swiftui/Attributes/AriaLabel.swift#L14-L15)
+In the test app: [AriaLabel.swift, lines 16 to 17](../../../../apps/swiftui/Attributes/AriaLabel.swift#L16-L17)
 
 ## Docs
 

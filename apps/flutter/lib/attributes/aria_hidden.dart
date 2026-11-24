@@ -19,6 +19,7 @@ class AriaHidden extends StatelessWidget {
           child: Icon(Icons.star, semanticLabel: 'Star', size: 24),
         ),
         // end example
+
         featured,
       ]),
       const Caption('Hidden text'),
@@ -28,6 +29,7 @@ class AriaHidden extends StatelessWidget {
           child: Text('New', style: textStyle),
         ),
         // end example
+
         featured,
       ]),
       const Caption('Hidden with everything inside it'),
@@ -43,6 +45,7 @@ class AriaHidden extends StatelessWidget {
           ),
         ),
         // end example
+
         featured,
       ]),
       const Caption('Set to not hidden'),
@@ -53,6 +56,7 @@ class AriaHidden extends StatelessWidget {
           child: Icon(Icons.star, semanticLabel: 'Star', size: 24),
         ),
         // end example
+
         featured,
       ]),
       const Caption('Not set'),
@@ -60,6 +64,7 @@ class AriaHidden extends StatelessWidget {
         // example: Not set
         const Icon(Icons.star, semanticLabel: 'Star', size: 24),
         // end example
+
         featured,
       ]),
       // An image with no name and nothing set, like an image with no alt text on the web.
@@ -68,6 +73,7 @@ class AriaHidden extends StatelessWidget {
         // example: Not set, with no name
         const Icon(Icons.star, size: 24),
         // end example
+
         featured,
       ]),
       // A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements.
@@ -78,6 +84,7 @@ class AriaHidden extends StatelessWidget {
           child: ElevatedButton(onPressed: () {}, child: const Text('Save')),
         ),
         // end example
+
         featured,
       ]),
     ]);

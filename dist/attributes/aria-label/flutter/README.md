@@ -28,7 +28,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_label.dart, lines 14 to 23](../../../../apps/flutter/lib/attributes/aria_label.dart#L14-L23)
+In the test app: [aria_label.dart, lines 15 to 24](../../../../apps/flutter/lib/attributes/aria_label.dart#L15-L24)
 
 ## Visible text replaced
 
@@ -48,7 +48,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_label.dart, lines 27 to 36](../../../../apps/flutter/lib/attributes/aria_label.dart#L27-L36)
+In the test app: [aria_label.dart, lines 30 to 39](../../../../apps/flutter/lib/attributes/aria_label.dart#L30-L39)
 
 ## Labels read in an American accent
 

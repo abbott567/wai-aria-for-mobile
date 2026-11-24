@@ -57,7 +57,7 @@ Do:
 val contact = Button(context).apply { text = "Contact us" }
 ```
 
-In the test app: [AriaExpanded.kt, line 57](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaExpanded.kt#L57)
+In the test app: [AriaExpanded.kt, line 58](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaExpanded.kt#L58)
 
 ## Don't: leave the state off
 
@@ -73,7 +73,7 @@ returns.setOnClickListener {
 }
 ```
 
-In the test app: [AriaExpanded.kt, lines 66 to 72](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaExpanded.kt#L66-L72)
+In the test app: [AriaExpanded.kt, lines 68 to 74](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaExpanded.kt#L68-L74)
 
 ## Docs
 

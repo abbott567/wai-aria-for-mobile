@@ -36,7 +36,7 @@ const [delivery, setDelivery] = useState(false);
 {delivery && <Text style={styles.text}>Standard delivery takes 3 to 5 working days.</Text>}
 ```
 
-In the test app: [AriaExpanded.tsx, line 11](../../../../apps/react-native/attributes/AriaExpanded.tsx#L11) and [lines 23 to 32](../../../../apps/react-native/attributes/AriaExpanded.tsx#L23-L32)
+In the test app: [AriaExpanded.tsx, line 11](../../../../apps/react-native/attributes/AriaExpanded.tsx#L11) and [lines 26 to 35](../../../../apps/react-native/attributes/AriaExpanded.tsx#L26-L35)
 
 ## Not set
 
@@ -51,7 +51,7 @@ Do:
 </Pressable>
 ```
 
-In the test app: [AriaExpanded.tsx, lines 36 to 38](../../../../apps/react-native/attributes/AriaExpanded.tsx#L36-L38)
+In the test app: [AriaExpanded.tsx, lines 41 to 43](../../../../apps/react-native/attributes/AriaExpanded.tsx#L41-L43)
 
 ## Don't: leave the state off
 
@@ -68,7 +68,7 @@ const [returns, setReturns] = useState(false);
 {returns && <Text style={styles.text}>You can return an item within 30 days.</Text>}
 ```
 
-In the test app: [AriaExpanded.tsx, line 14](../../../../apps/react-native/attributes/AriaExpanded.tsx#L14) and [lines 43 to 47](../../../../apps/react-native/attributes/AriaExpanded.tsx#L43-L47)
+In the test app: [AriaExpanded.tsx, line 15](../../../../apps/react-native/attributes/AriaExpanded.tsx#L15) and [lines 50 to 54](../../../../apps/react-native/attributes/AriaExpanded.tsx#L50-L54)
 
 ## Don't: rely on aria-expanded on iOS
 

@@ -34,7 +34,7 @@ Row(
 )
 ```
 
-In the test app: [aria_labelledby.dart, lines 14 to 27](../../../../apps/flutter/lib/attributes/aria_labelledby.dart#L14-L27)
+In the test app: [aria_labelledby.dart, lines 15 to 28](../../../../apps/flutter/lib/attributes/aria_labelledby.dart#L15-L28)
 
 ## Named by two text elements
 
@@ -60,7 +60,7 @@ Row(
 )
 ```
 
-In the test app: [aria_labelledby.dart, lines 31 to 46](../../../../apps/flutter/lib/attributes/aria_labelledby.dart#L31-L46)
+In the test app: [aria_labelledby.dart, lines 34 to 49](../../../../apps/flutter/lib/attributes/aria_labelledby.dart#L34-L49)
 
 ## Docs
 

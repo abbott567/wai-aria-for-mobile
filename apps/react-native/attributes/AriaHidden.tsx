@@ -17,6 +17,7 @@ export function AriaHidden() {
         {/* example: Hidden image */}
         <Image source={star} alt="Star" aria-hidden style={styles.star} />
         {/* end example */}
+
         {featured}
       </Row>
       <Caption name="Hidden text" />
@@ -26,6 +27,7 @@ export function AriaHidden() {
           New
         </Text>
         {/* end example */}
+
         {featured}
       </Row>
       <Caption name="Hidden with everything inside it" />
@@ -36,6 +38,7 @@ export function AriaHidden() {
           <Text style={styles.text}>New</Text>
         </View>
         {/* end example */}
+
         {featured}
       </Row>
       <Caption name="Set to not hidden" />
@@ -43,6 +46,7 @@ export function AriaHidden() {
         {/* example: Set to not hidden */}
         <Image source={star} alt="Star" aria-hidden={false} style={styles.star} />
         {/* end example */}
+
         {featured}
       </Row>
       <Caption name="Not set" />
@@ -50,6 +54,7 @@ export function AriaHidden() {
         {/* example: Not set */}
         <Image source={star} alt="Star" style={styles.star} />
         {/* end example */}
+
         {featured}
       </Row>
       {/* An image with no name and nothing set, like an image with no alt text on the web. */}
@@ -58,6 +63,7 @@ export function AriaHidden() {
         {/* example: Not set, with no name */}
         <Image source={star} style={styles.star} />
         {/* end example */}
+
         {featured}
       </Row>
       {/* A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements. */}
@@ -68,6 +74,7 @@ export function AriaHidden() {
           <Text style={styles.buttonText}>Save</Text>
         </Pressable>
         {/* end example */}
+
         {featured}
       </Row>
     </>

@@ -34,7 +34,7 @@ Do:
 Text("New", Modifier.semantics { hideFromAccessibility() })
 ```
 
-In the test app: [AriaHidden.kt, line 42](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L42)
+In the test app: [AriaHidden.kt, line 43](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L43)
 
 ## Hidden with everything inside it
 
@@ -50,7 +50,7 @@ Row(Modifier.clearAndSetSemantics { }, verticalAlignment = Alignment.CenterVerti
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 51 to 54](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L51-L54)
+In the test app: [AriaHidden.kt, lines 53 to 56](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L53-L56)
 
 ## Set to not hidden
 
@@ -61,7 +61,7 @@ Do:
 Icon(Icons.Filled.Star, contentDescription = "Star")
 ```
 
-In the test app: [AriaHidden.kt, line 63](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L63)
+In the test app: [AriaHidden.kt, line 66](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L66)
 
 ## Not set
 
@@ -72,7 +72,7 @@ Do:
 Icon(Icons.Filled.Star, contentDescription = "Star")
 ```
 
-In the test app: [AriaHidden.kt, line 71](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L71)
+In the test app: [AriaHidden.kt, line 75](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L75)
 
 ## Not set, with no name
 
@@ -85,7 +85,7 @@ Do:
 Icon(Icons.Filled.Star, contentDescription = null)
 ```
 
-In the test app: [AriaHidden.kt, line 81](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L81)
+In the test app: [AriaHidden.kt, line 86](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L86)
 
 ## Don't: hide a control
 
@@ -101,7 +101,7 @@ Button(
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 90 to 95](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L90-L95)
+In the test app: [AriaHidden.kt, lines 96 to 101](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L96-L101)
 
 ## Don't: hide a group with hideFromAccessibility
 
@@ -115,7 +115,7 @@ Row(Modifier.semantics { hideFromAccessibility() }, verticalAlignment = Alignmen
 }
 ```
 
-In the test app: [AriaHidden.kt, lines 105 to 108](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L105-L108)
+In the test app: [AriaHidden.kt, lines 112 to 115](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaHidden.kt#L112-L115)
 
 ## Docs
 

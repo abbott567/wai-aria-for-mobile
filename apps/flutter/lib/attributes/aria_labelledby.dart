@@ -10,6 +10,7 @@ class AriaLabelledby extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack12([
       const Caption('Named by one text element'),
+
       // example: Named by one text element
       Row(
         mainAxisSize: MainAxisSize.min,
@@ -26,7 +27,9 @@ class AriaLabelledby extends StatelessWidget {
         ],
       ),
       // end example
+
       const Caption('Named by two text elements'),
+
       // example: Named by two text elements
       Row(
         mainAxisSize: MainAxisSize.min,

@@ -21,7 +21,7 @@ IconButton(onClick = { }) {
 }
 ```
 
-In the test app: [AriaLabel.kt, lines 20 to 22](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L20-L22)
+In the test app: [AriaLabel.kt, lines 21 to 23](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L21-L23)
 
 ## Visible text replaced
 
@@ -36,7 +36,7 @@ IconButton(onClick = { }) {
 }
 ```
 
-In the test app: [AriaLabel.kt, lines 29 to 31](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L29-L31)
+In the test app: [AriaLabel.kt, lines 31 to 33](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L31-L33)
 
 ## Don't: the ordinary semantics modifier
 
@@ -52,7 +52,7 @@ IconButton(
 }
 ```
 
-In the test app: [AriaLabel.kt, lines 38 to 43](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L38-L43)
+In the test app: [AriaLabel.kt, lines 41 to 46](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabel.kt#L41-L46)
 
 ## Don't: clear the button's own semantics
 

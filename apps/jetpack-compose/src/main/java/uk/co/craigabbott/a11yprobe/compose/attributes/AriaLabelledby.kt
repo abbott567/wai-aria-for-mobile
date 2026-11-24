@@ -13,6 +13,7 @@ import uk.co.craigabbott.a11yprobe.compose.Caption
 @Composable
 fun AriaLabelledby() {
     Caption("Named by one text element")
+
     // example: Named by one text element
     var postcode by remember { mutableStateOf("") }
 
@@ -24,6 +25,7 @@ fun AriaLabelledby() {
     // end example
 
     Caption("Named by two text elements")
+
     // example: Named by two text elements
     var amount by remember { mutableStateOf("") }
 

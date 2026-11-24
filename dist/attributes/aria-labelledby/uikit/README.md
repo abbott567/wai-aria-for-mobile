@@ -43,7 +43,7 @@ let after = UILabel()
 after.text = "in pounds"
 ```
 
-In the test app: [AriaLabelledby.swift, lines 24 to 32](../../../../apps/uikit/Attributes/AriaLabelledby.swift#L24-L32)
+In the test app: [AriaLabelledby.swift, lines 25 to 33](../../../../apps/uikit/Attributes/AriaLabelledby.swift#L25-L33)
 
 ## Docs
 

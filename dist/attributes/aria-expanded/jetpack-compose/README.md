@@ -30,7 +30,7 @@ Button(
 if (delivery) Text("Standard delivery takes 3 to 5 working days.")
 ```
 
-In the test app: [AriaExpanded.kt, lines 30 to 41](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L30-L41)
+In the test app: [AriaExpanded.kt, lines 31 to 42](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L31-L42)
 
 ## Not set
 
@@ -45,7 +45,7 @@ Button(onClick = { }) {
 }
 ```
 
-In the test app: [AriaExpanded.kt, lines 46 to 48](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L46-L48)
+In the test app: [AriaExpanded.kt, lines 48 to 50](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L48-L50)
 
 ## Don't: leave the state off
 
@@ -62,7 +62,7 @@ Button(onClick = { returns = !returns }) {
 if (returns) Text("You can return an item within 30 days.")
 ```
 
-In the test app: [AriaExpanded.kt, lines 54 to 60](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L54-L60)
+In the test app: [AriaExpanded.kt, lines 57 to 63](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaExpanded.kt#L57-L63)
 
 ## Docs
 

@@ -36,7 +36,7 @@ const ExcludeSemantics(
 )
 ```
 
-In the test app: [aria_hidden.dart, lines 27 to 29](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L27-L29)
+In the test app: [aria_hidden.dart, lines 28 to 30](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L28-L30)
 
 ## Hidden with everything inside it
 
@@ -55,7 +55,7 @@ const ExcludeSemantics(
 )
 ```
 
-In the test app: [aria_hidden.dart, lines 36 to 44](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L36-L44)
+In the test app: [aria_hidden.dart, lines 38 to 46](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L38-L46)
 
 ## Set to not hidden
 
@@ -69,7 +69,7 @@ const ExcludeSemantics(
 )
 ```
 
-In the test app: [aria_hidden.dart, lines 51 to 54](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L51-L54)
+In the test app: [aria_hidden.dart, lines 54 to 57](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L54-L57)
 
 ## Not set
 
@@ -80,7 +80,7 @@ Do:
 const Icon(Icons.star, semanticLabel: 'Star', size: 24)
 ```
 
-In the test app: [aria_hidden.dart, line 61](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L61)
+In the test app: [aria_hidden.dart, line 65](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L65)
 
 ## Not set, with no name
 
@@ -91,7 +91,7 @@ Do:
 const Icon(Icons.star, size: 24)
 ```
 
-In the test app: [aria_hidden.dart, line 69](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L69)
+In the test app: [aria_hidden.dart, line 74](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L74)
 
 ## Don't: hide a control
 
@@ -104,7 +104,7 @@ ExcludeSemantics(
 )
 ```
 
-In the test app: [aria_hidden.dart, lines 77 to 79](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L77-L79)
+In the test app: [aria_hidden.dart, lines 83 to 85](../../../../apps/flutter/lib/attributes/aria_hidden.dart#L83-L85)
 
 ## Docs
 

@@ -36,7 +36,7 @@ Semantics(
 if (delivery) const Text('Standard delivery takes 3 to 5 working days.', style: textStyle),
 ```
 
-In the test app: [aria_expanded.dart, lines 19 to 20](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L19-L20) and [lines 35 to 43](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L35-L43)
+In the test app: [aria_expanded.dart, lines 19 to 20](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L19-L20) and [lines 37 to 45](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L37-L45)
 
 ## Not set
 
@@ -52,7 +52,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_expanded.dart, lines 47 to 50](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L47-L50)
+In the test app: [aria_expanded.dart, lines 51 to 54](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L51-L54)
 
 ## Don't: leave the state off
 
@@ -69,7 +69,7 @@ Semantics(
 if (returns) const Text('You can return an item within 30 days.', style: textStyle),
 ```
 
-In the test app: [aria_expanded.dart, line 23](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L23) and [lines 55 to 59](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L55-L59)
+In the test app: [aria_expanded.dart, line 24](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L24) and [lines 61 to 65](../../../../apps/flutter/lib/attributes/aria_expanded.dart#L61-L65)
 
 ## Don't: rely on expanded on iOS
 

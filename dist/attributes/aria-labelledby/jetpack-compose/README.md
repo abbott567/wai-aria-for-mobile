@@ -25,7 +25,7 @@ TextField(
 )
 ```
 
-In the test app: [AriaLabelledby.kt, lines 17 to 23](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabelledby.kt#L17-L23)
+In the test app: [AriaLabelledby.kt, lines 18 to 24](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabelledby.kt#L18-L24)
 
 ## Named by two text elements
 
@@ -45,7 +45,7 @@ TextField(
 )
 ```
 
-In the test app: [AriaLabelledby.kt, lines 28 to 35](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabelledby.kt#L28-L35)
+In the test app: [AriaLabelledby.kt, lines 30 to 37](../../../../apps/jetpack-compose/src/main/java/uk/co/craigabbott/a11yprobe/compose/attributes/AriaLabelledby.kt#L30-L37)
 
 ## Docs
 

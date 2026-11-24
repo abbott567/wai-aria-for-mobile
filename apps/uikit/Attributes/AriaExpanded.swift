@@ -26,6 +26,7 @@ func ariaExpanded() -> [UIView] {
             if #available(iOS 18, *) { delivery.accessibilityExpandedStatus = details.isHidden ? .collapsed : .expanded }
         }, for: .touchUpInside)
         // end example
+
         arrow(delivery, false)
         views += [styled(delivery), styled(details)]
     }
@@ -36,6 +37,7 @@ func ariaExpanded() -> [UIView] {
         let contact = UIButton(type: .system)
         contact.setTitle("Contact us", for: .normal)
         // end example
+
         views.append(styled(contact))
     }
 
@@ -54,6 +56,7 @@ func ariaExpanded() -> [UIView] {
             arrow(returns, !policy.isHidden) // hide
         }, for: .touchUpInside)
         // end example
+
         arrow(returns, false)
         views += [styled(returns), styled(policy)]
     }

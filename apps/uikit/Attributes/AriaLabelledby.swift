@@ -14,6 +14,7 @@ func ariaLabelledby() -> [UIView] {
         field.borderStyle = .roundedRect
         field.accessibilityLabel = "Postcode"
         // end example
+
         field.widthAnchor.constraint(equalToConstant: 240).isActive = true
         views.append(row(styled(label), field))
     }
@@ -31,6 +32,7 @@ func ariaLabelledby() -> [UIView] {
         let after = UILabel()
         after.text = "in pounds"
         // end example
+
         amount.widthAnchor.constraint(equalToConstant: 120).isActive = true
         views.append(row(styled(before), amount, styled(after)))
     }

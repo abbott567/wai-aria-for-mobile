@@ -23,7 +23,7 @@ DisclosureGroup("Delivery options", isExpanded: $delivery) {
 }
 ```
 
-In the test app: [AriaExpanded.swift, line 7](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L7) and [lines 17 to 19](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L17-L19)
+In the test app: [AriaExpanded.swift, line 7](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L7) and [lines 19 to 21](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L19-L21)
 
 ## Not set
 
@@ -36,7 +36,7 @@ Do:
 Button("Contact us") { }
 ```
 
-In the test app: [AriaExpanded.swift, line 24](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L24)
+In the test app: [AriaExpanded.swift, line 27](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L27)
 
 ## Don't: leave the state off
 
@@ -52,7 +52,7 @@ Button { returns.toggle() } label: {
 if returns { Text("You can return an item within 30 days.") }
 ```
 
-In the test app: [AriaExpanded.swift, line 10](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L10) and [lines 30 to 33](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L30-L33)
+In the test app: [AriaExpanded.swift, line 11](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L11) and [lines 34 to 37](../../../../apps/swiftui/Attributes/AriaExpanded.swift#L34-L37)
 
 ## Docs
 

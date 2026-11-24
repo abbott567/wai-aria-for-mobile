@@ -41,7 +41,7 @@ val selectAll = MaterialCheckBox(material).apply {
 }
 ```
 
-In the test app: [AriaChecked.kt, lines 34 to 40](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L34-L40)
+In the test app: [AriaChecked.kt, lines 35 to 41](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L35-L41)
 
 ## Not set
 
@@ -56,7 +56,7 @@ val read = Button(context).apply {
 }
 ```
 
-In the test app: [AriaChecked.kt, lines 48 to 50](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L48-L50)
+In the test app: [AriaChecked.kt, lines 50 to 52](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L50-L52)
 
 ## Don't: leave the state off
 
@@ -78,7 +78,7 @@ val rememberMe = LinearLayout(context).apply {
 }
 ```
 
-In the test app: [AriaChecked.kt, lines 60 to 71](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L60-L71)
+In the test app: [AriaChecked.kt, lines 63 to 74](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaChecked.kt#L63-L74)
 
 ## Docs
 

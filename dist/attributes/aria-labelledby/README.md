@@ -40,7 +40,7 @@ The value is a list of one or more ids, so every test app has the following two 
 
 The SwiftUI app also shows two mistakes, and the Android Views app one, each under a caption that starts "Don't", so that what goes wrong can be heard.
 
-On the web page, these examples are at [index.html, lines 41 to 45](../../../apps/web/index.html#L41-L45).
+On the web page, these examples are at [index.html, lines 45 to 51](../../../apps/web/index.html#L45-L51).
 
 ## Developer guidance
 

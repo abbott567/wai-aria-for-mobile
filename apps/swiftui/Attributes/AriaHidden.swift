@@ -11,6 +11,7 @@ struct AriaHidden: View {
                 .accessibilityLabel("Star")
                 .accessibilityHidden(true)
             // end example
+
             Text("Featured item")
         }
 
@@ -20,6 +21,7 @@ struct AriaHidden: View {
             Text("New")
                 .accessibilityHidden(true)
             // end example
+
             Text("Featured item")
         }
 
@@ -33,6 +35,7 @@ struct AriaHidden: View {
             }
             .accessibilityHidden(true)
             // end example
+
             Text("Featured item")
         }
 
@@ -43,6 +46,7 @@ struct AriaHidden: View {
                 .accessibilityLabel("Star")
                 .accessibilityHidden(false)
             // end example
+
             Text("Featured item")
         }
 
@@ -52,6 +56,7 @@ struct AriaHidden: View {
             Image(systemName: "star.fill")
                 .accessibilityLabel("Star")
             // end example
+
             Text("Featured item")
         }
 
@@ -61,6 +66,7 @@ struct AriaHidden: View {
             // example: Not set, with no name
             Image(systemName: "star.fill")
             // end example
+
             Text("Featured item")
         }
 
@@ -71,6 +77,7 @@ struct AriaHidden: View {
             Button("Save") { }
                 .accessibilityHidden(true)
             // end example
+
             Text("Featured item")
         }
     }

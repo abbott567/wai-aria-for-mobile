@@ -29,7 +29,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_checked.dart, line 16](../../../../apps/flutter/lib/attributes/aria_checked.dart#L16) and [lines 30 to 34](../../../../apps/flutter/lib/attributes/aria_checked.dart#L30-L34)
+In the test app: [aria_checked.dart, line 16](../../../../apps/flutter/lib/attributes/aria_checked.dart#L16) and [lines 33 to 37](../../../../apps/flutter/lib/attributes/aria_checked.dart#L33-L37)
 
 ## Indeterminate
 
@@ -53,7 +53,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_checked.dart, line 19](../../../../apps/flutter/lib/attributes/aria_checked.dart#L19) and [lines 39 to 48](../../../../apps/flutter/lib/attributes/aria_checked.dart#L39-L48)
+In the test app: [aria_checked.dart, line 20](../../../../apps/flutter/lib/attributes/aria_checked.dart#L20) and [lines 44 to 53](../../../../apps/flutter/lib/attributes/aria_checked.dart#L44-L53)
 
 ## Not set
 
@@ -69,7 +69,7 @@ Semantics(
 )
 ```
 
-In the test app: [aria_checked.dart, lines 52 to 55](../../../../apps/flutter/lib/attributes/aria_checked.dart#L52-L55)
+In the test app: [aria_checked.dart, lines 59 to 62](../../../../apps/flutter/lib/attributes/aria_checked.dart#L59-L62)
 
 ## Don't: leave the state off
 
@@ -82,7 +82,7 @@ bool remember = true;
 Pill('Remember me', symbol: remember ? '☑' : '☐', onTap: () => setState(() => remember = !remember))
 ```
 
-In the test app: [aria_checked.dart, line 22](../../../../apps/flutter/lib/attributes/aria_checked.dart#L22) and [line 60](../../../../apps/flutter/lib/attributes/aria_checked.dart#L60)
+In the test app: [aria_checked.dart, line 24](../../../../apps/flutter/lib/attributes/aria_checked.dart#L24) and [line 69](../../../../apps/flutter/lib/attributes/aria_checked.dart#L69)
 
 ## Docs
 

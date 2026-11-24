@@ -43,7 +43,7 @@ Every test app has an example for the values `true`, `false`, `mixed` and not se
 
 Every app also shows a mistake, under the caption "Don't: leave the state off". This is "Remember me", a checkbox with a rendered checkmark, but no state is conveyed to the screen reader.
 
-On the web page, these examples are at [index.html, lines 86 to 100](../../../apps/web/index.html#L86-L100).
+On the web page, these examples are at [index.html, lines 106 to 126](../../../apps/web/index.html#L106-L126).
 
 ## Developer guidance
 

@@ -26,10 +26,13 @@
 
 <section data-name="aria-label" aria-labelledby="heading-aria-label"><h2 id="heading-aria-label">aria-label</h2>
 <p class="what">An icon with no text</p>
+
 <!-- example: An icon with no text -->
 <button aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <!-- end example -->
+
 <p class="what">Visible text replaced</p>
+
 <!-- example: Visible text replaced -->
 <button aria-label="Close">X</button>
 <!-- end example -->
@@ -37,10 +40,13 @@
 
 <section data-name="aria-labelledby" aria-labelledby="heading-aria-labelledby"><h2 id="heading-aria-labelledby">aria-labelledby</h2>
 <p class="what">Named by one text element</p>
+
 <!-- example: Named by one text element -->
 <div class="row"><span id="postcode-label">Postcode</span><input type="text" aria-labelledby="postcode-label"></div>
 <!-- end example -->
+
 <p class="what">Named by two text elements</p>
+
 <!-- example: Named by two text elements -->
 <div class="row"><span id="amount-label">Amount</span><input type="text" size="8" aria-labelledby="amount-label amount-unit"><span id="amount-unit">in pounds</span></div>
 <!-- end example -->
@@ -49,32 +55,45 @@
 <section data-name="aria-hidden" aria-labelledby="heading-aria-hidden"><h2 id="heading-aria-hidden">aria-hidden</h2>
 <!-- Every star has a name, so it would be read if nothing hid it. -->
 <p class="what">Hidden image</p>
+
 <!-- example: Hidden image -->
 <div class="row"><svg role="img" aria-label="Star" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
 <!-- end example -->
+
 <p class="what">Hidden text</p>
+
 <!-- example: Hidden text -->
 <div class="row"><span aria-hidden="true">New</span><span>Featured item</span></div>
 <!-- end example -->
+
 <p class="what">Hidden with everything inside it</p>
+
 <!-- example: Hidden with everything inside it -->
 <div class="row"><span aria-hidden="true"><svg role="img" aria-label="Star" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg> New</span><span>Featured item</span></div>
 <!-- end example -->
+
 <p class="what">Set to not hidden</p>
+
 <!-- example: Set to not hidden -->
 <div class="row"><svg role="img" aria-label="Star" aria-hidden="false" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
 <!-- end example -->
+
 <p class="what">Not set</p>
+
 <!-- example: Not set -->
 <div class="row"><svg role="img" aria-label="Star" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,1 12.6,7.2 19.5,7.4 14.1,11.6 16,18.2 10,14.4 4,18.2 5.9,11.6 0.5,7.4 7.4,7.2" fill="currentColor"/></svg><span>Featured item</span></div>
 <!-- end example -->
+
 <!-- An image with no name and nothing set: an img with no alt attribute. -->
 <p class="what">Not set, with no name</p>
+
 <!-- example: Not set, with no name -->
 <div class="row"><img src="star.png" width="20" height="20"><span>Featured item</span></div>
 <!-- end example -->
+
 <!-- A mistake, shown on purpose so that it can be heard: ARIA in HTML says not to hide focusable elements. -->
 <p class="what">Don't: hide a control</p>
+
 <!-- example: Don't: hide a control -->
 <div class="row"><button aria-hidden="true">Save</button><span>Featured item</span></div>
 <!-- end example -->
@@ -82,20 +101,27 @@
 
 <section data-name="aria-checked" aria-labelledby="heading-aria-checked"><h2 id="heading-aria-checked">aria-checked</h2>
 <p class="what">Checked or unchecked</p>
+
 <!-- example: Checked or unchecked -->
 <div class="row"><div role="checkbox" aria-checked="true" tabindex="0" data-toggle><span aria-hidden="true">&#9745;</span> Agree to terms</div></div>
 <!-- end example -->
+
 <!-- Indeterminate to start with. A press checks it, and after that it checks and unchecks. -->
 <p class="what">Indeterminate</p>
+
 <!-- example: Indeterminate -->
 <div class="row"><div role="checkbox" aria-checked="mixed" tabindex="0" data-toggle><span aria-hidden="true">&#9645;</span> Select all</div></div>
 <!-- end example -->
+
 <p class="what">Not set</p>
+
 <!-- example: Not set -->
 <div class="row"><button>Read the terms</button></div>
 <!-- end example -->
+
 <!-- A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no role or state is given. -->
 <p class="what">Don't: leave the state off</p>
+
 <!-- example: Don't: leave the state off -->
 <div class="row"><div tabindex="0" data-toggle data-visual-only><span aria-hidden="true">&#9745;</span> Remember me</div></div>
 <!-- end example -->
@@ -104,16 +130,21 @@
 <section data-name="aria-expanded" aria-labelledby="heading-aria-expanded"><h2 id="heading-aria-expanded">aria-expanded</h2>
 <!-- aria-controls is left off on purpose, so that only aria-expanded is heard. -->
 <p class="what">Collapsed or expanded</p>
+
 <!-- example: Collapsed or expanded -->
 <div class="row"><button aria-expanded="false" data-shows="delivery"><span class="arrow"></span>Delivery options</button></div>
 <p id="delivery" hidden>Standard delivery takes 3 to 5 working days.</p>
 <!-- end example -->
+
 <p class="what">Not set</p>
+
 <!-- example: Not set -->
 <div class="row"><button>Contact us</button></div>
 <!-- end example -->
+
 <!-- A mistake, shown on purpose so that it can be heard: the arrow turns and the text shows, but no state is given. -->
 <p class="what">Don't: leave the state off</p>
+
 <!-- example: Don't: leave the state off -->
 <div class="row"><button data-shows="returns"><span class="arrow"></span>Returns policy</button></div>
 <p id="returns" hidden>You can return an item within 30 days.</p>

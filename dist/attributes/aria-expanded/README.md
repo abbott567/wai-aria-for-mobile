@@ -44,7 +44,7 @@ Every test app has an example for the values `true`, `false` and not set. Each i
 
 Every app also shows a mistake, under the caption "Don't: leave the state off". This is "Returns policy", a button with an arrow that turns as it shows or hides "You can return an item within 30 days.", but no state is given to the screen reader.
 
-On the web page, these examples are at [index.html, lines 108 to 119](../../../apps/web/index.html#L108-L119).
+On the web page, these examples are at [index.html, lines 135 to 150](../../../apps/web/index.html#L135-L150).
 
 ## Developer guidance
 

@@ -26,6 +26,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         // end example
+
         add(context.row(star, context.text(" Featured item")))
     }
 
@@ -37,6 +38,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         // end example
+
         add(context.row(new.styled(), context.text(" Featured item")))
     }
 
@@ -55,6 +57,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         }
         // end example
+
         new.styled(); badge.gravity = Gravity.CENTER_VERTICAL
         add(context.row(badge, context.text(" Featured item")))
     }
@@ -68,6 +71,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         }
         // end example
+
         add(context.row(star, context.text(" Featured item")))
     }
 
@@ -79,6 +83,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             contentDescription = "Star"
         }
         // end example
+
         add(context.row(star, context.text(" Featured item")))
     }
 
@@ -90,6 +95,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             setImageResource(android.R.drawable.star_big_on)
         }
         // end example
+
         add(context.row(star, context.text(" Featured item")))
     }
 
@@ -102,6 +108,7 @@ fun ariaHidden(context: Activity): List<View> = buildList {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         // end example
+
         add(context.row(save, context.text(" Featured item")))
     }
 }

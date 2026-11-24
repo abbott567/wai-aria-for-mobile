@@ -50,7 +50,7 @@ val amount = EditText(context).apply {
 }
 ```
 
-In the test app: [AriaLabelledby.kt, lines 34 to 47](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabelledby.kt#L34-L47)
+In the test app: [AriaLabelledby.kt, lines 35 to 48](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabelledby.kt#L35-L48)
 
 ## Don't: point both texts at the field with labelFor
 
@@ -70,7 +70,7 @@ val after = TextView(context).apply {
 }
 ```
 
-In the test app: [AriaLabelledby.kt, lines 58 to 67](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabelledby.kt#L58-L67)
+In the test app: [AriaLabelledby.kt, lines 60 to 69](../../../../apps/android-views/src/main/java/uk/co/craigabbott/a11yprobe/views/attributes/AriaLabelledby.kt#L60-L69)
 
 ## Docs
 

@@ -14,6 +14,7 @@ func ariaHidden() -> [UIView] {
         star.accessibilityLabel = "Star"
         star.accessibilityElementsHidden = true
         // end example
+
         views.append(row(star, text("Featured item"), spacing: 6))
     }
 
@@ -24,6 +25,7 @@ func ariaHidden() -> [UIView] {
         new.text = "New"
         new.accessibilityElementsHidden = true
         // end example
+
         views.append(row(styled(new), text("Featured item"), spacing: 6))
     }
 
@@ -40,6 +42,7 @@ func ariaHidden() -> [UIView] {
         let badge = UIStackView(arrangedSubviews: [star, new])
         badge.accessibilityElementsHidden = true
         // end example
+
         styled(new); badge.axis = .horizontal; badge.spacing = 4; badge.alignment = .center
         views.append(row(badge, text("Featured item")))
     }
@@ -52,6 +55,7 @@ func ariaHidden() -> [UIView] {
         star.accessibilityLabel = "Star"
         star.accessibilityElementsHidden = false
         // end example
+
         views.append(row(star, text("Featured item"), spacing: 6))
     }
 
@@ -62,6 +66,7 @@ func ariaHidden() -> [UIView] {
         star.isAccessibilityElement = true
         star.accessibilityLabel = "Star"
         // end example
+
         views.append(row(star, text("Featured item"), spacing: 6))
     }
 
@@ -71,6 +76,7 @@ func ariaHidden() -> [UIView] {
         // example: Not set, with no name
         let star = UIImageView(image: UIImage(systemName: "star.fill"))
         // end example
+
         views.append(row(star, text("Featured item"), spacing: 6))
     }
 
@@ -82,6 +88,7 @@ func ariaHidden() -> [UIView] {
         save.setTitle("Save", for: .normal)
         save.accessibilityElementsHidden = true
         // end example
+
         views.append(row(styled(save), text("Featured item")))
     }
 

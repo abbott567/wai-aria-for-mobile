@@ -34,7 +34,7 @@ Do:
 </Text>
 ```
 
-In the test app: [AriaHidden.tsx, lines 25 to 27](../../../../apps/react-native/attributes/AriaHidden.tsx#L25-L27)
+In the test app: [AriaHidden.tsx, lines 26 to 28](../../../../apps/react-native/attributes/AriaHidden.tsx#L26-L28)
 
 ## Hidden with everything inside it
 
@@ -48,7 +48,7 @@ Do:
 </View>
 ```
 
-In the test app: [AriaHidden.tsx, lines 34 to 37](../../../../apps/react-native/attributes/AriaHidden.tsx#L34-L37)
+In the test app: [AriaHidden.tsx, lines 36 to 39](../../../../apps/react-native/attributes/AriaHidden.tsx#L36-L39)
 
 ## Set to not hidden
 
@@ -59,7 +59,7 @@ Do:
 <Image source={star} alt="Star" aria-hidden={false} style={styles.star} />
 ```
 
-In the test app: [AriaHidden.tsx, line 44](../../../../apps/react-native/attributes/AriaHidden.tsx#L44)
+In the test app: [AriaHidden.tsx, line 47](../../../../apps/react-native/attributes/AriaHidden.tsx#L47)
 
 ## Not set
 
@@ -70,7 +70,7 @@ Do:
 <Image source={star} alt="Star" style={styles.star} />
 ```
 
-In the test app: [AriaHidden.tsx, line 51](../../../../apps/react-native/attributes/AriaHidden.tsx#L51)
+In the test app: [AriaHidden.tsx, line 55](../../../../apps/react-native/attributes/AriaHidden.tsx#L55)
 
 ## Not set, with no name
 
@@ -81,7 +81,7 @@ Do:
 <Image source={star} style={styles.star} />
 ```
 
-In the test app: [AriaHidden.tsx, line 59](../../../../apps/react-native/attributes/AriaHidden.tsx#L59)
+In the test app: [AriaHidden.tsx, line 64](../../../../apps/react-native/attributes/AriaHidden.tsx#L64)
 
 ## Don't: hide a control
 
@@ -94,7 +94,7 @@ Don't:
 </Pressable>
 ```
 
-In the test app: [AriaHidden.tsx, lines 67 to 69](../../../../apps/react-native/attributes/AriaHidden.tsx#L67-L69)
+In the test app: [AriaHidden.tsx, lines 73 to 75](../../../../apps/react-native/attributes/AriaHidden.tsx#L73-L75)
 
 ## Docs
 

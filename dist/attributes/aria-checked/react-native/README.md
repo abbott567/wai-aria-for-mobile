@@ -30,7 +30,7 @@ const [agreed, setAgreed] = useState(true);
 </Pressable>
 ```
 
-In the test app: [AriaChecked.tsx, line 10](../../../../apps/react-native/attributes/AriaChecked.tsx#L10) and [lines 22 to 27](../../../../apps/react-native/attributes/AriaChecked.tsx#L22-L27)
+In the test app: [AriaChecked.tsx, line 10](../../../../apps/react-native/attributes/AriaChecked.tsx#L10) and [lines 26 to 31](../../../../apps/react-native/attributes/AriaChecked.tsx#L26-L31)
 
 ## Indeterminate
 
@@ -55,7 +55,7 @@ const [selectAll, setSelectAll] = useState<boolean | 'mixed'>('mixed');
 </Pressable>
 ```
 
-In the test app: [AriaChecked.tsx, line 13](../../../../apps/react-native/attributes/AriaChecked.tsx#L13) and [lines 34 to 44](../../../../apps/react-native/attributes/AriaChecked.tsx#L34-L44)
+In the test app: [AriaChecked.tsx, line 14](../../../../apps/react-native/attributes/AriaChecked.tsx#L14) and [lines 40 to 50](../../../../apps/react-native/attributes/AriaChecked.tsx#L40-L50)
 
 In an earlier test app, an indeterminate checkbox with no `aria-label` was announced by TalkBack as "mixed, tick box", with no name. That has not been tested in the current app.
 
@@ -72,7 +72,7 @@ Do:
 </Pressable>
 ```
 
-In the test app: [AriaChecked.tsx, lines 48 to 50](../../../../apps/react-native/attributes/AriaChecked.tsx#L48-L50)
+In the test app: [AriaChecked.tsx, lines 56 to 58](../../../../apps/react-native/attributes/AriaChecked.tsx#L56-L58)
 
 ## Don't: leave the state off
 
@@ -90,7 +90,7 @@ const [remember, setRemember] = useState(true);
 </Pressable>
 ```
 
-In the test app: [AriaChecked.tsx, line 16](../../../../apps/react-native/attributes/AriaChecked.tsx#L16) and [lines 55 to 60](../../../../apps/react-native/attributes/AriaChecked.tsx#L55-L60)
+In the test app: [AriaChecked.tsx, line 18](../../../../apps/react-native/attributes/AriaChecked.tsx#L18) and [lines 65 to 70](../../../../apps/react-native/attributes/AriaChecked.tsx#L65-L70)
 
 ## Docs
 

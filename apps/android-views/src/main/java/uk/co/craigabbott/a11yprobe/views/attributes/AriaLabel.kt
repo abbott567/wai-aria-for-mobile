@@ -16,6 +16,7 @@ fun ariaLabel(context: Activity): List<View> = buildList {
             contentDescription = "Search"
         }
         // end example
+
         add(search)
     }
 
@@ -27,6 +28,7 @@ fun ariaLabel(context: Activity): List<View> = buildList {
             contentDescription = "Close"
         }
         // end example
+
         add(close)
     }
 }

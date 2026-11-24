@@ -6,15 +6,18 @@ struct AriaChecked: View {
     // example: Checked or unchecked
     @State private var agreed = true
     // end example
+
     // example: Indeterminate
     @State private var selectAll: Bool? = nil   // nil is indeterminate
     // end example
+
     // example: Don't: leave the state off
     @State private var remember = true
     // end example
 
     var body: some View {
         Caption("Checked or unchecked")
+
         // example: Checked or unchecked
         Button { agreed.toggle() } label: {
             Label("Agree to terms", systemImage: agreed ? "checkmark.square" : "square")
@@ -25,6 +28,7 @@ struct AriaChecked: View {
 
         // Indeterminate to start with. A press checks it, and after that it checks and unchecks.
         Caption("Indeterminate")
+
         // example: Indeterminate
         Button { selectAll = !(selectAll ?? false) } label: {
             Label("Select all", systemImage: selectAll == nil ? "minus.square" : (selectAll! ? "checkmark.square" : "square"))
@@ -34,12 +38,14 @@ struct AriaChecked: View {
         // end example
 
         Caption("Not set")
+
         // example: Not set
         Button("Read the terms") { }
         // end example
 
         // A mistake, shown on purpose so that it can be heard: the checkmark is drawn, but no state is given.
         Caption("Don't: leave the state off")
+
         // example: Don't: leave the state off
         Button { remember.toggle() } label: {
             Label("Remember me", systemImage: remember ? "checkmark.square" : "square")

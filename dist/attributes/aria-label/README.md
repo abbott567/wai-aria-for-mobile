@@ -40,7 +40,7 @@ A string has no list of values to cover. What matters is the two things a label 
 
 The Jetpack Compose app also shows a mistake, under the caption "Don't: the ordinary semantics modifier", so that what goes wrong can be heard.
 
-On the web page, these examples are at [index.html, lines 30 to 34](../../../apps/web/index.html#L30-L34).
+On the web page, these examples are at [index.html, lines 31 to 37](../../../apps/web/index.html#L31-L37).
 
 ## Developer guidance
 
